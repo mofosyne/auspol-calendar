@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Political events, Victoria</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="alternate" type="text/calendar" title="Calendar feed" href="events.ics">
 <style>
 :root {
@@ -21,7 +22,8 @@
 [data-color="manual"] { --c: light-dark(#1565c0, #64b5f6); }
 * { box-sizing: border-box; }
 body { font: 1rem/1.45 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem; }
-h1 { margin: 0; line-height: 1.2; }
+h1 { margin: 0; line-height: 1.2; display: flex; align-items: center; gap: .6rem; }
+h1 .logo { width: 2.2rem; height: 2.2rem; flex: none; }
 header p { margin: .25rem 0 1rem; color: var(--muted); }
 .subscribe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .subscribe a { padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; }
@@ -74,8 +76,8 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 <body>
 <p class="notice"><strong>Made with AI, run by one person.</strong> The scripts that collect these events were written with Claude, an AI model, and may misread a page. Not affiliated with any party. Check the event's own page before you go.</p>
 <header>
-<h1>Political events, Victoria</h1>
-<p>December 2026 to November 2027. Events last collected 18 December 2026. Page built 21 December 2026, 3:57am, Melbourne time.</p>
+<h1><img src="logo.svg" alt="" class="logo">Political events, Victoria</h1>
+<p>December 2026 to November 2027. Events last collected 18 December 2026. Page built 21 December 2026, 4:01am, Melbourne time.</p>
 </header>
 <div class="subscribe">
 <a id="subscribe" href="events.ics">Subscribe (.ics)</a>
