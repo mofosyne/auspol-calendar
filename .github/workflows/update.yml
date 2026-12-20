@@ -1,11 +1,11 @@
 name: Update events
 
-# Press "Run workflow" in the Actions tab. It collects events, commits the
-# result and publishes the site. Add a schedule once a few runs have gone green:
-#   schedule:
-#     - cron: "17 19 * * 0"  # Sundays 19:17 UTC = Monday 6:17 am Melbourne (AEDT)
+# Runs weekly, or press "Run workflow" in the Actions tab. It collects events,
+# commits the result and publishes the site.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 19 * * 0"  # Sundays 19:17 UTC = Monday 6:17 am Melbourne (AEDT), 5:17 am (AEST)
 
 permissions:
   contents: write
