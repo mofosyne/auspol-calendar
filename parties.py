@@ -7,7 +7,7 @@ ROOT = Path(__file__).parent
 # Rough groupings for filtering, not verdicts. DEFAULT_LEANS show on the page and go in
 # events.ics; every other lean sits behind a toggle and gets its own events-<lean>.ics.
 LEANS = {"left": "Left-leaning", "right": "Right-leaning", "unplaced": "Unplaced"}
-DEFAULT_LEANS = {"left"}
+DEFAULT_LEANS = {"left", "unplaced"}
 
 with open(ROOT / "parties.csv", newline="", encoding="utf-8") as f:
     PARTIES = {row["id"]: row for row in csv.DictReader(f)}

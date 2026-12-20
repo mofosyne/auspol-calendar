@@ -141,9 +141,9 @@ class Site(unittest.TestCase):
         self.assertIn("Not refreshed in the last update: Fusion", html)
         self.assertIn("Events last collected 18 December 2026", html)
         self.assertIn("Made with AI", html)
-        self.assertIn('data-default="left"', html)
+        self.assertIn('data-default="left unplaced"', html)
         self.assertIn('name="lean" value="right"', html)
-        self.assertIn('name="lean" value="unplaced"', html)
+        self.assertNotIn('name="lean" value="unplaced"', html)
         self.assertIn('data-tags="rally treaty"', html)
         self.assertIn('value="volunteer"', html)  # "Stall"
         self.assertIn('src="logos/labor.jpg"', html)
