@@ -6,6 +6,10 @@ A year calendar of political events in Victoria, with an `.ics` feed to subscrib
 
 ## Update it
 
+**On GitHub:** Actions tab > **Update events** > Run workflow. It collects events, commits them and publishes the site. If a source fails, its old events stay, the site still publishes, and the run goes red. Once a few runs work, uncomment the schedule in `.github/workflows/update.yml`.
+
+**On your own computer:**
+
 ```
 pip install -r requirements.txt    # first time only
 python update.py

@@ -1,0 +1,57 @@
+name: Update events
+
+# Press "Run workflow" in the Actions tab. It collects events, commits the
+# result and publishes the site. Add a schedule once a few runs have gone green:
+#   schedule:
+#     - cron: "17 19 * * 0"  # Sundays 19:17 UTC = Monday 6:17 am Melbourne (AEDT)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover tests
+
+      # A failed source keeps its old events, so publish anyway and fail at the end.
+      - name: Collect events
+        id: collect
+        run: python update.py || echo "failed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made by this workflow don't trigger "Publish site", so it publishes here.
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.csv status.csv docs
+          git diff --cached --quiet || git commit -m "Update events"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      - name: Report sources that failed
+        if: steps.collect.outputs.failed == 'true'
+        run: |
+          echo "::error::At least one source failed. Its old events were kept. See the Collect events step."
+          exit 1
