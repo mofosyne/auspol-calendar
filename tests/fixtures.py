@@ -1,0 +1,156 @@
+"""Pages rebuilt from what each site showed on 18 December 2026. NOT the sites' real HTML."""
+from html import escape
+
+from bs4 import BeautifulSoup
+
+import sources
+
+VG = "https://www.victoriangreens.org/"
+GREENS = [
+    [
+        ("Springvale", "paint-for-treaty", "Friday 18 December, 2026", "4:00PM", "Springvale, VIC"),
+        ("Keysborough", "paint-for-treaty", "Saturday 19 December, 2026", "2:00PM", "Keysborough, VIC"),
+        ("South East Metro Campaign Celebration", "south-east-metro-campaign-celebration", "Saturday 19 December, 2026", "6:30PM", "Dandenong, VIC"),
+        ("Make a Treaty rally sign with us ❤️💛🖤", "make-a-treaty-rally-sign-with-us", "Sunday 20 December, 2026", "12:00PM", "North Melbourne, VIC"),
+        ("Maroondah-Knox Greens End-of-Year Picnic", "maroondah-knox-greens-end-of-year-picnic", "Sunday 20 December, 2026", "12:00PM", "Ringwood, VIC"),
+        ("Help with Treaty BBQ at the Rally - Set Up", "greens-contingent-at-together-for-treaty-rally", "Monday 21 December, 2026", "7:30AM", "East Melbourne, VIC"),
+        ("JOIN THE GREENS CONTINGENT AT TOGETHER FOR TREATY RALLY", "greens-contingent-at-together-for-treaty-rally", "Monday 21 December, 2026", "8:45AM", "East Melbourne, VIC"),
+        ("Help with Treaty BBQ at the Rally - Shift 1", "greens-contingent-at-together-for-treaty-rally", "Monday 21 December, 2026", "8:45AM", "East Melbourne, VIC"),
+        ("Help with Treaty BBQ at the Rally - Shift 2", "greens-contingent-at-together-for-treaty-rally", "Monday 21 December, 2026", "10:00AM", "East Melbourne, VIC"),
+        ("Help with Treaty BBQ at the Rally - Shift 3", "greens-contingent-at-together-for-treaty-rally", "Monday 21 December, 2026", "11:15AM", "East Melbourne, VIC"),
+        ("Help with Treaty BBQ at the Rally - Pack Down", "greens-contingent-at-together-for-treaty-rally", "Monday 21 December, 2026", "1:00PM", "East Melbourne, VIC"),
+        ("IN-PERSON attendance at branch meeting & bbq", "branch-meeting-and-bbq-of-the-casey-greater-dandenong-greens-bran", "Thursday 7 January, 2027", "5:00PM", "Springvale, VIC"),
+    ],
+    [
+        ("You Yangs Campaign Hike at the You Yangs", "you-yangs-campaign-hike-at-the-you-yangs", "Saturday 9 January, 2027", "9:00AM", "Little River, VIC"),
+        ("Western Metro", "local-meetings", "Friday 15 January, 2027", "5:30PM", "Footscray, VIC"),
+        ("South West Region Greens Summer Catch Up", "south-west-region-greens-summer-catch-up", "Saturday 16 January, 2027", "11:00AM", "Torquay, VIC"),
+        ("Northern Metro (Inner City - Yarra & Melbourne)", "local-meetings", "Saturday 16 January, 2027", "12:00PM", "Fitzroy, VIC"),
+        ("Northern Metro (Merri Bek & Hume)", "local-meetings", "Saturday 16 January, 2027", "12:00PM", "Brunswick, VIC"),
+        ("Northern Metro (Darebin & Whittlesea)", "local-meetings", "Saturday 16 January, 2027", "12:00PM", "Thornbury, VIC"),
+        ("South-Eastern Metro", "local-meetings", "Saturday 16 January, 2027", "12:00PM", "Frankston, VIC"),
+        ("Northern Metro (Outer)", "local-meetings", "Saturday 16 January, 2027", "12:00PM", "Doncaster, VIC"),
+        ("Midsumma Stall Set-Up", "midsumma-carnival", "Sunday 17 January, 2027", "9:30AM", ""),
+        ("Midsumma Stall Noon Shift", "midsumma-carnival", "Sunday 17 January, 2027", "11:00AM", ""),
+        ("Yarra River Cleanup and Barbecue", "yarra-river-cleanup-and-barbecue", "Sunday 17 January, 2027", "11:00AM", ""),
+        ("Midsumma Stall Arvo Shift", "midsumma-carnival", "Sunday 17 January, 2027", "1:00PM", ""),
+    ],
+    [
+        ("Midsumma Stall Late Arvo + Packdown Shift", "midsumma-carnival", "Sunday 17 January, 2027", "3:00PM", ""),
+        ("Blak Greens January Meeting", "blak-greens-january-meeting", "Wednesday 20 January, 2027", "7:00PM", "Online"),
+        ("Invasion Day Banner Painting Workshop", "invasion-day-banner-painting-workshop", "Saturday 23 January, 2027", "10:00AM", "Albion, VIC"),
+        ("Midsumma Pride March", "midsumma-march", "Sunday 31 January, 2027", "9:30AM", "St Kilda, VIC"),
+        ("You Yangs Campaign Launch", "you-yangs-campaign-launch", "Sunday 31 January, 2027", "12:00PM", "Norlane, VIC"),
+        ("Southern Metro", "local-meetings", "Saturday 6 February, 2027", "12:00PM", "Prahran, VIC"),
+        ("North-Eastern Metro", "local-meetings", "Saturday 6 February, 2027", "12:00PM", ""),
+        ("Western Vic", "local-meetings", "Saturday 6 February, 2027", "12:00PM", "Ballarat, VIC"),
+        ("Northern Vic", "local-meetings", "Saturday 6 February, 2027", "12:00PM", "Bendigo, VIC"),
+        ("Eastern Vic", "local-meetings", "Saturday 6 February, 2027", "12:00PM", ""),
+        ("Branch Social Event: Grazeland Spotswood", "branch-social-event-grazeland-spotswood", "Saturday 6 February, 2027", "3:00PM", "Spotswood, VIC"),
+        ("Street Party Noon Shift", "pride-street-party", "Sunday 7 February, 2027", "11:30AM", "Fitzroy, VIC"),
+    ],
+    [
+        ("Street Party Arvo Shift", "pride-street-party", "Sunday 7 February, 2027", "1:00PM", "Fitzroy, VIC"),
+        ("Street Party Late Arvo Shift", "pride-street-party", "Sunday 7 February, 2027", "2:30PM", "Fitzroy, VIC"),
+    ],
+]
+
+VICSOC = [
+    (4061, "Preston Campaign Debrief & Celebration!", "Fri 18 Dec @ 6:00 PM", "Preston"),
+    (4066, "Politics over a pint: Treaty and the fight against racism", "Fri 18 Dec @ 6:00 PM", "Brunswick"),
+    (4110, "Bendigo Branch Meeting", "Fri 18 Dec @ 6:00 PM", "Bendigo"),
+    (4049, "Professional Socialists (PA/FSU) - End of Year Meeting", "Fri 18 Dec @ 6:30 PM", "Brunswick"),
+    (4107, "Protect Treaty Working Bee", "Sun 20 Dec @ 11:00 AM", "Reservoir"),
+    (4109, "Brunswick Defends Treaty", "Sun 20 Dec @ 11:00 AM", "Brunswick"),
+    (3969, "Mordialloc Socialists - End Of Year Catch Up", "Sun 20 Dec @ 12:00 PM", "Mordialloc"),
+    (4108, "Defend Treaty Working Bee – Melbourne", "Sun 20 Dec @ 3:00 PM", "Kensington"),
+    (4090, "Together for Treaty Rally – Dandenong Contingent", "Mon 21 Dec @ 8:00 AM", "Dandenong"),
+    (4106, "Footscray contingent to defend treaty", "Mon 21 Dec @ 8:00 AM", "Footscray"),
+    (4043, "Poster Run - Werribee", "Mon 4 Jan 2027 @ 5:00 PM", "Werribee"),
+    (4051, "Northcote Branch Meeting", "Tue 5 Jan 2027 @ 6:00 PM", "Northcote"),
+    (4105, "Socialists In Healthcare Organising Meeting", "Mon 11 Jan 2027 @ 6:30 PM", "Brunswick"),
+    (4029, "What is Socialism ? Werribee/Tarneit", "Tue 12 Jan 2027 @ 6:00 PM", "Werribee"),
+    (4112, "Berwick-Pakenham Branch Meeting - January", "Tue 12 Jan 2027 @ 7:00 PM", "Pakenham"),
+    (3970, "Mordialloc Socialists - January 2027 Branch Meeting", "Sun 17 Jan 2027 @ 12:00 PM", "Mordialloc"),
+    (4095, "VS Albert Park and Prahran Branch Meeting January 2027", "Mon 18 Jan 2027 @ 6:00 PM", ""),
+    (4087, "Socialist Fightback: Class Struggle Education and Training", "Tue 19 Jan 2027 @ 6:00 PM", "Brunswick"),
+]
+
+GREENLEFT = [
+    ("Friday, December 18, 2026", "Weekly Friday picket", "/2026-12/event/weekly-friday-picket", "Muloobinba / Newcastle", None, None),
+    ("Friday, December 18, 2026", "Protest: No, don't let the Royal commission silence dissent.",
+     "/2026-12/event/protest-no-dont-let-royal-commission-silence-dissent", "Naarm / Melbourne",
+     ["1:00pm Friday 18 December"], ["Parliament House of Victoria", "Spring Street", "Melbourne VIC 3000", "Australia"]),
+    ("Saturday, December 19, 2026", "Socialist Alliance 2026 End of Year Party in Naarm/Melbourne",
+     "/2026-12/event/socialist-alliance-2026-end-year-party-naarm-melbourne", "Naarm / Melbourne",
+     ["1:00pm", "5:00pm Saturday 19 December"], ["Robinson Reserve", "104B Reynard Street", "Coburg VIC 3058", "Australia"]),
+    ("Monday, December 21, 2026", "Rally at Parliament: Together for Treaty",
+     "/2026-12/event/rally-parliament-together-treaty", "Naarm / Melbourne",
+     ["9:00am", "11:00am Monday 21 December"], ["Parliament House", "Spring Street", "Naarm / Melbourne VIC 3000", "Australia"]),
+    ("Friday, January 08, 2027", "21st Socialist Alliance National Conference",
+     "/2027-01/event/21st-socialist-alliance-national-conference", "Djilang / Geelong",
+     ["6:30pm Friday 08 January", "6:00pm Sunday 10 January"], ["Geelong Trades Hall", "123–127 Myers Street", "Djilang / Geelong VIC 3220", "Australia"]),
+    ("Saturday, January 23, 2027", "Lanterns of Pride - Midsumma Festival 2027",
+     "/2027-01/event/lanterns-pride-midsumma-festival-2027", "Naarm / Melbourne",
+     ["11:00am", "1:00pm Saturday 23 January"], ["75 Reid St", "Fitzroy North VIC 3068", "Australia"]),
+]
+
+
+def greens_page(number):
+    cards = "".join(
+        f'<div><div><h2><a href="{VG}{path}">{escape(title)}</a></h2><p>Text</p><div><div><div><i>\uf073</i>'
+        f"<span>{day}</span></div><div><i>\uf017</i><span>{time}</span></div></div><div><i>\uf3c5</i>"
+        f"<span>{place}</span></div></div><div>See event</div></div></div>"
+        for title, path, day, time, place in GREENS[number]
+    )
+    more = '<a href="?page=1"><span>Next page</span>››</a>' if number < len(GREENS) - 1 else ""
+    return f"<h1>VIC Greens Events</h1><div>{cards}</div><nav>{more}</nav>"
+
+
+def vicsoc_page():
+    cards = []
+    for i, (number, title, when, place) in enumerate(VICSOC):
+        details = f"<div><p><svg></svg>{when}</p>{f'<p>{place}</p>' if place else ''}</div>"
+        href = f"/events/{number}"
+        if i == 0:  # featured card: the date is outside the link
+            cards.append(
+                f'<div><a href="{href}"></a><div><a href="{href}"><h3>{escape(title)}</h3></a>'
+                f'{details}<p>Text</p><a href="{href}">Register</a></div></div>'
+            )
+        else:
+            cards.append(f'<a href="{href}"><div><h3><mark>{escape(title)}</mark></h3>{details}</div></a>')
+    return f"<main><div>{cards[0]}</div><div>{''.join(cards[1:])}</div></main>"
+
+
+def greenleft_list():
+    blocks = "".join(
+        f'<div><h2>{day}</h2><ul><li><article><h3><a href="{path}">{escape(title)}</a></h3>'
+        f"<ul><li>{place}</li></ul><p>Text</p></article></li></ul></div>"
+        for day, title, path, place, _, _ in GREENLEFT
+    )
+    return f"<main>{blocks}</main><aside><article><img></article></aside>"
+
+
+def greenleft_detail(times, where):
+    when = " to ".join(f"<time>{t}</time>" for t in times)
+    return f"<div><h2>When</h2><p>{when}</p></div><div><h2>Where</h2><p>{'<br>'.join(where)}</p></div>"
+
+
+PAGES = {sources.GREENS.format(i): greens_page(i) for i in range(len(GREENS))}
+PAGES[f"{sources.VICSOC}/events"] = vicsoc_page()
+PAGES[f"{sources.GREENLEFT}/events?page=0"] = greenleft_list()
+PAGES |= {sources.GREENLEFT + path: greenleft_detail(t, w) for _, _, path, _, t, w in GREENLEFT if t}
+PAGES[f"{sources.FUSION}/events/"] = (
+    '<article><h2><a href="/events/melbourne-nye-lunch/">Melbourne NYE Lunch</a></h2>'
+    "<p>31 December 2026</p></article><div><h2>Previous Events</h2></div>"
+)
+PAGES[f"{sources.FUSION}/events/melbourne-nye-lunch/"] = (
+    "<h2>Details</h2><p>31 Dec 2026, 12:00pm – 3:00pm AEDT (Australia/Melbourne)</p>"
+    "<p>1/1 Example Street, Brunswick, VIC, 3056</p>"
+)
+
+PAGES |= {url: f"<p>{empty}.</p>" for url, empty in sources.WATCH.values() if empty}
+
+
+def get(url):
+    return BeautifulSoup(PAGES[url], "html.parser")

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Political events, Victoria</title>
+<link rel="alternate" type="text/calendar" title="Calendar feed" href="events.ics">
+<style>
+:root {
+  color-scheme: light dark;
+  --muted: light-dark(#595959, #a8a8a8);
+  --line: light-dark(#ddd, #3c3c3c);
+  --mark: light-dark(#ececec, #333);
+}
+[data-color="greens"] { --c: light-dark(#1e7d32, #66bb6a); }
+[data-color="vicsoc"] { --c: light-dark(#c62828, #ef7070); }
+[data-color="fusion"] { --c: light-dark(#6a3fb5, #b39ddb); }
+[data-color="greenleft"] { --c: light-dark(#b26a00, #ffb74d); }
+[data-color="manual"] { --c: light-dark(#1565c0, #64b5f6); }
+* { box-sizing: border-box; }
+body { font: 1rem/1.45 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem; }
+h1 { margin: 0; line-height: 1.2; }
+header p { margin: .25rem 0 1rem; color: var(--muted); }
+.subscribe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.subscribe a { padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; }
+.warn { border-left: 4px solid #c62828; padding-left: .75rem; }
+fieldset { border: 0; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+fieldset label { padding: .25rem 0; }
+input { accent-color: var(--c); width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
+
+.year { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.25rem 1rem; }
+table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .8rem; align-self: start; }
+caption { text-align: left; font-weight: 600; font-size: .95rem; padding-bottom: .25rem; }
+th { font-weight: 400; color: var(--muted); }
+td { height: 1.9rem; text-align: center; padding: 1px; color: var(--muted); }
+td a { display: flex; flex-direction: column; justify-content: center; height: 100%; border-radius: .25rem;
+  background: var(--mark); color: CanvasText; font-weight: 700; text-decoration: none; line-height: 1.1; }
+td span { display: flex; justify-content: center; gap: 2px; height: 5px; }
+td i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+td.today { outline: 2px solid CanvasText; border-radius: .25rem; }
+td a.none { background: none; color: inherit; font-weight: 400; pointer-events: none; }
+
+.month h2 { margin: 2.5rem 0 .5rem; border-bottom: 2px solid var(--line); }
+.day { display: grid; grid-template-columns: 5rem 1fr; padding: .5rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.day:target { background: var(--mark); }
+.day h3 { margin: .25rem 0 0; font-size: 1rem; }
+.day ul { list-style: none; margin: 0; padding: 0; }
+.day li { border-left: 4px solid var(--c); padding: .1rem 0 .1rem .75rem; margin: .25rem 0 .75rem; }
+li a { font-weight: 600; overflow-wrap: anywhere; }
+small { display: block; font-size: .875rem; color: var(--muted); }
+small.who { color: var(--c); }
+footer { margin-top: 2.5rem; color: var(--muted); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+<h1>Political events, Victoria</h1>
+<p>{{RANGE}}. Updated {{UPDATED}}.</p>
+</header>
+<div class="subscribe">
+<a id="subscribe" href="events.ics">Subscribe (.ics)</a>
+<a id="google" href="events.ics" hidden>Add to Google Calendar</a>
+</div>
+{{WARNING}}
+<fieldset aria-label="Show events from">
+{{FILTERS}}
+</fieldset>
+
+<div class="year">
+{{YEAR}}
+</div>
+
+<main>
+{{LIST}}
+</main>
+
+<footer>
+<h2>Other official pages</h2>
+<p>These aren't collected automatically. Status as of {{UPDATED}}:</p>
+<ul>
+{{CHECK}}
+</ul>
+<p>No events page was found for the Victorian Liberals. Other parties haven't been checked yet. A listing here is not an endorsement.</p>
+<p>Details can change. Check the event's own page before you go.</p>
+</footer>
+
+<script>
+// Subscribe links need the published address, so they're set here.
+if (location.protocol.startsWith("http")) {
+  const feed = new URL("events.ics", location.href).href.replace(/^https?:/, "webcal:");
+  document.getElementById("subscribe").href = feed;
+  const google = document.getElementById("google");
+  google.href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(feed);
+  google.hidden = false;
+}
+
+// The page may be weeks old, so work out "today" when it is opened.
+const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date());
+document.querySelector(`td[data-day="${today}"]`)?.classList.add("today");
+
+function refresh() {
+  const on = new Set([...document.querySelectorAll("fieldset input:checked")].map(box => box.value));
+  for (const item of document.querySelectorAll("[data-source]"))
+    item.hidden = !on.has(item.dataset.source) || (item.dataset.last < today);
+  for (const block of document.querySelectorAll(".day, .month"))
+    block.hidden = !block.querySelector("li:not([hidden])");
+  for (const link of document.querySelectorAll("td a"))
+    link.classList.toggle("none", document.querySelector(link.hash).hidden);
+}
+document.querySelector("fieldset").addEventListener("change", refresh);
+refresh();
+</script>
+</body>
+</html>
