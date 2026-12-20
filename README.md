@@ -28,6 +28,8 @@ In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pa
 
 `parties.csv` lists every party registered in Victoria, plus Fusion, except Free Palestine and Climate Action Now. Those two are left out because their names are misleading: Free Palestine was founded by Avi Yemini to direct left-wing votes to the right, and Climate Action Now by Monica Smit of Reignite Democracy Australia ([Pedestrian](https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now)). Put Australia First, Save the Environment and I'm Voting to Avoid the Fine are also left out, by the maintainer's choice. Each party has its name, website, events page, logo and **lean** (`left`, `right` or `unplaced`). Left-leaning and unplaced parties show by default and go in `events.ics`. Right-leaning parties sit behind a toggle on the page and have their own feed, `events-right.ics`. Change `DEFAULT_LEANS` in `parties.py` to change what shows by default.
 
+`orgs.csv` lists advocacy groups and think tanks in the same format, plus a **topic** (`digital-rights`, `democracy`, `think-tank`, `campaigning`) that is added as a tag to their events. They share the lean toggles and feeds with the parties; single-issue groups are `unplaced`. Ids must not clash with `parties.csv`. Groups with a Humanitix host page are read by the `humanitix(...)` reader in `sources.py`, which uses the page's schema.org event data.
+
 Leans come from [political-dataset](https://github.com/mofosyne/political-dataset): mainly whether its how-to-vote analysis groups a party with the left- or right-leaning card registrants (`analysis/preference_spectrum.yaml`), with the policy compass for Fusion. Parties with no clear signal are `unplaced`. The reason for each is in `lean_basis` and shown on the page.
 
 Events come from these readers in `sources.py`:
@@ -47,7 +49,7 @@ Logos are copied from political-dataset's `logos/`: the black-and-white versions
 
 ## Change what shows
 
-- **Add an event:** add a row to `manual.csv`. `party` is an id from `parties.csv`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be blank.
+- **Add an event:** add a row to `manual.csv`. `party` is an id from `parties.csv` or `orgs.csv`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be blank.
 - **Hide events:** add a word or regex to `hide.txt`. Branch meetings are hidden to start with.
 - **Hashtags:** `tags.csv` gives each tag a regex. An event gets every tag whose pattern matches its title. Tags show on the page, can filter it, and go in the feed as categories.
 - **Add a reader:** write a function in `sources.py` and add it to `SOURCES` with its party id.

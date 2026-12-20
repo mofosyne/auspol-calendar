@@ -4,6 +4,7 @@ get(url) returns a parsed page. Event dates are Melbourne local time:
 "2027-01-20T18:30" for a timed event, "2027-01-20" for an all-day one.
 Only title, time, suburb and link are kept. No street addresses or contacts.
 """
+import json
 import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlparse
@@ -246,11 +247,92 @@ def greenleft_time(value, near):
     return stamp(near, clock[0] if clock else None)
 
 
-# key: (name shown on the page, party id in parties.csv, reader)
-# Parties with an events_url in parties.csv but no reader here are watched instead.
+# ---------- Humanitix host pages (used by several advocacy groups) ----------
+# A host page (events.humanitix.com/host/<name>) lists its events as schema.org
+# JSON-LD for search engines: an ItemList whose items are Events. We read that,
+# not the page layout. Events with a state other than Victoria are skipped.
+def humanitix(host_url):
+    def fetch(get, today):
+        page = get(host_url)
+        scripts = page.find_all("script", type="application/ld+json")
+        if not scripts:
+            raise ValueError("no schema.org data on the host page: its layout changed")
+        events = {}
+        for script in scripts:
+            try:
+                data = json.loads(script.string or "")
+            except ValueError:
+                continue
+            for node in ld_events(data):
+                e = humanitix_event(node, host_url)
+                if e:
+                    events[e["uid"]] = e
+        return list(events.values())
+    fetch.may_be_empty = True  # a group with nothing on is normal, unlike a party's events page
+    return fetch
+
+
+def ld_events(node):
+    """Every Event inside a JSON-LD value (lists, @graph, ItemList items)."""
+    if isinstance(node, list):
+        for n in node:
+            yield from ld_events(n)
+    elif isinstance(node, dict):
+        kind = node.get("@type")
+        kinds = kind if isinstance(kind, list) else [kind]
+        if any(isinstance(k, str) and k.endswith("Event") for k in kinds):
+            yield node
+            return
+        for key in ("@graph", "itemListElement", "item", "mainEntity"):
+            if key in node:
+                yield from ld_events(node[key])
+
+
+def humanitix_event(node, host_url):
+    status = str(node.get("eventStatus") or "")
+    title = " ".join(str(node.get("name") or "").split())
+    start = ld_time(node.get("startDate"))
+    if not title or not start or "Cancelled" in status or "Postponed" in status:
+        return None
+    place = ""
+    places = node.get("location")
+    for loc in places if isinstance(places, list) else [places]:
+        if not isinstance(loc, dict):
+            continue
+        if "VirtualLocation" in str(loc.get("@type")):
+            place = place or "Online"
+            continue
+        address = loc.get("address")
+        if isinstance(address, dict):
+            region = str(address.get("addressRegion") or "").strip().lower()
+            if region and region not in ("vic", "victoria"):
+                return None
+            place = str(address.get("addressLocality") or "").strip() or place
+    url = str(node.get("url") or host_url)
+    end = ld_time(node.get("endDate")) or ""
+    return event(f"humanitix-{slug(urlparse(url).path) or slug(title)}-{start[:10]}", title, start, url,
+                 end=end if end > start else "", place=place)
+
+
+def ld_time(value):
+    """'2027-01-20T18:30:00+1100' -> '2027-01-20T18:30' (the local time as written)."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?", str(value or ""))
+    if not m:
+        return ""
+    return f"{m.group(1)}T{m.group(2)}" if m.group(2) else m.group(1)
+
+
+# key: (name shown on the page, party or group id in parties.csv/orgs.csv, reader)
+# Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
     "greens": ("Victorian Greens", "greens", greens),
     "vicsoc": ("Victorian Socialists", "victorian-socialists", vicsoc),
     "fusion": ("Fusion", "fusion", fusion),
     "greenleft": ("Green Left / Socialist Alliance", "socialist-alliance", greenleft),
+    "drw": ("Digital Rights Watch (Humanitix)", "digital-rights-watch",
+            humanitix("https://events.humanitix.com/host/digital-rights-watch")),
+    "cip": ("Community Independents Project (Humanitix)", "community-independents-project",
+            humanitix("https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f")),
+    "dod": ("Designing Open Democracy (Humanitix)", "designing-open-democracy",
+            humanitix("https://events.humanitix.com/host/designing-open-democracy")),
 }

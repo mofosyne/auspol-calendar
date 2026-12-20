@@ -20,6 +20,18 @@ def by_title(rows):
 
 
 class Sources(unittest.TestCase):
+    def test_humanitix(self):
+        events = by_title(sources.humanitix("https://events.humanitix.com/host/digital-rights-watch")(fixtures.get, TODAY))
+        self.assertEqual(set(events), {"Privacy Act explainer night", "Encryption webinar"})  # NSW and cancelled skipped
+        night = events["Privacy Act explainer night"]
+        self.assertEqual((night["start"], night["end"], night["place"]), ("2027-02-11T18:00", "2027-02-11T20:00", "Fitzroy"))
+        self.assertEqual(events["Encryption webinar"]["place"], "Online")
+        self.assertNotIn("Example St", str(events))
+
+    def test_empty_humanitix_host_is_not_a_failure(self):
+        rows, problems, _ = update.collect(fixtures.get, TODAY, [], {k: v for k, v in update.SOURCES.items() if k == "dod"})
+        self.assertEqual((rows, problems), ([], {}))
+
     def test_greens(self):
         rows = sources.greens(fixtures.get, TODAY)
         events = by_title(rows)
@@ -156,7 +168,17 @@ class Site(unittest.TestCase):
 
     def test_every_party_has_a_logo(self):
         from parties import logo
-        self.assertEqual([p for p in update.PARTIES if not logo(p)], [])
+        self.assertEqual([p for p, v in update.PARTIES.items() if v["kind"] == "party" and not logo(p)], [])
+
+    def test_advocacy_groups(self):
+        drw = {**self.rows[0], "uid": "d", "source": "drw", "party": "digital-rights-watch", "lean": "unplaced",
+               "title": "Members night", "start": "2027-01-15T18:00"}
+        html = site_builder.page(self.rows + [drw], self.status, {}, NOW)
+        self.assertIn('id="groups"', html)
+        self.assertIn("Institute of Public Affairs", html)
+        self.assertIn('data-tags="digital-rights"', html)  # the group's topic, though the title has no match
+        self.assertIn('value="digital-rights"', html)
+        self.assertEqual(update.PARTIES["ipa"]["lean"], "right")
 
     def test_feed(self):
         feed = site_builder.feed(self.rows, NOW)

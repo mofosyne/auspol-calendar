@@ -41,6 +41,7 @@ img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3re
 .parties strong { display: block; font-size: .95rem; }
 .parties a { font-weight: inherit; }
 .basis { font-size: .8rem; }
+.topic { font-size: .8rem; margin-right: .4em; }
 .parties { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)) !important; gap: 1.25rem !important; }
 .parties li { padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; }
 .parties .about { margin: .35rem 0; font-size: .875rem; color: CanvasText; }
@@ -146,10 +147,13 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 
 <footer>
 <h2 id="parties">Parties</h2>
-<p>Every party registered in Victoria except four (see below), plus Fusion. Left-leaning and unplaced parties show by default; use the toggle above to show right-leaning ones. Placements and the short summaries come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>. Placements are mostly from how parties rank each other on how-to-vote cards, and are a rough grouping for filtering, not a verdict. Summaries were machine-written from each party's published policies, are not the party's own words, and make no judgement.</p>
+<p>Every party registered in Victoria except four (see below), plus Fusion. Left-leaning and unplaced parties show by default; use the toggle above to show right-leaning ones (and right-leaning advocacy groups). Placements and the short summaries come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>. Placements are mostly from how parties rank each other on how-to-vote cards, and are a rough grouping for filtering, not a verdict. Summaries were machine-written from each party's published policies, are not the party's own words, and make no judgement.</p>
 {{PARTIES}}
 <p>Free Palestine and Climate Action Now are registered but left out: reporting says their names don't reflect who runs them (<a href="https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now">Pedestrian</a>). Put Australia First, Save the Environment and I'm Voting to Avoid the Fine are also registered but left out, by the maintainer's choice.</p>
 <p>Logos are the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is shown only to identify it. A listing here is not an endorsement.</p>
+<h2 id="groups">Advocacy groups</h2>
+<p>Advocacy groups and think tanks of interest to the maintainer, many taken from <a href="https://www.designingopendemocracy.com/organisations/">Designing Open Democracy's list</a>. They use the same left/right toggles as the parties; single-issue groups are left unplaced. Each card says why it is placed where it is. Their topic is also a tag. Logos belong to each group and are shown only to identify it.</p>
+{{ORGS}}
 <p>Details can change. Check the event's own page before you go.</p>
 </footer>
 

@@ -1,3 +1,4 @@
+import json
 """Pages rebuilt from what each site showed on 18 December 2026. NOT the sites' real HTML."""
 from html import escape
 
@@ -149,6 +150,29 @@ PAGES[f"{sources.FUSION}/events/melbourne-nye-lunch/"] = (
     "<h2>Details</h2><p>31 Dec 2026, 12:00pm – 3:00pm AEDT (Australia/Melbourne)</p>"
     "<p>1/1 Example Street, Brunswick, VIC, 3056</p>"
 )
+
+def humanitix_page(*events):
+    profile = {"@type": "ProfilePage", "mainEntity": {"@type": "Organization", "name": "Host"}}
+    items = {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "item": e} for e in events]}
+    blocks = [profile] + ([items] if events else [])
+    return "".join(f'<script type="application/ld+json">{json.dumps(b)}</script>' for b in blocks)
+
+
+PAGES["https://events.humanitix.com/host/digital-rights-watch"] = humanitix_page(
+    {"@type": "Event", "name": "Privacy Act explainer night", "url": "https://events.humanitix.com/privacy-night",
+     "startDate": "2027-02-11T18:00:00+1100", "endDate": "2027-02-11T20:00:00+1100",
+     "location": {"@type": "Place", "name": "A hall", "address": {"@type": "PostalAddress",
+                  "streetAddress": "1 Example St", "addressLocality": "Fitzroy", "addressRegion": "VIC"}}},
+    {"@type": "Event", "name": "Sydney meetup", "url": "https://events.humanitix.com/syd",
+     "startDate": "2027-02-12T18:00:00+1100",
+     "location": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Ultimo", "addressRegion": "NSW"}}},
+    {"@type": "Event", "name": "Encryption webinar", "url": "https://events.humanitix.com/webinar",
+     "startDate": "2027-03-01T12:00:00+1100", "location": {"@type": "VirtualLocation", "url": "https://x"}},
+    {"@type": "Event", "name": "Called off", "url": "https://events.humanitix.com/off",
+     "startDate": "2027-03-02", "eventStatus": "https://schema.org/EventCancelled"},
+)
+PAGES["https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f"] = humanitix_page()
+PAGES["https://events.humanitix.com/host/designing-open-democracy"] = humanitix_page()
 
 from parties import PARTIES
 PAGES |= {p["events_url"]: f"<p>{p['empty_text']}.</p>" for p in PARTIES.values() if p["empty_text"]}

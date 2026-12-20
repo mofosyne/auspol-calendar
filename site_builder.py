@@ -19,8 +19,10 @@ with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _
     TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in csv.DictReader(_f)}
 
 
-def tags_for(title):
-    return [tag for tag, pattern in TAGS.items() if pattern.search(title)]
+def tags_for(r):
+    """Tags whose pattern matches the title, plus the advocacy group's topic."""
+    topic = PARTIES[r["party"]]["topic"]
+    return [tag for tag, pattern in TAGS.items() if pattern.search(r["title"]) or tag == topic]
 
 
 def is_all_day(row):
@@ -49,8 +51,8 @@ def feed(rows, now, label=""):
         lines.append(f"SUMMARY:{ics_text(r['title'])} ({ics_text(who(r))})")
         if r["place"]:
             lines.append(f"LOCATION:{ics_text(r['place'])}")
-        if tags_for(r["title"]):
-            lines.append("CATEGORIES:" + ",".join(tags_for(r["title"])))
+        if tags_for(r):
+            lines.append("CATEGORIES:" + ",".join(tags_for(r)))
         lines += [f"DESCRIPTION:{ics_text(r['url'])}", f"URL:{r['url']}", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(map(fold, lines)) + "\r\n"
@@ -105,13 +107,14 @@ def page(rows, status, watched, now):
         "{{FILTERS}}": filters(shown),
         "{{TAGS}}": "".join(
             f'<label><input type="checkbox" name="tag" value="{tag}"> #{tag}</label>'
-            for tag in TAGS if any(tag in tags_for(r["title"]) for r in shown)
+            for tag in TAGS if any(tag in tags_for(r) for r in shown)
         ),
         "{{DEFAULT_LEANS}}": " ".join(sorted(DEFAULT_LEANS)),
         "{{YEAR}}": "\n".join(month_grid(m, by_day) for m in months),
         "{{MONTHS}}": "\n".join(big_month(m, by_day) for m in months),
         "{{LIST}}": "\n".join(month_list(m, by_day) for m in months),
-        "{{PARTIES}}": "\n".join(party_group(lean, status, watched) for lean in LEANS),
+        "{{PARTIES}}": "\n".join(party_group(lean, status, watched, "party") for lean in LEANS),
+        "{{ORGS}}": "\n".join(party_group(lean, status, watched, "org") for lean in LEANS),
         "{{UPDATED}}": long_date(collected) if collected else "never",
         "{{BUILT}}": f"{long_date(now.date().isoformat())}, {clock(now.strftime('%Y-%m-%dT%H:%M'))}",
     }.items():
@@ -188,10 +191,10 @@ def party_state(pid, status, watched):
     return "Events page not looked for yet"
 
 
-def party_group(lean, status, watched):
+def party_group(lean, status, watched, kind):
     cards = []
     for pid, p in PARTIES.items():
-        if p["lean"] != lean:
+        if p["lean"] != lean or p["kind"] != kind:
             continue
         image = logo(pid)
         img = f'<img src="{image}" alt="" loading="lazy">' if image else '<span class="nologo"></span>'
@@ -199,12 +202,16 @@ def party_group(lean, status, watched):
                  (("Website", "website"), ("Policies", "policies_url"), ("Events", "events_url")) if p[key]]
         links_html = " · ".join(f'<a href="{escape(url)}">{label}</a>' for label, url in links)
         about = f'<p class="about">{escape(p["about"])}</p>' if p["about"] else ""
+        if p["topic"]:
+            about = f'<small class="topic">#{escape(p["topic"])}</small>' + about
         cards.append(
             f'<li>{img}<div><strong>{escape(p["name"])}</strong>'
             f'<small class="state">{escape(party_state(pid, status, watched))}</small>{about}'
             f'<small class="links">{links_html}</small>'
             f'<small class="basis">Placed {escape(LEANS[lean].lower())}: {escape(p["lean_basis"])}</small></div></li>'
         )
+    if not cards:
+        return ""
     return f'<section class="party-group" data-lean="{lean}"><h3>{LEANS[lean]}</h3><ul class="parties">{"".join(cards)}</ul></section>'
 
 
@@ -251,7 +258,7 @@ def big_month(month, by_day):
 
 def chip(r):
     when = "" if is_all_day(r) else clock(r["start"]) + " "
-    tags = " ".join(tags_for(r["title"]))
+    tags = " ".join(tags_for(r))
     last = (r["end"] or r["start"])[:10]
     label = f'{when}{r["title"]} ({who(r)})'
     return (
@@ -277,7 +284,7 @@ def day_list(day, events):
 def event_item(r):
     meta = " · ".join(filter(None, [times(r), r["place"]]))
     last = (r["end"] or r["start"])[:10]
-    tags = tags_for(r["title"])
+    tags = tags_for(r)
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
         f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '

@@ -80,7 +80,7 @@ def collect(get, today, previous, sources, status=()):
         past = {uid: r for uid, r in old.items() if r["start"][:10] < today.isoformat()}
         try:
             found = [check({"source": key, **tags, **e}) for e in fetch(get, today)]
-            if not found:
+            if not found and not getattr(fetch, "may_be_empty", False):
                 raise ValueError("no events found: page empty, or its layout changed")
             print(f"{name}: {len(found)} events")
             rows |= past | {r["uid"]: r for r in found}
