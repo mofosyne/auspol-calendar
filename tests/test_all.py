@@ -166,6 +166,26 @@ class Site(unittest.TestCase):
         self.assertIn("Events page has no events listed", html)
         self.assertIn("No events page found (checked 18 December 2026)", html)  # Liberal
 
+    def test_map(self):
+        import tempfile
+        from pathlib import Path
+        rows = [{"place": "Brunswick"}, {"place": "ST KILDA"}, {"place": "Online"}, {"place": ""}, {"place": "Nowhere"}]
+        asked = []
+        def lookup(place):
+            asked.append(place)
+            return None if place == "nowhere" else (-37.8, 145.0)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "localities.csv"
+            update.locate(rows, path, lookup)
+            update.locate(rows, path, lookup)  # cached: nothing asked again
+            saved = update.read_csv(path)
+        self.assertEqual(asked, ["brunswick", "nowhere", "st kilda"])
+        self.assertEqual([(r["place"], r["lat"]) for r in saved], [("brunswick", "-37.8"), ("nowhere", ""), ("st kilda", "-37.8")])
+        html = site_builder.page(self.rows, self.status, {}, NOW)
+        self.assertIn('data-view="map"', html)
+        self.assertIn('id="pins"', html)
+        self.assertIn('data-start="2027-01-08"', html)
+
     def test_every_party_has_a_logo(self):
         from parties import logo
         self.assertEqual([p for p, v in update.PARTIES.items() if v["kind"] == "party" and not logo(p)], [])

@@ -106,6 +106,11 @@ small { display: block; font-size: .875rem; color: var(--muted); }
 small.who { color: var(--c); }
 footer { margin-top: 2.5rem; color: var(--muted); }
 [hidden] { display: none !important; }
+#map { height: 70vh; min-height: 320px; border-radius: 6px; }
+.mapnote { color: var(--muted); }
+.leaflet-popup-content ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
+.leaflet-popup-content li { border-left: 4px solid var(--c); padding-left: .5rem; margin: .25rem 0 .5rem; }
+.leaflet-popup-content li img { display: none; }
 </style>
 </head>
 <body>
@@ -127,7 +132,7 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </fieldset>
 
 <nav class="tabs" aria-label="View">
-<button type="button" data-view="month">Month</button><button type="button" data-view="list">List</button><button type="button" data-view="year">Year</button>
+<button type="button" data-view="month">Month</button><button type="button" data-view="list">List</button><button type="button" data-view="year">Year</button><button type="button" data-view="map">Map</button>
 </nav>
 
 <section id="view-month" class="view">
@@ -140,6 +145,12 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 <div class="year view" id="view-year">
 {{YEAR}}
 </div>
+
+<section class="view" id="view-map">
+<p class="mapnote">Events in the next two months. Pins sit at the centre of each suburb, not at the venue. Suburb locations from <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a>. <span id="unmapped"></span></p>
+<div id="map"></div>
+</section>
+<script type="application/json" id="pins">{{PINS}}</script>
 
 <main class="view" id="view-list">
 {{LIST}}
@@ -180,10 +191,65 @@ function show(view) {
   for (const panel of document.querySelectorAll(".view")) panel.hidden = panel.id !== `view-${view}`;
   try { localStorage.setItem("view", view); } catch {}
 }
-for (const tab of tabs) tab.addEventListener("click", () => show(tab.dataset.view));
+for (const tab of tabs) tab.addEventListener("click", () => { show(tab.dataset.view); if (tab.dataset.view === "map") drawMap(); });
 let firstView = "month";
 try { firstView = localStorage.getItem("view") || "month"; } catch {}
 show(tabs.some(tab => tab.dataset.view === firstView) ? firstView : "month");
+
+// Map view: one pin per suburb, for events in the next two months that pass the filters.
+// Leaflet and OpenStreetMap tiles load only when the Map tab is opened.
+const pins = JSON.parse(document.getElementById("pins").textContent);
+const horizon = (() => { const d = new Date(today + "T00:00"); d.setMonth(d.getMonth() + 2); return d.toISOString().slice(0, 10); })();
+let map, layer, leaflet;
+function drawMap() {
+  if (document.getElementById("view-map").hidden) return;
+  if (!leaflet) {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css";
+    document.head.append(css);
+    leaflet = new Promise(done => {
+      const js = document.createElement("script");
+      js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+      js.onload = done;
+      document.head.append(js);
+    });
+  }
+  leaflet.then(() => {
+    if (!map) {
+      map = L.map("map").setView([-37.81, 144.96], 9);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      }).addTo(map);
+      layer = L.layerGroup().addTo(map);
+    }
+    layer.clearLayers();
+    const items = [...document.querySelectorAll("#view-list li[data-party]:not([hidden])")]
+      .filter(li => li.dataset.start <= horizon);
+    const byPlace = {};
+    let unmapped = 0;
+    for (const li of items) {
+      if (pins[li.dataset.place]) (byPlace[li.dataset.place] ||= []).push(li);
+      else unmapped++;
+    }
+    const bounds = [];
+    for (const [place, lis] of Object.entries(byPlace)) {
+      const list = document.createElement("ul");
+      for (const li of lis) {
+        const copy = li.cloneNode(true);
+        const day = li.closest(".day")?.querySelector("h3")?.textContent || "";
+        copy.querySelector("small")?.prepend(day ? `${day}, ` : "");
+        list.append(copy);
+      }
+      L.marker(pins[place], { title: `${place.replace(/\b\w/g, c => c.toUpperCase())} (${lis.length})` }).bindPopup(list).addTo(layer);
+      bounds.push(pins[place]);
+    }
+    if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+    map.invalidateSize();
+    document.getElementById("unmapped").textContent =
+      unmapped ? `${unmapped} more ${unmapped === 1 ? "event has" : "events have"} no suburb (online, or not given) and ${unmapped === 1 ? "isn't" : "aren't"} on the map.` : "";
+  });
+}
 // A day on the Month or Year view opens it on the List view.
 for (const link of document.querySelectorAll('td a[href^="#d"]')) link.addEventListener("click", () => show("list"));
 
@@ -228,6 +294,7 @@ function refresh() {
     num.classList.toggle("none", !num.closest("td").querySelector("li:not([hidden])"));
   for (const link of document.querySelectorAll(".year td a"))
     link.classList.toggle("none", document.querySelector(link.hash).hidden);
+  if (typeof drawMap === "function") drawMap();
 }
 for (const set of document.querySelectorAll("fieldset")) set.addEventListener("change", refresh);
 refresh();

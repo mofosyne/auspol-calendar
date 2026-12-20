@@ -29,6 +29,35 @@ def get(url):
     return BeautifulSoup(response.content, "html.parser")
 
 
+def nominatim(place):
+    """Suburb centre from OpenStreetMap's Nominatim, or None. One request a second, results cached."""
+    time.sleep(1)
+    response = requests.get(
+        "https://nominatim.openstreetmap.org/search",
+        params={"q": f"{place}, Victoria, Australia", "format": "jsonv2", "limit": 1, "countrycodes": "au"},
+        timeout=30,
+        headers={"User-Agent": "auspol-calendar (https://github.com/mofosyne/auspol-calendar)"},
+    )
+    response.raise_for_status()
+    found = response.json()
+    return (round(float(found[0]["lat"]), 4), round(float(found[0]["lon"]), 4)) if found else None
+
+
+def locate(rows, path, lookup):
+    """Add any new suburbs to localities.csv (place, lat, lon). Not-found places get blank
+    coordinates so they aren't looked up again; fix them by hand."""
+    known = {r["place"]: r for r in read_csv(path)}
+    for place in sorted({site_builder.place_key(r["place"]) for r in rows} - set(known) - {"", "online"}):
+        try:
+            spot = lookup(place)
+        except Exception as error:  # try again next run
+            print(f"Map: could not look up {place} ({error})")
+            continue
+        known[place] = {"place": place, "lat": spot[0] if spot else "", "lon": spot[1] if spot else ""}
+        print(f"Map: {place} -> {spot}")
+    write_csv(path, sorted(known.values(), key=lambda r: r["place"]), ["place", "lat", "lon"])
+
+
 def read_csv(path):
     if not path.exists():
         return []
@@ -125,6 +154,7 @@ def main():
     print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
 
     watched = check_watched(get, PARTIES, SOURCES)
+    locate(kept + manual_rows(ROOT / "manual.csv"), ROOT / "localities.csv", nominatim)
     publish(kept + manual_rows(ROOT / "manual.csv"), status, watched, now)
     print("\nOther official pages (add their events to manual.csv):")
     for pid, state in watched.items():

@@ -1,6 +1,7 @@
 """events -> the year page (HTML) and the calendar feed (.ics)."""
 import calendar
 import csv
+import json
 import re
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -17,6 +18,20 @@ READ_BY = {party: key for key, (_, party, _) in SOURCES.items()}
 # Hashtags: a tag applies when its pattern matches the event title (case ignored). Edit tags.csv.
 with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _f:
     TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in csv.DictReader(_f)}
+
+
+def place_key(place):
+    """'ST KILDA' and 'St Kilda' are the same suburb."""
+    return " ".join(place.lower().split())
+
+
+def localities():
+    """{place key: (lat, lon)} from localities.csv, written by update.py."""
+    path = Path(__file__).parent / "localities.csv"
+    if not path.exists():
+        return {}
+    with open(path, newline="", encoding="utf-8") as f:
+        return {r["place"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(f) if r["lat"]}
 
 
 def tags_for(r):
@@ -113,6 +128,7 @@ def page(rows, status, watched, now):
         "{{YEAR}}": "\n".join(month_grid(m, by_day) for m in months),
         "{{MONTHS}}": "\n".join(big_month(m, by_day) for m in months),
         "{{LIST}}": "\n".join(month_list(m, by_day) for m in months),
+        "{{PINS}}": json.dumps({k: v for k, v in localities().items() if any(place_key(r["place"]) == k for r in shown)}).replace("</", "<\\/"),
         "{{PARTIES}}": "\n".join(party_group(lean, status, watched, "party") for lean in LEANS),
         "{{ORGS}}": "\n".join(party_group(lean, status, watched, "org") for lean in LEANS),
         "{{UPDATED}}": long_date(collected) if collected else "never",
@@ -288,7 +304,8 @@ def event_item(r):
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
         f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
-        f'data-color="{r["party"]}" data-last="{last}">'
+        f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
+        f'data-place="{escape(place_key(r["place"]))}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{escape(r["title"])}</a>'
         f'<small>{escape(meta)}</small><small class="who">{escape(who(r))} {chips}</small></li>'
     )

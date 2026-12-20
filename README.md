@@ -62,3 +62,7 @@ Logos are copied from political-dataset's `logos/`: the black-and-white versions
 - `status.csv` records when each reader last worked, which the page shows as "Events last collected".
 - The page carries a notice that it was made with AI and isn't affiliated with any party.
 - `python -m unittest discover tests` runs the tests. They use pages rebuilt from what was on the sites on 18 December 2026, not the sites' real HTML.
+
+## Map
+
+The Map tab shows events in the next two months, one pin per suburb (never the venue's street address). `update.py` looks up each new suburb once with OpenStreetMap's Nominatim (one request a second) and caches it in `localities.csv`. A suburb it can't find gets blank coordinates; fill them in by hand if it matters. Leaflet and the OpenStreetMap tiles load only when the Map tab is opened.
