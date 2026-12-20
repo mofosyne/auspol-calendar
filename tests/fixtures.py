@@ -40,6 +40,7 @@ GREENS = [
         ("Blak Greens January Meeting", "blak-greens-january-meeting", "Wednesday 20 January, 2027", "7:00PM", "Online"),
         ("Invasion Day Banner Painting Workshop", "invasion-day-banner-painting-workshop", "Saturday 23 January, 2027", "10:00AM", "Albion, VIC"),
         ("Midsumma Pride March", "midsumma-march", "Sunday 31 January, 2027", "9:30AM", "St Kilda, VIC"),
+        ("Queer Greens Pride march", "civicrm/event/register?id=9", "Sunday 31 January, 2027", "10:00AM", "St Kilda, VIC"),
         ("You Yangs Campaign Launch", "you-yangs-campaign-launch", "Sunday 31 January, 2027", "12:00PM", "Norlane, VIC"),
         ("Southern Metro", "local-meetings", "Saturday 6 February, 2027", "12:00PM", "Prahran, VIC"),
         ("North-Eastern Metro", "local-meetings", "Saturday 6 February, 2027", "12:00PM", ""),

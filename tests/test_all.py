@@ -29,11 +29,12 @@ class Sources(unittest.TestCase):
         self.assertEqual(events["Paint for treaty: Springvale"]["place"], "Springvale")
         self.assertEqual(events["Local meetings: North-Eastern Metro"]["place"], "")
         self.assertEqual(events["Blak Greens January Meeting"]["place"], "Online")
+        self.assertIn("Queer Greens Pride march", events)  # no booking-path prefix
         # Only shifts were listed, so one all-day entry
         self.assertEqual(events["Midsumma carnival"]["start"], "2027-01-17")
         self.assertEqual(events["Pride street party"]["place"], "Fitzroy")
         # 38 cards: 5 treaty BBQ shifts drop; 4 Midsumma and 3 street party shifts become 1 each
-        self.assertEqual(len(rows), 38 - 5 - 3 - 2)
+        self.assertEqual(len(rows), 39 - 5 - 3 - 2)
 
     def test_vicsoc(self):
         events = by_title(sources.vicsoc(fixtures.get, TODAY))

@@ -74,7 +74,9 @@ def greens_card(heading, link):
     title = text(heading)
     # Some titles are only a place ("Springvale"), so add the page name.
     words = [w for w in name.split("-") if len(w) > 3]
-    if words and not any(w in title.lower() for w in words):
+    # Only a one-part page name ("paint-for-treaty") says what the event is;
+    # paths like "civicrm/event/register" are just the booking system.
+    if "/" not in name and words and not any(w in title.lower() for w in words):
         title = f"{name.replace('-', ' ').capitalize()}: {title}"
     return event(
         uid=f"greens-{name}-{day}-{slug(text(heading))}",
