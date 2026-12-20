@@ -87,7 +87,9 @@ table.big li { border-left: 3px solid var(--c); padding-left: 3px; margin: 2px 0
 table.big li a { font-weight: 400; text-decoration: none; color: CanvasText; }
 @media (max-width: 640px) {
   table.big td { height: 3rem; }
-  table.big li { font-size: 0; height: 4px; border-left: 0; background: var(--c); border-radius: 2px; padding: 0; }
+  table.big ul { display: flex; flex-wrap: wrap; gap: 2px; }
+  table.big li { font-size: 0; border-left: 0; padding: 0; margin: 0; overflow: visible; }
+  table.big li img.badge { height: 15px; width: 15px; object-fit: contain; margin: 0; vertical-align: top; border-radius: 3px; box-shadow: 0 0 0 1.5px var(--c); }
 }
 .year td.today { outline: 2px solid CanvasText; border-radius: .25rem; }
 .year td a.none { background: none; color: inherit; font-weight: 400; pointer-events: none; }
