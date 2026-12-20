@@ -18,8 +18,7 @@ Subscribers only see changes after you push. Their calendar app then picks them 
 
 ## Publish it (once)
 
-1. Push to a public GitHub repo with `main` as the default branch.
-2. Settings > Pages > Deploy from a branch > `main`, folder `/docs`.
+In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pages.yml` then publishes `docs/` each time a push changes it. To publish without a change, run **Publish site** by hand from the Actions tab.
 
 ## Sources
 
