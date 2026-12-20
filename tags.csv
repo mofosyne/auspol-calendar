@@ -1,7 +1,7 @@
 tag,pattern
 rally,rally|protest|march\b|picket|contingent|speak.?out|blockade|strike
 meeting,meeting|branch|caucus|\bagm\b|local.meetings|catch.?up
-social,party|picnic|social|celebrat|bbq|barbecue|lunch|drinks|pint|dinner|gala|lanterns
+social,party|picnic|\bsocial\b|celebrat|bbq|barbecue|lunch|drinks|pint|dinner|gala|lanterns
 volunteer,shift|stall|working.bee|poster.run|door.?knock|set.?up|pack.?down|banner|sign.with|clean.?up
 talk,forum|lecture|\btalk|panel|politics.over|what.is|q&a|debrief
 training,training|workshop|school|education
