@@ -244,24 +244,11 @@ def greenleft_time(value, near):
     return stamp(near, clock[0] if clock else None)
 
 
+# key: (name shown on the page, party id in parties.csv, reader)
+# Parties with an events_url in parties.csv but no reader here are watched instead.
 SOURCES = {
-    "greens": ("Victorian Greens", greens),
-    "vicsoc": ("Victorian Socialists", vicsoc),
-    "fusion": ("Fusion", fusion),
-    "greenleft": ("Green Left / Socialist Alliance", greenleft),
-}
-
-# Official pages with nothing to read yet, so no reader has been written.
-# The text is what the page says while it is empty. Once it's gone, there are events to look at.
-WATCH = {
-    "Animal Justice Party Victoria": ("https://vic.animaljusticeparty.org/events", None),
-    "Fusion Google calendar": (
-        "https://calendar.google.com/calendar/embed?src=c_e825d218f8195a9b6e84624946098eb6"
-        "f90ad9f2dff363e67c036aa4a5e35529%40group.calendar.google.com&ctz=Australia%2FMelbourne",
-        None,
-    ),
-    "Libertarians Victoria": ("https://www.vic.libertarians.org.au/events", "There are currently no upcoming events"),
-    "Nationals Victoria": ("https://vic.nationals.org.au/events/list/", "There are no upcoming events"),
-    "One Nation Victoria": ("https://vic.onenation.org.au/events", "Nothing can be found right now"),
-    "Victorian Labor": ("https://www.viclabor.org.au/events", "No upcoming events available"),
+    "greens": ("Victorian Greens", "greens", greens),
+    "vicsoc": ("Victorian Socialists", "victorian-socialists", vicsoc),
+    "fusion": ("Fusion", "fusion", fusion),
+    "greenleft": ("Green Left / Socialist Alliance", "socialist-alliance", greenleft),
 }

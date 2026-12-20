@@ -13,6 +13,7 @@
   --line: light-dark(#ddd, #3c3c3c);
   --mark: light-dark(#ececec, #333);
 }
+[data-lean="right"] { --c: light-dark(#37474f, #b0bec5); }
 [data-color="greens"] { --c: light-dark(#1e7d32, #66bb6a); }
 [data-color="vicsoc"] { --c: light-dark(#c62828, #ef7070); }
 [data-color="fusion"] { --c: light-dark(#6a3fb5, #b39ddb); }
@@ -25,8 +26,24 @@ header p { margin: .25rem 0 1rem; color: var(--muted); }
 .subscribe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .subscribe a { padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; }
 .warn { border-left: 4px solid #c62828; padding-left: .75rem; }
-fieldset { border: 0; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.notice { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px solid var(--line); border-left: 4px solid light-dark(#b26a00, #ffb74d); border-radius: .25rem; font-size: .9rem; }
+img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3rem; background: #fff; border-radius: 2px; }
+.parties { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
+.parties li { display: flex; gap: .75rem; align-items: flex-start; }
+.parties img, .nologo { width: 3rem; height: 3rem; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: .25rem; flex: none; }
+.parties strong { display: block; font-size: .95rem; }
+.parties a { font-weight: inherit; }
+.basis { font-size: .8rem; }
+.tags { gap: .25rem .9rem; font-size: .9rem; margin-top: -.5rem; }
+.tags span { color: var(--muted); }
+.tag { color: var(--muted); margin-left: .35rem; }
+fieldset { border: 0; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 fieldset label { padding: .25rem 0; }
+.sources { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.lean { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: .5rem; }
+.lean > label { font-weight: 600; margin-right: .75rem; }
+.lean .sources { margin-top: .25rem; }
+.lean span { color: var(--muted); }
 input { accent-color: var(--c); width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
 
 .year { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.25rem 1rem; }
@@ -55,17 +72,21 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </style>
 </head>
 <body>
+<p class="notice"><strong>Made with AI, run by one person.</strong> The scripts that collect these events were written with Claude, an AI model, and may misread a page. Not affiliated with any party. Check the event's own page before you go.</p>
 <header>
 <h1>Political events, Victoria</h1>
-<p>{{RANGE}}. Updated {{UPDATED}}.</p>
+<p>{{RANGE}}. Events last collected {{UPDATED}}. Page built {{BUILT}}, Melbourne time.</p>
 </header>
 <div class="subscribe">
 <a id="subscribe" href="events.ics">Subscribe (.ics)</a>
 <a id="google" href="events.ics" hidden>Add to Google Calendar</a>
 </div>
 {{WARNING}}
-<fieldset aria-label="Show events from">
+<fieldset aria-label="Show events from" data-default="{{DEFAULT_LEANS}}">
 {{FILTERS}}
+</fieldset>
+<fieldset class="tags" aria-label="Only show events tagged">
+<span>Only show:</span> {{TAGS}}
 </fieldset>
 
 <div class="year">
@@ -77,19 +98,19 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </main>
 
 <footer>
-<h2>Other official pages</h2>
-<p>These aren't collected automatically. Status as of {{UPDATED}}:</p>
-<ul>
-{{CHECK}}
-</ul>
-<p>No events page was found for the Victorian Liberals. Other parties haven't been checked yet. A listing here is not an endorsement.</p>
+<h2 id="parties">Parties</h2>
+<p>Every party registered in Victoria, plus Fusion. Left-leaning parties show by default; use the toggles above to show the others. Placements come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>, mostly from how parties rank each other on how-to-vote cards. They are a rough grouping for filtering, not a verdict, and can be changed in <code>parties.csv</code>.</p>
+{{PARTIES}}
+<p>Logos are the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is shown only to identify it. A listing here is not an endorsement.</p>
 <p>Details can change. Check the event's own page before you go.</p>
 </footer>
 
 <script>
 // Subscribe links need the published address, so they're set here.
 if (location.protocol.startsWith("http")) {
-  const feed = new URL("events.ics", location.href).href.replace(/^https?:/, "webcal:");
+  const webcal = file => new URL(file, location.href).href.replace(/^https?:/, "webcal:");
+  for (const link of document.querySelectorAll("[data-feed]")) link.href = webcal(link.getAttribute("href"));
+  const feed = webcal("events.ics");
   document.getElementById("subscribe").href = feed;
   const google = document.getElementById("google");
   google.href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(feed);
@@ -100,16 +121,34 @@ if (location.protocol.startsWith("http")) {
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date());
 document.querySelector(`td[data-day="${today}"]`)?.classList.add("today");
 
+// Remember which extra groups were switched on, in this browser only.
+const leanBoxes = [...document.querySelectorAll('input[name="lean"]')];
+const tagBoxes = [...document.querySelectorAll('input[name="tag"]')];
+try {
+  const saved = JSON.parse(localStorage.getItem("leans") || "[]");
+  for (const box of leanBoxes) box.checked = saved.includes(box.value);
+} catch {}
+
 function refresh() {
-  const on = new Set([...document.querySelectorAll("fieldset input:checked")].map(box => box.value));
-  for (const item of document.querySelectorAll("[data-source]"))
-    item.hidden = !on.has(item.dataset.source) || (item.dataset.last < today);
+  const leans = new Set([...document.querySelector("fieldset").dataset.default.split(" "), ...leanBoxes.filter(box => box.checked).map(box => box.value)]);
+  const sources = new Set([...document.querySelectorAll('input[name="source"]:checked')].map(box => box.value));
+  try { localStorage.setItem("leans", JSON.stringify(leanBoxes.filter(b => b.checked).map(b => b.value))); } catch {}
+  const tags = tagBoxes.filter(box => box.checked).map(box => box.value);
+  for (const group of document.querySelectorAll(".lean .sources, .party-group"))
+    group.hidden = !leans.has(group.dataset.lean);
+  for (const item of document.querySelectorAll("li[data-source]"))
+    item.hidden = !sources.has(item.dataset.source) || !leans.has(item.dataset.lean) || item.dataset.last < today
+      || (tags.length > 0 && !tags.some(tag => item.dataset.tags.split(" ").includes(tag)));
+  for (const dot of document.querySelectorAll("td i[data-source]")) {
+    const day = dot.closest("td").dataset.day;
+    dot.hidden = !document.querySelector(`#d${day} li[data-source="${dot.dataset.source}"][data-lean="${dot.dataset.lean}"]:not([hidden])`);
+  }
   for (const block of document.querySelectorAll(".day, .month"))
     block.hidden = !block.querySelector("li:not([hidden])");
   for (const link of document.querySelectorAll("td a"))
     link.classList.toggle("none", document.querySelector(link.hash).hidden);
 }
-document.querySelector("fieldset").addEventListener("change", refresh);
+for (const set of document.querySelectorAll("fieldset")) set.addEventListener("change", refresh);
 refresh();
 </script>
 </body>

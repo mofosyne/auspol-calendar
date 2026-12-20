@@ -11,11 +11,13 @@ import requests
 from bs4 import BeautifulSoup
 
 import site_builder
-from sources import SOURCES, WATCH
+from parties import DEFAULT_LEANS, LEANS, PARTIES
+from sources import SOURCES
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
-FIELDS = ["uid", "source", "title", "start", "end", "place", "url"]
+FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "url"]
+STATUS_FIELDS = ["source", "last_ok", "error"]
 
 
 def get(url):
@@ -34,9 +36,9 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, fields=FIELDS):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(f, fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -47,6 +49,8 @@ def read_patterns(path):
 
 
 def check(row):
+    if row["party"] not in PARTIES:
+        raise ValueError(f"party must be an id from parties.csv: {row}")
     if not row["title"] or not re.match(r"https?://", row["url"]):
         raise ValueError(f"needs a title and an http(s) link: {row}")
     for key in ("start", "end"):
@@ -59,34 +63,44 @@ def check(row):
 
 def manual_rows(path):
     return [
-        check({**row, "source": "manual", "uid": f"manual-{row['start'][:10]}-{i}"})
+        check({**row, "source": "manual", "lean": PARTIES.get(row["party"], {}).get("lean", ""),
+               "uid": f"manual-{row['start'][:10]}-{i}"})
         for i, row in enumerate(read_csv(path), 1)
     ]
 
 
-def collect(get, today, previous, sources):
-    """Return (rows, problems). A failed source keeps the events it had last time."""
+def collect(get, today, previous, sources, status=()):
+    """Return (rows, problems, status). A failed source keeps the events it had last time."""
     rows, problems = {}, {}
-    for key, (name, fetch) in sources.items():
-        old = {r["uid"]: r for r in previous if r["source"] == key}
+    last_ok = {s["source"]: s["last_ok"] for s in status}
+    for key, (name, party, fetch) in sources.items():
+        # The lean comes from parties.csv, so changing it there relabels old rows too.
+        tags = {"party": party, "lean": PARTIES[party]["lean"]}
+        old = {r["uid"]: {**r, **tags} for r in previous if r["source"] == key}
         past = {uid: r for uid, r in old.items() if r["start"][:10] < today.isoformat()}
         try:
-            found = [check({"source": key, **e}) for e in fetch(get, today)]
+            found = [check({"source": key, **tags, **e}) for e in fetch(get, today)]
             if not found:
                 raise ValueError("no events found: page empty, or its layout changed")
             print(f"{name}: {len(found)} events")
             rows |= past | {r["uid"]: r for r in found}
+            last_ok[key] = today.isoformat()
         except Exception as error:  # one broken site must not stop the others
             print(f"{name}: FAILED, keeping old events ({error})")
             problems[key] = str(error)
             rows |= old
-    return list(rows.values()), problems
+    status = [{"source": k, "last_ok": last_ok.get(k, ""), "error": problems.get(k, "")} for k in sources]
+    return list(rows.values()), problems, status
 
 
-def check_watched(get, watch):
-    """Return (name, url, status) for official pages that have no reader yet."""
-    results = []
-    for name, (url, empty_text) in watch.items():
+def check_watched(get, parties, sources):
+    """Return {party id: status} for events pages that have no reader yet."""
+    read = {party for _, party, _ in sources.values()}
+    results = {}
+    for pid, p in parties.items():
+        name, url, empty_text = p["name"], p["events_url"], p["empty_text"]
+        if not url or pid in read:
+            continue
         status = "check by hand"
         if empty_text:
             try:
@@ -95,35 +109,43 @@ def check_watched(get, watch):
             except Exception as error:  # reported, and the link is still shown
                 print(f"{name}: could not check ({error})")
                 status = "could not be checked"
-        results.append((name, url, status))
+        results[pid] = status
     return results
 
 
 def main():
     now = datetime.now(MELBOURNE)
-    rows, problems = collect(get, now.date(), read_csv(ROOT / "events.csv"), SOURCES)
+    rows, problems, status = collect(
+        get, now.date(), read_csv(ROOT / "events.csv"), SOURCES, read_csv(ROOT / "status.csv")
+    )
+    write_csv(ROOT / "status.csv", status, STATUS_FIELDS)
 
     hide = read_patterns(ROOT / "hide.txt")
     kept = [r for r in rows if not any(p.search(r["title"]) for p in hide)]
     print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
 
-    watched = check_watched(get, WATCH)
-    publish(kept + manual_rows(ROOT / "manual.csv"), problems, watched, now)
+    watched = check_watched(get, PARTIES, SOURCES)
+    publish(kept + manual_rows(ROOT / "manual.csv"), status, watched, now)
     print("\nOther official pages (add their events to manual.csv):")
-    for name, url, status in watched:
-        mark = "" if status == "no events listed" else "  <-- look"
-        print(f"  {name}: {status}{mark}\n    {url}")
+    for pid, state in watched.items():
+        mark = "" if state == "no events listed" else "  <-- look"
+        print(f"  {PARTIES[pid]['name']}: {state}{mark}\n    {PARTIES[pid]['events_url']}")
     sys.exit(1 if problems else 0)
 
 
-def publish(rows, problems, watched, now):
+def publish(rows, status, watched, now):
     rows = sorted(rows, key=lambda r: (r["start"], r["uid"]))
     write_csv(ROOT / "events.csv", rows)
     docs = ROOT / "docs"
     docs.mkdir(exist_ok=True)
     (docs / ".nojekyll").touch()
-    (docs / "index.html").write_text(site_builder.page(rows, problems, watched, now), encoding="utf-8")
-    (docs / "events.ics").write_bytes(site_builder.feed(rows, now).encode())
+    (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
+    for lean in LEANS:
+        if lean not in DEFAULT_LEANS:
+            picked = [r for r in rows if r["lean"] == lean]
+            (docs / f"events-{lean}.ics").write_bytes(site_builder.feed(picked, now, LEANS[lean]).encode())
+    default = [r for r in rows if r["lean"] in DEFAULT_LEANS]
+    (docs / "events.ics").write_bytes(site_builder.feed(default, now).encode())
     print(f"Wrote {len(rows)} events. Open docs/index.html to look, then commit and push.")
 
 

@@ -67,29 +67,38 @@ class Sources(unittest.TestCase):
 
 
 class Update(unittest.TestCase):
-    old = {"uid": "a-past", "source": "a", "title": "Past", "start": "2026-12-01", "end": "", "place": "", "url": "https://x.org"}
+    old = {"uid": "a-past", "source": "a", "party": "greens", "lean": "left", "title": "Past", "start": "2026-12-01", "end": "", "place": "", "url": "https://x.org"}
     gone = {**old, "uid": "a-gone", "title": "Cancelled", "start": "2026-12-30"}
     new = {"uid": "a-new", "title": "New", "start": "2027-01-01", "end": "", "place": "", "url": "https://x.org"}
 
-    def uids(self, fetch):
-        rows, problems = update.collect(None, TODAY, [self.old, self.gone], {"a": ("A", fetch)})
-        return {r["uid"] for r in rows}, problems
+    def run_collect(self, fetch, previous=None, party="greens"):
+        status = [{"source": "a", "last_ok": "2026-12-01", "error": ""}]
+        return update.collect(None, TODAY, previous or [self.old, self.gone], {"a": ("A", party, fetch)}, status)
 
     def test_success_keeps_past_and_drops_cancelled(self):
-        self.assertEqual(self.uids(lambda get, today: [self.new]), ({"a-past", "a-new"}, {}))
+        rows, problems, status = self.run_collect(lambda get, today: [self.new])
+        self.assertEqual({r["uid"] for r in rows}, {"a-past", "a-new"})
+        self.assertEqual(status, [{"source": "a", "last_ok": "2026-12-18", "error": ""}])
 
     def test_failure_or_empty_keeps_everything(self):
         def broken(get, today):
             raise RuntimeError("boom")
         for fetch in (broken, lambda get, today: []):
-            uids, problems = self.uids(fetch)
-            self.assertEqual(uids, {"a-past", "a-gone"})
-            self.assertIn("a", problems)
+            rows, problems, status = self.run_collect(fetch)
+            self.assertEqual({r["uid"] for r in rows}, {"a-past", "a-gone"})
+            self.assertEqual(status[0]["last_ok"], "2026-12-01")
+            self.assertTrue(status[0]["error"])
+
+    def test_lean_comes_from_parties_csv(self):
+        rows, _, _ = self.run_collect(lambda get, today: [], party="one-nation")
+        self.assertEqual({r["lean"] for r in rows}, {"right"})
 
     def test_bad_rows_are_refused(self):
-        for change in ({"url": "javascript:x"}, {"start": "20/1/2027"}, {"title": ""}):
+        good = {**self.new, "party": "greens", "lean": "left"}
+        update.check(good)
+        for change in ({"url": "javascript:x"}, {"start": "20/1/2027"}, {"title": ""}, {"party": "nope"}):
             with self.assertRaises(ValueError):
-                update.check({**self.new, **change})
+                update.check({**good, **change})
 
 
 class Watch(unittest.TestCase):
@@ -98,28 +107,50 @@ class Watch(unittest.TestCase):
             if page is None:
                 raise RuntimeError("down")
             return fixtures.BeautifulSoup(page, "html.parser")
-        ((_, _, status),) = update.check_watched(get, {"A": ("https://x.org", "No events")})
-        return status
+        parties = {"x": {"name": "X", "events_url": "https://x.org", "empty_text": "No events"}}
+        return update.check_watched(get, parties, {})["x"]
 
     def test_statuses(self):
         self.assertEqual(self.status("<p>No\n events.</p>"), "no events listed")
         self.assertEqual(self.status("<p>Conference</p>"), "page has changed, may list events")
         self.assertEqual(self.status(None), "could not be checked")
 
+    def test_parties_with_a_reader_are_not_watched(self):
+        watched = update.check_watched(fixtures.get, update.PARTIES, update.SOURCES)
+        self.assertNotIn("greens", watched)
+        self.assertEqual(watched["labor"], "no events listed")
+        self.assertEqual(watched["animal-justice"], "check by hand")
+
 
 class Site(unittest.TestCase):
     rows = [
-        {**Update.new, "source": "greens", "title": "Stall; tea, <b>cake</b>", "start": "2026-12-20", "end": ""},
-        {**Update.new, "uid": "b", "source": "vicsoc", "start": "2027-01-08T18:30", "end": "2027-01-10T18:00"},
+        {**Update.new, "source": "greens", "party": "greens", "lean": "left", "title": "Stall; tea, <b>cake</b>", "start": "2026-12-20", "end": ""},
+        {**Update.new, "uid": "b", "source": "vicsoc", "party": "victorian-socialists", "lean": "left", "title": "Treaty rally", "start": "2027-01-08T18:30", "end": "2027-01-10T18:00"},
     ]
+    status = [{"source": "fusion", "last_ok": "2026-12-01", "error": "x"}, {"source": "greens", "last_ok": "2026-12-18", "error": ""}]
 
     def test_page(self):
-        html = site_builder.page(self.rows, {"fusion": "x"}, [("Party", "https://x.org", "no events listed")], NOW)
+        right = {**self.rows[0], "uid": "r", "source": "manual", "party": "one-nation", "lean": "right", "title": "Right rally"}
+        html = site_builder.page(self.rows + [right], self.status, {"labor": "no events listed"}, NOW)
         self.assertEqual(html.count("<table>"), 12)
         self.assertNotIn("<b>cake", html)
         self.assertNotIn("{{", html)
         self.assertIn("6:30pm to 6pm, 10 Jan", html)
         self.assertIn("Not refreshed in the last update: Fusion", html)
+        self.assertIn("Events last collected 18 December 2026", html)
+        self.assertIn("Made with AI", html)
+        self.assertIn('data-default="left"', html)
+        self.assertIn('name="lean" value="right"', html)
+        self.assertIn('name="lean" value="unplaced"', html)
+        self.assertIn('data-tags="rally treaty"', html)
+        self.assertIn('value="volunteer"', html)  # "Stall"
+        self.assertIn('src="logos/labor.jpg"', html)
+        self.assertIn("Events page has no events listed", html)
+        self.assertIn("No events page found (checked 18 December 2026)", html)  # Liberal
+
+    def test_every_party_has_a_logo(self):
+        from parties import logo
+        self.assertEqual([p for p in update.PARTIES if not logo(p)], [])
 
     def test_feed(self):
         feed = site_builder.feed(self.rows, NOW)
@@ -128,6 +159,7 @@ class Site(unittest.TestCase):
         self.assertIn("DTSTART;VALUE=DATE:20261220\r\nDTEND;VALUE=DATE:20261221", flat)
         self.assertIn("DTSTART:20270108T073000Z\r\nDTEND:20270110T070000Z", flat)  # AEDT is UTC+11
         self.assertIn("SUMMARY:Stall\\; tea\\, <b>cake</b> (Victorian Greens)", flat)
+        self.assertIn("CATEGORIES:rally,treaty", flat)
 
 
 if __name__ == "__main__":

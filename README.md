@@ -20,30 +20,37 @@ Subscribers only see changes after you push. Their calendar app then picks them 
 
 In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pages.yml` then publishes `docs/` each time a push changes it. To publish without a change, run **Publish site** by hand from the Actions tab.
 
-## Sources
+## Parties and sources
 
-| Source | Page |
-|---|---|
-| Victorian Greens | greens.org.au/events/vic/all |
-| Victorian Socialists | victoriansocialists.org.au/events |
-| Fusion | fusionparty.org.au/events |
-| Green Left (Socialist Alliance and other left groups) | greenleft.org.au/events |
+`parties.csv` lists every party registered in Victoria, plus Fusion: its name, website, events page, logo and **lean** (`left`, `right` or `unplaced`). Left-leaning parties show by default and go in `events.ics`. The other groups sit behind toggles on the page and have their own feeds, `events-right.ics` and `events-unplaced.ics`. Change `DEFAULT_LEANS` in `parties.py` to change what shows by default.
 
-**Watched, not read:** Victorian Labor, Nationals Victoria, One Nation Victoria and Libertarians Victoria. Their events pages were all empty on 18 December 2026, so there was nothing to build a reader from. The script says when one changes. Add the events to `manual.csv`, or write a reader then.
+Leans come from [political-dataset](https://github.com/mofosyne/political-dataset): mainly whether its how-to-vote analysis groups a party with the left- or right-leaning card registrants (`analysis/preference_spectrum.yaml`), with the policy compass for Fusion. Parties with no clear signal are `unplaced`. The reason for each is in `lean_basis` and shown on the page.
 
-**Check by hand:** Animal Justice Party Victoria and Fusion's Google calendar.
+Events come from these readers in `sources.py`:
 
-**Not found:** the Victorian Liberals had no page at vicliberal.org.au/events. Other registered parties haven't been checked.
+| Source | Party | Page |
+|---|---|---|
+| Victorian Greens | greens | greens.org.au/events/vic/all |
+| Victorian Socialists | victorian-socialists | victoriansocialists.org.au/events |
+| Fusion | fusion | fusionparty.org.au/events |
+| Green Left (Socialist Alliance and other left groups) | socialist-alliance | greenleft.org.au/events |
+
+Any other party with an `events_url` is **watched**: if `empty_text` is set, the script says when that text disappears from the page (Labor, Nationals, One Nation and Libertarians were all empty on 18 December 2026). Without it, the page is listed as "check by hand" (Animal Justice Party).
+
+Logos are copied from political-dataset's `logos/`: the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is used only to identify it.
 
 ## Change what shows
 
-- **Add an event:** add a row to `manual.csv`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be blank.
+- **Add an event:** add a row to `manual.csv`. `party` is an id from `parties.csv`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be blank.
 - **Hide events:** add a word or regex to `hide.txt`. Branch meetings are hidden to start with.
-- **Add a source:** write a function in `sources.py` and add it to `SOURCES`.
+- **Hashtags:** `tags.csv` gives each tag a regex. An event gets every tag whose pattern matches its title. Tags show on the page, can filter it, and go in the feed as categories.
+- **Add a reader:** write a function in `sources.py` and add it to `SOURCES` with its party id.
 
 ## Good to know
 
 - Greens volunteer shifts are merged into one entry. If only shifts are listed, the event shows as all day, because shift times aren't the event's times.
 - Only the title, time, suburb and link are copied. Street addresses are left out, because some events are at people's homes.
 - The page asks search engines not to index it. Remove the `robots` line in `template.html` to change that.
+- `status.csv` records when each reader last worked, which the page shows as "Events last collected".
+- The page carries a notice that it was made with AI and isn't affiliated with any party.
 - `python -m unittest discover tests` runs the tests. They use pages rebuilt from what was on the sites on 18 December 2026, not the sites' real HTML.

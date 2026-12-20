@@ -149,7 +149,8 @@ PAGES[f"{sources.FUSION}/events/melbourne-nye-lunch/"] = (
     "<p>1/1 Example Street, Brunswick, VIC, 3056</p>"
 )
 
-PAGES |= {url: f"<p>{empty}.</p>" for url, empty in sources.WATCH.values() if empty}
+from parties import PARTIES
+PAGES |= {p["events_url"]: f"<p>{p['empty_text']}.</p>" for p in PARTIES.values() if p["empty_text"]}
 
 
 def get(url):
