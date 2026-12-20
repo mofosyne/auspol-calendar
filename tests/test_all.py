@@ -133,6 +133,7 @@ class Site(unittest.TestCase):
         right = {**self.rows[0], "uid": "r", "source": "manual", "party": "one-nation", "lean": "right", "title": "Right rally"}
         html = site_builder.page(self.rows + [right], self.status, {"labor": "no events listed"}, NOW)
         self.assertEqual(html.count("<table>"), 12)
+        self.assertEqual(html.count('<table class="big"'), 12)
         self.assertNotIn("<b>cake", html)
         self.assertNotIn("{{", html)
         self.assertIn("6:30pm to 6pm, 10 Jan", html)

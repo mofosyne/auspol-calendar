@@ -29,6 +29,9 @@ header p { margin: .25rem 0 1rem; color: var(--muted); }
 .subscribe a { padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; }
 .warn { border-left: 4px solid #c62828; padding-left: .75rem; }
 .notice { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px solid var(--line); border-left: 4px solid light-dark(#b26a00, #ffb74d); border-radius: .25rem; font-size: .9rem; }
+.day li { position: relative; padding-left: 3.4rem !important; min-height: 2.6rem; }
+img.ilogo { position: absolute; left: .6rem; top: .2rem; width: 2.4rem; height: 2.4rem; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: .3rem; }
+img.flogo { height: 1.5em; width: 1.5em; object-fit: contain; vertical-align: -.45em; margin-right: .35rem; background: #fff; border-radius: 3px; }
 img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3rem; background: #fff; border-radius: 2px; }
 .parties { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .75rem; }
 .parties li { display: flex; gap: .75rem; align-items: flex-start; }
@@ -52,13 +55,34 @@ input { accent-color: var(--c); width: 1.1rem; height: 1.1rem; vertical-align: -
 table { border-collapse: collapse; table-layout: fixed; width: 100%; font-size: .8rem; align-self: start; }
 caption { text-align: left; font-weight: 600; font-size: .95rem; padding-bottom: .25rem; }
 th { font-weight: 400; color: var(--muted); }
-td { height: 1.9rem; text-align: center; padding: 1px; color: var(--muted); }
-td a { display: flex; flex-direction: column; justify-content: center; height: 100%; border-radius: .25rem;
+.year td { height: 1.9rem; text-align: center; padding: 1px; color: var(--muted); }
+.year td a { display: flex; flex-direction: column; justify-content: center; height: 100%; border-radius: .25rem;
   background: var(--mark); color: CanvasText; font-weight: 700; text-decoration: none; line-height: 1.1; }
-td span { display: flex; justify-content: center; gap: 2px; height: 5px; }
-td i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
-td.today { outline: 2px solid CanvasText; border-radius: .25rem; }
-td a.none { background: none; color: inherit; font-weight: 400; pointer-events: none; }
+.year td span { display: flex; justify-content: center; gap: 2px; height: 5px; }
+.year td i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+.tabs { display: flex; gap: .25rem; margin: 0 0 1rem; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; padding: .5rem 1rem; border: 1px solid transparent; border-bottom: 0; border-radius: .4rem .4rem 0 0; background: none; color: inherit; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-pressed="true"] { border-color: var(--line); background: Canvas; font-weight: 600; }
+.pager { display: flex; justify-content: flex-end; gap: .25rem; margin-bottom: .5rem; }
+.pager button { font: inherit; font-size: 1.2rem; width: 2.5rem; border: 1px solid var(--line); border-radius: .4rem; background: none; color: inherit; cursor: pointer; }
+.pager button:disabled { opacity: .35; cursor: default; }
+.months { display: grid; gap: 1.5rem; }
+table.big { font-size: .8rem; }
+table.big caption { font-size: 1.1rem; }
+table.big td { height: 5.5rem; vertical-align: top; text-align: left; padding: 2px 3px; border: 1px solid var(--line); }
+table.big td.blank { border: 0; }
+table.big td.today { outline: 2px solid CanvasText; outline-offset: -2px; }
+table.big .num { color: var(--muted); }
+table.big a.num.none { pointer-events: none; text-decoration: none; }
+table.big ul { list-style: none; margin: 0; padding: 0; }
+table.big li { border-left: 3px solid var(--c); padding-left: 3px; margin: 2px 0; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+table.big li a { font-weight: 400; text-decoration: none; color: CanvasText; }
+@media (max-width: 640px) {
+  table.big td { height: 3rem; }
+  table.big li { font-size: 0; height: 4px; border-left: 0; background: var(--c); border-radius: 2px; padding: 0; }
+}
+.year td.today { outline: 2px solid CanvasText; border-radius: .25rem; }
+.year td a.none { background: none; color: inherit; font-weight: 400; pointer-events: none; }
 
 .month h2 { margin: 2.5rem 0 .5rem; border-bottom: 2px solid var(--line); }
 .day { display: grid; grid-template-columns: 5rem 1fr; padding: .5rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
@@ -91,11 +115,22 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 <span>Only show:</span> {{TAGS}}
 </fieldset>
 
-<div class="year">
+<nav class="tabs" aria-label="View">
+<button type="button" data-view="month">Month</button><button type="button" data-view="list">List</button><button type="button" data-view="year">Year</button>
+</nav>
+
+<section id="view-month" class="view">
+<div class="pager"><button type="button" id="prev" aria-label="Earlier months">‹</button><button type="button" id="next" aria-label="Later months">›</button></div>
+<div class="months">
+{{MONTHS}}
+</div>
+</section>
+
+<div class="year view" id="view-year">
 {{YEAR}}
 </div>
 
-<main>
+<main class="view" id="view-list">
 {{LIST}}
 </main>
 
@@ -121,7 +156,34 @@ if (location.protocol.startsWith("http")) {
 
 // The page may be weeks old, so work out "today" when it is opened.
 const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date());
-document.querySelector(`td[data-day="${today}"]`)?.classList.add("today");
+for (const cell of document.querySelectorAll(`td[data-day="${today}"]`)) cell.classList.add("today");
+
+// Tabs: Month, List, Year. The choice is remembered in this browser.
+const tabs = [...document.querySelectorAll(".tabs button")];
+function show(view) {
+  for (const tab of tabs) tab.setAttribute("aria-pressed", tab.dataset.view === view);
+  for (const panel of document.querySelectorAll(".view")) panel.hidden = panel.id !== `view-${view}`;
+  try { localStorage.setItem("view", view); } catch {}
+}
+for (const tab of tabs) tab.addEventListener("click", () => show(tab.dataset.view));
+let firstView = "month";
+try { firstView = localStorage.getItem("view") || "month"; } catch {}
+show(tabs.some(tab => tab.dataset.view === firstView) ? firstView : "month");
+// A day on the Month or Year view opens it on the List view.
+for (const link of document.querySelectorAll('td a[href^="#d"]')) link.addEventListener("click", () => show("list"));
+
+// Month view: two months at a time, starting with this month.
+const bigs = [...document.querySelectorAll("table.big")];
+let first = Math.max(0, bigs.findIndex(table => table.dataset.month === today.slice(0, 7)));
+function page(step) {
+  first = Math.min(Math.max(first + step, 0), bigs.length - 2);
+  bigs.forEach((table, i) => { table.hidden = i < first || i > first + 1; });
+  document.getElementById("prev").disabled = first === 0;
+  document.getElementById("next").disabled = first >= bigs.length - 2;
+}
+document.getElementById("prev").addEventListener("click", () => page(-1));
+document.getElementById("next").addEventListener("click", () => page(1));
+page(0);
 
 // Remember which extra groups were switched on, in this browser only.
 const leanBoxes = [...document.querySelectorAll('input[name="lean"]')];
@@ -141,13 +203,15 @@ function refresh() {
   for (const item of document.querySelectorAll("li[data-source]"))
     item.hidden = !sources.has(item.dataset.source) || !leans.has(item.dataset.lean) || item.dataset.last < today
       || (tags.length > 0 && !tags.some(tag => item.dataset.tags.split(" ").includes(tag)));
-  for (const dot of document.querySelectorAll("td i[data-source]")) {
+  for (const dot of document.querySelectorAll(".year td i[data-source]")) {
     const day = dot.closest("td").dataset.day;
     dot.hidden = !document.querySelector(`#d${day} li[data-source="${dot.dataset.source}"][data-lean="${dot.dataset.lean}"]:not([hidden])`);
   }
   for (const block of document.querySelectorAll(".day, .month"))
     block.hidden = !block.querySelector("li:not([hidden])");
-  for (const link of document.querySelectorAll("td a"))
+  for (const num of document.querySelectorAll("table.big a.num"))
+    num.classList.toggle("none", !num.closest("td").querySelector("li:not([hidden])"));
+  for (const link of document.querySelectorAll(".year td a"))
     link.classList.toggle("none", document.querySelector(link.hash).hidden);
 }
 for (const set of document.querySelectorAll("fieldset")) set.addEventListener("change", refresh);

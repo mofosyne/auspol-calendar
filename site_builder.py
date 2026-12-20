@@ -109,6 +109,7 @@ def page(rows, status, watched, now):
         ),
         "{{DEFAULT_LEANS}}": " ".join(sorted(DEFAULT_LEANS)),
         "{{YEAR}}": "\n".join(month_grid(m, by_day) for m in months),
+        "{{MONTHS}}": "\n".join(big_month(m, by_day) for m in months),
         "{{LIST}}": "\n".join(month_list(m, by_day) for m in months),
         "{{PARTIES}}": "\n".join(party_group(lean, status, watched) for lean in LEANS),
         "{{UPDATED}}": long_date(collected) if collected else "never",
@@ -124,7 +125,7 @@ def filters(shown):
         keys = [k for k in NAMES if any(r["source"] == k and r["lean"] == lean for r in shown)]
         return "".join(
             f'<label data-color="{k}" data-lean="{lean}"><input type="checkbox" name="source" value="{k}" checked> '
-            f"{escape(NAMES[k])}</label>"
+            f"{badge({'party': SOURCES[k][1] if k in SOURCES else ''}, 'flogo')}{escape(NAMES[k])}</label>"
             for k in keys
         )
 
@@ -214,6 +215,33 @@ def month_grid(month, by_day):
     return f"<table><caption>{month:%B %Y}</caption><thead><tr>{heads}</tr></thead><tbody>{weeks}</tbody></table>"
 
 
+def big_month(month, by_day):
+    """A full-size month with event names in the day cells (the Month view)."""
+    cells = ['<td class="blank"></td>'] * month.weekday()
+    for number in range(1, calendar.monthrange(month.year, month.month)[1] + 1):
+        day = month.replace(day=number).isoformat()
+        chips = "".join(chip(r) for r in by_day.get(day, []))
+        num = f'<a class="num" href="#d{day}">{number}</a>' if chips else f'<span class="num">{number}</span>'
+        cells.append(f'<td data-day="{day}">{num}<ul>{chips}</ul></td>')
+    cells += ['<td class="blank"></td>'] * (-len(cells) % 7)
+    weeks = "".join(f"<tr>{''.join(cells[i:i + 7])}</tr>" for i in range(0, len(cells), 7))
+    heads = "".join(f'<th scope="col">{d}</th>' for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))
+    return (f'<table class="big" data-month="{month:%Y-%m}"><caption>{month:%B %Y}</caption>'
+            f"<thead><tr>{heads}</tr></thead><tbody>{weeks}</tbody></table>")
+
+
+def chip(r):
+    when = "" if is_all_day(r) else clock(r["start"]) + " "
+    tags = " ".join(tags_for(r["title"]))
+    last = (r["end"] or r["start"])[:10]
+    label = f'{when}{r["title"]} ({NAMES[r["source"]]})'
+    return (
+        f'<li data-source="{r["source"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
+        f'data-color="{r["source"]}" data-last="{last}">'
+        f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{escape(when + r["title"])}</a></li>'
+    )
+
+
 def month_list(month, by_day):
     days = [d for d in sorted(by_day) if d.startswith(f"{month:%Y-%m}")]
     if not days:
@@ -235,14 +263,14 @@ def event_item(r):
     return (
         f'<li data-source="{r["source"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
         f'data-color="{r["source"]}" data-last="{last}">'
-        f'<a href="{escape(r["url"])}">{escape(r["title"])}</a>'
-        f'<small>{escape(meta)}</small><small class="who">{badge(r)}{escape(NAMES[r["source"]])} {chips}</small></li>'
+        f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{escape(r["title"])}</a>'
+        f'<small>{escape(meta)}</small><small class="who">{escape(NAMES[r["source"]])} {chips}</small></li>'
     )
 
 
-def badge(r):
+def badge(r, kind="badge"):
     image = logo(r.get("party", ""))
-    return f'<img src="{image}" alt="" class="badge">' if image else ""
+    return f'<img src="{image}" alt="" class="{kind}">' if image else ""
 
 
 def times(r):
