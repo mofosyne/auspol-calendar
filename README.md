@@ -26,7 +26,7 @@ In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pa
 
 ## Parties and sources
 
-`parties.csv` lists every party registered in Victoria, plus Fusion: its name, website, events page, logo and **lean** (`left`, `right` or `unplaced`). Left-leaning parties show by default and go in `events.ics`. The other groups sit behind toggles on the page and have their own feeds, `events-right.ics` and `events-unplaced.ics`. Change `DEFAULT_LEANS` in `parties.py` to change what shows by default.
+`parties.csv` lists every party registered in Victoria, plus Fusion, except Free Palestine and Climate Action Now. Those two are left out because their names are misleading: Free Palestine was founded by Avi Yemini to direct left-wing votes to the right, and Climate Action Now by Monica Smit of Reignite Democracy Australia ([Pedestrian](https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now)). Each party has its name, website, events page, logo and **lean** (`left`, `right` or `unplaced`). Left-leaning parties show by default and go in `events.ics`. The other groups sit behind toggles on the page and have their own feeds, `events-right.ics` and `events-unplaced.ics`. Change `DEFAULT_LEANS` in `parties.py` to change what shows by default.
 
 Leans come from [political-dataset](https://github.com/mofosyne/political-dataset): mainly whether its how-to-vote analysis groups a party with the left- or right-leaning card registrants (`analysis/preference_spectrum.yaml`), with the policy compass for Fusion. Parties with no clear signal are `unplaced`. The reason for each is in `lean_basis` and shown on the page.
 
@@ -40,6 +40,8 @@ Events come from these readers in `sources.py`:
 | Green Left (Socialist Alliance and other left groups) | socialist-alliance | greenleft.org.au/events |
 
 Any other party with an `events_url` is **watched**: if `empty_text` is set, the script says when that text disappears from the page (Labor, Nationals, One Nation and Libertarians were all empty on 18 December 2026). Without it, the page is listed as "check by hand" (Animal Justice Party).
+
+Each party card also shows a short summary of the party's published policies and a policies link, copied from political-dataset (`analysis/party_overview.yaml`, machine-written there, and `entities/entities.yaml`).
 
 Logos are copied from political-dataset's `logos/`: the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is used only to identify it.
 

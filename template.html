@@ -15,11 +15,13 @@
   --mark: light-dark(#ececec, #333);
 }
 [data-lean="right"] { --c: light-dark(#37474f, #b0bec5); }
+[data-color] { --c: light-dark(#616161, #9e9e9e); }
 [data-color="greens"] { --c: light-dark(#1e7d32, #66bb6a); }
-[data-color="vicsoc"] { --c: light-dark(#c62828, #ef7070); }
+[data-color="victorian-socialists"] { --c: light-dark(#c62828, #ef7070); }
 [data-color="fusion"] { --c: light-dark(#6a3fb5, #b39ddb); }
-[data-color="greenleft"] { --c: light-dark(#b26a00, #ffb74d); }
-[data-color="manual"] { --c: light-dark(#1565c0, #64b5f6); }
+[data-color="socialist-alliance"] { --c: light-dark(#b26a00, #ffb74d); }
+[data-color="labor"] { --c: light-dark(#c62828, #ef9a9a); }
+[data-color="animal-justice"] { --c: light-dark(#5e35b1, #b39ddb); }
 * { box-sizing: border-box; }
 body { font: 1rem/1.45 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem; }
 h1 { margin: 0; line-height: 1.2; display: flex; align-items: center; gap: .6rem; }
@@ -39,6 +41,10 @@ img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3re
 .parties strong { display: block; font-size: .95rem; }
 .parties a { font-weight: inherit; }
 .basis { font-size: .8rem; }
+.parties { grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)) !important; gap: 1.25rem !important; }
+.parties li { padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; }
+.parties .about { margin: .35rem 0; font-size: .875rem; color: CanvasText; }
+.parties .links a { margin-right: .1rem; }
 .tags { gap: .25rem .9rem; font-size: .9rem; margin-top: -.5rem; }
 .tags span { color: var(--muted); }
 .tag { color: var(--muted); margin-left: .35rem; }
@@ -49,6 +55,8 @@ fieldset label { padding: .25rem 0; }
 .lean > label { font-weight: 600; margin-right: .75rem; }
 .lean .sources { margin-top: .25rem; }
 .lean span { color: var(--muted); }
+label.empty { color: var(--muted); }
+label.empty .none { font-size: .85em; }
 input { accent-color: var(--c); width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
 
 .year { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.25rem 1rem; }
@@ -136,8 +144,9 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 
 <footer>
 <h2 id="parties">Parties</h2>
-<p>Every party registered in Victoria, plus Fusion. Left-leaning parties show by default; use the toggles above to show the others. Placements come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>, mostly from how parties rank each other on how-to-vote cards. They are a rough grouping for filtering, not a verdict, and can be changed in <code>parties.csv</code>.</p>
+<p>Every party registered in Victoria except two (see below), plus Fusion. Left-leaning parties show by default; use the toggles above to show the others. Placements and the short summaries come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>. Placements are mostly from how parties rank each other on how-to-vote cards, and are a rough grouping for filtering, not a verdict. Summaries were machine-written from each party's published policies, are not the party's own words, and make no judgement.</p>
 {{PARTIES}}
+<p>Free Palestine and Climate Action Now are registered but left out: reporting says their names don't reflect who runs them (<a href="https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now">Pedestrian</a>).</p>
 <p>Logos are the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is shown only to identify it. A listing here is not an endorsement.</p>
 <p>Details can change. Check the event's own page before you go.</p>
 </footer>
@@ -195,17 +204,17 @@ try {
 
 function refresh() {
   const leans = new Set([...document.querySelector("fieldset").dataset.default.split(" "), ...leanBoxes.filter(box => box.checked).map(box => box.value)]);
-  const sources = new Set([...document.querySelectorAll('input[name="source"]:checked')].map(box => box.value));
+  const parties = new Set([...document.querySelectorAll('input[name="party"]:checked')].map(box => box.value));
   try { localStorage.setItem("leans", JSON.stringify(leanBoxes.filter(b => b.checked).map(b => b.value))); } catch {}
   const tags = tagBoxes.filter(box => box.checked).map(box => box.value);
   for (const group of document.querySelectorAll(".lean .sources, .party-group"))
     group.hidden = !leans.has(group.dataset.lean);
-  for (const item of document.querySelectorAll("li[data-source]"))
-    item.hidden = !sources.has(item.dataset.source) || !leans.has(item.dataset.lean) || item.dataset.last < today
+  for (const item of document.querySelectorAll("li[data-party]"))
+    item.hidden = !parties.has(item.dataset.party) || !leans.has(item.dataset.lean) || item.dataset.last < today
       || (tags.length > 0 && !tags.some(tag => item.dataset.tags.split(" ").includes(tag)));
-  for (const dot of document.querySelectorAll(".year td i[data-source]")) {
+  for (const dot of document.querySelectorAll(".year td i[data-party]")) {
     const day = dot.closest("td").dataset.day;
-    dot.hidden = !document.querySelector(`#d${day} li[data-source="${dot.dataset.source}"][data-lean="${dot.dataset.lean}"]:not([hidden])`);
+    dot.hidden = !document.querySelector(`#d${day} li[data-party="${dot.dataset.party}"]:not([hidden])`);
   }
   for (const block of document.querySelectorAll(".day, .month"))
     block.hidden = !block.querySelector("li:not([hidden])");

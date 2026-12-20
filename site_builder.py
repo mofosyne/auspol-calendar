@@ -46,7 +46,7 @@ def feed(rows, now, label=""):
             lines.append(f"DTSTART:{utc(local(r['start']))}")
             if r["end"]:
                 lines.append(f"DTEND:{utc(local(r['end']))}")
-        lines.append(f"SUMMARY:{ics_text(r['title'])} ({ics_text(NAMES[r['source']])})")
+        lines.append(f"SUMMARY:{ics_text(r['title'])} ({ics_text(who(r))})")
         if r["place"]:
             lines.append(f"LOCATION:{ics_text(r['place'])}")
         if tags_for(r["title"]):
@@ -119,28 +119,46 @@ def page(rows, status, watched, now):
     return template
 
 
+def who(r):
+    """Name shown for an event: the source for collected events, the party for manual ones."""
+    return NAMES[r["source"]] if r["source"] != "manual" else PARTIES[r["party"]]["name"]
+
+
 def filters(shown):
-    """One checkbox per source with events. Non-default leans sit behind a toggle."""
+    """One checkbox per party, even with no events. Non-default leans sit behind a toggle."""
     def boxes(lean):
-        keys = [k for k in NAMES if any(r["source"] == k and r["lean"] == lean for r in shown)]
-        return "".join(
-            f'<label data-color="{k}" data-lean="{lean}"><input type="checkbox" name="source" value="{k}" checked> '
-            f"{badge({'party': SOURCES[k][1] if k in SOURCES else ''}, 'flogo')}{escape(NAMES[k])}</label>"
-            for k in keys
-        )
+        out = []
+        for pid, p in PARTIES.items():
+            if p["lean"] != lean:
+                continue
+            count = sum(r["party"] == pid for r in shown)
+            note = "" if count else ' <span class="none">(no events)</span>'
+            out.append(
+                f'<label data-color="{pid}" data-lean="{lean}"{"" if count else " class=\"empty\""}>'
+                f'<input type="checkbox" name="party" value="{pid}" checked> '
+                f"{badge({'party': pid}, 'flogo')}{escape(short(p['name']))}{note}</label>"
+            )
+        return "".join(out)
 
     parts = [f'<div class="sources">{"".join(boxes(lean) for lean in LEANS if lean in DEFAULT_LEANS)}</div>']
     for lean in LEANS:
         if lean in DEFAULT_LEANS:
             continue
-        found = boxes(lean) or "<span>No events collected yet.</span>"
         parts.append(
             f'<div class="lean"><label><input type="checkbox" name="lean" value="{lean}"> '
             f"Show {LEANS[lean].lower()} groups</label> "
             f'<a href="events-{lean}.ics" data-feed>Their feed (.ics)</a>'
-            f'<div class="sources" data-lean="{lean}" hidden>{found}</div></div>'
+            f'<div class="sources" data-lean="{lean}" hidden>{boxes(lean)}</div></div>'
         )
     return "\n".join(parts)
+
+
+def short(name):
+    """Drop the state-branch suffix for the checkboxes: 'Australian Greens Victoria' stays readable."""
+    for cut in (" - Victorian Branch", " – Victorian Division", " - Victoria", " (Victorian Division)",
+                " (formerly Liberal Democrats)", " - Violent Crime Prevention", " - Reform AU"):
+        name = name.replace(cut, "")
+    return name
 
 
 def long_date(value):
@@ -163,6 +181,8 @@ def party_state(pid, status, watched):
                 "page has changed, may list events": "Events page may list events, not collected yet",
                 "could not be checked": "Events page could not be checked",
                 "check by hand": "Events page not collected, check by hand"}[watched[pid]]
+    if p["checked"] and not p["website"]:
+        return f"No website found (checked {long_date(p['checked'])})"
     if p["checked"]:
         return f"No events page found (checked {long_date(p['checked'])})"
     return "Events page not looked for yet"
@@ -175,14 +195,14 @@ def party_group(lean, status, watched):
             continue
         image = logo(pid)
         img = f'<img src="{image}" alt="" loading="lazy">' if image else '<span class="nologo"></span>'
-        name = escape(p["name"])
-        if p["website"]:
-            name = f'<a href="{escape(p["website"])}">{name}</a>'
-        events = escape(party_state(pid, status, watched))
-        if p["events_url"]:
-            events = f'<a href="{escape(p["events_url"])}">{events}</a>'
+        links = [(label, p[key]) for label, key in
+                 (("Website", "website"), ("Policies", "policies_url"), ("Events", "events_url")) if p[key]]
+        links_html = " · ".join(f'<a href="{escape(url)}">{label}</a>' for label, url in links)
+        about = f'<p class="about">{escape(p["about"])}</p>' if p["about"] else ""
         cards.append(
-            f'<li>{img}<div><strong>{name}</strong><small>{events}</small>'
+            f'<li>{img}<div><strong>{escape(p["name"])}</strong>'
+            f'<small class="state">{escape(party_state(pid, status, watched))}</small>{about}'
+            f'<small class="links">{links_html}</small>'
             f'<small class="basis">Placed {escape(LEANS[lean].lower())}: {escape(p["lean_basis"])}</small></div></li>'
         )
     return f'<section class="party-group" data-lean="{lean}"><h3>{LEANS[lean]}</h3><ul class="parties">{"".join(cards)}</ul></section>'
@@ -200,9 +220,8 @@ def month_grid(month, by_day):
         events = by_day.get(day)
         if events:
             dots = "".join(
-                f'<i data-source="{key}" data-lean="{lean}" data-color="{key}"></i>'
-                for lean in LEANS for key in NAMES
-                if any(r["source"] == key and r["lean"] == lean for r in events)
+                f'<i data-party="{pid}" data-color="{pid}"></i>'
+                for pid in PARTIES if any(r["party"] == pid for r in events)
             )
             label = f"{number} {month:%B}, events"
             inner = f'<a href="#d{day}" aria-label="{label}">{number}<span>{dots}</span></a>'
@@ -234,10 +253,10 @@ def chip(r):
     when = "" if is_all_day(r) else clock(r["start"]) + " "
     tags = " ".join(tags_for(r["title"]))
     last = (r["end"] or r["start"])[:10]
-    label = f'{when}{r["title"]} ({NAMES[r["source"]]})'
+    label = f'{when}{r["title"]} ({who(r)})'
     return (
-        f'<li data-source="{r["source"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
-        f'data-color="{r["source"]}" data-last="{last}">'
+        f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
+        f'data-color="{r["party"]}" data-last="{last}">'
         f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{escape(when + r["title"])}</a></li>'
     )
 
@@ -261,10 +280,10 @@ def event_item(r):
     tags = tags_for(r["title"])
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
-        f'<li data-source="{r["source"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
-        f'data-color="{r["source"]}" data-last="{last}">'
+        f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
+        f'data-color="{r["party"]}" data-last="{last}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{escape(r["title"])}</a>'
-        f'<small>{escape(meta)}</small><small class="who">{escape(NAMES[r["source"]])} {chips}</small></li>'
+        f'<small>{escape(meta)}</small><small class="who">{escape(who(r))} {chips}</small></li>'
     )
 
 

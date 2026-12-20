@@ -146,6 +146,10 @@ class Site(unittest.TestCase):
         self.assertIn('data-tags="rally treaty"', html)
         self.assertIn('value="volunteer"', html)  # "Stall"
         self.assertIn('src="logos/labor.jpg"', html)
+        self.assertIn('name="party" value="labor"', html)  # listed even with no events
+        self.assertIn('(no events)', html)
+        self.assertNotIn('value="free-palestine"', html)
+        self.assertIn('data-party="victorian-socialists"', html)
         self.assertIn("Events page has no events listed", html)
         self.assertIn("No events page found (checked 18 December 2026)", html)  # Liberal
 
