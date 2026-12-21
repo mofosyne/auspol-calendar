@@ -115,6 +115,15 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 .mapcontrols { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .5rem 0; }
 .mapcontrols input[type=range] { width: min(18rem, 60vw); vertical-align: middle; }
 #mapcount { color: var(--muted); }
+#timeline { position: relative; height: 56px; margin: .25rem 0 .75rem; border-bottom: 1px solid var(--muted);
+            cursor: pointer; touch-action: none; user-select: none; }
+#timeline .day { position: absolute; bottom: 0; display: flex; flex-direction: column-reverse; gap: 1px; }
+#timeline .day i { display: block; height: 4px; background: var(--c); border-radius: 1px; }
+#timeline .month { position: absolute; bottom: -1.1rem; font-size: .7rem; color: var(--muted);
+                   border-left: 1px solid var(--muted); padding-left: 2px; height: calc(100% + 1.1rem); box-sizing: border-box;
+                   display: flex; align-items: flex-end; pointer-events: none; opacity: .6; }
+#zone { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, Highlight 18%, transparent);
+        border: 2px solid Highlight; border-radius: 4px; box-sizing: border-box; pointer-events: none; z-index: 1; }
 .pin { width: 30px; height: 30px; box-sizing: border-box; border: 3px solid; border-radius: 50%; background: #fff;
        overflow: hidden; display: flex; align-items: center; justify-content: center; font: 700 14px system-ui;
        color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
@@ -166,6 +175,7 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </select></label>
 <span id="mapcount"></span>
 </div>
+<div id="timeline" aria-hidden="true"><div id="zone"></div></div>
 <div id="map"></div>
 <p class="mapnote">One pin per event, with the party's or group's logo. Fainter pins are further into the chosen time window. Pins sit around the centre of the event's suburb, never at the venue. The party, state and "Only show" tag filters above apply here too. Suburb locations from <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a>. <span id="unmapped"></span></p>
 </section>
@@ -234,6 +244,54 @@ fromBox.max = Math.round((lastDay - startOf(today)) / dayMs);
 for (const box of [fromBox, spanBox]) box.addEventListener("input", () => drawMap());
 const niceDay = ms => new Date(ms).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 let map, layer, leaflet, fittedFor;
+
+// Timeline strip above the map: every visible event is a small block in its party
+// colour, stacked by day; the highlighted zone is the map's window. Click or drag
+// on the strip to move the zone (the slider does the same from the keyboard).
+const strip = document.getElementById("timeline");
+const totalDays = Number(fromBox.max) + 1;
+function drawTimeline(from, span) {
+  for (const old of strip.querySelectorAll(".day, .month")) old.remove();
+  const width = 100 / totalDays;
+  const byDay = {};
+  for (const li of document.querySelectorAll("#view-list li[data-party]:not([hidden])")) {
+    const day = Math.round((startOf(li.dataset.start) - startOf(today)) / dayMs);
+    if (day >= 0 && day < totalDays) (byDay[day] ||= []).push(li);
+  }
+  for (const [day, lis] of Object.entries(byDay)) {
+    const column = document.createElement("div");
+    column.className = "day";
+    column.style.left = `${day * width}%`;
+    column.style.width = `max(2px, calc(${width}% - 1px))`;
+    for (const li of lis.slice(0, 10)) {
+      const block = document.createElement("i");
+      block.dataset.color = li.dataset.color;
+      column.append(block);
+    }
+    strip.append(column);
+  }
+  for (let day = 0; day < totalDays; day++) {
+    const date = new Date(startOf(today) + day * dayMs);
+    if (date.getUTCDate() !== 1 && day !== 0) continue;
+    const label = document.createElement("span");
+    label.className = "month";
+    label.style.left = `${day * width}%`;
+    label.textContent = date.toLocaleDateString("en-AU", { month: "short", timeZone: "UTC" });
+    strip.append(label);
+  }
+  const zone = document.getElementById("zone");
+  zone.style.left = `${from * width}%`;
+  zone.style.width = `${Math.min(span, totalDays - from) * width}%`;
+}
+function pickDay(event) {
+  const box = strip.getBoundingClientRect();
+  const day = Math.floor((event.clientX - box.left) / box.width * totalDays);
+  const span = Number(spanBox.value);
+  fromBox.value = Math.max(0, Math.min(day - Math.floor(span / 2), Number(fromBox.max)));
+  drawMap();
+}
+strip.addEventListener("pointerdown", event => { strip.setPointerCapture(event.pointerId); pickDay(event); });
+strip.addEventListener("pointermove", event => { if (strip.hasPointerCapture(event.pointerId)) pickDay(event); });
 function pinIcon(li) {
   const img = li.querySelector("img");
   const ring = getComputedStyle(li).getPropertyValue("--c") || "#616161";
@@ -254,6 +312,7 @@ function drawMap() {
   const until = from + Number(spanBox.value) * dayMs;  // exclusive
   document.getElementById("mapfromlabel").textContent =
     `${niceDay(from)} to ${niceDay(until - dayMs)}`;
+  drawTimeline(Number(fromBox.value), Number(spanBox.value));
   if (!leaflet) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
