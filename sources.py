@@ -420,6 +420,55 @@ def ld_time(value, state):
     return f"{m.group(1)}T{m.group(2)}"
 
 
+# ---------- Friends of the Earth Melbourne (NationBuilder events page) ----------
+# Each event is an <h5> link followed by its date in <strong>: "Wed 23 Dec 2026 at 6:00 PM".
+FOEM = "https://www.melbournefoe.org.au"
+FOEM_WHEN = re.compile(rf"[A-Z][a-z]{{2}} (\d{{1,2}} [A-Z][a-z]{{2}} \d{{4}})(?: at ({CLOCK}))?")
+
+
+def foem(get, today):
+    events = {}
+    for number in range(1, 11):
+        page = get(f"{FOEM}/events?page={number}")
+        found = 0
+        for heading in page.find_all("h5"):
+            link = heading.find("a", href=True)
+            when = heading.find_next("strong")
+            match = FOEM_WHEN.match(text(when)) if when else None
+            if not link or not match:
+                continue
+            url = urljoin(FOEM, link["href"])
+            found += 1
+            events[url] = event(f"foem-{slug(urlparse(url).path)}", text(link),
+                                stamp(parse_date(match[1]), match[2]), url, state="VIC")
+        if not found or not any(text(a) in ("Next", "Next »", "»") for a in page.find_all("a")):
+            break
+    return list(events.values())
+
+
+# ---------- Extinction Rebellion Australia (events page; Victorian events kept) ----------
+# Each event is a link holding an <h2> title, a state ("VIC") and a date ("Fri 18 December").
+XR = "https://ausrebellion.earth/events/"
+XR_WHEN = re.compile(r"\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\d{1,2}) ([A-Z][a-z]+)\b")
+
+
+def xr(get, today):
+    events = {}
+    for link in get(XR).find_all("a", href=True):
+        heading = link.find("h2")
+        when = XR_WHEN.search(text(link))
+        if not heading or not when:
+            continue
+        state = state_of(*[t.strip() for t in link.stripped_strings])
+        if state not in ("VIC", "online"):
+            continue
+        day = find_year(when[1], f"{when[2]} {when[3][:3]}", None, today)
+        title = text(heading)
+        events[link["href"]] = event(f"xr-{slug(title)}-{day}", title, day.isoformat(), link["href"],
+                                     state=state)
+    return list(events.values())
+
+
 # key: (name shown on the page, party or group id in parties.csv/orgs.csv, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
@@ -433,6 +482,10 @@ SOURCES = {
             humanitix("https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f")),
     "dod": ("Designing Open Democracy (Humanitix)", "designing-open-democracy",
             humanitix("https://events.humanitix.com/host/designing-open-democracy")),
+    "rahu": ("Renters and Housing Union (Humanitix)", "rahu",
+             humanitix("https://events.humanitix.com/host/renters-and-housing-union")),
+    "foem": ("Friends of the Earth Melbourne", "foe-melbourne", foem),
+    "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
 }
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
@@ -453,4 +506,12 @@ METHODS = {
     "drw": ("https://events.humanitix.com/host/digital-rights-watch", HUMANITIX_HOW),
     "cip": ("https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f", HUMANITIX_HOW),
     "dod": ("https://events.humanitix.com/host/designing-open-democracy", HUMANITIX_HOW),
+    "rahu": ("https://events.humanitix.com/host/renters-and-housing-union",
+             HUMANITIX_HOW + " (rahu.org.au itself refuses automated visitors, so it isn't read.)"),
+    "foem": ("https://www.melbournefoe.org.au/events",
+             "Reads the events listing (title, date and time; up to 10 pages). Event pages aren't opened, "
+             "so events have no suburb."),
+    "xr": ("https://ausrebellion.earth/events/",
+           "Reads Extinction Rebellion Australia's events listing and keeps Victorian and online events "
+           "(title and date; times are in the description, so events are all-day)."),
 }

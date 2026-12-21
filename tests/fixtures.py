@@ -183,6 +183,22 @@ PAGES["https://events.humanitix.com/host/digital-rights-watch"] = humanitix_page
 PAGES["https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f"] = humanitix_page()
 PAGES["https://events.humanitix.com/host/designing-open-democracy"] = humanitix_page()
 
+# Friends of the Earth Melbourne and Extinction Rebellion Australia, rebuilt from what their
+# events pages showed on 22 Dec 2026.
+PAGES[f"{sources.FOEM}/events?page=1"] = (
+    '<div><h5><a href="/sustainable_cities_collective_20261223">Join us for a Sustainable Cities collective meeting!</a></h5>'
+    "<strong>Wed 23 Dec 2026 at 6:00 PM</strong></div>"
+    '<div><h5><a href="https://www.melbournefoe.org.au/act_on_climate_20270105">Act on Climate collective meeting</a></h5>'
+    "<strong>Tue 5 Jan 2027 at 6:00 PM</strong></div>")
+PAGES[sources.XR] = (
+    '<ul><li><a href="https://www.facebook.com/events/1"><p>18 Dec</p><h2>Friday Vigil for Climate, Parliament House</h2>'
+    "<p>ACTION</p><p>Come along</p><p>VIC</p><p>Fri 18 December</p></a></li>"
+    '<li><a href="https://www.facebook.com/events/2"><p>08 Jan</p><h2>Friday Vigil for Climate</h2>'
+    "<p>VIC</p><p>Fri 8 January</p></a></li>"
+    '<li><a href="https://www.facebook.com/events/3"><p>31 Jan</p><h2>XR SA All In Meeting</h2>'
+    "<p>SA</p><p>Sun 31 January</p></a></li></ul>")
+PAGES["https://events.humanitix.com/host/renters-and-housing-union"] = humanitix_page()
+
 from parties import PARTIES
 PAGES |= {p["events_url"]: f"<p>{p['empty_text']}.</p>" for p in PARTIES.values() if p["empty_text"]}
 
