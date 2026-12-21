@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greenleft-2026-12-protest-no-dont-let-royal-commission-silence-dissent@
  auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261218T020000Z
 SUMMARY:Protest: No\, don't let the Royal commission silence dissent. (Gree
  n Left / Socialist Alliance)
@@ -19,7 +19,7 @@ URL:https://www.greenleft.org.au/2026-12/event/protest-no-dont-let-royal-co
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-paint-for-treaty-2026-12-18-springvale@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261218T050000Z
 SUMMARY:Paint for treaty: Springvale (Australian Greens)
 LOCATION:Springvale
@@ -29,7 +29,7 @@ URL:https://www.victoriangreens.org/paint-for-treaty
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4061@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261218T070000Z
 SUMMARY:Preston Campaign Debrief & Celebration! (Victorian Socialists)
 LOCATION:Preston
@@ -39,7 +39,7 @@ URL:https://www.victoriansocialists.org.au/events/4061
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4066@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261218T070000Z
 SUMMARY:Politics over a pint: Treaty and the fight against racism (Victoria
  n Socialists)
@@ -50,7 +50,7 @@ URL:https://www.victoriansocialists.org.au/events/4066
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4049@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261218T073000Z
 SUMMARY:Professional Socialists (PA/FSU) - End of Year Meeting (Victorian S
  ocialists)
@@ -62,7 +62,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2026-12-socialist-alliance-2026-end-year-party-naarm-melbourn
  e@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261219T020000Z
 DTEND:20261219T060000Z
 SUMMARY:Socialist Alliance 2026 End of Year Party in Naarm/Melbourne (Green
@@ -76,7 +76,7 @@ URL:https://www.greenleft.org.au/2026-12/event/socialist-alliance-2026-end-
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-paint-for-treaty-2026-12-19-keysborough@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261219T030000Z
 SUMMARY:Paint for treaty: Keysborough (Australian Greens)
 LOCATION:Keysborough
@@ -87,7 +87,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-south-east-metro-campaign-celebration-2026-12-19-south-east-metr
  o-campaign-celebration@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261219T073000Z
 SUMMARY:South East Metro Campaign Celebration (Australian Greens)
 LOCATION:Dandenong
@@ -98,7 +98,7 @@ URL:https://www.victoriangreens.org/south-east-metro-campaign-celebration
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4107@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T000000Z
 SUMMARY:Protect Treaty Working Bee (Victorian Socialists)
 LOCATION:Reservoir
@@ -108,7 +108,7 @@ URL:https://www.victoriansocialists.org.au/events/4107
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4109@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T000000Z
 SUMMARY:Brunswick Defends Treaty (Victorian Socialists)
 LOCATION:Brunswick
@@ -119,7 +119,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-make-a-treaty-rally-sign-with-us-2026-12-20-make-a-treaty-rally-
  sign-with-us@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T010000Z
 SUMMARY:Make a Treaty rally sign with us ❤️💛🖤 (Australian Greens)
 LOCATION:North Melbourne
@@ -131,7 +131,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-maroondah-knox-greens-end-of-year-picnic-2026-12-20-maroondah-kn
  ox-greens-end-of-year-picnic@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T010000Z
 SUMMARY:Maroondah-Knox Greens End-of-Year Picnic (Australian Greens)
 LOCATION:Ringwood
@@ -143,7 +143,7 @@ URL:https://www.victoriangreens.org/maroondah-knox-greens-end-of-year-picni
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-3969@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T010000Z
 SUMMARY:Mordialloc Socialists - End Of Year Catch Up (Victorian Socialists)
 LOCATION:Mordialloc
@@ -153,7 +153,7 @@ URL:https://www.victoriansocialists.org.au/events/3969
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4108@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T040000Z
 SUMMARY:Defend Treaty Working Bee – Melbourne (Victorian Socialists)
 LOCATION:Kensington
@@ -163,7 +163,7 @@ URL:https://www.victoriansocialists.org.au/events/4108
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4113@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T200000Z
 SUMMARY:Together for Treaty Rally - Berwick-Pakenham Contingent (Victorian 
  Socialists)
@@ -174,7 +174,7 @@ URL:https://www.victoriansocialists.org.au/events/4113
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4152@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T200000Z
 SUMMARY:Together for Treaty - Sunbury Contingent (Victorian Socialists)
 LOCATION:Sunbury
@@ -184,7 +184,7 @@ URL:https://www.victoriansocialists.org.au/events/4152
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4090@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T203000Z
 SUMMARY:Together for Treaty Rally – Dandenong Contingent (Victorian Socia
  lists)
@@ -195,7 +195,7 @@ URL:https://www.victoriansocialists.org.au/events/4090
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4114@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T204500Z
 SUMMARY:Williamstown contingent to Defend Treaty rally (Victorian Socialist
  s)
@@ -206,7 +206,7 @@ URL:https://www.victoriansocialists.org.au/events/4114
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4106@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T210000Z
 SUMMARY:Footscray contingent to defend treaty (Victorian Socialists)
 LOCATION:Footscray
@@ -216,11 +216,12 @@ URL:https://www.victoriansocialists.org.au/events/4106
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2026-12-rally-parliament-together-treaty@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261220T220000Z
 DTEND:20261221T000000Z
 SUMMARY:Rally at Parliament: Together for Treaty (Green Left / Socialist Al
  liance)
+LOCATION:Naarm / Melbourne
 CATEGORIES:rally,treaty
 DESCRIPTION:https://www.greenleft.org.au/2026-12/event/rally-parliament-tog
  ether-treaty
@@ -229,7 +230,7 @@ URL:https://www.greenleft.org.au/2026-12/event/rally-parliament-together-tr
 END:VEVENT
 BEGIN:VEVENT
 UID:fusion-melbourne-nye-lunch@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20261231T010000Z
 DTEND:20261231T040000Z
 SUMMARY:Melbourne NYE Lunch (Fusion)
@@ -240,7 +241,7 @@ URL:https://www.fusionparty.org.au/events/melbourne-nye-lunch/
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4043@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270104T060000Z
 SUMMARY:Poster Run - Werribee (Victorian Socialists)
 LOCATION:Werribee
@@ -251,7 +252,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-06-newtown-station-flyering-green
  s-for-newtown-campaign@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270106T054500Z
 SUMMARY:Newtown Station Flyering: Greens for Newtown Campaign (Australian G
  reens)
@@ -264,7 +265,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-06-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270106T100000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -276,7 +277,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-eve
  ning@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270107T080000Z
 SUMMARY:2027 Activism Goal Setting Evening (Australian Greens)
 LOCATION:Aitkenvale
@@ -288,11 +289,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-weekly-friday-picket-against-israels-genocide-against
  -palestinian-people@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270107T220000Z
-DTEND:20270107T230000Z
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
 SUMMARY:Weekly Friday picket against Israel's genocide against the Palestin
  ian people (Green Left / Socialist Alliance)
+LOCATION:Newcastle
 CATEGORIES:rally,palestine
 DESCRIPTION:https://www.greenleft.org.au/2027-01/event/weekly-friday-picket
  -against-israels-genocide-against-palestinian-people
@@ -302,11 +304,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-21st-socialist-alliance-national-conference@auspol-ca
  lendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270108T073000Z
 DTEND:20270110T070000Z
 SUMMARY:21st Socialist Alliance National Conference (Green Left / Socialist
   Alliance)
+LOCATION:Djilang / Geelong
 CATEGORIES:conference
 DESCRIPTION:https://www.greenleft.org.au/2027-01/event/21st-socialist-allia
  nce-national-conference
@@ -316,7 +319,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-greens-doorknocking-for-heathc
  ote-campaign-stanwell-park@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270108T220000Z
 SUMMARY:Greens Doorknocking for Heathcote Campaign - Stanwell Park (Austral
  ian Greens)
@@ -330,7 +333,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-you-yangs-campaign-hike-at-the-you-yangs-2027-01-09-you-yangs-ca
  mpaign-hike-at-the-you-yangs@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270108T220000Z
 SUMMARY:You Yangs Campaign Hike at the You Yangs (Australian Greens)
 LOCATION:Little River
@@ -343,7 +346,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-greens-flyering-stall-for-aubu
  rn-campaign-auburn-shopping-village@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270108T230000Z
 SUMMARY:Greens Flyering Stall for Auburn Campaign - Auburn Shopping Village
   (Australian Greens)
@@ -357,7 +360,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-local-government-elections-doo
  rknock-aldgate-bridgewater@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270108T233000Z
 SUMMARY:Local Government Elections Doorknock - Aldgate & Bridgewater (Austr
  alian Greens)
@@ -370,7 +373,7 @@ URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26516&reset=
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4148@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270109T010000Z
 SUMMARY:Socialists on the Tools January Organising Meeting (Victorian Socia
  lists)
@@ -382,7 +385,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-local-government-elections-doo
  rknock-mount-barker@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270109T233000Z
 SUMMARY:Local Government Elections Doorknock - Mount Barker (Australian Gre
  ens)
@@ -396,7 +399,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-coffee-connect-greens-bull-cre
  ek@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270110T023000Z
 SUMMARY:Coffee Connect Greens Bull Creek (Australian Greens)
 LOCATION:Bull Creek
@@ -408,7 +411,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-11-greens-flyering-at-parramatta-
  train-station@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270110T203000Z
 SUMMARY:Greens Flyering at Parramatta Train Station (Australian Greens)
 LOCATION:Parramatta
@@ -419,7 +422,7 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26499&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4105@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270111T073000Z
 SUMMARY:Socialists In Healthcare Organising Meeting (Victorian Socialists)
 LOCATION:Brunswick
@@ -430,7 +433,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-greens-flyering-at-warriewood-
  b-line@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270111T203000Z
 SUMMARY:Greens Flyering at Warriewood B-Line (Australian Greens)
 LOCATION:Warriewood
@@ -442,7 +445,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270112T090000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -454,7 +457,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-campaign-working-bee@auspol-ca
  lendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270112T070000Z
 SUMMARY:Campaign Working Bee (Australian Greens)
 LOCATION:Adelaide
@@ -466,7 +469,7 @@ URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26478&reset=
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4029@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270112T070000Z
 SUMMARY:What is Socialism ? Werribee/Tarneit (Victorian Socialists)
 LOCATION:Werribee
@@ -476,7 +479,7 @@ URL:https://www.victoriansocialists.org.au/events/4029
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4153@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270112T073000Z
 SUMMARY:VS Merri-bek Council By-Election: Candidate Pre-Selection (Victoria
  n Socialists)
@@ -488,7 +491,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-13-greens-flyering-at-canterbury-
  train-station@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270112T203000Z
 SUMMARY:Greens Flyering at Canterbury Train Station (Australian Greens)
 LOCATION:Canterbury
@@ -500,7 +503,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-13-how-to-build-a-movement-lesson
  s-from-the-uk-greens-wave@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270113T070000Z
 SUMMARY:How to build a movement. Lessons from the UK Greens Wave (Australia
  n Greens)
@@ -513,7 +516,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-14-greens-flyering-at-crows-nest-
  metro@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270113T203000Z
 SUMMARY:Greens Flyering at Crows Nest Metro (Australian Greens)
 LOCATION:Crows Nest
@@ -525,7 +528,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-14-waterloo-metro-greens-flyering
  -for-newtown-and-heffron@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270114T054500Z
 SUMMARY:Waterloo Metro: Greens Flyering for Newtown and Heffron (Australian
   Greens)
@@ -537,7 +540,7 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-15-western-metro@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270115T063000Z
 SUMMARY:Local meetings: Western Metro (Australian Greens)
 LOCATION:Footscray
@@ -546,9 +549,22 @@ DESCRIPTION:https://www.victoriangreens.org/local-meetings
 URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
+UID:greenleft-2027-01-dump-santos-rally-january-2027@auspol-calendar
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Dump Santos Rally January 2027 (Green Left / Socialist Alliance)
+LOCATION:Adelaide
+CATEGORIES:rally,climate
+DESCRIPTION:https://www.greenleft.org.au/2027-01/event/dump-santos-rally-ja
+ nuary-2027
+URL:https://www.greenleft.org.au/2027-01/event/dump-santos-rally-january-20
+ 27
+END:VEVENT
+BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-greens-doorknocking-for-heathc
  ote-campaign-thirroul@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270115T220000Z
 SUMMARY:Greens Doorknocking for Heathcote Campaign - Thirroul (Australian G
  reens)
@@ -562,7 +578,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-r
  egion-greens-summer-catch-up@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T000000Z
 SUMMARY:South West Region Greens Summer Catch Up (Australian Greens)
 LOCATION:Torquay
@@ -573,21 +589,9 @@ URL:https://www.victoriangreens.org/south-west-region-greens-summer-catch-u
  p
 END:VEVENT
 BEGIN:VEVENT
-UID:greenleft-2027-01-dump-santos-rally-january-2027@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270116T013000Z
-DTEND:20270116T023000Z
-SUMMARY:Dump Santos Rally January 2027 (Green Left / Socialist Alliance)
-CATEGORIES:rally,climate
-DESCRIPTION:https://www.greenleft.org.au/2027-01/event/dump-santos-rally-ja
- nuary-2027
-URL:https://www.greenleft.org.au/2027-01/event/dump-santos-rally-january-20
- 27
-END:VEVENT
-BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-darebin-whittlesea@ausp
  ol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Darebin & Whittlesea) (Australian G
  reens)
@@ -599,7 +603,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-inner-city-yarra-melbou
  rne@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Inner City - Yarra & Melbourne) (Au
  stralian Greens)
@@ -611,7 +615,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-merri-bek-hume@auspol-c
  alendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Merri Bek & Hume) (Australian Green
  s)
@@ -622,7 +626,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-outer@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Outer) (Australian Greens)
 LOCATION:Doncaster
@@ -632,7 +636,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-south-eastern-metro@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: South-Eastern Metro (Australian Greens)
 LOCATION:Frankston
@@ -643,7 +647,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-erskineville-doorknock-re-elec
  t-jenny-leong-for-newtown@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T030000Z
 SUMMARY:ERSKINEVILLE DOORKNOCK: RE-ELECT JENNY LEONG FOR NEWTOWN (Australia
  n Greens)
@@ -655,7 +659,7 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:vicsoc-4115@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T033000Z
 SUMMARY:CPSU Socialists talk about Socialism (Victorian Socialists)
 LOCATION:Carlton
@@ -666,7 +670,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-transgender-insurgency-campaig
  n-catch-up@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T093000Z
 SUMMARY:Transgender Insurgency Campaign Catch-Up (Australian Greens)
 LOCATION:Ellenbrook
@@ -677,8 +681,23 @@ URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26502&reset=
  1
 END:VEVENT
 BEGIN:VEVENT
+UID:greenleft-2027-01-rising-tide-non-violent-direct-action-training-muloob
+ inba@auspol-calendar
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
+ n Left / Socialist Alliance)
+LOCATION:Newcastle
+CATEGORIES:training
+DESCRIPTION:https://www.greenleft.org.au/2027-01/event/rising-tide-non-viol
+ ent-direct-action-training-muloobinba
+URL:https://www.greenleft.org.au/2027-01/event/rising-tide-non-violent-dire
+ ct-action-training-muloobinba
+END:VEVENT
+BEGIN:VEVENT
 UID:greens-midsumma-carnival-2027-01-17@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Midsumma carnival (Australian Greens)
@@ -689,7 +708,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-citie
  s@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270116T230000Z
 SUMMARY:Sunday Brunch: Sweltering Cities (Australian Greens)
 LOCATION:Gungahlin
@@ -701,7 +720,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-
  and-barbecue@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270117T000000Z
 SUMMARY:Yarra River Cleanup and Barbecue (Australian Greens)
 CATEGORIES:social,volunteer
@@ -710,23 +729,9 @@ DESCRIPTION:https://www.victoriangreens.org/yarra-river-cleanup-and-barbecu
 URL:https://www.victoriangreens.org/yarra-river-cleanup-and-barbecue
 END:VEVENT
 BEGIN:VEVENT
-UID:greenleft-2027-01-rising-tide-non-violent-direct-action-training-muloob
- inba@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270117T020000Z
-DTEND:20270117T060000Z
-SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
- n Left / Socialist Alliance)
-CATEGORIES:training
-DESCRIPTION:https://www.greenleft.org.au/2027-01/event/rising-tide-non-viol
- ent-direct-action-training-muloobinba
-URL:https://www.greenleft.org.au/2027-01/event/rising-tide-non-violent-dire
- ct-action-training-muloobinba
-END:VEVENT
-BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-
  in-the-park@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270117T050000Z
 SUMMARY:Brisbane Federal Campaign: BBQ in the park! (Australian Greens)
 LOCATION:Alderley
@@ -737,9 +742,24 @@ URL:https://contact-qld.greens.org.au/civicrm/event/register?id=26508&reset
  =1
 END:VEVENT
 BEGIN:VEVENT
+UID:greenleft-2027-01-protecting-protest-all-community-forum@auspol-calenda
+ r
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Protecting Protest for All Community Forum (Green Left / Socialist 
+ Alliance)
+LOCATION:Western Sydney
+CATEGORIES:rally,talk
+DESCRIPTION:https://www.greenleft.org.au/2027-01/event/protecting-protest-a
+ ll-community-forum
+URL:https://www.greenleft.org.au/2027-01/event/protecting-protest-all-commu
+ nity-forum
+END:VEVENT
+BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-19-greens-flyering-at-wolli-creek
  -train-station@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270118T203000Z
 SUMMARY:Greens Flyering at Wolli Creek Train Station (Australian Greens)
 LOCATION:Wolli Creek
@@ -749,21 +769,8 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26501&reset
  =1
 END:VEVENT
 BEGIN:VEVENT
-UID:greenleft-2027-01-protecting-protest-all-community-forum@auspol-calenda
- r
-DTSTAMP:20261221T113636Z
-DTSTART:20270119T070000Z
-SUMMARY:Protecting Protest for All Community Forum (Green Left / Socialist 
- Alliance)
-CATEGORIES:rally,talk
-DESCRIPTION:https://www.greenleft.org.au/2027-01/event/protecting-protest-a
- ll-community-forum
-URL:https://www.greenleft.org.au/2027-01/event/protecting-protest-all-commu
- nity-forum
-END:VEVENT
-BEGIN:VEVENT
 UID:vicsoc-4087@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270119T070000Z
 SUMMARY:Socialist Fightback: Class Struggle Education and Training (Victori
  an Socialists)
@@ -775,7 +782,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-20-greens-flyering-at-chatswood-t
  rain-station@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270119T203000Z
 SUMMARY:Greens Flyering at Chatswood Train Station (Australian Greens)
 LOCATION:Chatswood
@@ -787,7 +794,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -798,7 +805,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-stat
  e-election-2027@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270120T083000Z
 SUMMARY:New Volunteer Welcome: NSW State Election 2027 (Australian Greens)
 DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=263
@@ -809,7 +816,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-21-greens-flyering-at-manly-wharf
  @auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270120T203000Z
 SUMMARY:Greens Flyering at Manly Wharf (Australian Greens)
 LOCATION:Manly
@@ -821,7 +828,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-23-zetland-greens-flyering-for-he
  ffron-campaign@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270122T230000Z
 SUMMARY:Zetland: Greens Flyering for Heffron Campaign (Australian Greens)
 LOCATION:Zetland
@@ -834,7 +841,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-invasion-day-banner-painting-workshop-2027-01-23-invasion-day-ba
  nner-painting-workshop@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270122T230000Z
 SUMMARY:Invasion Day Banner Painting Workshop (Australian Greens)
 LOCATION:Albion
@@ -845,11 +852,12 @@ URL:https://www.victoriangreens.org/invasion-day-banner-painting-workshop
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-lanterns-pride-midsumma-festival-2027@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270123T000000Z
 DTEND:20270123T020000Z
 SUMMARY:Lanterns of Pride - Midsumma Festival 2027 (Green Left / Socialist 
  Alliance)
+LOCATION:Fitzroy North
 CATEGORIES:social,pride
 DESCRIPTION:https://www.greenleft.org.au/2027-01/event/lanterns-pride-midsu
  mma-festival-2027
@@ -859,7 +867,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-23-summer-hill-greens-campaign-la
  unch@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270123T040000Z
 SUMMARY:Summer Hill Greens Campaign Launch (Australian Greens)
 LOCATION:Marrickville
@@ -872,11 +880,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-invasion-day-2027-gadigal-country-sydney-rally@auspol
  -calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270125T223000Z
-DTEND:20270126T010000Z
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
 SUMMARY:Invasion Day 2027 — Gadigal Country/Sydney rally (Green Left / So
  cialist Alliance)
+LOCATION:Sydney
 CATEGORIES:rally,treaty
 DESCRIPTION:https://www.greenleft.org.au/2027-01/event/invasion-day-2027-ga
  digal-country-sydney-rally
@@ -885,17 +894,18 @@ URL:https://www.greenleft.org.au/2027-01/event/invasion-day-2027-gadigal-co
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-survival-day-sa-2027@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270126T000000Z
-DTEND:20270126T060000Z
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
 SUMMARY:Survival Day SA 2027 (Green Left / Socialist Alliance)
+LOCATION:Adelaide
 DESCRIPTION:https://www.greenleft.org.au/2027-01/event/survival-day-sa-2027
 URL:https://www.greenleft.org.au/2027-01/event/survival-day-sa-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-27-green-square-station-flyering-
  for-heffron-campaign@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270127T060000Z
 SUMMARY:Green Square Station: Flyering for Heffron Campaign (Australian Gre
  ens)
@@ -909,7 +919,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-
  the-south-coast@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270129T073000Z
 SUMMARY:Let's bring the Green Wave to the South Coast! (Australian Greens)
 LOCATION:Nowra
@@ -921,7 +931,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-
  workshop@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270130T003000Z
 SUMMARY:Turning Priorities into Power Workshop (Australian Greens)
 LOCATION:Adelaide
@@ -934,7 +944,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-ca
  tch-up@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270130T070000Z
 SUMMARY:WA Greens Drinks in the pub catch-up (Australian Greens)
 LOCATION:Chittering
@@ -946,7 +956,7 @@ URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26507&reset=
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-midsumma-march-2027-01-31-midsumma-pride-march@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270130T223000Z
 SUMMARY:Midsumma Pride March (Australian Greens)
 LOCATION:St Kilda
@@ -957,7 +967,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford@auspo
  l-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270131T020000Z
 SUMMARY:Coffee with Tim Clifford (Australian Greens)
 LOCATION:Bayswater
@@ -969,7 +979,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-31-queer-greens-pride-march@auspo
  l-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270130T230000Z
 SUMMARY:Queer Greens Pride march (Australian Greens)
 LOCATION:St Kilda
@@ -982,7 +992,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-you-yangs-campaign-launch-2027-01-31-you-yangs-campaign-launch@a
  uspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270131T010000Z
 SUMMARY:You Yangs Campaign Launch (Australian Greens)
 LOCATION:Norlane
@@ -991,8 +1001,23 @@ DESCRIPTION:https://www.victoriangreens.org/you-yangs-campaign-launch
 URL:https://www.victoriangreens.org/you-yangs-campaign-launch
 END:VEVENT
 BEGIN:VEVENT
+UID:greenleft-2027-02-people-planet-profit-socialist-alliance-nsw-election-
+ launch@auspol-calendar
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:People & Planet Before Profit: Socialist Alliance NSW election laun
+ ch (Green Left / Socialist Alliance)
+LOCATION:Sydney
+CATEGORIES:campaign
+DESCRIPTION:https://www.greenleft.org.au/2027-02/event/people-planet-profit
+ -socialist-alliance-nsw-election-launch
+URL:https://www.greenleft.org.au/2027-02/event/people-planet-profit-sociali
+ st-alliance-nsw-election-launch
+END:VEVENT
+BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-eastern-vic@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Eastern Vic (Australian Greens)
 CATEGORIES:meeting
@@ -1001,7 +1026,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-north-eastern-metro@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: North-Eastern Metro (Australian Greens)
 CATEGORIES:meeting
@@ -1010,7 +1035,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-northern-vic@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Northern Vic (Australian Greens)
 LOCATION:Bendigo
@@ -1020,7 +1045,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-southern-metro@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Southern Metro (Australian Greens)
 LOCATION:Prahran
@@ -1030,7 +1055,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-western-vic@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Western Vic (Australian Greens)
 LOCATION:Ballarat
@@ -1041,7 +1066,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-branch-social-event-grazeland-spotswood-2027-02-06-branch-social
  -event-grazeland-spotswood@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270206T040000Z
 SUMMARY:Branch Social Event: Grazeland Spotswood (Australian Greens)
 LOCATION:Spotswood
@@ -1051,22 +1076,23 @@ DESCRIPTION:https://www.victoriangreens.org/branch-social-event-grazeland-s
 URL:https://www.victoriangreens.org/branch-social-event-grazeland-spotswood
 END:VEVENT
 BEGIN:VEVENT
-UID:greenleft-2027-02-people-planet-profit-socialist-alliance-nsw-election-
- launch@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270206T060000Z
-DTEND:20270206T090000Z
-SUMMARY:People & Planet Before Profit: Socialist Alliance NSW election laun
- ch (Green Left / Socialist Alliance)
-CATEGORIES:campaign
-DESCRIPTION:https://www.greenleft.org.au/2027-02/event/people-planet-profit
- -socialist-alliance-nsw-election-launch
-URL:https://www.greenleft.org.au/2027-02/event/people-planet-profit-sociali
- st-alliance-nsw-election-launch
+UID:greenleft-2027-02-rising-tide-non-violent-direct-action-training-muloob
+ inba@auspol-calendar
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
+ n Left / Socialist Alliance)
+LOCATION:Newcastle
+CATEGORIES:training
+DESCRIPTION:https://www.greenleft.org.au/2027-02/event/rising-tide-non-viol
+ ent-direct-action-training-muloobinba
+URL:https://www.greenleft.org.au/2027-02/event/rising-tide-non-violent-dire
+ ct-action-training-muloobinba
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-pride-street-party-2027-02-07@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Pride street party (Australian Greens)
@@ -1076,23 +1102,9 @@ DESCRIPTION:https://www.victoriangreens.org/pride-street-party
 URL:https://www.victoriangreens.org/pride-street-party
 END:VEVENT
 BEGIN:VEVENT
-UID:greenleft-2027-02-rising-tide-non-violent-direct-action-training-muloob
- inba@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270207T020000Z
-DTEND:20270207T060000Z
-SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
- n Left / Socialist Alliance)
-CATEGORIES:training
-DESCRIPTION:https://www.greenleft.org.au/2027-02/event/rising-tide-non-viol
- ent-direct-action-training-muloobinba
-URL:https://www.greenleft.org.au/2027-02/event/rising-tide-non-violent-dire
- ct-action-training-muloobinba
-END:VEVENT
-BEGIN:VEVENT
 UID:greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbo
  w-festival@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270219T230000Z
 SUMMARY:Greens at the Geelong Rainbow Festival (Australian Greens)
 LOCATION:Geelong
@@ -1102,7 +1114,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
  ting@auspol-calendar
-DTSTAMP:20261221T113636Z
+DTSTAMP:20261221T114212Z
 DTSTART:20270221T040000Z
 SUMMARY:Queer Greens General Meeting (Australian Greens)
 CATEGORIES:meeting,pride
@@ -1112,11 +1124,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-02-student-strike-climate-gadigal-country-sydney@auspol-
  calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270223T020000Z
-DTEND:20270223T040000Z
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
 SUMMARY:Student strike for climate — Gadigal Country (Sydney) (Green Left
   / Socialist Alliance)
+LOCATION:Sydney
 CATEGORIES:rally,climate
 DESCRIPTION:https://www.greenleft.org.au/2027-02/event/student-strike-clima
  te-gadigal-country-sydney
@@ -1126,11 +1139,12 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027@auspol
  -calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270225T000000Z
-DTEND:20270301T230000Z
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
 SUMMARY:The People's Blockade of the World's Largest Coal Port 2027 (Green 
  Left / Socialist Alliance)
+LOCATION:Newcastle
 CATEGORIES:rally,climate
 DESCRIPTION:https://www.greenleft.org.au/2027-02/event/peoples-blockade-wor
  lds-largest-coal-port-2027
@@ -1139,9 +1153,11 @@ URL:https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-larg
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-03-march-march-forests@auspol-calendar
-DTSTAMP:20261221T113636Z
-DTSTART:20270307T020000Z
+DTSTAMP:20261221T114212Z
+DTSTART;VALUE=DATE:20270307
+DTEND;VALUE=DATE:20270308
 SUMMARY:March in March for the Forests (Green Left / Socialist Alliance)
+LOCATION:Newcastle
 CATEGORIES:rally,climate
 DESCRIPTION:https://www.greenleft.org.au/2027-03/event/march-march-forests
 URL:https://www.greenleft.org.au/2027-03/event/march-march-forests

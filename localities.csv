@@ -18,8 +18,10 @@ place,lat,lon
 "coburg, vic",-37.745,144.9643
 "crows nest, nsw",-33.8256,151.2015
 "dandenong, vic",-37.9901,145.2098
+"djilang / geelong, vic",-38.157,144.356
 "doncaster, vic",-37.7848,145.1238
 "ellenbrook, wa",-31.7827,115.9666
+"fitzroy north, vic",-37.7833,144.9837
 "fitzroy, vic",-37.801,144.9793
 "footscray, vic",-37.7981,144.8973
 "frankston, vic",-38.1457,145.1264
@@ -34,6 +36,8 @@ place,lat,lon
 "melbourne, vic",-37.8142,144.9632
 "mordialloc, vic",-38.0059,145.0873
 "mount barker, sa",-35.0641,138.8586
+"naarm / melbourne, vic",-37.8243,145.0583
+"newcastle, nsw",-32.9193,151.7795
 "newport, vic",-37.8423,144.8836
 "norlane, vic",-38.0919,144.3537
 "north melbourne, vic",-37.8076,144.9424
@@ -50,11 +54,13 @@ place,lat,lon
 "st kilda, vic",-37.8638,144.9816
 "stanwell park, nsw",-34.2289,150.9881
 "sunbury, vic",-37.5797,144.7295
+"sydney, nsw",-33.8698,151.2083
 "thirroul, nsw",-34.3165,150.9189
 "thornbury, vic",-37.755,144.9986
 "torquay, vic",-38.3267,144.3134
 "warriewood, nsw",-33.6903,151.2943
 "waterloo, nsw",-33.9003,151.2073
 "werribee, vic",-37.8995,144.6609
+"western sydney, nsw",-33.7531,150.6589
 "wolli creek, nsw",-33.9285,151.154
 "zetland, nsw",-33.9077,151.2082
