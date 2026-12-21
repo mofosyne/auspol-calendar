@@ -51,6 +51,7 @@ def locate(rows, path, lookup):
     wanted = {site_builder.place_key(r["place"], r["state"]) for r in rows if r["state"] in STATES}
     for place in sorted(wanted - set(known) - {""}):
         name, _, state = place.rpartition(", ")
+        name = name.split("/")[-1].strip()  # "Naarm / Melbourne": look up the English name
         try:
             spot = lookup(f"{name}, {STATES[state.upper()]}")
         except Exception as error:  # try again next run
