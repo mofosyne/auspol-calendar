@@ -92,12 +92,18 @@ table.big li { border-left: 3px solid var(--c); padding-left: 3px; margin: 2px 0
 /* Titles get two lines; a day with only one or two events lets them use the whole cell. */
 table.big li a { font-weight: 400; text-decoration: none; color: CanvasText; display: -webkit-box;
                  -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+table.big li.folded { display: none; }
+table.big li.group { cursor: pointer; font-weight: 600; }
+table.big li.group img { height: 1em; width: auto; vertical-align: -.1em; margin-right: 3px; }
 table.big ul[data-n="1"] li a { -webkit-line-clamp: 4; line-clamp: 4; }
 table.big ul[data-n="2"] li a { -webkit-line-clamp: 2; line-clamp: 2; }
 @media (max-width: 640px) {
   table.big td { height: 3rem; }
   table.big ul { display: flex; flex-wrap: wrap; gap: 2px; }
   table.big li { font-size: 0; border-left: 0; padding: 0; margin: 0; overflow: visible; }
+  table.big li.group { font-size: .7rem; display: flex; align-items: center; gap: 1px; }
+  table.big li.group .gname { display: none; }
+  table.big li.group img { height: 15px; width: 15px; object-fit: contain; border-radius: 3px; box-shadow: 0 0 0 1.5px var(--c); margin: 0; }
   table.big li img.badge { height: 15px; width: 15px; object-fit: contain; margin: 0; vertical-align: top; border-radius: 3px; box-shadow: 0 0 0 1.5px var(--c); }
 }
 .year td.today { outline: 2px solid CanvasText; border-radius: .25rem; }
@@ -436,6 +442,10 @@ card.addEventListener("click", event => {
   const link = item && item.querySelector("a");
   if (link && event.target.tagName !== "A") window.open(link.href, "_blank", "noopener");
 });
+const partyName = id => {
+  const box = document.querySelector(`input[name="party"][value="${CSS.escape(id)}"]`);
+  return box ? box.parentElement.textContent.replace("(no events)", "").trim() : id;
+};
 const fullItem = uid => document.querySelector(`#view-list li[data-uid="${CSS.escape(uid)}"]`);
 function hover(target, items) {
   target.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") showCard(target, items()); });
@@ -455,7 +465,7 @@ for (const cell of document.querySelectorAll(".year td")) {
   const link = cell.querySelector('a[href^="#d"]');
   if (link) hover(cell, () => [...document.querySelectorAll(`${link.hash} li[data-uid]:not([hidden])`)]);
 }
-document.addEventListener("pointerdown", event => { if (!card.contains(event.target) && !event.target.closest("table.big li")) card.hidden = true; });
+document.addEventListener("pointerdown", event => { if (!card.contains(event.target) && !event.target.closest("table.big li, .year td")) card.hidden = true; });
 
 // A day on the Month or Year view opens it on the List view.
 for (const link of document.querySelectorAll('td a[href^="#d"]')) link.addEventListener("click", () => show("list"));
@@ -493,8 +503,36 @@ function refresh() {
   }
   for (const block of document.querySelectorAll(".day, .month"))
     block.hidden = !block.querySelector("li:not([hidden])");
-  for (const list of document.querySelectorAll("table.big ul"))
-    list.dataset.n = list.querySelectorAll("li:not([hidden])").length;
+  // Month view: three or more events from one party on one day fold into a single
+  // "Party ×n" line; its card lists them all. Worked out after filtering, so the
+  // count only includes events the filters let through.
+  for (const list of document.querySelectorAll("table.big ul")) {
+    for (const old of list.querySelectorAll("li.group")) old.remove();
+    const byParty = {};
+    for (const li of list.querySelectorAll("li[data-uid]")) {
+      li.classList.remove("folded");
+      if (!li.hidden) (byParty[li.dataset.party] ||= []).push(li);
+    }
+    for (const [party, lis] of Object.entries(byParty)) {
+      if (lis.length < 3) continue;
+      const group = document.createElement("li");
+      group.className = "group";
+      group.dataset.color = party;
+      group.tabIndex = 0;
+      const img = lis[0].querySelector("img");
+      if (img) group.append(img.cloneNode());
+      const name = document.createElement("span");
+      name.className = "gname";
+      name.textContent = `${partyName(party)} `;
+      group.append(name, `×${lis.length}`);
+      const uids = lis.map(li => li.dataset.uid);
+      hover(group, () => uids.map(fullItem).filter(Boolean));
+      group.addEventListener("click", () => showCard(group, uids.map(fullItem).filter(Boolean)));
+      lis[0].before(group);
+      for (const li of lis) li.classList.add("folded");
+    }
+    list.dataset.n = list.querySelectorAll("li:not([hidden]):not(.folded)").length;
+  }
   for (const num of document.querySelectorAll("table.big a.num"))
     num.classList.toggle("none", !num.closest("td").querySelector("li:not([hidden])"));
   for (const link of document.querySelectorAll(".year td a"))
