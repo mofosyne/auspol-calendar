@@ -5,11 +5,14 @@ get(url) returns a parsed page. Event dates are Melbourne local time:
 Only title, time, suburb, state and link are kept. No street addresses or contacts.
 state is a code from STATES, "online", or "" if the page doesn't say.
 """
+import copy
 import json
 import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlparse
 from zoneinfo import ZoneInfo
+
+from bs4 import BeautifulSoup
 
 CLOCK = r"\d{1,2}:\d{2} ?[apAP][mM]"
 
@@ -50,21 +53,33 @@ CITIES = {"Melbourne": "VIC", "Geelong": "VIC", "Ballarat": "VIC", "Bendigo": "V
 
 
 def state_of(*texts):
-    """A state code from text like 'Fitzroy, VIC 3065', 'Victoria' or 'Sydney', or ''."""
+    """A state code from text like 'Fitzroy, VIC 3065', 'Victoria' or 'Sydney', or ''.
+    Every text is searched for the strongest clue first: a state code (as written in an
+    address, upper case) beats a state's name, which beats a city. So 'Victoria Square'
+    in one line doesn't outrank 'Adelaide SA 5000' in the next."""
+    texts = [value or "" for value in texts]
+    if any(re.search(r"\bonline\b", value, re.I) for value in texts):
+        return "online"
     for value in texts:
-        value = value or ""
-        if re.search(r"\bonline\b", value, re.I):
-            return "online"
-        code = re.search(STATE_CODE, value.upper())
+        code = re.search(STATE_CODE, value)
         if code:
             return code[1]
-        for state, name in STATES.items():
-            if name.lower() in value.lower():
-                return state
-        for city, state in CITIES.items():
-            if city.lower() in value.lower():
+    for clues in (((name, state) for state, name in STATES.items()), CITIES.items()):
+        for clue, state in clues:
+            if any(re.search(rf"\b{clue}\b(?! Square| Street| St\b| Park| Market)", value, re.I) for value in texts):
                 return state
     return ""
+
+
+def address_place(lines):
+    """('Hamilton', 'NSW') from address lines like 'Hamilton NSW 2303' or 'Level 1/280 Sydney Rd,
+    Brunswick VIC 3056': the suburb just before the state code. A line with a postcode wins."""
+    for pattern in (rf"(?:^|,)\s*([^,]+?),?\s+{STATE_CODE}\s+\d{{4}}", rf"(?:^|,)\s*([^,]+?),?\s+{STATE_CODE}\b"):
+        for line in lines:
+            found = re.search(pattern, line)
+            if found:
+                return found[1].strip(), found[2]
+    return "", ""
 
 
 def suburb(value):
@@ -161,7 +176,8 @@ def vicsoc(get, today):
         if heading is None or number in events:
             continue
         when = vicsoc_when(link, number)
-        place = when.find_next_sibling("p")
+        # The suburb is the element after the date (a <p> until December 2026, now not always).
+        place = when.find_next_sibling()
         weekday, day_month, year, clock = VICSOC_WHEN.match(text(when)).groups()
         events[number] = event(
             uid=f"vicsoc-{number}",
@@ -171,6 +187,13 @@ def vicsoc(get, today):
             place=text(place) if place else "",
             state="online" if place and state_of(text(place)) == "online" else "VIC",
         )
+    # The listing rarely gives a place; each event's own page links its address to a map.
+    for e in events.values():
+        if not e["place"]:
+            maps = get(e["url"]).find("a", href=re.compile(r"google\.[a-z.]+/maps"))
+            suburb_, state = address_place([text(maps)]) if maps else ("", "")
+            if suburb_:
+                e["place"], e["state"] = suburb_, state
     return list(events.values())
 
 
@@ -259,8 +282,18 @@ def greenleft(get, today):
     return list(events.values())
 
 
+def section(heading):
+    """Everything after an <h2> up to the next one, as one block to search."""
+    block = BeautifulSoup("<div></div>", "html.parser").div
+    for node in list(heading.next_siblings):
+        if getattr(node, "name", None) == "h2":
+            break
+        block.append(copy.copy(node))
+    return block
+
+
 def greenleft_event(page, url, title, listed, city=""):
-    sections = {text(h): h.find_next_sibling("p") for h in page.find_all("h2")}
+    sections = {text(h): section(h) for h in page.find_all("h2")}
     start, end = stamp(listed), ""
     times = [text(t) for t in sections["When"].find_all("time")] if sections.get("When") else []
     if times:
@@ -271,11 +304,9 @@ def greenleft_event(page, url, title, listed, city=""):
     place, state = "", ""
     if sections.get("Where"):
         lines = [" ".join(x.split()) for x in sections["Where"].get_text("\n").split("\n")]
-        found = next((m for m in (re.match(rf"(.+?),? {STATE_CODE}", x) for x in lines) if m), None)
-        if found:
-            place, state = found[1].split(",")[-1].strip(), found[2]
-        else:
-            state = state_of(*lines)
+        lines = [x for x in lines if x]
+        place, state = address_place(lines)
+        state = state or state_of(*lines)
     state = state or state_of(city)
     path = urlparse(url).path.strip("/").replace("/event/", "-")
     return event(f"greenleft-{path}", title, start, url, end=end if end > start else "", place=place, state=state)

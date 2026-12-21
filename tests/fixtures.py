@@ -142,6 +142,13 @@ def greenleft_detail(times, where):
 PAGES = {sources.GREENS.format("vic", i): greens_page(i) for i in range(len(GREENS))}
 PAGES |= {sources.GREENS.format(s.lower(), 0): "<p>No events</p>" for s in sources.STATES if s != "VIC"}
 PAGES[f"{sources.VICSOC}/events"] = vicsoc_page()
+# Each event's own page: the address is a Google Maps link, as on the site on 21 Dec 2026.
+for number, *_ in VICSOC:
+    PAGES[f"{sources.VICSOC}/events/{number}"] = "<main><p>Sat 9 Jan 2027 @ 12:00 PM</p></main>"
+BLANK = next(n for n, _, _, place in VICSOC if not place)
+PAGES[f"{sources.VICSOC}/events/{BLANK}"] = (
+    '<main><p>Sat 9 Jan 2027 @ 12:00 PM</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=x">'
+    "Level 1/280 Sydney Rd, Brunswick VIC 3056</a></p></main>")
 PAGES[f"{sources.GREENLEFT}/events?page=0"] = greenleft_list()
 PAGES |= {sources.GREENLEFT + path: greenleft_detail(t, w) for _, _, path, _, t, w in GREENLEFT if t}
 PAGES[f"{sources.FUSION}/events/"] = (

@@ -53,7 +53,8 @@ class Sources(unittest.TestCase):
         events = by_title(sources.vicsoc(fixtures.get, TODAY))
         self.assertEqual(len(events), 18)
         self.assertEqual(events["Preston Campaign Debrief & Celebration!"]["start"], "2026-12-18T18:00")
-        self.assertEqual(events["VS Albert Park and Prahran Branch Meeting January 2027"]["place"], "")
+        filled = [e for e in sources.vicsoc(fixtures.get, TODAY) if e["uid"] == f"vicsoc-{fixtures.BLANK}"]
+        self.assertEqual([(e["place"], e["state"]) for e in filled], [("Brunswick", "VIC")])  # from its own page, no street
 
     def test_vicsoc_year(self):
         self.assertEqual(sources.find_year("Mon", "4 Jan", None, TODAY).year, 2027)
@@ -191,6 +192,11 @@ class Site(unittest.TestCase):
         self.assertIn('data-view="map"', html)
         self.assertIn('id="pins"', html)
         self.assertIn('data-start="2027-01-08"', html)
+
+    def test_state_clues(self):
+        self.assertEqual(sources.state_of("Tarntanyangga / Victoria Square", "Tarntanya / Adelaide SA 5000"), "SA")
+        self.assertEqual(sources.state_of("Climate act now"), "")
+        self.assertEqual(sources.address_place(["Hamilton NSW 2303"]), ("Hamilton", "NSW"))
 
     def test_states(self):
         perth = {**self.rows[1], "uid": "p", "state": "WA", "start": "2027-01-08T18:30", "end": ""}
