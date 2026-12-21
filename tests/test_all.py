@@ -201,6 +201,14 @@ class Site(unittest.TestCase):
         e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
         self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
 
+    def test_sources_page(self):
+        html = site_builder.sources_page(self.status, {"labor": "no events listed"}, NOW, 2)
+        self.assertIn("greens.org.au/events/all", html)
+        self.assertIn("schema.org event data", html)
+        self.assertIn("No upcoming events available", html)  # Labor's watched words
+        self.assertIn("2 events added by hand", html)
+        self.assertIn("Failed:", html)  # Fusion fails in the fixture status
+
     def test_importance(self):
         r = lambda title, **kw: {"title": title, "party": "greens", **kw}
         self.assertEqual(site_builder.importance(r("Queer Greens General Meeting")), "key")

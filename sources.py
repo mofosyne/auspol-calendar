@@ -434,3 +434,23 @@ SOURCES = {
     "dod": ("Designing Open Democracy (Humanitix)", "designing-open-democracy",
             humanitix("https://events.humanitix.com/host/designing-open-democracy")),
 }
+
+# How each source is read, for the "How events are collected" page (docs/sources.html).
+HUMANITIX_HOW = ("Reads the host page's schema.org event data (the JSON-LD listing that search engines use). "
+                 "One request a week.")
+METHODS = {
+    "greens": ("https://greens.org.au/events/all",
+               "Reads the event listing for each state and territory (a few pages each). Shifts of the same event "
+               "on one day are merged. One request per listing page; event pages aren't opened."),
+    "vicsoc": ("https://www.victoriansocialists.org.au/events",
+               "Reads the event listing (title, date, time, suburb). An event's own page is opened only if the "
+               "listing gives no suburb, and only the suburb is kept from it."),
+    "fusion": ("https://www.fusionparty.org.au/events/",
+               "Reads the event list, then each event's page for its time and suburb."),
+    "greenleft": ("https://www.greenleft.org.au/events",
+                  "Reads the Green Left events listing (Socialist Alliance's events appear there). Victorian events: "
+                  "the event page is opened for times and suburb. Other states: the listing's date and city only."),
+    "drw": ("https://events.humanitix.com/host/digital-rights-watch", HUMANITIX_HOW),
+    "cip": ("https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f", HUMANITIX_HOW),
+    "dod": ("https://events.humanitix.com/host/designing-open-democracy", HUMANITIX_HOW),
+}

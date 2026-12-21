@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from parties import DEFAULT_LEANS, LEANS, PARTIES, logo
-from sources import SOURCES, STATES, ZONES
+from sources import METHODS, SOURCES, STATES, ZONES
 
 MELBOURNE = ZoneInfo("Australia/Melbourne")
 DEFAULT_STATE = "VIC"  # the state the page opens on; events.ics is this state's feed
@@ -382,3 +382,84 @@ def times(r):
 def clock(value):
     moment = datetime.fromisoformat(value)
     return moment.strftime("%I:%M%p").lstrip("0").lower().replace(":00", "")
+
+
+def sources_page(status, watched, now, manual_count):
+    """docs/sources.html: what is read, from where, how, and how it went last time."""
+    status = {s["source"]: s for s in status}
+    link = lambda url: f'<a href="{escape(url)}">{escape(url.split("//")[-1].rstrip("/"))}</a>'
+
+    read = []
+    for key, (name, pid, _) in SOURCES.items():
+        url, how = METHODS[key]
+        s = status.get(key, {})
+        result = (f'<span class="bad">Failed: {escape(s["error"])}</span>' if s.get("error")
+                  else f"OK, {long_date(s['last_ok'])}" if s.get("last_ok") else "Not read yet")
+        read.append(f"<tr><td>{escape(name)}</td><td>{escape(PARTIES[pid]['name'])}</td><td>{link(url)}</td>"
+                    f"<td>{escape(how)}</td><td>{result}</td></tr>")
+
+    watch, missing = [], []
+    for pid, p in PARTIES.items():
+        if pid in READ_BY:
+            continue
+        if p["events_url"]:
+            how = (f"Checked weekly for the words \u201c{escape(p['empty_text'])}\u201d; if they go, the page "
+                   "is flagged as maybe listing events." if p["empty_text"] else "Linked only. Check it by hand.")
+            watch.append(f"<tr><td>{escape(p['name'])}</td><td>{link(p['events_url'])}</td><td>{how}</td>"
+                         f"<td>{escape(party_state(pid, status, watched))}</td></tr>")
+        else:
+            missing.append(f"<li>{escape(p['name'])}: {escape(party_state(pid, status, watched))}</li>")
+
+    return f"""<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>How events are collected | Political events, Australia</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root {{ color-scheme: light dark; --muted: light-dark(#595959, #a8a8a8); --line: light-dark(#ddd, #3c3c3c); }}
+body {{ font: 1rem/1.45 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem; }}
+table {{ border-collapse: collapse; width: 100%; font-size: .9rem; }}
+th, td {{ text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }}
+th {{ color: var(--muted); font-weight: 600; }}
+td a {{ overflow-wrap: anywhere; }}
+.bad {{ color: light-dark(#c62828, #ef7070); font-weight: 600; }}
+.muted {{ color: var(--muted); }}
+</style>
+</head>
+<body>
+<p><a href="./">← Back to the calendar</a></p>
+<h1>How events are collected</h1>
+<p class="muted">Page built {now:%-d %B %Y, %-I:%M%p}, Melbourne time. Generated from the same code that collects the events
+(<a href="https://github.com/mofosyne/auspol-calendar">source on GitHub</a>).</p>
+
+<h2>Read automatically</h2>
+<p>These official pages are read once a week (and when the maintainer runs it by hand). Only the title, time, suburb, state and link of each event are kept: no street addresses or contact details.</p>
+<table><thead><tr><th>Source</th><th>Party or group</th><th>Page</th><th>Method</th><th>Last weekly read</th></tr></thead>
+<tbody>{"".join(read)}</tbody></table>
+
+<h2>Watched, not read</h2>
+<p>Events pages with no reader yet. Their events aren't on the calendar.</p>
+<table><thead><tr><th>Party or group</th><th>Page</th><th>Method</th><th>Last result</th></tr></thead>
+<tbody>{"".join(watch)}</tbody></table>
+
+<h2>No events page</h2>
+<ul>{"".join(missing)}</ul>
+
+<h2>Added by hand</h2>
+<p>{manual_count} event{"" if manual_count == 1 else "s"} added by hand from official pages (<code>manual.csv</code>).</p>
+
+<h2>Map locations</h2>
+<p>Each suburb is looked up once with <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a> and saved. Pins mark the suburb, not the venue.</p>
+
+<h2>Being polite to these sites</h2>
+<ul>
+<li>One collection a week, plus manual runs. Changes to the calendar's own code rebuild the page without contacting any site.</li>
+<li>One request a second, with a user agent that names this calendar and links to its source.</li>
+<li>Event pages are opened only where the listing lacks something the calendar needs, as described above.</li>
+</ul>
+</body>
+</html>
+"""

@@ -77,6 +77,9 @@ Federal-only parties' placements come from how they are commonly described (each
 
 ## Being a polite bot
 
+The site's **How events are collected** page (`docs/sources.html`) lists every source, the page it reads, the method and how the last read went, plus the watched pages and the parties with no events page. It is generated from `METHODS` in `sources.py`, so update the method text there when a reader changes.
+
+
 Each source is read once a week (plus when you press "Run workflow"), one request a second, with a user agent that names this repo. Pushes never contact the sites. Event pages are opened only where the listing lacks something needed: Green Left event pages only for Victorian events, and Victorian Socialists event pages only when the listing gives no suburb. Suburb locations are looked up once each and cached in `localities.csv`.
 
 ## Importance
