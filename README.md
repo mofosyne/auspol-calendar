@@ -85,3 +85,7 @@ Each source is read once a week (plus when you press "Run workflow"), one reques
 ## Importance
 
 Every event is `key`, `regular` or `groundwork`. The first row of `importance.csv` whose pattern matches the title decides; no match is `regular`. Key events (AGMs and general meetings, conferences, preselections, launches, forums, debates, rallies and marches, but not "contingent" feeder groups) get a ★ and bold title, bigger pins on the map that don't fade, and `PRIORITY:1` in the feeds. Groundwork is doorknocking, flyering, stalls, poster runs and phone banks. Both levels are also hashtags (#key, #groundwork), so the "Only show" filter can pick them. A `manual.csv` row can set its own level in the `importance` column.
+
+## Key dates
+
+`dates.csv` lists days events may be aimed at: Victorian public holidays, parliament sitting days, elections and budgets, and commemorations (`start`, `end`, `kind`, `state`, `label`, `source`). Every row links its official source; add a date only once its source publishes it. Sitting days show on every day of their range; other ranges (festivals, weeks) show on their first day with "until ...". Rows with `state` VIC show only when Victoria or all of Australia is chosen. The list, with sources, is on the "How events are collected" page.

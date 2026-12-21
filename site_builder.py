@@ -34,6 +34,45 @@ with open(Path(__file__).parent / "importance.csv", newline="", encoding="utf-8"
 LEVELS = ("key", "regular", "groundwork")
 
 
+# Key dates (dates.csv): public holidays, parliament sittings, elections and budgets, and
+# commemorations events tend to cluster around. Each row has its official source.
+KINDS = {"holiday": "Public holiday", "sitting": "Parliament sits", "election": "Election or budget",
+         "observance": "Commemoration or awareness day"}
+MARKS = {"holiday": "", "sitting": "🏛 ", "election": "🗳 ", "observance": "◆ "}
+
+
+def load_dates():
+    """{iso day: [row, ...]}. A sitting covers every day of its range; other ranges (festivals,
+    weeks) are shown on their first day only, with "until ...", to keep busy cells readable."""
+    days = {}
+    with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            start = date.fromisoformat(row["start"])
+            end = date.fromisoformat(row["end"]) if row["end"] else start
+            if row["kind"] not in KINDS:
+                raise ValueError(f"dates.csv: unknown kind {row['kind']!r}")
+            if row["kind"] == "sitting":
+                for n in range((end - start).days + 1):
+                    days.setdefault((start + timedelta(days=n)).isoformat(), []).append({**row, "until": ""})
+            else:
+                until = f" (until {end.day} {end:%b})" if end > start else ""
+                days.setdefault(start.isoformat(), []).append({**row, "until": until})
+    return days
+
+
+KEYDATES = load_dates()
+
+
+def keydates(day, tag="div"):
+    """The key-date labels for one day; the page hides Victorian ones when another state is chosen."""
+    return "".join(
+        f'<{tag} class="kd" data-kind="{k["kind"]}" data-state="{k["state"] or "all"}" '
+        f'title="{escape(KINDS[k["kind"]] + ": " + k["label"] + k["until"])}">'
+        f'{MARKS[k["kind"]]}{escape(k["label"] + k["until"])}</{tag}>'
+        for k in KEYDATES.get(day, [])
+    )
+
+
 def importance(r):
     if r.get("importance") in LEVELS:
         return r["importance"]
@@ -299,7 +338,9 @@ def month_grid(month, by_day):
             inner = f'<a href="#d{day}" aria-label="{label}">{number}<span>{dots}</span></a>'
         else:
             inner = str(number)
-        cells.append(f'<td data-day="{day}">{inner}</td>')
+        marks = keydates(day, "b")
+        tip = "; ".join(k["label"] + k["until"] for k in KEYDATES.get(day, []))
+        cells.append(f'<td data-day="{day}"{f" class=\"haskd\" title=\"{escape(tip)}\"" if marks else ""}>{inner}{marks}</td>')
     cells += ["<td></td>"] * (-len(cells) % 7)
     weeks = "".join(f"<tr>{''.join(cells[i:i + 7])}</tr>" for i in range(0, len(cells), 7))
     heads = "".join(f'<th scope="col">{d}</th>' for d in "MTWTFSS")
@@ -313,7 +354,7 @@ def big_month(month, by_day):
         day = month.replace(day=number).isoformat()
         chips = "".join(chip(r) for r in by_day.get(day, []))
         num = f'<a class="num" href="#d{day}">{number}</a>' if chips else f'<span class="num">{number}</span>'
-        cells.append(f'<td data-day="{day}">{num}<ul>{chips}</ul></td>')
+        cells.append(f'<td data-day="{day}">{num}{keydates(day)}<ul>{chips}</ul></td>')
     cells += ['<td class="blank"></td>'] * (-len(cells) % 7)
     weeks = "".join(f"<tr>{''.join(cells[i:i + 7])}</tr>" for i in range(0, len(cells), 7))
     heads = "".join(f'<th scope="col">{d}</th>' for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))
@@ -343,7 +384,8 @@ def month_list(month, by_day):
 def day_list(day, events):
     when = date.fromisoformat(day)
     items = "".join(event_item(r) for r in events)
-    return f'<section class="day" id="d{day}" data-day="{day}"><h3>{when:%a} {when.day} {when:%b}</h3><ul>{items}</ul></section>'
+    return (f'<section class="day" id="d{day}" data-day="{day}"><h3>{when:%a} {when.day} {when:%b}'
+            f'{keydates(day, "small")}</h3><ul>{items}</ul></section>')
 
 
 def event_item(r):
@@ -382,6 +424,16 @@ def times(r):
 def clock(value):
     moment = datetime.fromisoformat(value)
     return moment.strftime("%I:%M%p").lstrip("0").lower().replace(":00", "")
+
+
+def key_rows():
+    with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
+        rows = sorted(csv.DictReader(f), key=lambda r: r["start"])
+    span = lambda r: long_date(r["start"]) + (f" to {long_date(r['end'])}" if r["end"] else "")
+    return [f"<tr><td>{span(r)}</td><td>{escape(r['label'])}</td><td>{KINDS[r['kind']]}</td>"
+            f"<td>{'Victoria' if r['state'] == 'VIC' else 'Australia'}</td>"
+            f'<td><a href="{escape(r["source"])}">{escape(r["source"].split("//")[-1].split("/")[0])}</a></td></tr>'
+            for r in rows]
 
 
 def sources_page(status, watched, now, manual_count):
@@ -447,6 +499,11 @@ td a {{ overflow-wrap: anywhere; }}
 
 <h2>No events page</h2>
 <ul>{"".join(missing)}</ul>
+
+<h2 id="dates">Key dates</h2>
+<p>Shown on the calendar to help see which days events may be aimed at. Each comes from the source linked; dates not yet published (Victorian sitting days for the new Parliament, the Victorian Budget, council by-elections) are added when they are.</p>
+<table><thead><tr><th>Date</th><th>What</th><th>Kind</th><th>Where</th><th>Source</th></tr></thead>
+<tbody>{"".join(key_rows())}</tbody></table>
 
 <h2>Added by hand</h2>
 <p>{manual_count} event{"" if manual_count == 1 else "s"} added by hand from official pages (<code>manual.csv</code>).</p>

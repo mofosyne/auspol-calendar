@@ -209,6 +209,16 @@ class Site(unittest.TestCase):
         self.assertIn("2 events added by hand", html)
         self.assertIn("Failed:", html)  # Fusion fails in the fixture status
 
+    def test_keydates(self):
+        self.assertIn("Australia Day public holiday / Invasion Day", site_builder.keydates("2027-01-26"))
+        self.assertIn('data-state="VIC"', site_builder.keydates("2027-01-26"))
+        self.assertIn("Federal Parliament sits", site_builder.keydates("2027-02-03"))  # inside a sitting range
+        self.assertIn("(until 7 Feb)", site_builder.keydates("2027-01-17"))  # Midsumma, first day only
+        self.assertEqual(site_builder.keydates("2027-01-18"), "")
+        html = site_builder.page(self.rows, self.status, {}, NOW)
+        self.assertIn('class="kdkey"', html)
+        self.assertIn("pmc.gov.au", site_builder.sources_page(self.status, {}, NOW, 0))
+
     def test_importance(self):
         r = lambda title, **kw: {"title": title, "party": "greens", **kw}
         self.assertEqual(site_builder.importance(r("Queer Greens General Meeting")), "key")

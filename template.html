@@ -105,6 +105,7 @@ table.big ul[data-n="2"] li a { -webkit-line-clamp: 2; line-clamp: 2; }
   table.big li.group { font-size: .7rem; display: flex; align-items: center; gap: 1px; }
   table.big li.group .gname, table.big li.group .theme { display: none; }
   table.big li.group img { height: 15px; width: 15px; object-fit: contain; border-radius: 3px; box-shadow: 0 0 0 1.5px var(--c); margin: 0; }
+  table.big div.kd { font-size: .55rem; }
   table.big li img.badge { height: 15px; width: 15px; object-fit: contain; margin: 0; vertical-align: top; border-radius: 3px; box-shadow: 0 0 0 1.5px var(--c); }
 }
 .year td.today { outline: 2px solid CanvasText; border-radius: .25rem; }
@@ -121,6 +122,20 @@ small { display: block; font-size: .875rem; color: var(--muted); }
 small.who { color: var(--c); }
 footer { margin-top: 2.5rem; color: var(--muted); }
 [hidden] { display: none !important; }
+.kd { --k: light-dark(#6d4c41, #bcaaa4); color: var(--k); font-size: .7rem; font-weight: 600; }
+.kd[data-kind="holiday"] { --k: light-dark(#b71c1c, #ef9a9a); }
+.kd[data-kind="sitting"] { --k: light-dark(#1565c0, #90caf9); }
+.kd[data-kind="election"] { --k: light-dark(#6a1b9a, #ce93d8); }
+.kd[data-kind="observance"] { --k: light-dark(#8d6e00, #ffd54f); }
+.kdkey { font-size: .85rem; color: var(--muted); margin: 0 0 .5rem; }
+.kdkey .kd { font-size: .85rem; }
+table.big div.kd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+table.big td:has(.kd[data-kind="holiday"]:not([hidden])) { background: light-dark(#fdecea, #3a2222); }
+.year td { position: relative; }
+.year td b.kd { position: absolute; top: 1px; right: 1px; width: 0; height: 0; font-size: 0; overflow: hidden;
+                border-left: 7px solid transparent; border-top: 7px solid var(--k); }
+.year td b.kd ~ b.kd { display: none; }
+.day h3 small.kd { display: block; font-weight: 600; margin-top: .15rem; }
 #map { height: 70vh; min-height: 320px; border-radius: 6px; }
 .mapnote { color: var(--muted); }
 .leaflet-popup-content ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
@@ -185,6 +200,7 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 <button type="button" data-view="month">Month</button><button type="button" data-view="list">List</button><button type="button" data-view="year">Year</button><button type="button" data-view="map">Map</button>
 </nav>
 
+<p class="kdkey">Key dates: <span class="kd" data-kind="holiday">public holidays</span> · <span class="kd" data-kind="sitting">🏛 parliament sittings</span> · <span class="kd" data-kind="election">🗳 elections and budgets</span> · <span class="kd" data-kind="observance">◆ commemorations</span>. <a href="sources.html#dates">Where these come from</a></p>
 <section id="view-month" class="view">
 <div class="months">
 {{MONTHS}}
@@ -518,6 +534,8 @@ function refresh() {
   const state = (stateBoxes.find(box => box.checked) || {}).value || "VIC";
   try { localStorage.setItem("state", state); } catch {}
   setFeed(state);
+  // Victorian key dates (public holidays, Midsumma) only show for Victoria or all of Australia.
+  for (const mark of document.querySelectorAll('.kd[data-state="VIC"]')) mark.hidden = !["VIC", "all"].includes(state);
   // Online events, and ones whose state isn't known, show under every state.
   const inState = item => state === "all" || [state, "online", ""].includes(item.dataset.state);
   for (const group of document.querySelectorAll(".lean.sources, .party-group"))
