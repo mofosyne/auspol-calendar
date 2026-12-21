@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-local-government-elections-doo
  rknock-aldgate-bridgewater@auspol-calendar
-DTSTAMP:20261221T110105Z
+DTSTAMP:20261221T110533Z
 DTSTART:20270108T233000Z
 SUMMARY:Local Government Elections Doorknock - Aldgate & Bridgewater (Austr
  alian Greens)
@@ -20,7 +20,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-local-government-elections-doo
  rknock-mount-barker@auspol-calendar
-DTSTAMP:20261221T110105Z
+DTSTAMP:20261221T110533Z
 DTSTART:20270109T233000Z
 SUMMARY:Local Government Elections Doorknock - Mount Barker (Australian Gre
  ens)
@@ -34,7 +34,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-campaign-working-bee@auspol-ca
  lendar
-DTSTAMP:20261221T110105Z
+DTSTAMP:20261221T110533Z
 DTSTART:20270112T070000Z
 SUMMARY:Campaign Working Bee (Australian Greens)
 LOCATION:Adelaide
@@ -47,7 +47,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261221T110105Z
+DTSTAMP:20261221T110533Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -58,7 +58,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-
  workshop@auspol-calendar
-DTSTAMP:20261221T110105Z
+DTSTAMP:20261221T110533Z
 DTSTART:20270130T003000Z
 SUMMARY:Turning Priorities into Power Workshop (Australian Greens)
 LOCATION:Adelaide
