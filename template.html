@@ -117,7 +117,7 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 #mapcount { color: var(--muted); }
 #mapfromlabel { font-size: 1.3rem; font-weight: 700; }
 #zonelabel { position: absolute; top: -1.6rem; transform: translateX(-50%); white-space: nowrap; font-weight: 700;
-             font-size: .85rem; background: Highlight; color: HighlightText; padding: .1rem .45rem; border-radius: 4px;
+             font-size: .85rem; background: var(--zone); color: light-dark(#fff, #0d1b2a); padding: .1rem .45rem; border-radius: 4px;
              pointer-events: none; z-index: 2; }
 #timeline { position: relative; height: 56px; margin: 2rem 0 1.5rem; border-bottom: 1px solid var(--muted);
             cursor: pointer; touch-action: none; user-select: none; }
@@ -126,8 +126,9 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 #timeline .month { position: absolute; bottom: -1.2rem; font-size: .8rem; font-weight: 600; color: var(--fg, inherit);
                    border-left: 1px solid var(--muted); padding-left: 2px; height: calc(100% + 1.1rem); box-sizing: border-box;
                    display: flex; align-items: flex-end; pointer-events: none; opacity: .8; }
-#zone { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, Highlight 18%, transparent);
-        border: 2px solid Highlight; border-radius: 4px; box-sizing: border-box; pointer-events: none; z-index: 1; }
+#timeline { --zone: light-dark(#1565c0, #64b5f6); }
+#zone { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--zone) 20%, transparent);
+        border: 2px solid var(--zone); border-radius: 4px; box-sizing: border-box; pointer-events: none; z-index: 1; }
 .pin { width: 30px; height: 30px; box-sizing: border-box; border: 3px solid; border-radius: 50%; background: #fff;
        overflow: hidden; display: flex; align-items: center; justify-content: center; font: 700 14px system-ui;
        color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
