@@ -16,7 +16,7 @@ from sources import SOURCES, STATES
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
-FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url"]
+FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url", "importance"]
 STATUS_FIELDS = ["source", "last_ok", "error"]
 
 
@@ -71,7 +71,7 @@ def read_csv(path):
 
 def write_csv(path, rows, fields=FIELDS):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fields, lineterminator="\n")
+        writer = csv.DictWriter(f, fields, lineterminator="\n", restval="")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -84,6 +84,8 @@ def read_patterns(path):
 def check(row):
     if row["party"] not in PARTIES:
         raise ValueError(f"party must be an id from parties.csv: {row}")
+    if row.get("importance", "") not in {"key", "regular", "groundwork", ""}:
+        raise ValueError(f"importance must be key, regular, groundwork or blank: {row}")
     if row.get("state", "") not in {*STATES, "online", ""}:
         raise ValueError(f"state must be one of {', '.join(STATES)}, online, or blank: {row}")
     if not row["title"] or not re.match(r"https?://", row["url"]):

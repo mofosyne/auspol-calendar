@@ -26,6 +26,24 @@ with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _
     TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in csv.DictReader(_f)}
 
 
+# Importance: "key", "regular" or "groundwork". The first row of importance.csv whose
+# pattern matches the title decides (case ignored); no match is "regular". A manual.csv
+# row can set its own in an importance column.
+with open(Path(__file__).parent / "importance.csv", newline="", encoding="utf-8") as _f:
+    IMPORTANCE = [(row["level"], re.compile(row["pattern"], re.I)) for row in csv.DictReader(_f)]
+LEVELS = ("key", "regular", "groundwork")
+
+
+def importance(r):
+    if r.get("importance") in LEVELS:
+        return r["importance"]
+    return next((level for level, pattern in IMPORTANCE if pattern.search(r["title"])), "regular")
+
+
+def star(r):
+    return "★ " if importance(r) == "key" else ""
+
+
 def place_key(place, state):
     """'fitzroy, vic': 'ST KILDA' and 'St Kilda' are the same suburb; Richmond VIC and NSW are not."""
     place = " ".join(place.lower().split())
@@ -42,9 +60,12 @@ def localities():
 
 
 def tags_for(r):
-    """Tags whose pattern matches the title, plus the advocacy group's topic."""
+    """#key or #groundwork (see importance()), then tags whose pattern matches the title,
+    plus the advocacy group's topic."""
+    level = importance(r)
     topic = PARTIES[r["party"]]["topic"]
-    return [tag for tag, pattern in TAGS.items() if pattern.search(r["title"]) or tag == topic]
+    found = [tag for tag, pattern in TAGS.items() if pattern.search(r["title"]) or tag == topic]
+    return ([level] if level != "regular" else []) + found
 
 
 def is_all_day(row):
@@ -70,7 +91,9 @@ def feed(rows, now, label=""):
             lines.append(f"DTSTART:{utc(local(r['start'], r['state']))}")
             if r["end"]:
                 lines.append(f"DTEND:{utc(local(r['end'], r['state']))}")
-        lines.append(f"SUMMARY:{ics_text(r['title'])} ({ics_text(who(r))})")
+        lines.append(f"SUMMARY:{star(r)}{ics_text(r['title'])} ({ics_text(who(r))})")
+        if importance(r) == "key":
+            lines.append("PRIORITY:1")
         if r["place"]:
             lines.append(f"LOCATION:{ics_text(r['place'])}")
         if tags_for(r):
@@ -130,7 +153,7 @@ def page(rows, status, watched, now):
         "{{FILTERS}}": filters(shown),
         "{{TAGS}}": "".join(
             f'<label><input type="checkbox" name="tag" value="{tag}"> #{tag}</label>'
-            for tag in TAGS if any(tag in tags_for(r) for r in shown)
+            for tag in ["key", "groundwork", *TAGS] if any(tag in tags_for(r) for r in shown)
         ),
         "{{DEFAULT_LEANS}}": " ".join(sorted(DEFAULT_LEANS)),
         "{{STATES}}": "".join(
@@ -305,8 +328,8 @@ def chip(r):
     label = f'{when}{r["title"]} ({who(r)})'
     return (
         f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
-        f'data-color="{r["party"]}" data-last="{last}" data-state="{r["state"]}">'
-        f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{escape(when + r["title"])}</a></li>'
+        f'data-color="{r["party"]}" data-last="{last}" data-state="{r["state"]}" data-importance="{importance(r)}">'
+        f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{star(r)}{escape(when + r["title"])}</a></li>'
     )
 
 
@@ -329,10 +352,10 @@ def event_item(r):
     tags = tags_for(r)
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
-        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
+        f'<li data-uid="{escape(r["uid"])}" data-importance="{importance(r)}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
         f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
         f'data-place="{escape(place_key(r["place"], r["state"]))}" data-state="{r["state"]}">'
-        f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{escape(r["title"])}</a>'
+        f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{star(r)}{escape(r["title"])}</a>'
         f'<small>{escape(meta)}</small><small class="who">{escape(who(r))} {chips}</small></li>'
     )
 

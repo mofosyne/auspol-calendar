@@ -162,7 +162,7 @@ class Site(unittest.TestCase):
         self.assertIn('data-default="left unplaced"', html)
         self.assertIn('name="lean" value="right"', html)
         self.assertNotIn('name="lean" value="unplaced"', html)
-        self.assertIn('data-tags="rally treaty"', html)
+        self.assertIn('data-tags="key rally treaty"', html)
         self.assertIn('value="volunteer"', html)  # "Stall"
         self.assertIn('src="logos/labor.jpg"', html)
         self.assertIn('name="party" value="labor"', html)  # listed even with no events
@@ -200,6 +200,17 @@ class Site(unittest.TestCase):
                 '<span class="administrative-area">VIC</span> <span class="postal-code">3053</span></p></main>')
         e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
         self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
+
+    def test_importance(self):
+        r = lambda title, **kw: {"title": title, "party": "greens", **kw}
+        self.assertEqual(site_builder.importance(r("Queer Greens General Meeting")), "key")
+        self.assertEqual(site_builder.importance(r("Together for Treaty Rally - Sunbury Contingent")), "regular")
+        self.assertEqual(site_builder.importance(r("Greens Doorknocking for Heathcote")), "groundwork")
+        self.assertEqual(site_builder.importance(r("Branch meeting", importance="key")), "key")  # set by hand
+        self.assertEqual(site_builder.tags_for(r("Rally at Parliament: Together for Treaty"))[:2], ["key", "rally"])
+        flat = site_builder.feed([{**self.rows[0], "title": "Annual General Meeting"}], NOW)
+        self.assertIn("SUMMARY:★ Annual General Meeting", flat)
+        self.assertIn("PRIORITY:1", flat)
 
     def test_state_clues(self):
         self.assertEqual(sources.state_of("Tarntanyangga / Victoria Square", "Tarntanya / Adelaide SA 5000"), "SA")
@@ -242,7 +253,7 @@ class Site(unittest.TestCase):
         self.assertIn("DTSTART;VALUE=DATE:20261220\r\nDTEND;VALUE=DATE:20261221", flat)
         self.assertIn("DTSTART:20270108T073000Z\r\nDTEND:20270110T070000Z", flat)  # AEDT is UTC+11
         self.assertIn("SUMMARY:Stall\\; tea\\, <b>cake</b> (Australian Greens)", flat)
-        self.assertIn("CATEGORIES:rally,treaty", flat)
+        self.assertIn("CATEGORIES:key,rally,treaty", flat)
 
 
 if __name__ == "__main__":

@@ -156,6 +156,8 @@ footer { margin-top: 2.5rem; color: var(--muted); }
        overflow: hidden; display: flex; align-items: center; justify-content: center; font: 700 14px system-ui;
        color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
 .pin img { width: 100%; height: 100%; object-fit: contain; }
+.pin.key { width: 44px; height: 44px; border-width: 4px; box-shadow: 0 0 0 3px gold, 0 2px 6px rgba(0,0,0,.5); }
+[data-importance="key"] > a, li.group[data-importance="key"] { font-weight: 700; }
 </style>
 </head>
 <body>
@@ -328,11 +330,13 @@ function pickDay(event) {
 }
 strip.addEventListener("pointerdown", event => { strip.setPointerCapture(event.pointerId); pickDay(event); });
 strip.addEventListener("pointermove", event => { if (strip.hasPointerCapture(event.pointerId)) pickDay(event); });
-function pinIcon(li) {
+function pinIcon(li, key) {
   const img = li.querySelector("img");
   const ring = getComputedStyle(li).getPropertyValue("--c") || "#616161";
   const html = img ? `<img src="${img.getAttribute("src")}" alt="">` : `<span>${li.dataset.party[0].toUpperCase()}</span>`;
-  return L.divIcon({ html: `<div class="pin" style="border-color:${ring}">${html}</div>`, className: "", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -15] });
+  const size = key ? 44 : 30;
+  return L.divIcon({ html: `<div class="pin${key ? " key" : ""}" style="border-color:${ring}">${html}</div>`, className: "",
+                     iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] });
 }
 function popupFor(li) {
   const list = document.createElement("ul");
@@ -387,7 +391,10 @@ function drawMap() {
         const r = 0.004 * Math.sqrt(k), a = k * 2.39996;
         const spot = [lat + r * Math.cos(a), lon + r * Math.sin(a) / Math.cos(lat * Math.PI / 180)];
         const ahead = Math.max(0, startOf(li.dataset.start) - from) / (until - from);
-        L.marker(spot, { icon: pinIcon(li), opacity: 1 - 0.7 * ahead, title: li.querySelector("a")?.textContent || "" })
+        // Key events: bigger pins that don't fade, drawn on top.
+        const key = li.dataset.importance === "key";
+        L.marker(spot, { icon: pinIcon(li, key), opacity: key ? 1 : 1 - 0.7 * ahead, zIndexOffset: key ? 1000 : 0,
+                         title: li.querySelector("a")?.textContent || "" })
           .bindPopup(popupFor(li)).addTo(layer);
         bounds.push(spot);
       });
@@ -550,6 +557,7 @@ function refresh() {
       for (const batch of batches) {
         const group = document.createElement("li");
         group.className = "group";
+        if (batch.some(li => li.dataset.importance === "key")) group.dataset.importance = "key";
         group.dataset.color = party;
         group.tabIndex = 0;
         const img = batch[0].querySelector("img");
@@ -558,6 +566,7 @@ function refresh() {
         name.className = "gname";
         name.textContent = `${commonTheme(batch.map(title)) || partyName(party)} `;
         group.append(name, `×${batch.length}`);
+        if (group.dataset.importance === "key") group.prepend("★ ");
         const uids = batch.map(li => li.dataset.uid);
         hover(group, () => uids.map(fullItem).filter(Boolean));
         group.addEventListener("click", () => showCard(group, uids.map(fullItem).filter(Boolean)));

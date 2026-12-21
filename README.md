@@ -78,3 +78,7 @@ Federal-only parties' placements come from how they are commonly described (each
 ## Being a polite bot
 
 Each source is read once a week (plus when you press "Run workflow"), one request a second, with a user agent that names this repo. Pushes never contact the sites. Event pages are opened only where the listing lacks something needed: Green Left event pages only for Victorian events, and Victorian Socialists event pages only when the listing gives no suburb. Suburb locations are looked up once each and cached in `localities.csv`.
+
+## Importance
+
+Every event is `key`, `regular` or `groundwork`. The first row of `importance.csv` whose pattern matches the title decides; no match is `regular`. Key events (AGMs and general meetings, conferences, preselections, launches, forums, debates, rallies and marches, but not "contingent" feeder groups) get a ★ and bold title, bigger pins on the map that don't fade, and `PRIORITY:1` in the feeds. Groundwork is doorknocking, flyering, stalls, poster runs and phone banks. Both levels are also hashtags (#key, #groundwork), so the "Only show" filter can pick them. A `manual.csv` row can set its own level in the `importance` column.
