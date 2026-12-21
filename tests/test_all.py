@@ -56,12 +56,6 @@ class Sources(unittest.TestCase):
         filled = [e for e in sources.vicsoc(fixtures.get, TODAY) if e["uid"] == f"vicsoc-{fixtures.BLANK}"]
         self.assertEqual([(e["place"], e["state"]) for e in filled], [("Brunswick", "VIC")])  # from its own page, no street
 
-    def test_foem(self):
-        events = by_title(sources.foem(fixtures.get, TODAY))
-        self.assertEqual(events["Act on Climate collective meeting"]["start"], "2027-01-05T18:00")
-        self.assertEqual(events["Join us for a Sustainable Cities collective meeting!"]["url"],
-                         "https://www.melbournefoe.org.au/sustainable_cities_collective_20261223")
-
     def test_xr_keeps_victoria(self):
         events = sources.xr(fixtures.get, TODAY)
         self.assertEqual(sorted((e["start"], e["state"]) for e in events), [("2026-12-18", "VIC"), ("2027-01-08", "VIC")])

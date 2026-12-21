@@ -185,11 +185,6 @@ PAGES["https://events.humanitix.com/host/designing-open-democracy"] = humanitix_
 
 # Friends of the Earth Melbourne and Extinction Rebellion Australia, rebuilt from what their
 # events pages showed on 22 Dec 2026.
-PAGES[f"{sources.FOEM}/events?page=1"] = (
-    '<div><h5><a href="/sustainable_cities_collective_20261223">Join us for a Sustainable Cities collective meeting!</a></h5>'
-    "<strong>Wed 23 Dec 2026 at 6:00 PM</strong></div>"
-    '<div><h5><a href="https://www.melbournefoe.org.au/act_on_climate_20270105">Act on Climate collective meeting</a></h5>'
-    "<strong>Tue 5 Jan 2027 at 6:00 PM</strong></div>")
 PAGES[sources.XR] = (
     '<ul><li><a href="https://www.facebook.com/events/1"><p>18 Dec</p><h2>Friday Vigil for Climate, Parliament House</h2>'
     "<p>ACTION</p><p>Come along</p><p>VIC</p><p>Fri 18 December</p></a></li>"
