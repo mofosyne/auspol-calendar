@@ -171,7 +171,7 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 <label>From <input type="range" id="mapfrom" min="0" max="365" value="0" step="1"> <output id="mapfromlabel"></output></label>
 <label>for <select id="mapspan">
 <option value="1">1 day</option><option value="7">1 week</option><option value="14">2 weeks</option>
-<option value="31">1 month</option><option value="61" selected>2 months</option><option value="366">1 year</option>
+<option value="31" selected>1 month</option><option value="61">2 months</option><option value="366">1 year</option>
 </select></label>
 <span id="mapcount"></span>
 </div>
@@ -239,8 +239,7 @@ const spanBox = document.getElementById("mapspan");
 const dayMs = 86400000;
 const startOf = iso => new Date(iso + "T00:00Z").getTime();
 const isoOf = ms => new Date(ms).toISOString().slice(0, 10);
-const lastDay = Math.max(startOf(today), ...[...document.querySelectorAll("#view-list li[data-start]")].map(li => startOf(li.dataset.start)));
-fromBox.max = Math.round((lastDay - startOf(today)) / dayMs);
+fromBox.max = 365;  // the timeline always spans a year from today
 for (const box of [fromBox, spanBox]) box.addEventListener("input", () => drawMap());
 const niceDay = ms => new Date(ms).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 let map, layer, leaflet, fittedFor;
