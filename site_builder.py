@@ -304,7 +304,7 @@ def chip(r):
     last = (r["end"] or r["start"])[:10]
     label = f'{when}{r["title"]} ({who(r)})'
     return (
-        f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
+        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
         f'data-color="{r["party"]}" data-last="{last}" data-state="{r["state"]}">'
         f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{escape(when + r["title"])}</a></li>'
     )
@@ -329,7 +329,7 @@ def event_item(r):
     tags = tags_for(r)
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
-        f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
+        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
         f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
         f'data-place="{escape(place_key(r["place"], r["state"]))}" data-state="{r["state"]}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{escape(r["title"])}</a>'

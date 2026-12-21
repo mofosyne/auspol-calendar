@@ -122,6 +122,15 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 .mapcontrols { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .5rem 0; }
 .mapcontrols input[type=range] { width: min(18rem, 60vw); vertical-align: middle; }
 #mapcount { color: var(--muted); }
+#card { position: absolute; z-index: 1000; width: min(22rem, calc(100vw - 16px)); background: Canvas; color: CanvasText;
+        border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.25); padding: .5rem .75rem;
+        cursor: pointer; max-height: 60vh; overflow: auto; }
+#card ul, #card { list-style: none; }
+#card li { border-left: 4px solid var(--c); padding: .25rem 0 .25rem .6rem; margin: .4rem 0; display: grid;
+           grid-template-columns: auto 1fr; column-gap: .5rem; align-items: start; }
+#card li img { position: static; grid-row: span 3; width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: .3rem; }
+#card li a { font-weight: 600; }
+#card li small { display: block; color: var(--muted); }
 #mapfromlabel { font-size: 1.3rem; font-weight: 700; }
 #zonelabel { position: absolute; top: -1.6rem; transform: translateX(-50%); white-space: nowrap; font-weight: 700;
              font-size: .85rem; background: var(--zone); color: light-dark(#fff, #0d1b2a); padding: .1rem .45rem; border-radius: 4px;
@@ -177,6 +186,7 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 {{YEAR}}
 </div>
 
+<div id="card" hidden role="tooltip"></div>
 <section class="view" id="view-map">
 <div class="mapcontrols">
 <label>From <input type="range" id="mapfrom" min="0" max="365" value="0" step="1"> <output id="mapfromlabel"></output></label>
@@ -387,6 +397,66 @@ function drawMap() {
       unmapped ? `${unmapped} more in this window ${unmapped === 1 ? "has" : "have"} no suburb (online, or not given).` : "";
   });
 }
+// Event card: hovering (or focusing) an event in the Month view, or a day in the
+// Year view, shows the full details from the List view in a floating card. The card
+// stays while the pointer is on it, and clicking it opens the event's own page. On a
+// touch screen the first tap shows the card and a tap on the card opens the page.
+const card = document.getElementById("card");
+let cardTimer;
+function cardItems(lis) {
+  card.replaceChildren();
+  for (const li of lis) {
+    const copy = li.cloneNode(true);
+    copy.removeAttribute("hidden");
+    const day = li.closest(".day")?.querySelector("h3")?.textContent || "";
+    if (day) copy.querySelector("small")?.prepend(`${day}, `);
+    const link = copy.querySelector("a");
+    if (link) { link.target = "_blank"; link.rel = "noopener"; link.append(" ↗"); }
+    card.append(copy);
+  }
+}
+function showCard(anchor, lis) {
+  if (!lis.length) return;
+  clearTimeout(cardTimer);
+  cardItems(lis);
+  card.hidden = false;
+  const box = anchor.getBoundingClientRect(), size = card.getBoundingClientRect();
+  let left = box.right + 8, top = box.top;
+  if (left + size.width > innerWidth - 8) left = Math.max(8, box.left - size.width - 8);
+  if (top + size.height > innerHeight - 8) top = Math.max(8, innerHeight - size.height - 8);
+  card.style.left = `${left + scrollX}px`;
+  card.style.top = `${top + scrollY}px`;
+}
+function hideCard() { cardTimer = setTimeout(() => { card.hidden = true; }, 250); }
+card.addEventListener("pointerenter", () => clearTimeout(cardTimer));
+card.addEventListener("pointerleave", hideCard);
+card.addEventListener("click", event => {
+  // A click anywhere on a one-event card opens that event; on a day's card, the event clicked.
+  const item = event.target.closest("li") || (card.children.length === 1 && card.firstElementChild);
+  const link = item && item.querySelector("a");
+  if (link && event.target.tagName !== "A") window.open(link.href, "_blank", "noopener");
+});
+const fullItem = uid => document.querySelector(`#view-list li[data-uid="${CSS.escape(uid)}"]`);
+function hover(target, items) {
+  target.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") showCard(target, items()); });
+  target.addEventListener("pointerleave", event => { if (event.pointerType === "mouse") hideCard(); });
+  target.addEventListener("focusin", () => showCard(target, items()));
+  target.addEventListener("focusout", hideCard);
+}
+for (const chip of document.querySelectorAll("table.big li[data-uid]")) {
+  const items = () => [fullItem(chip.dataset.uid)].filter(Boolean);
+  hover(chip, items);
+  chip.querySelector("a")?.addEventListener("click", event => {
+    // Touch: the first tap shows the card instead of leaving the page.
+    if (matchMedia("(hover: none)").matches && card.hidden) { event.preventDefault(); showCard(chip, items()); }
+  });
+}
+for (const cell of document.querySelectorAll(".year td")) {
+  const link = cell.querySelector('a[href^="#d"]');
+  if (link) hover(cell, () => [...document.querySelectorAll(`${link.hash} li[data-uid]:not([hidden])`)]);
+}
+document.addEventListener("pointerdown", event => { if (!card.contains(event.target) && !event.target.closest("table.big li")) card.hidden = true; });
+
 // A day on the Month or Year view opens it on the List view.
 for (const link of document.querySelectorAll('td a[href^="#d"]')) link.addEventListener("click", () => show("list"));
 
