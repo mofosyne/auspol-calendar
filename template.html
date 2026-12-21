@@ -112,6 +112,13 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 .leaflet-popup-content ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
 .leaflet-popup-content li { border-left: 4px solid var(--c); padding-left: .5rem; margin: .25rem 0 .5rem; }
 .leaflet-popup-content li img { display: none; }
+.mapcontrols { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin: .5rem 0; }
+.mapcontrols input[type=range] { width: min(18rem, 60vw); vertical-align: middle; }
+#mapcount { color: var(--muted); }
+.pin { width: 30px; height: 30px; box-sizing: border-box; border: 3px solid; border-radius: 50%; background: #fff;
+       overflow: hidden; display: flex; align-items: center; justify-content: center; font: 700 14px system-ui;
+       color: #333; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.pin img { width: 100%; height: 100%; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -151,8 +158,16 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </div>
 
 <section class="view" id="view-map">
-<p class="mapnote">Events in the next two months. Pins sit at the centre of each suburb, not at the venue. Suburb locations from <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a>. <span id="unmapped"></span></p>
+<div class="mapcontrols">
+<label>From <input type="range" id="mapfrom" min="0" max="365" value="0" step="1"> <output id="mapfromlabel"></output></label>
+<label>for <select id="mapspan">
+<option value="1">1 day</option><option value="7">1 week</option><option value="14">2 weeks</option>
+<option value="31">1 month</option><option value="61" selected>2 months</option><option value="366">1 year</option>
+</select></label>
+<span id="mapcount"></span>
+</div>
 <div id="map"></div>
+<p class="mapnote">One pin per event, with the party's or group's logo. Fainter pins are further into the chosen time window. Pins sit around the centre of the event's suburb, never at the venue. The party, state and "Only show" tag filters above apply here too. Suburb locations from <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a>. <span id="unmapped"></span></p>
 </section>
 <script type="application/json" id="pins">{{PINS}}</script>
 
@@ -203,13 +218,42 @@ let firstView = "month";
 try { firstView = localStorage.getItem("view") || "month"; } catch {}
 show(tabs.some(tab => tab.dataset.view === firstView) ? firstView : "month");
 
-// Map view: one pin per suburb, for events in the next two months that pass the filters.
+// Map view: one pin per event that passes the filters and falls in the chosen
+// window (slider = first day, select = how long). A pin is the event's logo, ringed
+// in its party colour; pins fade the further they are into the window. Events in
+// the same suburb are spread out in a small spiral around its centre.
 // Leaflet and OpenStreetMap tiles load only when the Map tab is opened.
 const pins = JSON.parse(document.getElementById("pins").textContent);
-const horizon = (() => { const d = new Date(today + "T00:00"); d.setMonth(d.getMonth() + 2); return d.toISOString().slice(0, 10); })();
-let map, layer, leaflet;
+const fromBox = document.getElementById("mapfrom");
+const spanBox = document.getElementById("mapspan");
+const dayMs = 86400000;
+const startOf = iso => new Date(iso + "T00:00Z").getTime();
+const isoOf = ms => new Date(ms).toISOString().slice(0, 10);
+const lastDay = Math.max(startOf(today), ...[...document.querySelectorAll("#view-list li[data-start]")].map(li => startOf(li.dataset.start)));
+fromBox.max = Math.round((lastDay - startOf(today)) / dayMs);
+for (const box of [fromBox, spanBox]) box.addEventListener("input", () => drawMap());
+const niceDay = ms => new Date(ms).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+let map, layer, leaflet, fittedFor;
+function pinIcon(li) {
+  const img = li.querySelector("img");
+  const ring = getComputedStyle(li).getPropertyValue("--c") || "#616161";
+  const html = img ? `<img src="${img.getAttribute("src")}" alt="">` : `<span>${li.dataset.party[0].toUpperCase()}</span>`;
+  return L.divIcon({ html: `<div class="pin" style="border-color:${ring}">${html}</div>`, className: "", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -15] });
+}
+function popupFor(li) {
+  const list = document.createElement("ul");
+  const copy = li.cloneNode(true);
+  const day = li.closest(".day")?.querySelector("h3")?.textContent || "";
+  copy.querySelector("small")?.prepend(day ? `${day}, ` : "");
+  list.append(copy);
+  return list;
+}
 function drawMap() {
   if (document.getElementById("view-map").hidden) return;
+  const from = startOf(today) + Number(fromBox.value) * dayMs;
+  const until = from + Number(spanBox.value) * dayMs;  // exclusive
+  document.getElementById("mapfromlabel").textContent =
+    `${niceDay(from)} to ${niceDay(until - dayMs)}`;
   if (!leaflet) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
@@ -231,8 +275,9 @@ function drawMap() {
       layer = L.layerGroup().addTo(map);
     }
     layer.clearLayers();
+    // An event is in the window if it runs on any day of it.
     const items = [...document.querySelectorAll("#view-list li[data-party]:not([hidden])")]
-      .filter(li => li.dataset.start <= horizon);
+      .filter(li => startOf(li.dataset.start) < until && startOf(li.dataset.last || li.dataset.start) >= from);
     const byPlace = {};
     let unmapped = 0;
     for (const li of items) {
@@ -241,20 +286,27 @@ function drawMap() {
     }
     const bounds = [];
     for (const [place, lis] of Object.entries(byPlace)) {
-      const list = document.createElement("ul");
-      for (const li of lis) {
-        const copy = li.cloneNode(true);
-        const day = li.closest(".day")?.querySelector("h3")?.textContent || "";
-        copy.querySelector("small")?.prepend(day ? `${day}, ` : "");
-        list.append(copy);
-      }
-      L.marker(pins[place], { title: `${place.replace(/\b\w/g, c => c.toUpperCase())} (${lis.length})` }).bindPopup(list).addTo(layer);
-      bounds.push(pins[place]);
+      const [lat, lon] = pins[place];
+      lis.forEach((li, k) => {
+        // Golden-angle spiral: the first event sits on the suburb centre, later ones around it.
+        const r = 0.004 * Math.sqrt(k), a = k * 2.39996;
+        const spot = [lat + r * Math.cos(a), lon + r * Math.sin(a) / Math.cos(lat * Math.PI / 180)];
+        const ahead = Math.max(0, startOf(li.dataset.start) - from) / (until - from);
+        L.marker(spot, { icon: pinIcon(li), opacity: 1 - 0.7 * ahead, title: li.querySelector("a")?.textContent || "" })
+          .bindPopup(popupFor(li)).addTo(layer);
+        bounds.push(spot);
+      });
     }
-    if (bounds.length) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+    // Re-centre only when the state changes, not while the slider moves.
+    const state = (stateBoxes.find(box => box.checked) || {}).value;
+    if (bounds.length && fittedFor !== state) {
+      map.fitBounds(bounds, { padding: [30, 30], maxZoom: 12 });
+      fittedFor = state;
+    }
     map.invalidateSize();
+    document.getElementById("mapcount").textContent = `${items.length - unmapped} on the map`;
     document.getElementById("unmapped").textContent =
-      unmapped ? `${unmapped} more ${unmapped === 1 ? "event has" : "events have"} no suburb (online, or not given) and ${unmapped === 1 ? "isn't" : "aren't"} on the map.` : "";
+      unmapped ? `${unmapped} more in this window ${unmapped === 1 ? "has" : "have"} no suburb (online, or not given).` : "";
   });
 }
 // A day on the Month or Year view opens it on the List view.
