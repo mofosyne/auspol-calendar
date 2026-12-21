@@ -2,7 +2,7 @@
 
 Keep track of interesting events from all parties and political organisations/advocacy of interest to me.
 
-A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow, or by running the script by hand.
+A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow, and again whenever the code or data that builds the page is pushed to main.
 
 ## Update it
 

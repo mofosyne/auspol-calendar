@@ -1,9 +1,27 @@
 name: Update events
 
-# Runs weekly, or press "Run workflow" in the Actions tab. It collects events,
-# commits the result and publishes the site.
+# Runs weekly, whenever the code or data that builds the page changes on main,
+# or when you press "Run workflow" in the Actions tab. It collects events,
+# commits the result and publishes the site. (Its own commit is made with the
+# workflow token, so it doesn't start another run.)
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - template.html
+      - site_builder.py
+      - sources.py
+      - update.py
+      - parties.py
+      - parties.csv
+      - orgs.csv
+      - tags.csv
+      - hide.txt
+      - manual.csv
+      - localities.csv
+      - docs/logos/**
+      - .github/workflows/update.yml
   schedule:
     - cron: "17 19 * * 0"  # Sundays 19:17 UTC = Monday 6:17 am Melbourne (AEDT), 5:17 am (AEST)
 
