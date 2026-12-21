@@ -55,7 +55,9 @@ fieldset label { padding: .25rem 0; }
 .sources { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .lean { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: .5rem; }
 .lean > label { font-weight: 600; margin-right: .75rem; }
-.lean .sources { margin-top: .25rem; }
+.lean.sources { margin-top: .5rem; border-top: 0; }
+.partylist { flex-basis: 100%; }
+.partylist summary { cursor: pointer; font-weight: 600; padding: .25rem 0; }
 .lean span { color: var(--muted); }
 label.empty { color: var(--muted); }
 label.empty .none { font-size: .85em; }
@@ -85,8 +87,12 @@ table.big td.today { outline: 2px solid CanvasText; outline-offset: -2px; }
 table.big .num { color: var(--muted); }
 table.big a.num.none { pointer-events: none; text-decoration: none; }
 table.big ul { list-style: none; margin: 0; padding: 0; }
-table.big li { border-left: 3px solid var(--c); padding-left: 3px; margin: 2px 0; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-table.big li a { font-weight: 400; text-decoration: none; color: CanvasText; }
+table.big li { border-left: 3px solid var(--c); padding-left: 3px; margin: 2px 0; line-height: 1.25; }
+/* Titles get two lines; a day with only one or two events lets them use the whole cell. */
+table.big li a { font-weight: 400; text-decoration: none; color: CanvasText; display: -webkit-box;
+                 -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+table.big ul[data-n="1"] li a { -webkit-line-clamp: 4; line-clamp: 4; }
+table.big ul[data-n="2"] li a { -webkit-line-clamp: 2; line-clamp: 2; }
 @media (max-width: 640px) {
   table.big td { height: 3rem; }
   table.big ul { display: flex; flex-wrap: wrap; gap: 2px; }
@@ -161,7 +167,6 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </nav>
 
 <section id="view-month" class="view">
-<div class="pager"><button type="button" id="prev" aria-label="Earlier months">‹</button><button type="button" id="next" aria-label="Later months">›</button></div>
 <div class="months">
 {{MONTHS}}
 </div>
@@ -384,18 +389,6 @@ function drawMap() {
 // A day on the Month or Year view opens it on the List view.
 for (const link of document.querySelectorAll('td a[href^="#d"]')) link.addEventListener("click", () => show("list"));
 
-// Month view: two months at a time, starting with this month.
-const bigs = [...document.querySelectorAll("table.big")];
-let first = Math.max(0, bigs.findIndex(table => table.dataset.month === today.slice(0, 7)));
-function page(step) {
-  first = Math.min(Math.max(first + step, 0), bigs.length - 2);
-  bigs.forEach((table, i) => { table.hidden = i < first || i > first + 1; });
-  document.getElementById("prev").disabled = first === 0;
-  document.getElementById("next").disabled = first >= bigs.length - 2;
-}
-document.getElementById("prev").addEventListener("click", () => page(-1));
-document.getElementById("next").addEventListener("click", () => page(1));
-page(0);
 
 // Remember which extra groups were switched on, in this browser only.
 const leanBoxes = [...document.querySelectorAll('input[name="lean"]')];
@@ -418,7 +411,7 @@ function refresh() {
   setFeed(state);
   // Online events, and ones whose state isn't known, show under every state.
   const inState = item => state === "all" || [state, "online", ""].includes(item.dataset.state);
-  for (const group of document.querySelectorAll(".lean .sources, .party-group"))
+  for (const group of document.querySelectorAll(".lean.sources, .party-group"))
     group.hidden = !leans.has(group.dataset.lean);
   for (const item of document.querySelectorAll("li[data-party]"))
     item.hidden = !parties.has(item.dataset.party) || !leans.has(item.dataset.lean) || item.dataset.last < today || !inState(item)
@@ -429,6 +422,8 @@ function refresh() {
   }
   for (const block of document.querySelectorAll(".day, .month"))
     block.hidden = !block.querySelector("li:not([hidden])");
+  for (const list of document.querySelectorAll("table.big ul"))
+    list.dataset.n = list.querySelectorAll("li:not([hidden])").length;
   for (const num of document.querySelectorAll("table.big a.num"))
     num.classList.toggle("none", !num.closest("td").querySelector("li:not([hidden])"));
   for (const link of document.querySelectorAll(".year td a"))

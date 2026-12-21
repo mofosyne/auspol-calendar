@@ -172,17 +172,23 @@ def filters(shown):
             )
         return "".join(out)
 
-    parts = [f'<div class="sources">{"".join(boxes(lean) for lean in LEANS if lean in DEFAULT_LEANS)}</div>']
+    # The per-party checkboxes are folded away by default so the calendar is visible
+    # straight away; the lean toggles stay out in the open.
+    lists = [f'<div class="sources">{"".join(boxes(lean) for lean in LEANS if lean in DEFAULT_LEANS)}</div>']
+    toggles = []
     for lean in LEANS:
         if lean in DEFAULT_LEANS:
             continue
-        parts.append(
+        lists.append(f'<div class="lean sources" data-lean="{lean}" hidden>{boxes(lean)}</div>')
+        toggles.append(
             f'<div class="lean"><label><input type="checkbox" name="lean" value="{lean}"> '
             f"Show {LEANS[lean].lower()} groups</label> "
-            f'<a href="events-{lean}.ics" data-feed>Their feed (.ics)</a>'
-            f'<div class="sources" data-lean="{lean}" hidden>{boxes(lean)}</div></div>'
+            f'<a href="events-{lean}.ics" data-feed>Their feed (.ics)</a></div>'
         )
-    return "\n".join(parts)
+    with_events = len({r["party"] for r in shown})
+    return (f'<details class="partylist"><summary>Parties and groups '
+            f'<span class="none">({len(PARTIES)} listed, {with_events} with events; untick to hide)</span></summary>'
+            f'{"".join(lists)}</details>' + "\n".join(toggles))
 
 
 def short(name):
