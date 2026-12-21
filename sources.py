@@ -2,12 +2,14 @@
 
 get(url) returns a parsed page. Event dates are Melbourne local time:
 "2027-01-20T18:30" for a timed event, "2027-01-20" for an all-day one.
-Only title, time, suburb and link are kept. No street addresses or contacts.
+Only title, time, suburb, state and link are kept. No street addresses or contacts.
+state is a code from STATES, "online", or "" if the page doesn't say.
 """
 import json
 import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlparse
+from zoneinfo import ZoneInfo
 
 CLOCK = r"\d{1,2}:\d{2} ?[apAP][mM]"
 
@@ -34,14 +36,51 @@ def parse_date(value):
     return datetime.strptime(f"{day} {month[:3]} {year}", "%d %b %Y").date()
 
 
-def event(uid, title, start, url, end="", place=""):
-    return dict(uid=uid, title=title, start=start, end=end, place=place, url=url)
+STATES = {"ACT": "Australian Capital Territory", "NSW": "New South Wales", "NT": "Northern Territory",
+          "QLD": "Queensland", "SA": "South Australia", "TAS": "Tasmania", "VIC": "Victoria",
+          "WA": "Western Australia"}
+# Times are kept as local wall-clock time in the event's state ("online" and unknown: Melbourne).
+ZONES = {"ACT": "Australia/Sydney", "NSW": "Australia/Sydney", "NT": "Australia/Darwin",
+         "QLD": "Australia/Brisbane", "SA": "Australia/Adelaide", "TAS": "Australia/Hobart",
+         "VIC": "Australia/Melbourne", "WA": "Australia/Perth"}
+STATE_CODE = r"\b(ACT|NSW|NT|QLD|SA|TAS|VIC|WA)\b"
+CITIES = {"Melbourne": "VIC", "Geelong": "VIC", "Ballarat": "VIC", "Bendigo": "VIC", "Sydney": "NSW",
+          "Newcastle": "NSW", "Wollongong": "NSW", "Brisbane": "QLD", "Perth": "WA", "Adelaide": "SA",
+          "Hobart": "TAS", "Canberra": "ACT", "Darwin": "NT"}
 
 
-# ---------- Victorian Greens ----------
+def state_of(*texts):
+    """A state code from text like 'Fitzroy, VIC 3065', 'Victoria' or 'Sydney', or ''."""
+    for value in texts:
+        value = value or ""
+        if re.search(r"\bonline\b", value, re.I):
+            return "online"
+        code = re.search(STATE_CODE, value.upper())
+        if code:
+            return code[1]
+        for state, name in STATES.items():
+            if name.lower() in value.lower():
+                return state
+        for city, state in CITIES.items():
+            if city.lower() in value.lower():
+                return state
+    return ""
+
+
+def suburb(value):
+    """'STANWELL PARK' -> 'Stanwell Park'; other case left alone."""
+    value = value.strip()
+    return value.title() if value.isupper() else value
+
+
+def event(uid, title, start, url, end="", place="", state=""):
+    return dict(uid=uid, title=title, start=start, end=end, place=place, state=state, url=url)
+
+
+# ---------- Australian Greens (one events listing per state) ----------
 
 GREENS = (
-    "https://greens.org.au/events/vic/all"
+    "https://greens.org.au/events/{}/all"
     "?field_fed-elec=All&field_state-elec=All&field_lga=All&page={}"
 )
 GREENS_WHEN = re.compile(rf"day (\d{{1,2}} [A-Z][a-z]+),? (\d{{4}})\s+({CLOCK})(.*)")
@@ -50,18 +89,19 @@ SHIFT = re.compile(r"\bshift\b|\bset.?up\b|\bpack.?down\b", re.I)
 
 def greens(get, today):
     cards = []
-    for number in range(20):
-        page = get(GREENS.format(number))
-        for heading in page.find_all("h2"):
-            link = heading.find("a", href=True)
-            if link:
-                cards.append(greens_card(heading, link))
-        if not any("Next page" in text(a) for a in page.find_all("a")):
-            break
+    for state in STATES:
+        for number in range(20):
+            page = get(GREENS.format(state.lower(), number))
+            for heading in page.find_all("h2"):
+                link = heading.find("a", href=True)
+                if link:
+                    cards.append(greens_card(heading, link, state))
+            if not any("Next page" in text(a) for a in page.find_all("a")):
+                break
     return merge_shifts(cards)
 
 
-def greens_card(heading, link):
+def greens_card(heading, link, state):
     # Climb from the heading to the card that also holds the date.
     card, match = heading, None
     while match is None:
@@ -70,7 +110,7 @@ def greens_card(heading, link):
             raise ValueError(f"no date found for {text(heading)!r}")
         match = GREENS_WHEN.search(text(card))
     day = parse_date(f"{match[1]} {match[2]}")
-    place = re.search(r"([A-Z][A-Za-z' -]+), VIC|(Online)", match[4])
+    place = re.search(rf"([A-Z][A-Za-z' -]+), {STATE_CODE}|(Online)", match[4])
     name = urlparse(link["href"]).path.strip("/")
     title = text(heading)
     # Some titles are only a place ("Springvale"), so add the page name.
@@ -84,7 +124,8 @@ def greens_card(heading, link):
         title=title,
         start=stamp(day, match[3]),
         url=urljoin("https://greens.org.au", link["href"]),
-        place=(place[1] or place[2]).strip() if place else "",
+        place=suburb(place[1] or place[3]) if place else "",
+        state="online" if place and place[3] else state,
     )
 
 
@@ -100,7 +141,7 @@ def merge_shifts(cards):
             name = urlparse(url).path.strip("/")
             title = name.replace("-", " ").capitalize()
             # Shift times aren't the event's times, so list it as all day.
-            main = [event(f"greens-{name}-{day}", title, day, url, place=group[0]["place"])]
+            main = [event(f"greens-{name}-{day}", title, day, url, place=group[0]["place"], state=group[0]["state"])]
         events += main
     return events
 
@@ -128,6 +169,7 @@ def vicsoc(get, today):
             start=stamp(find_year(weekday, day_month, year, today), clock),
             url=f"{VICSOC}/events/{number}",
             place=text(place) if place else "",
+            state="online" if place and state_of(text(place)) == "online" else "VIC",
         )
     return list(events.values())
 
@@ -178,8 +220,6 @@ def fusion(get, today):
         url = urljoin(FUSION, link["href"])
         lines = [text(p) for p in get(url).find_all("p")]
         address = next((m for m in map(ADDRESS.search, lines) if m), None)
-        if address and address[2] != "VIC":
-            continue
         when = next((m for m in map(FUSION_WHEN.search, lines) if m), None)
         day = parse_date(when[1] if when else listed[0])
         start = stamp(day, when[2] if when else None)
@@ -190,6 +230,7 @@ def fusion(get, today):
             uid=f"fusion-{urlparse(url).path.strip('/').split('/')[-1]}",
             title=text(link), start=start, end=end, url=url,
             place=address[1].strip() if address else "",
+            state=address[2] if address else state_of(*lines),
         ))
     return events
 
@@ -197,7 +238,6 @@ def fusion(get, today):
 # ---------- Green Left (also covers Socialist Alliance) ----------
 
 GREENLEFT = "https://www.greenleft.org.au"
-GREENLEFT_PLACES = re.compile(r"Melbourne|Geelong|Ballarat|Bendigo|Victoria", re.I)
 
 
 def greenleft(get, today):
@@ -207,19 +247,19 @@ def greenleft(get, today):
         for article in page.find_all("article"):
             link = article.select_one("h3 a[href*='/event/']")
             place = article.find("li")
-            if not link or not place or not GREENLEFT_PLACES.search(text(place)):
+            if not link:
                 continue
             url = urljoin(GREENLEFT, link["href"])
             if url not in events:
                 heading = text(article.find_previous("h2"))  # "Friday, December 18, 2026"
                 listed = datetime.strptime(heading, "%A, %B %d, %Y").date()
-                events[url] = greenleft_event(get(url), url, text(link), listed)
+                events[url] = greenleft_event(get(url), url, text(link), listed, text(place) if place else "")
         if not any("Next page" in text(a) for a in page.find_all("a")):
             break
     return list(events.values())
 
 
-def greenleft_event(page, url, title, listed):
+def greenleft_event(page, url, title, listed, city=""):
     sections = {text(h): h.find_next_sibling("p") for h in page.find_all("h2")}
     start, end = stamp(listed), ""
     times = [text(t) for t in sections["When"].find_all("time")] if sections.get("When") else []
@@ -228,12 +268,17 @@ def greenleft_event(page, url, title, listed):
         start = greenleft_time(times[0], listed)
         if len(times) > 1:
             end = greenleft_time(times[1], date.fromisoformat(start[:10]))
-    place = ""
+    place, state = "", ""
     if sections.get("Where"):
         lines = [" ".join(x.split()) for x in sections["Where"].get_text("\n").split("\n")]
-        place = next((m[1] for m in (re.match(r"(.+?),? VIC\b", x) for x in lines) if m), "")
+        found = next((m for m in (re.match(rf"(.+?),? {STATE_CODE}", x) for x in lines) if m), None)
+        if found:
+            place, state = found[1].split(",")[-1].strip(), found[2]
+        else:
+            state = state_of(*lines)
+    state = state or state_of(city)
     path = urlparse(url).path.strip("/").replace("/event/", "-")
-    return event(f"greenleft-{path}", title, start, url, end=end if end > start else "", place=place)
+    return event(f"greenleft-{path}", title, start, url, end=end if end > start else "", place=place, state=state)
 
 
 def greenleft_time(value, near):
@@ -250,7 +295,7 @@ def greenleft_time(value, near):
 # ---------- Humanitix host pages (used by several advocacy groups) ----------
 # A host page (events.humanitix.com/host/<name>) lists its events as schema.org
 # JSON-LD for search engines: an ItemList whose items are Events. We read that,
-# not the page layout. Events with a state other than Victoria are skipped.
+# not the page layout.
 def humanitix(host_url):
     def fetch(get, today):
         page = get(host_url)
@@ -291,41 +336,47 @@ def ld_events(node):
 def humanitix_event(node, host_url):
     status = str(node.get("eventStatus") or "")
     title = " ".join(str(node.get("name") or "").split())
-    start = ld_time(node.get("startDate"))
-    if not title or not start or "Cancelled" in status or "Postponed" in status:
+    if not title or not ld_time(node.get("startDate"), "") or "Cancelled" in status or "Postponed" in status:
         return None
-    place = ""
+    place, state = "", ""
     places = node.get("location")
     for loc in places if isinstance(places, list) else [places]:
         if not isinstance(loc, dict):
             continue
         if "VirtualLocation" in str(loc.get("@type")):
-            place = place or "Online"
+            place, state = place or "Online", state or "online"
             continue
         address = loc.get("address")
         if isinstance(address, dict):
-            region = str(address.get("addressRegion") or "").strip().lower()
-            if region and region not in ("vic", "victoria"):
-                return None
+            state = state_of(str(address.get("addressRegion") or "")) or state
             place = str(address.get("addressLocality") or "").strip() or place
     url = str(node.get("url") or host_url)
-    end = ld_time(node.get("endDate")) or ""
+    start = ld_time(node.get("startDate"), state)
+    end = ld_time(node.get("endDate"), state)
     return event(f"humanitix-{slug(urlparse(url).path) or slug(title)}-{start[:10]}", title, start, url,
-                 end=end if end > start else "", place=place)
+                 end=end if end > start else "", place=place, state=state)
 
 
-def ld_time(value):
-    """'2027-01-20T18:30:00+1100' -> '2027-01-20T18:30' (the local time as written)."""
-    m = re.match(r"(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2}))?", str(value or ""))
+def ld_time(value, state):
+    """'2027-01-20T18:30:00+1100' -> '2027-01-20T18:30', as wall-clock time in the event's state.
+    A time with a UTC offset is converted, so an online event listed in Perth time comes out right."""
+    m = re.match(r"(\d{4}-\d{2}-\d{2})(?:[T ](\d{2}:\d{2})(?::\d{2})?([+-]\d{2}:?\d{2}|Z)?)?", str(value or ""))
     if not m:
         return ""
-    return f"{m.group(1)}T{m.group(2)}" if m.group(2) else m.group(1)
+    if not m.group(2):
+        return m.group(1)
+    if m.group(3):
+        offset = m.group(3).replace("Z", "+00:00")
+        offset = offset if ":" in offset else f"{offset[:3]}:{offset[3:]}"
+        moment = datetime.fromisoformat(f"{m.group(1)}T{m.group(2)}{offset}")
+        return moment.astimezone(ZoneInfo(ZONES.get(state, ZONES["VIC"]))).strftime("%Y-%m-%dT%H:%M")
+    return f"{m.group(1)}T{m.group(2)}"
 
 
 # key: (name shown on the page, party or group id in parties.csv/orgs.csv, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
-    "greens": ("Victorian Greens", "greens", greens),
+    "greens": ("Australian Greens", "greens", greens),
     "vicsoc": ("Victorian Socialists", "victorian-socialists", vicsoc),
     "fusion": ("Fusion", "fusion", fusion),
     "greenleft": ("Green Left / Socialist Alliance", "socialist-alliance", greenleft),

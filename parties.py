@@ -19,7 +19,7 @@ for _file, _kind in (("parties.csv", "party"), ("orgs.csv", "org")):
         for row in csv.DictReader(f):
             if row["id"] in PARTIES:
                 raise ValueError(f"{_file}: id {row['id']!r} is used twice")
-            PARTIES[row["id"]] = {"topic": "", **row, "kind": _kind}
+            PARTIES[row["id"]] = {"topic": "", "registered": "", **row, "kind": _kind}
 
 for _party in PARTIES.values():
     if _party["lean"] not in LEANS:

@@ -22,7 +22,8 @@ def by_title(rows):
 class Sources(unittest.TestCase):
     def test_humanitix(self):
         events = by_title(sources.humanitix("https://events.humanitix.com/host/digital-rights-watch")(fixtures.get, TODAY))
-        self.assertEqual(set(events), {"Privacy Act explainer night", "Encryption webinar"})  # NSW and cancelled skipped
+        self.assertEqual(set(events), {"Privacy Act explainer night", "Sydney meetup", "Encryption webinar"})  # cancelled skipped
+        self.assertEqual([events[t]["state"] for t in sorted(events)], ["online", "VIC", "NSW"])
         night = events["Privacy Act explainer night"]
         self.assertEqual((night["start"], night["end"], night["place"]), ("2027-02-11T18:00", "2027-02-11T20:00", "Fitzroy"))
         self.assertEqual(events["Encryption webinar"]["place"], "Online")
@@ -65,9 +66,12 @@ class Sources(unittest.TestCase):
         self.assertEqual((row["start"], row["end"]), ("2026-12-31T12:00", "2026-12-31T15:00"))
         self.assertEqual(row["place"], "Brunswick")
 
-    def test_greenleft_is_victoria_only(self):
+    def test_greenleft_every_state(self):
         events = by_title(sources.greenleft(fixtures.get, TODAY))
-        self.assertEqual(len(events), 5)
+        self.assertEqual(len(events), 6)
+        picket = events["Weekly Friday picket"]
+        self.assertEqual((picket["place"], picket["state"], picket["start"]), ("Hamilton", "NSW", "2026-12-18T17:00"))
+        self.assertEqual(events["Rally at Parliament: Together for Treaty"]["state"], "VIC")
         conference = events["21st Socialist Alliance National Conference"]
         self.assertEqual((conference["start"], conference["end"]), ("2027-01-08T18:30", "2027-01-10T18:00"))
         self.assertEqual(conference["place"], "Djilang / Geelong")
@@ -82,7 +86,7 @@ class Sources(unittest.TestCase):
 class Update(unittest.TestCase):
     old = {"uid": "a-past", "source": "a", "party": "greens", "lean": "left", "title": "Past", "start": "2026-12-01", "end": "", "place": "", "url": "https://x.org"}
     gone = {**old, "uid": "a-gone", "title": "Cancelled", "start": "2026-12-30"}
-    new = {"uid": "a-new", "title": "New", "start": "2027-01-01", "end": "", "place": "", "url": "https://x.org"}
+    new = {"uid": "a-new", "title": "New", "start": "2027-01-01", "end": "", "place": "", "state": "VIC", "url": "https://x.org"}
 
     def run_collect(self, fetch, previous=None, party="greens"):
         status = [{"source": "a", "last_ok": "2026-12-01", "error": ""}]
@@ -169,26 +173,43 @@ class Site(unittest.TestCase):
     def test_map(self):
         import tempfile
         from pathlib import Path
-        rows = [{"place": "Brunswick"}, {"place": "ST KILDA"}, {"place": "Online"}, {"place": ""}, {"place": "Nowhere"}]
+        rows = [{"place": "Brunswick", "state": "VIC"}, {"place": "ST KILDA", "state": "VIC"}, {"place": "Online", "state": "online"},
+                {"place": "", "state": "VIC"}, {"place": "Nowhere", "state": "VIC"}, {"place": "Richmond", "state": "NSW"}]
         asked = []
         def lookup(place):
             asked.append(place)
-            return None if place == "nowhere" else (-37.8, 145.0)
+            return None if place.startswith("nowhere") else (-37.8, 145.0)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "localities.csv"
             update.locate(rows, path, lookup)
             update.locate(rows, path, lookup)  # cached: nothing asked again
             saved = update.read_csv(path)
-        self.assertEqual(asked, ["brunswick", "nowhere", "st kilda"])
-        self.assertEqual([(r["place"], r["lat"]) for r in saved], [("brunswick", "-37.8"), ("nowhere", ""), ("st kilda", "-37.8")])
+        self.assertEqual(asked, ["brunswick, Victoria", "nowhere, Victoria", "richmond, New South Wales", "st kilda, Victoria"])
+        self.assertEqual([(r["place"], r["lat"]) for r in saved],
+                         [("brunswick, vic", "-37.8"), ("nowhere, vic", ""), ("richmond, nsw", "-37.8"), ("st kilda, vic", "-37.8")])
         html = site_builder.page(self.rows, self.status, {}, NOW)
         self.assertIn('data-view="map"', html)
         self.assertIn('id="pins"', html)
         self.assertIn('data-start="2027-01-08"', html)
 
+    def test_states(self):
+        perth = {**self.rows[1], "uid": "p", "state": "WA", "start": "2027-01-08T18:30", "end": ""}
+        flat = site_builder.feed([perth], NOW).replace("\r\n ", "")
+        self.assertIn("DTSTART:20270108T103000Z", flat)  # Perth is UTC+8
+        self.assertEqual(sources.ld_time("2027-01-08T18:30:00+1100", "WA"), "2027-01-08T15:30")
+        self.assertEqual(sources.ld_time("2027-01-08T18:30:00+11:00", "online"), "2027-01-08T18:30")
+        self.assertTrue(site_builder.in_state({"state": "online"}, "NSW"))
+        self.assertFalse(site_builder.in_state({"state": "VIC"}, "NSW"))
+        html = site_builder.page(self.rows + [perth], self.status, {}, NOW)
+        self.assertIn('name="state" value="VIC" checked', html)
+        self.assertIn('data-state="WA"', html)
+        self.assertIn("6:30pm WA time", html)
+        self.assertIn("Registered: federal (AEC), Victoria", html)  # Greens
+        self.assertIn("Katter", html)  # federal-only parties listed
+
     def test_every_party_has_a_logo(self):
         from parties import logo
-        self.assertEqual([p for p, v in update.PARTIES.items() if v["kind"] == "party" and not logo(p)], [])
+        self.assertEqual([p for p, v in update.PARTIES.items() if "VIC" in v["registered"] and not logo(p)], [])
 
     def test_advocacy_groups(self):
         drw = {**self.rows[0], "uid": "d", "source": "drw", "party": "digital-rights-watch", "lean": "unplaced",
@@ -206,7 +227,7 @@ class Site(unittest.TestCase):
         flat = feed.replace("\r\n ", "")
         self.assertIn("DTSTART;VALUE=DATE:20261220\r\nDTEND;VALUE=DATE:20261221", flat)
         self.assertIn("DTSTART:20270108T073000Z\r\nDTEND:20270110T070000Z", flat)  # AEDT is UTC+11
-        self.assertIn("SUMMARY:Stall\\; tea\\, <b>cake</b> (Victorian Greens)", flat)
+        self.assertIn("SUMMARY:Stall\\; tea\\, <b>cake</b> (Australian Greens)", flat)
         self.assertIn("CATEGORIES:rally,treaty", flat)
 
 

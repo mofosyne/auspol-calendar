@@ -79,7 +79,8 @@ VICSOC = [
 ]
 
 GREENLEFT = [
-    ("Friday, December 18, 2026", "Weekly Friday picket", "/2026-12/event/weekly-friday-picket", "Muloobinba / Newcastle", None, None),
+    ("Friday, December 18, 2026", "Weekly Friday picket", "/2026-12/event/weekly-friday-picket", "Muloobinba / Newcastle",
+     ["5:00pm Friday 18 December"], ["Civic Park", "Hamilton NSW 2303", "Australia"]),
     ("Friday, December 18, 2026", "Protest: No, don't let the Royal commission silence dissent.",
      "/2026-12/event/protest-no-dont-let-royal-commission-silence-dissent", "Naarm / Melbourne",
      ["1:00pm Friday 18 December"], ["Parliament House of Victoria", "Spring Street", "Melbourne VIC 3000", "Australia"]),
@@ -138,7 +139,8 @@ def greenleft_detail(times, where):
     return f"<div><h2>When</h2><p>{when}</p></div><div><h2>Where</h2><p>{'<br>'.join(where)}</p></div>"
 
 
-PAGES = {sources.GREENS.format(i): greens_page(i) for i in range(len(GREENS))}
+PAGES = {sources.GREENS.format("vic", i): greens_page(i) for i in range(len(GREENS))}
+PAGES |= {sources.GREENS.format(s.lower(), 0): "<p>No events</p>" for s in sources.STATES if s != "VIC"}
 PAGES[f"{sources.VICSOC}/events"] = vicsoc_page()
 PAGES[f"{sources.GREENLEFT}/events?page=0"] = greenleft_list()
 PAGES |= {sources.GREENLEFT + path: greenleft_detail(t, w) for _, _, path, _, t, w in GREENLEFT if t}

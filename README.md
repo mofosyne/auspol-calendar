@@ -2,7 +2,7 @@
 
 Keep track of interesting events from all parties and political organisations/advocacy of interest to me.
 
-A year calendar of political events in Victoria, with an `.ics` feed to subscribe to. Updated by running a script by hand.
+A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow, or by running the script by hand.
 
 ## Update it
 
@@ -16,7 +16,7 @@ python update.py
 git add -A && git commit -m "Update events" && git push
 ```
 
-The script reads the official sources, then writes `events.csv`, `docs/index.html` and `docs/events.ics`. If a source fails, its old events stay, and both the script and the page say so.
+The script reads the official sources, then writes `events.csv`, `docs/index.html` and the `.ics` feeds. If a source fails, its old events stay, and both the script and the page say so.
 
 Subscribers only see changes after you push. Their calendar app then picks them up on its own schedule.
 
@@ -26,7 +26,7 @@ In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pa
 
 ## Parties and sources
 
-`parties.csv` lists every party registered in Victoria, plus Fusion, except Free Palestine and Climate Action Now. Those two are left out because their names are misleading: Free Palestine was founded by Avi Yemini to direct left-wing votes to the right, and Climate Action Now by Monica Smit of Reignite Democracy Australia ([Pedestrian](https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now)). Put Australia First, Save the Environment and I'm Voting to Avoid the Fine are also left out, by the maintainer's choice. Each party has its name, website, events page, logo and **lean** (`left`, `right` or `unplaced`). Left-leaning and unplaced parties show by default and go in `events.ics`. Right-leaning parties sit behind a toggle on the page and have their own feed, `events-right.ics`. Change `DEFAULT_LEANS` in `parties.py` to change what shows by default.
+`parties.csv` lists every party on the federal (AEC) register and the Victorian (VEC) register; the `registered` column says which. From the Victorian register it leaves out Free Palestine and Climate Action Now. Those two are left out because their names are misleading: Free Palestine was founded by Avi Yemini to direct left-wing votes to the right, and Climate Action Now by Monica Smit of Reignite Democracy Australia ([Pedestrian](https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now)). Put Australia First, Save the Environment and I'm Voting to Avoid the Fine are also left out, by the maintainer's choice. Each party has its name, website, events page, logo and **lean** (`left`, `right` or `unplaced`). Left-leaning and unplaced parties show by default and go in `events.ics`. Right-leaning parties sit behind a toggle on the page and have their own feed, `events-right.ics`. Change `DEFAULT_LEANS` in `parties.py` to change what shows by default.
 
 `orgs.csv` lists advocacy groups and think tanks in the same format, plus a **topic** (`digital-rights`, `democracy`, `think-tank`, `campaigning`) that is added as a tag to their events. They share the lean toggles and feeds with the parties; single-issue groups are `unplaced`. Ids must not clash with `parties.csv`. Groups with a Humanitix host page are read by the `humanitix(...)` reader in `sources.py`, which uses the page's schema.org event data.
 
@@ -36,7 +36,7 @@ Events come from these readers in `sources.py`:
 
 | Source | Party | Page |
 |---|---|---|
-| Victorian Greens | greens | greens.org.au/events/vic/all |
+| Australian Greens | greens | greens.org.au/events/<state>/all, for each state |
 | Victorian Socialists | victorian-socialists | victoriansocialists.org.au/events |
 | Fusion | fusion | fusionparty.org.au/events |
 | Green Left (Socialist Alliance and other left groups) | socialist-alliance | greenleft.org.au/events |
@@ -45,7 +45,7 @@ Any other party with an `events_url` is **watched**: if `empty_text` is set, the
 
 Each party card also shows a short summary of the party's published policies and a policies link, copied from political-dataset (`analysis/party_overview.yaml`, machine-written there, and `entities/entities.yaml`).
 
-Logos are copied from political-dataset's `logos/`: the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is used only to identify it.
+Logos are copied from political-dataset's `logos/`: the versions registered with the Victorian or Australian Electoral Commission. Some federal-only parties have no logo yet. Each belongs to its party and is used only to identify it.
 
 ## Change what shows
 
@@ -66,3 +66,11 @@ Logos are copied from political-dataset's `logos/`: the black-and-white versions
 ## Map
 
 The Map tab shows events in the next two months, one pin per suburb (never the venue's street address). `update.py` looks up each new suburb once with OpenStreetMap's Nominatim (one request a second) and caches it in `localities.csv`. A suburb it can't find gets blank coordinates; fill them in by hand if it matters. Leaflet and the OpenStreetMap tiles load only when the Map tab is opened.
+
+## States
+
+Every event has a `state`: `ACT`, `NSW`, `NT`, `QLD`, `SA`, `TAS`, `VIC`, `WA`, `online`, or blank if the page doesn't say. The page opens on Victoria (`DEFAULT_STATE` in `site_builder.py`); online events and ones with no state show under every state. Times are wall-clock time in the event's own state, and times in QLD, SA, NT and WA are labelled as such.
+
+Feeds, all of the leans shown by default: `events-vic.ics`, `events-nsw.ics` and so on for each state, `events-all.ics` for all of Australia, and `events.ics`, which is the Victorian feed (its address predates the other states). Right-leaning events from every state are in `events-right.ics`.
+
+Federal-only parties' placements come from how they are commonly described (each card says), not from how-to-vote cards, which the dataset only has for Victoria.

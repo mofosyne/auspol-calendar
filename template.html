@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Political events, Victoria</title>
+<title>Political events, Australia</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="alternate" type="text/calendar" title="Calendar feed" href="events.ics">
 <style>
@@ -51,6 +51,7 @@ img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3re
 .tag { color: var(--muted); margin-left: .35rem; }
 fieldset { border: 0; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 fieldset label { padding: .25rem 0; }
+.states { font-weight: 600; }
 .sources { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .lean { flex-basis: 100%; border-top: 1px solid var(--line); padding-top: .5rem; }
 .lean > label { font-weight: 600; margin-right: .75rem; }
@@ -116,14 +117,17 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 <body>
 <p class="notice"><strong>Made with AI, run by one person.</strong> The scripts that collect these events were written with Claude, an AI model, and may misread a page. Not affiliated with any party. Check the event's own page before you go.</p>
 <header>
-<h1><img src="logo.svg" alt="" class="logo">Political events, Victoria</h1>
+<h1><img src="logo.svg" alt="" class="logo">Political events, Australia</h1>
 <p>{{RANGE}}. Events last collected {{UPDATED}}. Page built {{BUILT}}, Melbourne time.</p>
 </header>
 <div class="subscribe">
-<a id="subscribe" href="events.ics">Subscribe (.ics)</a>
+<a id="subscribe" href="events.ics">Subscribe (.ics)</a> <span id="feedname"></span>
 <a id="google" href="events.ics" hidden>Add to Google Calendar</a>
 </div>
 {{WARNING}}
+<fieldset class="states" aria-label="State" data-default-state="{{DEFAULT_STATE}}">
+<span>State:</span> {{STATES}}
+</fieldset>
 <fieldset aria-label="Show events from" data-default="{{DEFAULT_LEANS}}">
 {{FILTERS}}
 </fieldset>
@@ -158,10 +162,10 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 
 <footer>
 <h2 id="parties">Parties</h2>
-<p>Every party registered in Victoria except four (see below), plus Fusion. Left-leaning and unplaced parties show by default; use the toggle above to show right-leaning ones (and right-leaning advocacy groups). Placements and the short summaries come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>. Placements are mostly from how parties rank each other on how-to-vote cards, and are a rough grouping for filtering, not a verdict. Summaries were machine-written from each party's published policies, are not the party's own words, and make no judgement.</p>
+<p>Every party on the federal register (AEC) and the Victorian register (VEC), except four Victorian ones (see below). Each card says where it is registered. Placements for federal-only parties come from how they are commonly described, as each card says. Left-leaning and unplaced parties show by default; use the toggle above to show right-leaning ones (and right-leaning advocacy groups). Placements and the short summaries come from the maintainer's <a href="https://mofosyne.github.io/political-dataset/">political dataset</a>. Placements are mostly from how parties rank each other on how-to-vote cards, and are a rough grouping for filtering, not a verdict. Summaries were machine-written from each party's published policies, are not the party's own words, and make no judgement.</p>
 {{PARTIES}}
 <p>Free Palestine and Climate Action Now are registered but left out: reporting says their names don't reflect who runs them (<a href="https://www.pedestrian.tv/news/psa-victorian-election-fake-parties-free-palestine-climate-action-now">Pedestrian</a>). Put Australia First, Save the Environment and I'm Voting to Avoid the Fine are also registered but left out, by the maintainer's choice.</p>
-<p>Logos are the black-and-white versions registered with the Victorian Electoral Commission. Each belongs to its party and is shown only to identify it. A listing here is not an endorsement.</p>
+<p>Logos are the versions registered with the Victorian or Australian Electoral Commission. Each belongs to its party and is shown only to identify it. A listing here is not an endorsement.</p>
 <h2 id="groups">Advocacy groups</h2>
 <p>Advocacy groups and think tanks of interest to the maintainer, many taken from <a href="https://www.designingopendemocracy.com/organisations/">Designing Open Democracy's list</a>. They use the same left/right toggles as the parties; single-issue groups are left unplaced. Each card says why it is placed where it is. Their topic is also a tag. Logos belong to each group and are shown only to identify it.</p>
 {{ORGS}}
@@ -169,15 +173,18 @@ footer { margin-top: 2.5rem; color: var(--muted); }
 </footer>
 
 <script>
-// Subscribe links need the published address, so they're set here.
-if (location.protocol.startsWith("http")) {
-  const webcal = file => new URL(file, location.href).href.replace(/^https?:/, "webcal:");
-  for (const link of document.querySelectorAll("[data-feed]")) link.href = webcal(link.getAttribute("href"));
-  const feed = webcal("events.ics");
-  document.getElementById("subscribe").href = feed;
+// Subscribe links need the published address, so they're set here. The main button
+// follows the chosen state: events-nsw.ics, events-all.ics, ... (events.ics is Victoria's).
+const online = location.protocol.startsWith("http");
+const webcal = file => online ? new URL(file, location.href).href.replace(/^https?:/, "webcal:") : file;
+for (const link of document.querySelectorAll("[data-feed]")) link.href = webcal(link.getAttribute("href"));
+function setFeed(state) {
+  const file = state === "VIC" ? "events.ics" : `events-${state.toLowerCase()}.ics`;
+  document.getElementById("subscribe").href = webcal(file);
+  document.getElementById("feedname").textContent = state === "all" ? "all of Australia" : state;
   const google = document.getElementById("google");
-  google.href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(feed);
-  google.hidden = false;
+  google.href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal(file));
+  google.hidden = !online;
 }
 
 // The page may be weeks old, so work out "today" when it is opened.
@@ -269,20 +276,28 @@ page(0);
 // Remember which extra groups were switched on, in this browser only.
 const leanBoxes = [...document.querySelectorAll('input[name="lean"]')];
 const tagBoxes = [...document.querySelectorAll('input[name="tag"]')];
+const stateBoxes = [...document.querySelectorAll('input[name="state"]')];
 try {
   const saved = JSON.parse(localStorage.getItem("leans") || "[]");
   for (const box of leanBoxes) box.checked = saved.includes(box.value);
+  const state = localStorage.getItem("state");
+  for (const box of stateBoxes) if (state) box.checked = box.value === state;
 } catch {}
 
 function refresh() {
-  const leans = new Set([...document.querySelector("fieldset").dataset.default.split(" "), ...leanBoxes.filter(box => box.checked).map(box => box.value)]);
+  const leans = new Set([...document.querySelector("fieldset[data-default]").dataset.default.split(" "), ...leanBoxes.filter(box => box.checked).map(box => box.value)]);
   const parties = new Set([...document.querySelectorAll('input[name="party"]:checked')].map(box => box.value));
   try { localStorage.setItem("leans", JSON.stringify(leanBoxes.filter(b => b.checked).map(b => b.value))); } catch {}
   const tags = tagBoxes.filter(box => box.checked).map(box => box.value);
+  const state = (stateBoxes.find(box => box.checked) || {}).value || "VIC";
+  try { localStorage.setItem("state", state); } catch {}
+  setFeed(state);
+  // Online events, and ones whose state isn't known, show under every state.
+  const inState = item => state === "all" || [state, "online", ""].includes(item.dataset.state);
   for (const group of document.querySelectorAll(".lean .sources, .party-group"))
     group.hidden = !leans.has(group.dataset.lean);
   for (const item of document.querySelectorAll("li[data-party]"))
-    item.hidden = !parties.has(item.dataset.party) || !leans.has(item.dataset.lean) || item.dataset.last < today
+    item.hidden = !parties.has(item.dataset.party) || !leans.has(item.dataset.lean) || item.dataset.last < today || !inState(item)
       || (tags.length > 0 && !tags.some(tag => item.dataset.tags.split(" ").includes(tag)));
   for (const dot of document.querySelectorAll(".year td i[data-party]")) {
     const day = dot.closest("td").dataset.day;

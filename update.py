@@ -12,11 +12,11 @@ from bs4 import BeautifulSoup
 
 import site_builder
 from parties import DEFAULT_LEANS, LEANS, PARTIES
-from sources import SOURCES
+from sources import SOURCES, STATES
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
-FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "url"]
+FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url"]
 STATUS_FIELDS = ["source", "last_ok", "error"]
 
 
@@ -30,11 +30,12 @@ def get(url):
 
 
 def nominatim(place):
-    """Suburb centre from OpenStreetMap's Nominatim, or None. One request a second, results cached."""
+    """Suburb centre ('Fitzroy, Victoria') from OpenStreetMap's Nominatim, or None.
+    One request a second, results cached in localities.csv."""
     time.sleep(1)
     response = requests.get(
         "https://nominatim.openstreetmap.org/search",
-        params={"q": f"{place}, Victoria, Australia", "format": "jsonv2", "limit": 1, "countrycodes": "au"},
+        params={"q": f"{place}, Australia", "format": "jsonv2", "limit": 1, "countrycodes": "au"},
         timeout=30,
         headers={"User-Agent": "auspol-calendar (https://github.com/mofosyne/auspol-calendar)"},
     )
@@ -47,9 +48,11 @@ def locate(rows, path, lookup):
     """Add any new suburbs to localities.csv (place, lat, lon). Not-found places get blank
     coordinates so they aren't looked up again; fix them by hand."""
     known = {r["place"]: r for r in read_csv(path)}
-    for place in sorted({site_builder.place_key(r["place"]) for r in rows} - set(known) - {"", "online"}):
+    wanted = {site_builder.place_key(r["place"], r["state"]) for r in rows if r["state"] in STATES}
+    for place in sorted(wanted - set(known) - {""}):
+        name, _, state = place.rpartition(", ")
         try:
-            spot = lookup(place)
+            spot = lookup(f"{name}, {STATES[state.upper()]}")
         except Exception as error:  # try again next run
             print(f"Map: could not look up {place} ({error})")
             continue
@@ -80,6 +83,8 @@ def read_patterns(path):
 def check(row):
     if row["party"] not in PARTIES:
         raise ValueError(f"party must be an id from parties.csv: {row}")
+    if row.get("state", "") not in {*STATES, "online", ""}:
+        raise ValueError(f"state must be one of {', '.join(STATES)}, online, or blank: {row}")
     if not row["title"] or not re.match(r"https?://", row["url"]):
         raise ValueError(f"needs a title and an http(s) link: {row}")
     for key in ("start", "end"):
@@ -92,7 +97,8 @@ def check(row):
 
 def manual_rows(path):
     return [
-        check({**row, "source": "manual", "lean": PARTIES.get(row["party"], {}).get("lean", ""),
+        check({**row, "state": row.get("state") or "VIC", "source": "manual",
+               "lean": PARTIES.get(row["party"], {}).get("lean", ""),
                "uid": f"manual-{row['start'][:10]}-{i}"})
         for i, row in enumerate(read_csv(path), 1)
     ]
@@ -105,7 +111,9 @@ def collect(get, today, previous, sources, status=()):
     for key, (name, party, fetch) in sources.items():
         # The lean comes from parties.csv, so changing it there relabels old rows too.
         tags = {"party": party, "lean": PARTIES[party]["lean"]}
-        old = {r["uid"]: {**r, **tags} for r in previous if r["source"] == key}
+        # Rows from before the calendar went Australia-wide have no state; they were all Victorian.
+        old = {r["uid"]: {"state": "VIC", **{k: v for k, v in r.items() if v or k != "state"}, **tags}
+               for r in previous if r["source"] == key}
         past = {uid: r for uid, r in old.items() if r["start"][:10] < today.isoformat()}
         try:
             found = [check({"source": key, **tags, **e}) for e in fetch(get, today)]
@@ -174,8 +182,15 @@ def publish(rows, status, watched, now):
         if lean not in DEFAULT_LEANS:
             picked = [r for r in rows if r["lean"] == lean]
             (docs / f"events-{lean}.ics").write_bytes(site_builder.feed(picked, now, LEANS[lean]).encode())
+    # One feed per state (and all of Australia), of the leans shown by default.
     default = [r for r in rows if r["lean"] in DEFAULT_LEANS]
-    (docs / "events.ics").write_bytes(site_builder.feed(default, now).encode())
+    for state in ["all", *STATES]:
+        picked = [r for r in default if site_builder.in_state(r, state)]
+        label = "Australia" if state == "all" else STATES[state]
+        feed = site_builder.feed(picked, now, label).encode()
+        (docs / f"events-{state.lower()}.ics").write_bytes(feed)
+        if state == site_builder.DEFAULT_STATE:
+            (docs / "events.ics").write_bytes(feed)  # the original feed address keeps working
     print(f"Wrote {len(rows)} events. Open docs/index.html to look, then commit and push.")
 
 

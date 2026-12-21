@@ -9,9 +9,15 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from parties import DEFAULT_LEANS, LEANS, PARTIES, logo
-from sources import SOURCES
+from sources import SOURCES, STATES, ZONES
 
 MELBOURNE = ZoneInfo("Australia/Melbourne")
+DEFAULT_STATE = "VIC"  # the state the page opens on; events.ics is this state's feed
+
+
+def in_state(r, state):
+    """Online events, and events whose state isn't known, belong to every state."""
+    return state == "all" or r["state"] in (state, "online", "")
 NAMES = {key: name for key, (name, _, _) in SOURCES.items()} | {"manual": "Added by hand"}
 READ_BY = {party: key for key, (_, party, _) in SOURCES.items()}
 
@@ -20,9 +26,10 @@ with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _
     TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in csv.DictReader(_f)}
 
 
-def place_key(place):
-    """'ST KILDA' and 'St Kilda' are the same suburb."""
-    return " ".join(place.lower().split())
+def place_key(place, state):
+    """'fitzroy, vic': 'ST KILDA' and 'St Kilda' are the same suburb; Richmond VIC and NSW are not."""
+    place = " ".join(place.lower().split())
+    return f"{place}, {state.lower()}" if place and state in STATES else ""
 
 
 def localities():
@@ -47,7 +54,7 @@ def is_all_day(row):
 # ---------- calendar feed ----------
 
 def feed(rows, now, label=""):
-    name = "Political events Victoria" + (f" ({label})" if label else "")
+    name = "Australian political events" + (f" ({label})" if label else "")
     lines = [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//auspol-calendar//EN",
         f"X-WR-CALNAME:{name}", "X-WR-TIMEZONE:Australia/Melbourne",
@@ -60,9 +67,9 @@ def feed(rows, now, label=""):
             lines.append(f"DTSTART;VALUE=DATE:{r['start'].replace('-', '')}")
             lines.append(f"DTEND;VALUE=DATE:{last + timedelta(days=1):%Y%m%d}")
         else:
-            lines.append(f"DTSTART:{utc(local(r['start']))}")
+            lines.append(f"DTSTART:{utc(local(r['start'], r['state']))}")
             if r["end"]:
-                lines.append(f"DTEND:{utc(local(r['end']))}")
+                lines.append(f"DTEND:{utc(local(r['end'], r['state']))}")
         lines.append(f"SUMMARY:{ics_text(r['title'])} ({ics_text(who(r))})")
         if r["place"]:
             lines.append(f"LOCATION:{ics_text(r['place'])}")
@@ -73,8 +80,9 @@ def feed(rows, now, label=""):
     return "\r\n".join(map(fold, lines)) + "\r\n"
 
 
-def local(value):
-    return datetime.fromisoformat(value).replace(tzinfo=MELBOURNE)
+def local(value, state="VIC"):
+    """Event times are wall-clock time in the event's state."""
+    return datetime.fromisoformat(value).replace(tzinfo=ZoneInfo(ZONES.get(state, ZONES["VIC"])))
 
 
 def utc(moment):
@@ -125,10 +133,15 @@ def page(rows, status, watched, now):
             for tag in TAGS if any(tag in tags_for(r) for r in shown)
         ),
         "{{DEFAULT_LEANS}}": " ".join(sorted(DEFAULT_LEANS)),
+        "{{STATES}}": "".join(
+            f'<label><input type="radio" name="state" value="{code}"{" checked" if code == DEFAULT_STATE else ""}> {label}</label>'
+            for code, label in [("all", "All of Australia"), *((c, c) for c in STATES)]
+        ),
+        "{{DEFAULT_STATE}}": DEFAULT_STATE,
         "{{YEAR}}": "\n".join(month_grid(m, by_day) for m in months),
         "{{MONTHS}}": "\n".join(big_month(m, by_day) for m in months),
         "{{LIST}}": "\n".join(month_list(m, by_day) for m in months),
-        "{{PINS}}": json.dumps({k: v for k, v in localities().items() if any(place_key(r["place"]) == k for r in shown)}).replace("</", "<\\/"),
+        "{{PINS}}": json.dumps({k: v for k, v in localities().items() if any(place_key(r["place"], r["state"]) == k for r in shown)}).replace("</", "<\\/"),
         "{{PARTIES}}": "\n".join(party_group(lean, status, watched, "party") for lean in LEANS),
         "{{ORGS}}": "\n".join(party_group(lean, status, watched, "org") for lean in LEANS),
         "{{UPDATED}}": long_date(collected) if collected else "never",
@@ -174,6 +187,8 @@ def filters(shown):
 
 def short(name):
     """Drop the state-branch suffix for the checkboxes: 'Australian Greens Victoria' stays readable."""
+    name = {"Health Environment Accountability Rights Transparency (HEART)": "HEART Party",
+            "Indigenous - Aboriginal Party of Australia": "Indigenous-Aboriginal Party"}.get(name, name)
     for cut in (" - Victorian Branch", " – Victorian Division", " - Victoria", " (Victorian Division)",
                 " (formerly Liberal Democrats)", " - Violent Crime Prevention", " - Reform AU"):
         name = name.replace(cut, "")
@@ -220,6 +235,10 @@ def party_group(lean, status, watched, kind):
         about = f'<p class="about">{escape(p["about"])}</p>' if p["about"] else ""
         if p["topic"]:
             about = f'<small class="topic">#{escape(p["topic"])}</small>' + about
+        where = {"AEC": "federal (AEC)", "VIC": "Victoria"}
+        registered = ", ".join(where[x] for x in p["registered"].split() if x in where)
+        if registered:
+            about += f'<small class="registered">Registered: {registered}</small>'
         cards.append(
             f'<li>{img}<div><strong>{escape(p["name"])}</strong>'
             f'<small class="state">{escape(party_state(pid, status, watched))}</small>{about}'
@@ -279,7 +298,7 @@ def chip(r):
     label = f'{when}{r["title"]} ({who(r)})'
     return (
         f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
-        f'data-color="{r["party"]}" data-last="{last}">'
+        f'data-color="{r["party"]}" data-last="{last}" data-state="{r["state"]}">'
         f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{escape(when + r["title"])}</a></li>'
     )
 
@@ -305,7 +324,7 @@ def event_item(r):
     return (
         f'<li data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
         f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
-        f'data-place="{escape(place_key(r["place"]))}">'
+        f'data-place="{escape(place_key(r["place"], r["state"]))}" data-state="{r["state"]}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{escape(r["title"])}</a>'
         f'<small>{escape(meta)}</small><small class="who">{escape(who(r))} {chips}</small></li>'
     )
@@ -325,6 +344,8 @@ def times(r):
     result = clock(start)
     if end and len(end) == 16:
         result += f" to {clock(end)}"
+    if r["state"] in ("QLD", "SA", "NT", "WA"):
+        result += f" {r['state']} time"  # times are local to the event; these differ from Melbourne
     return f"{result}, {until}" if until else result
 
 
