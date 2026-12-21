@@ -12,6 +12,7 @@ place,lat,lon
 "brunswick, vic",-37.7665,144.9613
 "bull creek, wa",-32.0471,115.8541
 "canterbury, nsw",-33.913,151.117
+"carlton, vic",-37.8004,144.9684
 "chatswood, nsw",-33.7967,151.1814
 "chittering, wa",-31.3602,116.0674
 "coburg, vic",-37.745,144.9643
@@ -33,9 +34,11 @@ place,lat,lon
 "melbourne, vic",-37.8142,144.9632
 "mordialloc, vic",-38.0059,145.0873
 "mount barker, sa",-35.0641,138.8586
+"newport, vic",-37.8423,144.8836
 "norlane, vic",-38.0919,144.3537
 "north melbourne, vic",-37.8076,144.9424
 "nowra, nsw",-34.8741,150.6005
+"pakenham, vic",-38.0806,145.4863
 "parramatta, nsw",-33.814,151.0027
 "perth, wa",-31.9559,115.8606
 "prahran, vic",-37.85,144.9898
@@ -46,10 +49,12 @@ place,lat,lon
 "springvale, vic",-37.9497,145.1539
 "st kilda, vic",-37.8638,144.9816
 "stanwell park, nsw",-34.2289,150.9881
+"sunbury, vic",-37.5797,144.7295
 "thirroul, nsw",-34.3165,150.9189
 "thornbury, vic",-37.755,144.9986
 "torquay, vic",-38.3267,144.3134
 "warriewood, nsw",-33.6903,151.2943
 "waterloo, nsw",-33.9003,151.2073
+"werribee, vic",-37.8995,144.6609
 "wolli creek, nsw",-33.9285,151.154
 "zetland, nsw",-33.9077,151.2082
