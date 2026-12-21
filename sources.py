@@ -276,7 +276,17 @@ def greenleft(get, today):
             if url not in events:
                 heading = text(article.find_previous("h2"))  # "Friday, December 18, 2026"
                 listed = datetime.strptime(heading, "%A, %B %d, %Y").date()
-                events[url] = greenleft_event(get(url), url, text(link), listed, text(place) if place else "")
+                city = text(place) if place else ""
+                state = state_of(city)
+                if state in ("", "VIC", "online"):
+                    # Victorian (or unclear) events: open the event page for times and suburb.
+                    events[url] = greenleft_event(get(url), url, text(link), listed, city)
+                else:
+                    # Other states: the listing's date and city are enough, and it saves a
+                    # request per event ("Muloobinba / Newcastle" -> "Newcastle").
+                    path = urlparse(url).path.strip("/").replace("/event/", "-")
+                    events[url] = event(f"greenleft-{path}", text(link), listed.isoformat(), url,
+                                        place=city.split("/")[-1].strip(), state=state)
         if not any("Next page" in text(a) for a in page.find_all("a")):
             break
     return list(events.values())
@@ -303,9 +313,15 @@ def greenleft_event(page, url, title, listed, city=""):
             end = greenleft_time(times[1], date.fromisoformat(start[:10]))
     place, state = "", ""
     if sections.get("Where"):
-        lines = [" ".join(x.split()) for x in sections["Where"].get_text("\n").split("\n")]
+        where = sections["Where"]
+        # Addresses may be marked up in parts (Drupal's address field): use those if there.
+        locality, area = where.select_one(".locality"), where.select_one(".administrative-area")
+        lines = [" ".join(x.split()) for x in where.get_text("\n").split("\n")]
         lines = [x for x in lines if x]
         place, state = address_place(lines)
+        if locality:
+            place = text(locality)
+            state = state_of(text(area)) if area else state
         state = state or state_of(*lines)
     state = state or state_of(city)
     path = urlparse(url).path.strip("/").replace("/event/", "-")

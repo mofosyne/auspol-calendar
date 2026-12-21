@@ -50,14 +50,21 @@ jobs:
       # A failed source keeps its old events, so publish anyway and fail at the end.
       - name: Collect events
         id: collect
-        run: python update.py || echo "failed=true" >> "$GITHUB_OUTPUT"
+        # A push only rebuilds the page from the events already collected: no requests to
+        # party sites. The weekly run and "Run workflow" collect events.
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python update.py --build-only
+          else
+            python update.py || echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
 
       # Pushes made by this workflow don't trigger "Publish site", so it publishes here.
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.csv status.csv localities.csv docs
+          git add events.csv status.csv watched.csv localities.csv docs
           git diff --cached --quiet || git commit -m "Update events"
           git push
 

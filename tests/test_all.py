@@ -71,7 +71,8 @@ class Sources(unittest.TestCase):
         events = by_title(sources.greenleft(fixtures.get, TODAY))
         self.assertEqual(len(events), 6)
         picket = events["Weekly Friday picket"]
-        self.assertEqual((picket["place"], picket["state"], picket["start"]), ("Hamilton", "NSW", "2026-12-18T17:00"))
+        # Other states come from the listing alone (no request for the event page).
+        self.assertEqual((picket["place"], picket["state"], picket["start"]), ("Newcastle", "NSW", "2026-12-18"))
         self.assertEqual(events["Rally at Parliament: Together for Treaty"]["state"], "VIC")
         conference = events["21st Socialist Alliance National Conference"]
         self.assertEqual((conference["start"], conference["end"]), ("2027-01-08T18:30", "2027-01-10T18:00"))
@@ -192,6 +193,13 @@ class Site(unittest.TestCase):
         self.assertIn('data-view="map"', html)
         self.assertIn('id="pins"', html)
         self.assertIn('data-start="2027-01-08"', html)
+
+    def test_greenleft_address_parts(self):
+        from bs4 import BeautifulSoup
+        html = ('<main><h2>Where</h2><p>Trades Hall<br><span class="locality">Carlton</span> '
+                '<span class="administrative-area">VIC</span> <span class="postal-code">3053</span></p></main>')
+        e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
+        self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
 
     def test_state_clues(self):
         self.assertEqual(sources.state_of("Tarntanyangga / Victoria Square", "Tarntanya / Adelaide SA 5000"), "SA")

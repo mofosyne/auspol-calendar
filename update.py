@@ -23,7 +23,7 @@ STATUS_FIELDS = ["source", "last_ok", "error"]
 def get(url):
     time.sleep(1)  # be polite
     response = requests.get(
-        url, timeout=30, headers={"User-Agent": "auspol-calendar (personal events calendar)"}
+        url, timeout=30, headers={"User-Agent": "auspol-calendar/1.0 (weekly personal events calendar; https://github.com/mofosyne/auspol-calendar)"}
     )
     response.raise_for_status()
     return BeautifulSoup(response.content, "html.parser")
@@ -152,6 +152,15 @@ def check_watched(get, parties, sources):
 
 def main():
     now = datetime.now(MELBOURNE)
+    # (Until the first full run has saved watched.csv, a build-only run collects instead.)
+    if "--build-only" in sys.argv and (ROOT / "watched.csv").exists():
+        # Rebuild the page from the events already collected, with no requests to any
+        # site: for changes to the page's code or data between the weekly collections.
+        rows = [{"state": "VIC", **r, "lean": PARTIES[r["party"]]["lean"]}
+                for r in read_csv(ROOT / "events.csv") if r["source"] != "manual"]
+        watched = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
+        publish(rows + manual_rows(ROOT / "manual.csv"), read_csv(ROOT / "status.csv"), watched, now)
+        return
     rows, problems, status = collect(
         get, now.date(), read_csv(ROOT / "events.csv"), SOURCES, read_csv(ROOT / "status.csv")
     )
@@ -162,6 +171,7 @@ def main():
     print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
 
     watched = check_watched(get, PARTIES, SOURCES)
+    write_csv(ROOT / "watched.csv", [{"party": k, "status": v} for k, v in watched.items()], ["party", "status"])
     locate(kept + manual_rows(ROOT / "manual.csv"), ROOT / "localities.csv", nominatim)
     publish(kept + manual_rows(ROOT / "manual.csv"), status, watched, now)
     print("\nOther official pages (add their events to manual.csv):")

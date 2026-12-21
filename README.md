@@ -2,7 +2,7 @@
 
 Keep track of interesting events from all parties and political organisations/advocacy of interest to me.
 
-A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow, and again whenever the code or data that builds the page is pushed to main.
+A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow. Pushing a change to the page's code or data rebuilds the page from the events already collected, without contacting any site (`python update.py --build-only`).
 
 ## Update it
 
@@ -74,3 +74,7 @@ Every event has a `state`: `ACT`, `NSW`, `NT`, `QLD`, `SA`, `TAS`, `VIC`, `WA`, 
 Feeds, all of the leans shown by default: `events-vic.ics`, `events-nsw.ics` and so on for each state, `events-all.ics` for all of Australia, and `events.ics`, which is the Victorian feed (its address predates the other states). Right-leaning events from every state are in `events-right.ics`.
 
 Federal-only parties' placements come from how they are commonly described (each card says), not from how-to-vote cards, which the dataset only has for Victoria.
+
+## Being a polite bot
+
+Each source is read once a week (plus when you press "Run workflow"), one request a second, with a user agent that names this repo. Pushes never contact the sites. Event pages are opened only where the listing lacks something needed: Green Left event pages only for Victorian events, and Victorian Socialists event pages only when the listing gives no suburb. Suburb locations are looked up once each and cached in `localities.csv`.
