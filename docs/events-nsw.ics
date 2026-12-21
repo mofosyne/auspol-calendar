@@ -1,0 +1,365 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (New South Wales)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-06-newtown-station-flyering-green
+ s-for-newtown-campaign@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270106T054500Z
+SUMMARY:Newtown Station Flyering: Greens for Newtown Campaign (Australian G
+ reens)
+CATEGORIES:campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 84&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26484&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-01-weekly-friday-picket-against-israels-genocide-against
+ -palestinian-people@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270107T220000Z
+DTEND:20270107T230000Z
+SUMMARY:Weekly Friday picket against Israel's genocide against the Palestin
+ ian people (Green Left / Socialist Alliance)
+CATEGORIES:rally,palestine
+DESCRIPTION:https://www.greenleft.org.au/2027-01/event/weekly-friday-picket
+ -against-israels-genocide-against-palestinian-people
+URL:https://www.greenleft.org.au/2027-01/event/weekly-friday-picket-against
+ -israels-genocide-against-palestinian-people
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-09-greens-doorknocking-for-heathc
+ ote-campaign-stanwell-park@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270108T220000Z
+SUMMARY:Greens Doorknocking for Heathcote Campaign - Stanwell Park (Austral
+ ian Greens)
+LOCATION:Stanwell Park
+CATEGORIES:volunteer,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 15&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26415&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-09-greens-flyering-stall-for-aubu
+ rn-campaign-auburn-shopping-village@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270108T230000Z
+SUMMARY:Greens Flyering Stall for Auburn Campaign - Auburn Shopping Village
+  (Australian Greens)
+LOCATION:Auburn
+CATEGORIES:volunteer,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=263
+ 56&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26356&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-11-greens-flyering-at-parramatta-
+ train-station@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270110T203000Z
+SUMMARY:Greens Flyering at Parramatta Train Station (Australian Greens)
+LOCATION:Parramatta
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 99&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26499&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-12-greens-flyering-at-warriewood-
+ b-line@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270111T203000Z
+SUMMARY:Greens Flyering at Warriewood B-Line (Australian Greens)
+LOCATION:Warriewood
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 87&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26487&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-13-greens-flyering-at-canterbury-
+ train-station@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270112T203000Z
+SUMMARY:Greens Flyering at Canterbury Train Station (Australian Greens)
+LOCATION:Canterbury
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 98&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26498&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-13-how-to-build-a-movement-lesson
+ s-from-the-uk-greens-wave@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270113T070000Z
+SUMMARY:How to build a movement. Lessons from the UK Greens Wave (Australia
+ n Greens)
+LOCATION:Glebe
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 80&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26480&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-14-greens-flyering-at-crows-nest-
+ metro@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270113T203000Z
+SUMMARY:Greens Flyering at Crows Nest Metro (Australian Greens)
+LOCATION:Crows Nest
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 00&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26500&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-14-waterloo-metro-greens-flyering
+ -for-newtown-and-heffron@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270114T054500Z
+SUMMARY:Waterloo Metro: Greens Flyering for Newtown and Heffron (Australian
+  Greens)
+LOCATION:Waterloo
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 13&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-16-greens-doorknocking-for-heathc
+ ote-campaign-thirroul@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270115T220000Z
+SUMMARY:Greens Doorknocking for Heathcote Campaign - Thirroul (Australian G
+ reens)
+LOCATION:Thirroul
+CATEGORIES:volunteer,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 05&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26505&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-16-erskineville-doorknock-re-elec
+ t-jenny-leong-for-newtown@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270116T030000Z
+SUMMARY:ERSKINEVILLE DOORKNOCK: RE-ELECT JENNY LEONG FOR NEWTOWN (Australia
+ n Greens)
+CATEGORIES:volunteer
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 85&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-01-rising-tide-non-violent-direct-action-training-muloob
+ inba@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270117T020000Z
+DTEND:20270117T060000Z
+SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
+ n Left / Socialist Alliance)
+CATEGORIES:training
+DESCRIPTION:https://www.greenleft.org.au/2027-01/event/rising-tide-non-viol
+ ent-direct-action-training-muloobinba
+URL:https://www.greenleft.org.au/2027-01/event/rising-tide-non-violent-dire
+ ct-action-training-muloobinba
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-19-greens-flyering-at-wolli-creek
+ -train-station@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270118T203000Z
+SUMMARY:Greens Flyering at Wolli Creek Train Station (Australian Greens)
+LOCATION:Wolli Creek
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 01&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26501&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-20-greens-flyering-at-chatswood-t
+ rain-station@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270119T203000Z
+SUMMARY:Greens Flyering at Chatswood Train Station (Australian Greens)
+LOCATION:Chatswood
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 04&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26504&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
+ ng@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270120T080000Z
+SUMMARY:Blak Greens January Meeting (Australian Greens)
+LOCATION:Online
+CATEGORIES:meeting,treaty
+DESCRIPTION:https://www.victoriangreens.org/blak-greens-january-meeting
+URL:https://www.victoriangreens.org/blak-greens-january-meeting
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-stat
+ e-election-2027@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270120T083000Z
+SUMMARY:New Volunteer Welcome: NSW State Election 2027 (Australian Greens)
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=263
+ 57&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26357&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-21-greens-flyering-at-manly-wharf
+ @auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270120T203000Z
+SUMMARY:Greens Flyering at Manly Wharf (Australian Greens)
+LOCATION:Manly
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 09&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26509&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-23-zetland-greens-flyering-for-he
+ ffron-campaign@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270122T230000Z
+SUMMARY:Zetland: Greens Flyering for Heffron Campaign (Australian Greens)
+LOCATION:Zetland
+CATEGORIES:campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 12&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26512&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-23-summer-hill-greens-campaign-la
+ unch@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270123T040000Z
+SUMMARY:Summer Hill Greens Campaign Launch (Australian Greens)
+LOCATION:Marrickville
+CATEGORIES:campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 54&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26454&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-01-invasion-day-2027-gadigal-country-sydney-rally@auspol
+ -calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270125T223000Z
+DTEND:20270126T010000Z
+SUMMARY:Invasion Day 2027 — Gadigal Country/Sydney rally (Green Left / So
+ cialist Alliance)
+CATEGORIES:rally,treaty
+DESCRIPTION:https://www.greenleft.org.au/2027-01/event/invasion-day-2027-ga
+ digal-country-sydney-rally
+URL:https://www.greenleft.org.au/2027-01/event/invasion-day-2027-gadigal-co
+ untry-sydney-rally
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-27-green-square-station-flyering-
+ for-heffron-campaign@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270127T060000Z
+SUMMARY:Green Square Station: Flyering for Heffron Campaign (Australian Gre
+ ens)
+LOCATION:Alexandria
+CATEGORIES:campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 11&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26511&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-
+ the-south-coast@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270129T073000Z
+SUMMARY:Let's bring the Green Wave to the South Coast! (Australian Greens)
+LOCATION:Nowra
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 53&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26453&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-02-people-planet-profit-socialist-alliance-nsw-election-
+ launch@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270206T060000Z
+DTEND:20270206T090000Z
+SUMMARY:People & Planet Before Profit: Socialist Alliance NSW election laun
+ ch (Green Left / Socialist Alliance)
+CATEGORIES:campaign
+DESCRIPTION:https://www.greenleft.org.au/2027-02/event/people-planet-profit
+ -socialist-alliance-nsw-election-launch
+URL:https://www.greenleft.org.au/2027-02/event/people-planet-profit-sociali
+ st-alliance-nsw-election-launch
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-02-rising-tide-non-violent-direct-action-training-muloob
+ inba@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270207T020000Z
+DTEND:20270207T060000Z
+SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
+ n Left / Socialist Alliance)
+CATEGORIES:training
+DESCRIPTION:https://www.greenleft.org.au/2027-02/event/rising-tide-non-viol
+ ent-direct-action-training-muloobinba
+URL:https://www.greenleft.org.au/2027-02/event/rising-tide-non-violent-dire
+ ct-action-training-muloobinba
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-02-student-strike-climate-gadigal-country-sydney@auspol-
+ calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270223T020000Z
+DTEND:20270223T040000Z
+SUMMARY:Student strike for climate — Gadigal Country (Sydney) (Green Left
+  / Socialist Alliance)
+CATEGORIES:rally,climate
+DESCRIPTION:https://www.greenleft.org.au/2027-02/event/student-strike-clima
+ te-gadigal-country-sydney
+URL:https://www.greenleft.org.au/2027-02/event/student-strike-climate-gadig
+ al-country-sydney
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027@auspol
+ -calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270225T000000Z
+DTEND:20270301T230000Z
+SUMMARY:The People's Blockade of the World's Largest Coal Port 2027 (Green 
+ Left / Socialist Alliance)
+CATEGORIES:rally,climate
+DESCRIPTION:https://www.greenleft.org.au/2027-02/event/peoples-blockade-wor
+ lds-largest-coal-port-2027
+URL:https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-larg
+ est-coal-port-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:greenleft-2027-03-march-march-forests@auspol-calendar
+DTSTAMP:20261221T031211Z
+DTSTART:20270307T020000Z
+SUMMARY:March in March for the Forests (Green Left / Socialist Alliance)
+CATEGORIES:rally,climate
+DESCRIPTION:https://www.greenleft.org.au/2027-03/event/march-march-forests
+URL:https://www.greenleft.org.au/2027-03/event/march-march-forests
+END:VEVENT
+END:VCALENDAR
