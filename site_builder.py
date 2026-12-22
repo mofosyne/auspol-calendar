@@ -508,6 +508,13 @@ SEARCH_ORDER = ["Collecting events", "Read, nothing upcoming", "Not read yet", "
                 "Page may list events", "Check by hand", "Behind a login", "No events page found", "Not looked at yet"]
 
 
+def named(pid):
+    """A party or group's name, with its logo beside it if there is one (the sources page)."""
+    image = logo(pid)
+    img = f'<img class="logo" src="{image}" alt="" loading="lazy"> ' if image else ""
+    return f"{img}{escape(PARTIES[pid]['name'])}"
+
+
 def search_status(pid, status, watched, upcoming):
     """(category, detail) saying how the search for one group's events is going."""
     detail = party_state(pid, status, watched)
@@ -542,7 +549,7 @@ def sources_page(status, watched, now, manual_count, rows=()):
     tally = {c: sum(1 for cat, _ in found.values() if cat == c) for c in SEARCH_ORDER}
     summary = " · ".join(f"{c}: {n}" for c, n in tally.items() if n)
     overview = [
-        f"<tr><td>{escape(PARTIES[pid]['name'])}</td><td>{PARTIES[pid]['kind'].title()}</td>"
+        f"<tr><td>{named(pid)}</td><td>{PARTIES[pid]['kind'].title()}</td>"
         f"<td>{escape(LEANS[PARTIES[pid]['lean']])}</td><td>{escape(cat)}</td>"
         f"<td>{upcoming.get(pid, 0) or ''}</td><td>{escape(detail)}</td></tr>"
         for pid, (cat, detail) in sorted(found.items(), key=lambda kv: (SEARCH_ORDER.index(kv[1][0]),
@@ -556,7 +563,7 @@ def sources_page(status, watched, now, manual_count, rows=()):
         s = status.get(key, {})
         result = (f'<span class="bad">Failed: {escape(s["error"])}</span>' if s.get("error")
                   else f"OK, {long_date(s['last_ok'])}" if s.get("last_ok") else "Not read yet")
-        read.append(f"<tr><td>{escape(name)}</td><td>{escape(PARTIES[pid]['name'])}</td><td>{link(HUMAN_PAGE.get(key, url))}</td><td>{link(url)}</td>"
+        read.append(f"<tr><td>{escape(name)}</td><td>{named(pid)}</td><td>{link(HUMAN_PAGE.get(key, url))}</td><td>{link(url)}</td>"
                     f"<td>{escape(ACCESS[key])}</td><td>{escape(how)}</td><td>{result}</td></tr>")
 
     watch, missing = [], []
@@ -569,7 +576,7 @@ def sources_page(status, watched, now, manual_count, rows=()):
                    "is flagged as maybe listing events." if p["empty_text"] else "Linked only. Check it by hand.")
             if needs_browser(p["events_url"]):
                 how += " Refuses plain requests: read only when the maintainer runs it with a browser window."
-            watch.append(f"<tr><td>{escape(p['name'])}</td><td>{link(p['events_url'])}</td><td>{how}</td>"
+            watch.append(f"<tr><td>{named(pid)}</td><td>{link(p['events_url'])}</td><td>{how}</td>"
                          f"<td>{escape(party_state(pid, status, watched))}</td></tr>")
         else:
             missing.append(f"<li>{escape(p['name'])}: {escape(party_state(pid, status, watched))}</li>")
@@ -591,6 +598,7 @@ th {{ color: var(--muted); font-weight: 600; }}
 td a {{ overflow-wrap: anywhere; }}
 .bad {{ color: light-dark(#c62828, #ef7070); font-weight: 600; }}
 .muted {{ color: var(--muted); }}
+img.logo {{ height: 1.4rem; width: 1.4rem; object-fit: contain; vertical-align: middle; border-radius: 3px; }}
 </style>
 </head>
 <body>

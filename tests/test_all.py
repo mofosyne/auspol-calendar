@@ -388,6 +388,14 @@ class Site(unittest.TestCase):
         e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
         self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
 
+    def test_sources_page_shows_logos_only_where_they_exist(self):
+        with_logo = next(p for p in site_builder.PARTIES if site_builder.logo(p))
+        without = next(p for p in site_builder.PARTIES if not site_builder.logo(p))
+        self.assertIn(f'<img class="logo" src="{site_builder.logo(with_logo)}"', site_builder.named(with_logo))
+        self.assertNotIn("<img", site_builder.named(without))
+        html = site_builder.sources_page([], {}, NOW, 0)
+        self.assertGreater(html.count('<img class="logo"'), 20)  # in the status table (and the others)
+
     def test_sources_page_names_the_human_page(self):
         html = site_builder.sources_page([], {}, NOW, 0)
         self.assertIn("Human page (canonical)", html)
@@ -412,7 +420,7 @@ class Site(unittest.TestCase):
         html = site_builder.sources_page(status, watched, NOW, 0, rows)
         self.assertIn('id="status"', html)
         self.assertIn("Collecting events: 1", html)  # the old Greens event is not upcoming
-        self.assertEqual(html.count(f"<tr><td>{site_builder.PARTIES['greens']['name']}</td><td>Party</td>"), 1)
+        self.assertEqual(html.count(f"{site_builder.PARTIES['greens']['name']}</td><td>Party</td>"), 1)  # one row each
 
     def test_sources_page(self):
         html = site_builder.sources_page(self.status, {"labor": "no events listed"}, NOW, 2)
