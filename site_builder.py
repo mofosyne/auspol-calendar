@@ -607,8 +607,44 @@ EXAMPLE_HTML = """<article>
 </article>"""
 
 
-def admin_page(now):
+ACCESS_ORDER = ["Open: iCal feed", "Open: schema.org data", "Open: page layout", "Open: page loads",
+                "Needs a browser window", "Couldn't read it", "Behind a login", "No events page found", "Not looked at yet"]
+
+
+def accessibility(pid, status, watched):
+    """(level, note): how easy it is for a polite bot to read this group's events page."""
+    p = PARTIES[pid]
+    key = READ_BY.get(pid)
+    if key:
+        url = METHODS[key][0]
+        if needs_browser(url):
+            return "Needs a browser window", f"Refuses plain requests. Read as {ACCESS[key]} once a browser is open."
+        if status.get(key, {}).get("error"):
+            return "Couldn't read it", "Last read failed."
+        return f"Open: {ACCESS[key]}", "Read every week."
+    if p["events_url"]:
+        if behind_wall(p["events_url"]):
+            return "Behind a login", "On a social network. Linked, never requested."
+        if needs_browser(p["events_url"]):
+            return "Needs a browser window", "Refuses plain requests."
+        state = watched.get(pid, "")
+        if state == "check by hand":
+            return "Couldn't read it", "Blocks bots, or draws the list with JavaScript."
+        if state:
+            return "Open: page loads", "We can fetch it, but it has no readable list of events (or none right now)."
+        return "Not looked at yet", "Not fetched yet."
+    return ("No events page found", "Nothing public to link to.") if p["checked"] else ("Not looked at yet", "")
+
+
+def admin_page(now, status=(), watched=None, rows=()):
     """docs/for-site-admins.html: how a party or group can make its events easy for us to read."""
+    status = {s["source"]: s for s in status}
+    watched = watched or {}
+    graded = {pid: accessibility(pid, status, watched) for pid in PARTIES}
+    tally = " · ".join(f"{lvl}: {n}" for lvl in ACCESS_ORDER if (n := sum(1 for l, _ in graded.values() if l == lvl)))
+    table = "".join(
+        f"<tr><td>{named(pid)}</td><td>{escape(lvl)}</td><td>{escape(note)}</td></tr>"
+        for pid, (lvl, note) in sorted(graded.items(), key=lambda kv: (ACCESS_ORDER.index(kv[1][0]), PARTIES[kv[0]]["name"])))
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
@@ -629,6 +665,9 @@ details {{ margin: .4rem 0 1rem; border: 1px solid var(--line); border-radius: 6
 summary {{ cursor: pointer; font-weight: 600; padding: .2rem 0; }}
 pre {{ overflow-x: auto; background: light-dark(#f6f6f6, #222); padding: .6rem .8rem; border-radius: 4px; font-size: .82rem; line-height: 1.4; }}
 pre code {{ background: none; padding: 0; }}
+table {{ border-collapse: collapse; width: 100%; font-size: .88rem; }}
+th, td {{ text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }}
+th {{ color: var(--muted); font-weight: 600; }}
 {SITE_NAV_CSS}
 </style>
 </head>
@@ -672,6 +711,13 @@ pre code {{ background: none; padding: 0; }}
 <li><strong>Say which events are open to the public.</strong> We list what a member of the public would want to know and could attend, and skip events described as members only.</li>
 <li><strong>Keep event addresses stable</strong>, so a link in someone's calendar keeps working.</li>
 </ul>
+
+<h2 id="accessibility">How readable is each party's and group's events page?</h2>
+<p>Where each group stands today, best first. This is the page a polite bot sees, not how good your site is for people. If your group is in the lower rows, the sections above are the quickest fixes. {escape(tally)}.</p>
+<table>
+<tr><th>Party or group</th><th>How easy to read</th><th>Why</th></tr>
+{table}
+</table>
 
 <h2>Keeping abusive bots out without locking out polite ones</h2>
 <p>Bot floods are a real problem, and protecting your site is reasonable. These keep the damage down while still letting a once-a-week reader through:</p>

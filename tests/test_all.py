@@ -451,6 +451,17 @@ class Site(unittest.TestCase):
             self.assertIn(link, html)
         self.assertIn("&lt;script type=&quot;application/ld+json&quot;&gt;", html)  # example code is escaped, not live
 
+    def test_admin_page_grades_every_group(self):
+        html = site_builder.admin_page(NOW, [], {"labor-nsw": "no events listed", "labor-wa": "check by hand"}, [])
+        self.assertIn('id="accessibility"', html)
+        for pid in site_builder.PARTIES:
+            self.assertIn(site_builder.escape(site_builder.PARTIES[pid]["name"]), html)
+        self.assertEqual(site_builder.accessibility("labor-nsw", {}, {"labor-nsw": "no events listed"})[0], "Open: page loads")
+        self.assertEqual(site_builder.accessibility("labor-wa", {}, {"labor-wa": "check by hand"})[0], "Couldn't read it")
+        self.assertEqual(site_builder.accessibility("greens", {}, {})[0], "Open: page layout")
+        levels = {site_builder.accessibility(p, {}, {})[0] for p in site_builder.PARTIES}
+        self.assertLessEqual(levels, set(site_builder.ACCESS_ORDER))
+
     def test_site_admin_page(self):
         html = site_builder.admin_page(NOW)
         for phrase in ("iCal feed", "schema.org", "bot wall", "never try to get around", "open an issue", "sources.json",

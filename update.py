@@ -225,7 +225,7 @@ def publish(rows, status, watched, now):
     (docs / ".nojekyll").touch()
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)
-    (docs / "for-site-admins.html").write_text(site_builder.admin_page(now), encoding="utf-8")
+    (docs / "for-site-admins.html").write_text(site_builder.admin_page(now, status, watched, rows), encoding="utf-8")
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual, rows), encoding="utf-8")
     (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now), encoding="utf-8")
     for lean in LEANS:
