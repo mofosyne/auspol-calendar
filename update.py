@@ -148,6 +148,9 @@ def collect(get, today, previous, sources, status=()):
     return list(rows.values()), problems, status
 
 
+BLOCKED = "blocked by a bot check"
+
+
 def check_watched(get, parties, sources, previous=None):
     """Return {party id: status} for events pages that have no reader yet.
     A page that needs --browser keeps its status from the last run that had one."""
@@ -161,15 +164,20 @@ def check_watched(get, parties, sources, previous=None):
         if behind_wall(url):
             results[pid] = "behind a login"  # linked, never requested
             continue
-        if empty_text:
-            try:
-                page = " ".join(get(url).get_text(" ").split())
+        try:
+            page = " ".join(get(url).get_text(" ").split())  # also tells us whether the page loads at all
+            if empty_text:
                 status = "no events listed" if empty_text in page else "page has changed, may list events"
-            except NeedsBrowser:
-                status = (previous or {}).get(pid, "check by hand")
-            except Exception as error:  # reported, and the link is still shown
-                print(f"{name}: could not check ({error})")
-                status = "could not be checked"
+        except NeedsBrowser:
+            status = (previous or {}).get(pid, "check by hand")
+        except requests.HTTPError as error:
+            code = error.response.status_code if error.response is not None else 0
+            print(f"{name}: could not check ({error})")
+            # 403/429/503 is a bot check or block. We note it and leave it alone: we never get around one.
+            status = BLOCKED if code in (401, 403, 429, 503) else ("could not be checked" if empty_text else status)
+        except Exception as error:  # reported, and the link is still shown
+            print(f"{name}: could not check ({error})")
+            status = "could not be checked" if empty_text else status
         results[pid] = status
     return results
 

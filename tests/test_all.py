@@ -466,6 +466,22 @@ class Site(unittest.TestCase):
             self.assertEqual(s["score"], site_builder.LIGHTS[site_builder.accessibility(s["party"], {}, watched)[0]])
         self.assertIn(site_builder.light("Open: page loads"), html)
 
+    def test_a_bot_block_is_recorded_not_bypassed(self):
+        import requests
+        def refuse(code):
+            def get(url, raw=False):
+                response = requests.Response(); response.status_code = code
+                raise requests.HTTPError(f"{code} refused", response=response)
+            return get
+        parties = {"labor-nsw": update.PARTIES["labor-nsw"], "labor-wa": update.PARTIES["labor-wa"]}
+        for code in (403, 429):
+            self.assertEqual(update.check_watched(refuse(code), parties, {})["labor-wa"], "blocked by a bot check")
+        # a missing page is not a bot block
+        self.assertNotEqual(update.check_watched(refuse(404), parties, {})["labor-wa"], "blocked by a bot check")
+        level, why = site_builder.accessibility("labor-wa", {}, {"labor-wa": "blocked by a bot check"})
+        self.assertEqual((level, site_builder.LIGHTS[level]), ("Blocks bots", "red"))
+        self.assertIn("never try to get around", why)
+
     def test_every_level_has_a_traffic_light(self):
         self.assertEqual(set(site_builder.LIGHTS), set(site_builder.ACCESS_ORDER))
         self.assertIn("light green", site_builder.light("Open: iCal feed"))

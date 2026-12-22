@@ -624,11 +624,11 @@ EXAMPLE_HTML = """<article>
 
 
 ACCESS_ORDER = ["Open: iCal feed", "Open: schema.org data", "Open: page layout", "Open: page loads",
-                "Needs a browser window", "Couldn't read it", "Behind a login", "No events page found", "Not looked at yet"]
+                "Needs a browser window", "Blocks bots", "Couldn't read it", "Behind a login", "No events page found", "Not looked at yet"]
 
 
 LIGHTS = {"Open: iCal feed": "green", "Open: schema.org data": "green", "Open: page layout": "green",
-          "Open: page loads": "yellow", "Needs a browser window": "yellow", "Couldn't read it": "red",
+          "Open: page loads": "yellow", "Needs a browser window": "yellow", "Blocks bots": "red", "Couldn't read it": "red",
           "Behind a login": "red", "No events page found": "red", "Not looked at yet": "grey"}
 LIGHT_WORDS = {"green": "Green", "yellow": "Yellow", "red": "Red", "grey": "Not scored"}
 
@@ -656,6 +656,8 @@ def accessibility(pid, status, watched):
         if needs_browser(p["events_url"]):
             return "Needs a browser window", "Refuses plain requests."
         state = watched.get(pid, "")
+        if state == "blocked by a bot check":
+            return "Blocks bots", "A bot check or block that we never try to get around. Check it by hand."
         if state == "check by hand":
             return "Couldn't read it", "Blocks bots, or draws the list with JavaScript."
         if state:
@@ -741,7 +743,7 @@ th {{ color: var(--muted); font-weight: 600; }}
 </ul>
 
 <h2 id="accessibility">How readable is each party's and group's events page?</h2>
-<p class="lights"><span class="light green">\u25cf Green</span> a bot can read the events with no fuss. <span class="light yellow">\u25cf Yellow</span> the page loads but has no list we can read, or it needs a real browser window. <span class="light red">\u25cf Red</span> we can't read it, it is behind a login, or we found no events page. Groups we haven't looked at yet aren't scored.</p>
+<p class="lights"><span class="light green">\u25cf Green</span> a bot can read the events with no fuss. <span class="light yellow">\u25cf Yellow</span> the page loads but has no list we can read, or it needs a real browser window. <span class="light red">\u25cf Red</span> the site blocks bots (we never get around that), we can't read it, it is behind a login, or we found no events page. Groups we haven't looked at yet aren't scored.</p>
 <p>Where each group stands today, best first. This is the page a polite bot sees, not how good your site is for people. If your group is in the lower rows, the sections above are the quickest fixes. {escape(tally)}.</p>
 <table>
 <tr><th>Party or group</th><th>Score</th><th>How easy to read</th><th>Why</th></tr>

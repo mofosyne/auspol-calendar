@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T00:01+11:00",
+  "generated": "2026-12-23T00:05+11:00",
   "sources": [
     {
       "id": "greens",
@@ -288,10 +288,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "",
-      "accessibility": "Not looked at yet",
-      "score": "grey",
-      "score_why": "Not fetched yet."
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     },
     {
       "id": "sustainable-australia",
@@ -306,7 +306,7 @@
       "method": "Page text 'No events found' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "could not be checked",
+      "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
       "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
@@ -360,7 +360,7 @@
       "method": "Page text 'There are currently no upcoming events' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "could not be checked",
+      "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
       "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
@@ -378,10 +378,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "",
-      "accessibility": "Not looked at yet",
-      "score": "grey",
-      "score_why": "Not fetched yet."
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     },
     {
       "id": "citizens-party",
@@ -414,10 +414,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "",
-      "accessibility": "Not looked at yet",
-      "score": "grey",
-      "score_why": "Not fetched yet."
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     },
     {
       "id": "labor-nsw",
