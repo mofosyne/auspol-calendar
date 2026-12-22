@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T00:27+11:00",
+  "generated": "2026-12-23T00:32+11:00",
   "sources": [
     {
       "id": "greens",
@@ -16,7 +16,8 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "vicsoc",
@@ -33,7 +34,8 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "fusion",
@@ -50,7 +52,8 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "greenleft",
@@ -67,7 +70,8 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "drw",
@@ -84,7 +88,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "cip",
@@ -101,7 +106,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "dod",
@@ -118,7 +124,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "rahu",
@@ -135,7 +142,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "democrats",
@@ -152,7 +160,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "tai",
@@ -169,7 +178,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "xr",
@@ -186,7 +196,8 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "foe",
@@ -203,7 +214,8 @@
       "error": "",
       "accessibility": "Needs a browser window",
       "score": "yellow",
-      "score_why": "Refuses plain requests. Read as page layout (browser) once a browser is open."
+      "score_why": "Refuses plain requests. Read as page layout (browser) once a browser is open. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "pfirst",
@@ -220,7 +232,8 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "rahu-ical",
@@ -237,7 +250,8 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week."
+      "score_why": "Read every week.",
+      "real_browser": "not tried"
     },
     {
       "id": "labor",
@@ -255,7 +269,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "animal-justice",
@@ -273,7 +288,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "legalise-cannabis",
@@ -291,7 +307,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "sustainable-australia",
@@ -309,7 +326,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "nationals",
@@ -327,7 +345,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "one-nation",
@@ -345,7 +364,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "libertarian",
@@ -363,7 +383,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "family-first",
@@ -381,7 +402,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "citizens-party",
@@ -399,7 +421,8 @@
       "status": "check by hand",
       "accessibility": "Needs a browser window",
       "score": "yellow",
-      "score_why": "Refuses plain requests."
+      "score_why": "Refuses plain requests. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "australian-christians",
@@ -417,7 +440,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "david-pocock",
@@ -435,7 +459,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "heart-party",
@@ -453,7 +478,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "labor-nsw",
@@ -471,7 +497,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "labor-wa",
@@ -489,7 +516,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "nationals-nsw",
@@ -507,7 +535,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "animal-justice-nsw",
@@ -525,7 +554,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     },
     {
       "id": "electronic-frontiers-australia",
@@ -541,9 +571,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand."
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "accountability-round-table",
@@ -561,7 +592,8 @@
       "status": "blocked by a bot check",
       "accessibility": "Blocks bots",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand."
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. Still blocked in a real browser window.",
+      "real_browser": "blocked"
     },
     {
       "id": "council-watch",
@@ -579,7 +611,8 @@
       "status": "check by hand",
       "accessibility": "Needs a browser window",
       "score": "yellow",
-      "score_why": "Refuses plain requests."
+      "score_why": "Refuses plain requests. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "democracy-in-colour",
@@ -597,7 +630,8 @@
       "status": "check by hand",
       "accessibility": "Needs a browser window",
       "score": "yellow",
-      "score_why": "Refuses plain requests."
+      "score_why": "Refuses plain requests. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "ipa",
@@ -615,7 +649,8 @@
       "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
-      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
     },
     {
       "id": "vthc",
@@ -633,7 +668,8 @@
       "status": "check by hand",
       "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript."
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "real_browser": "not tried"
     }
   ]
 }

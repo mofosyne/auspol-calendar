@@ -478,13 +478,14 @@ def key_rows():
             for r in rows]
 
 
-def score_fields(pid, status, watched):
+def score_fields(pid, status, watched, browser=None):
     """The readability score as it appears in sources.json (the site-admins page shows the same)."""
-    level, why = accessibility(pid, status, watched)
-    return {"accessibility": level, "score": LIGHTS[level], "score_why": why}
+    level, why = accessibility(pid, status, watched, browser)
+    return {"accessibility": level, "score": LIGHTS[level], "score_why": why,
+            "real_browser": (browser or {}).get(pid, "not tried")}
 
 
-def sources_data(status, watched, now):
+def sources_data(status, watched, now, browser=None):
     """docs/sources.json: every events page this project knows, for other scrapers to reuse.
     human_url is the page a person opens; our_url is what is fetched (often the same page).
     our_access is how it is read: "iCal feed", "schema.org data", "page layout", or for a page
@@ -501,7 +502,7 @@ def sources_data(status, watched, now):
                         "our_url": url, "our_access": ACCESS[key],
                         "needs_browser": needs_browser(url), "method": how,
                         "last_ok": s.get("last_ok", ""), "error": s.get("error", ""),
-                        **score_fields(pid, status, watched)})
+                        **score_fields(pid, status, watched, browser)})
     read = {pid for _, pid, _ in SOURCES.values()}
     for pid, p in PARTIES.items():
         if p["events_url"] and pid not in read:
@@ -512,7 +513,7 @@ def sources_data(status, watched, now):
                             "needs_browser": needs_browser(p["events_url"]),
                             "method": f"Page text {p['empty_text']!r} means no events." if p["empty_text"] else "",
                             "last_ok": "", "error": "", "status": watched.get(pid, ""),
-                            **score_fields(pid, status, watched)})
+                            **score_fields(pid, status, watched, browser)})
     return json.dumps({"generated": now.isoformat(timespec="minutes"), "sources": sources},
                       indent=2, ensure_ascii=False) + "\n"
 
@@ -640,8 +641,21 @@ def light(level):
     return f'<span class="light {colour}"><span aria-hidden="true">\u25cf</span> {LIGHT_WORDS[colour]}</span>'
 
 
-def accessibility(pid, status, watched):
+def accessibility(pid, status, watched, browser=None):
     """(level, note): how easy it is for a polite bot to read this group's events page."""
+    level, why = _accessibility(pid, status, watched)
+    tried = (browser or {}).get(pid)
+    if tried == "blocked" and level == "No events page found":  # the site's own bot check hides whatever is there
+        return "Blocks bots", "The website puts up a bot check, even in a real browser window, so we can't see whether it has events."
+    if tried and level in ("Blocks bots", "Couldn't read it", "Needs a browser window"):
+        if tried == "works":
+            return "Needs a browser window", why.rstrip(".") + ". A real browser window gets in."
+        if tried == "blocked":
+            return "Blocks bots", why.rstrip(".") + ". Still blocked in a real browser window."
+    return level, why
+
+
+def _accessibility(pid, status, watched):
     p = PARTIES[pid]
     key = READ_BY.get(pid)
     if key:
@@ -667,11 +681,11 @@ def accessibility(pid, status, watched):
     return ("No events page found", "Nothing public to link to.") if p["checked"] else ("Not looked at yet", "")
 
 
-def admin_page(now, status=(), watched=None, rows=()):
+def admin_page(now, status=(), watched=None, rows=(), browser=None):
     """docs/for-site-admins.html: how a party or group can make its events easy for us to read."""
     status = {s["source"]: s for s in status}
     watched = watched or {}
-    graded = {pid: accessibility(pid, status, watched) for pid in PARTIES}
+    graded = {pid: accessibility(pid, status, watched, browser) for pid in PARTIES}
     tally = " · ".join(f"{lvl}: {n}" for lvl in ACCESS_ORDER if (n := sum(1 for l, _ in graded.values() if l == lvl)))
     table = "".join(
         f"<tr><td>{named(pid)}</td><td>{light(lvl)}</td><td>{escape(lvl)}</td><td>{escape(note)}</td></tr>"

@@ -487,6 +487,31 @@ class Site(unittest.TestCase):
         self.assertIn("Blocks bots", site_builder.admin_page(NOW, [], watched, []))
         self.assertIn("labor-wa", site_builder.sources_data([], watched, NOW))
 
+    def test_browser_results_are_recorded_and_scored(self):
+        class Window:
+            def __init__(self, outcome): self.outcome = outcome
+            def get(self, url):
+                if isinstance(self.outcome, Exception): raise self.outcome
+        self.assertEqual(update.browser_check(Window(None), "https://x"), "works")
+        self.assertEqual(update.browser_check(Window(RuntimeError("https://x: still blocked after 30s")), "https://x"), "blocked")
+        self.assertEqual(update.browser_check(Window(RuntimeError("https://x is checking for a human")), "https://x"), "blocked")
+        self.assertEqual(update.browser_check(Window(ValueError("certificate")), "https://x"), "error")
+        parties = {"labor-wa": update.PARTIES["labor-wa"], "labor-nsw": update.PARTIES["labor-nsw"]}
+        tried = update.check_in_browser(Window(None), parties, {"labor-wa": update.BLOCKED, "labor-nsw": "no events listed"},
+                                        date(2026, 12, 23), {"old": {"result": "works", "date": "2026-12-01"}})
+        self.assertEqual(set(tried), {"old", "labor-wa"})  # only the page plain requests could not get, plus what was kept
+        blocked = {"labor-wa": "blocked by a bot check"}
+        self.assertEqual(site_builder.accessibility("labor-wa", {}, blocked)[0], "Blocks bots")
+        level, why = site_builder.accessibility("labor-wa", {}, blocked, {"labor-wa": "works"})
+        self.assertEqual(level, "Needs a browser window"); self.assertIn("real browser window gets in", why)
+        level, why = site_builder.accessibility("labor-wa", {}, blocked, {"labor-wa": "blocked"})
+        self.assertEqual(level, "Blocks bots"); self.assertIn("Still blocked in a real browser", why)
+        level, why = site_builder.accessibility("reform-australia", {}, {}, {"reform-australia": "blocked"})
+        self.assertEqual(level, "Blocks bots")  # a site with no events page we could see, behind a bot check
+        data = json.loads(site_builder.sources_data([], blocked, NOW, {"labor-wa": "works"}))["sources"]
+        self.assertEqual({s["party"]: s["real_browser"] for s in data}["labor-wa"], "works")
+        self.assertEqual({s["party"]: s["real_browser"] for s in data}["labor-nsw"], "not tried")
+
     def test_every_level_has_a_traffic_light(self):
         self.assertEqual(set(site_builder.LIGHTS), set(site_builder.ACCESS_ORDER))
         self.assertIn("light green", site_builder.light("Open: iCal feed"))

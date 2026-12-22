@@ -149,6 +149,31 @@ def collect(get, today, previous, sources, status=()):
 
 
 BLOCKED = "blocked by a bot check"
+BROWSER_FIELDS = ["party", "result", "date"]
+
+
+def browser_check(browser, url):
+    """Does a real browser window get this page? "works", "blocked" (a bot check or block that did
+    not clear: a person might pass it, we never try to) or "error" (certificate, timeout, ...).
+    The window is a normal visible one: nothing here hides that it is automated."""
+    try:
+        browser.get(url)
+        return "works"
+    except RuntimeError as error:
+        return "blocked" if "blocked" in str(error) or "checking for a human" in str(error) else "error"
+    except Exception:
+        return "error"
+
+
+def check_in_browser(browser, parties, watched, today, previous):
+    """{party: {result, date}}: tries the pages plain requests could not get (blocked, or listed as
+    browser-only). Results of pages not tried this time are kept."""
+    results = {pid: dict(r) for pid, r in previous.items()}
+    for pid, p in parties.items():
+        url = p["events_url"]
+        if url and not behind_wall(url) and (watched.get(pid) in (BLOCKED, "could not be checked") or needs_browser(url)):
+            results[pid] = {"result": browser_check(browser, url), "date": today.isoformat()}
+    return results
 
 
 def check_watched(get, parties, sources, previous=None):
@@ -212,6 +237,10 @@ def main():
 
         before = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
         watched = check_watched(fetch, PARTIES, SOURCES, before)
+        if browser:
+            seen = {r["party"]: r for r in read_csv(ROOT / "browser.csv")} if (ROOT / "browser.csv").exists() else {}
+            tried = check_in_browser(browser, PARTIES, watched, now.date(), seen)
+            write_csv(ROOT / "browser.csv", [{"party": k, **v} for k, v in tried.items()], BROWSER_FIELDS)
     finally:
         if browser:
             browser.__exit__(None, None, None)
@@ -225,6 +254,12 @@ def main():
     sys.exit(1 if problems else 0)
 
 
+def browser_results():
+    """{party: "works" | "blocked" | "error"} from the last --browser run (browser.csv)."""
+    path = ROOT / "browser.csv"
+    return {r["party"]: r["result"] for r in read_csv(path)} if path.exists() else {}
+
+
 def publish(rows, status, watched, now):
     rows = sorted(rows, key=lambda r: (r["start"], r["uid"]))
     write_csv(ROOT / "events.csv", rows)
@@ -233,9 +268,9 @@ def publish(rows, status, watched, now):
     (docs / ".nojekyll").touch()
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)
-    (docs / "for-site-admins.html").write_text(site_builder.admin_page(now, status, watched, rows), encoding="utf-8")
+    (docs / "for-site-admins.html").write_text(site_builder.admin_page(now, status, watched, rows, browser_results()), encoding="utf-8")
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual, rows), encoding="utf-8")
-    (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now), encoding="utf-8")
+    (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now, browser_results()), encoding="utf-8")
     for lean in LEANS:
         if lean not in DEFAULT_LEANS:
             picked = [r for r in rows if r["lean"] == lean]
