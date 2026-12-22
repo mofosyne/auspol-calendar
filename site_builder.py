@@ -477,11 +477,19 @@ def key_rows():
             for r in rows]
 
 
+def score_fields(pid, status, watched):
+    """The readability score as it appears in sources.json (the site-admins page shows the same)."""
+    level, why = accessibility(pid, status, watched)
+    return {"accessibility": level, "score": LIGHTS[level], "score_why": why}
+
+
 def sources_data(status, watched, now):
     """docs/sources.json: every events page this project knows, for other scrapers to reuse.
     human_url is the page a person opens; our_url is what is fetched (often the same page).
     our_access is how it is read: "iCal feed", "schema.org data", "page layout", or for a page
-    with no reader "watched" / "link only". needs_browser: our_url refuses plain requests."""
+    with no reader "watched" / "link only". needs_browser: our_url refuses plain requests.
+    accessibility / score / score_why: how easy the page is for a polite bot (green, yellow, red,
+    grey), worked out by the same code as the table on the site-admins page."""
     status = {s["source"]: s for s in status}
     sources = []
     for key, (name, pid, _) in SOURCES.items():
@@ -491,7 +499,8 @@ def sources_data(status, watched, now):
                         "lean": PARTIES[pid]["lean"], "human_url": HUMAN_PAGE.get(key, url),
                         "our_url": url, "our_access": ACCESS[key],
                         "needs_browser": needs_browser(url), "method": how,
-                        "last_ok": s.get("last_ok", ""), "error": s.get("error", "")})
+                        "last_ok": s.get("last_ok", ""), "error": s.get("error", ""),
+                        **score_fields(pid, status, watched)})
     read = {pid for _, pid, _ in SOURCES.values()}
     for pid, p in PARTIES.items():
         if p["events_url"] and pid not in read:
@@ -501,7 +510,8 @@ def sources_data(status, watched, now):
                                            "watched" if p["empty_text"] else "link only"),
                             "needs_browser": needs_browser(p["events_url"]),
                             "method": f"Page text {p['empty_text']!r} means no events." if p["empty_text"] else "",
-                            "last_ok": "", "error": "", "status": watched.get(pid, "")})
+                            "last_ok": "", "error": "", "status": watched.get(pid, ""),
+                            **score_fields(pid, status, watched)})
     return json.dumps({"generated": now.isoformat(timespec="minutes"), "sources": sources},
                       indent=2, ensure_ascii=False) + "\n"
 

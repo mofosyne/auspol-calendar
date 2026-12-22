@@ -455,6 +455,17 @@ class Site(unittest.TestCase):
         for html in (site_builder.admin_page(NOW), site_builder.sources_page([], {}, NOW, 0)):
             self.assertIn("td img.logo { height: 1.4rem", html)
 
+    def test_json_and_admin_table_share_one_score(self):
+        watched = {"labor-nsw": "no events listed", "labor-wa": "check by hand"}
+        data = json.loads(site_builder.sources_data([], watched, NOW))["sources"]
+        by_party = {s["party"]: s for s in data}
+        self.assertEqual((by_party["labor-nsw"]["score"], by_party["labor-nsw"]["accessibility"]), ("yellow", "Open: page loads"))
+        self.assertEqual(by_party["labor-wa"]["score"], "red")
+        html = site_builder.admin_page(NOW, [], watched, [])
+        for s in data:
+            self.assertEqual(s["score"], site_builder.LIGHTS[site_builder.accessibility(s["party"], {}, watched)[0]])
+        self.assertIn(site_builder.light("Open: page loads"), html)
+
     def test_every_level_has_a_traffic_light(self):
         self.assertEqual(set(site_builder.LIGHTS), set(site_builder.ACCESS_ORDER))
         self.assertIn("light green", site_builder.light("Open: iCal feed"))

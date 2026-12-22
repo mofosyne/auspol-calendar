@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T23:59+11:00",
+  "generated": "2026-12-23T00:00+11:00",
   "sources": [
     {
       "id": "greens",
@@ -13,7 +13,10 @@
       "needs_browser": false,
       "method": "Reads the event listing for each state and territory (a few pages each). Shifts of the same event on one day are merged. One request per listing page; event pages aren't opened.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "vicsoc",
@@ -27,7 +30,10 @@
       "needs_browser": false,
       "method": "Reads the event listing (title, date, time, suburb). An event's own page is opened only if the listing gives no suburb, and only the suburb is kept from it.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "fusion",
@@ -41,7 +47,10 @@
       "needs_browser": false,
       "method": "Reads the event list, then each event's page for its time and suburb.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "greenleft",
@@ -55,7 +64,10 @@
       "needs_browser": false,
       "method": "Reads the Green Left events listing (Socialist Alliance's events appear there). Victorian events: the event page is opened for times and suburb. Other states: the listing's date and city only.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "drw",
@@ -69,7 +81,10 @@
       "needs_browser": false,
       "method": "Reads the host page's schema.org event data (the JSON-LD listing that search engines use). One request a week.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "cip",
@@ -83,7 +98,10 @@
       "needs_browser": false,
       "method": "Reads the host page's schema.org event data (the JSON-LD listing that search engines use). One request a week.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "dod",
@@ -97,7 +115,10 @@
       "needs_browser": false,
       "method": "Reads the host page's schema.org event data (the JSON-LD listing that search engines use). One request a week.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "rahu",
@@ -111,7 +132,10 @@
       "needs_browser": false,
       "method": "Reads the host page's schema.org event data (the JSON-LD listing that search engines use). One request a week. (rahu.org.au itself refuses automated visitors, so it isn't read.)",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "democrats",
@@ -125,7 +149,10 @@
       "needs_browser": false,
       "method": "Reads the host page's schema.org event data (the JSON-LD listing that search engines use). One request a week.",
       "last_ok": "",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "tai",
@@ -139,7 +166,10 @@
       "needs_browser": false,
       "method": "Reads the host page's schema.org event data (the JSON-LD listing that search engines use). One request a week.",
       "last_ok": "",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "xr",
@@ -153,7 +183,10 @@
       "needs_browser": false,
       "method": "Reads Extinction Rebellion Australia's events listing and keeps Victorian and online events (title and date; times are in the description, so events are all-day).",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "foe",
@@ -167,7 +200,10 @@
       "needs_browser": true,
       "method": "Reads the events list, which the site draws with JavaScript, so it needs a real browser window (python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps only its next four dates.",
       "last_ok": "",
-      "error": ""
+      "error": "",
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "Refuses plain requests. Read as page layout (browser) once a browser is open."
     },
     {
       "id": "pfirst",
@@ -181,7 +217,10 @@
       "needs_browser": false,
       "method": "Reads the events list: a heading per date, then each event's kind, title, time and place. Branch meetings are collected but hidden by hide.txt.",
       "last_ok": "2026-12-22",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "rahu-ical",
@@ -195,7 +234,10 @@
       "needs_browser": false,
       "method": "Reads the public Google Calendar that the union shows on its events page (an iCal feed). It is the union's whole diary, mostly branch and committee meetings for members, so only events a member of the public would want to know of (rally, forum, march, May Day...) are kept, and none described as for members.",
       "last_ok": "",
-      "error": ""
+      "error": "",
+      "accessibility": "Open: schema.org data",
+      "score": "green",
+      "score_why": "Read every week."
     },
     {
       "id": "labor",
@@ -210,7 +252,10 @@
       "method": "Page text 'No upcoming events available' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed"
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "animal-justice",
@@ -225,7 +270,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     },
     {
       "id": "legalise-cannabis",
@@ -240,7 +288,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": ""
+      "status": "",
+      "accessibility": "Not looked at yet",
+      "score": "grey",
+      "score_why": "Not fetched yet."
     },
     {
       "id": "sustainable-australia",
@@ -255,7 +306,10 @@
       "method": "Page text 'No events found' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "could not be checked"
+      "status": "could not be checked",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "nationals",
@@ -270,7 +324,10 @@
       "method": "Page text 'There are no upcoming events' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed"
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "one-nation",
@@ -285,7 +342,10 @@
       "method": "Page text 'Nothing can be found right now' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed"
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "libertarian",
@@ -300,7 +360,10 @@
       "method": "Page text 'There are currently no upcoming events' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "could not be checked"
+      "status": "could not be checked",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "family-first",
@@ -315,7 +378,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": ""
+      "status": "",
+      "accessibility": "Not looked at yet",
+      "score": "grey",
+      "score_why": "Not fetched yet."
     },
     {
       "id": "citizens-party",
@@ -330,7 +396,10 @@
       "method": "Page text 'No events scheduled at this time' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "Refuses plain requests."
     },
     {
       "id": "david-pocock",
@@ -345,7 +414,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": ""
+      "status": "",
+      "accessibility": "Not looked at yet",
+      "score": "grey",
+      "score_why": "Not fetched yet."
     },
     {
       "id": "labor-nsw",
@@ -360,7 +432,10 @@
       "method": "Page text 'no upcoming events' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed"
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "labor-wa",
@@ -375,7 +450,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     },
     {
       "id": "nationals-nsw",
@@ -390,7 +468,10 @@
       "method": "Page text 'Upcoming Events CONTENTS' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed"
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "animal-justice-nsw",
@@ -405,7 +486,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     },
     {
       "id": "council-watch",
@@ -420,7 +504,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "Refuses plain requests."
     },
     {
       "id": "democracy-in-colour",
@@ -435,7 +522,10 @@
       "method": "Page text 'Nothing planned right now' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "Refuses plain requests."
     },
     {
       "id": "ipa",
@@ -450,7 +540,10 @@
       "method": "Page text 'More events will be here soon' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed"
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now)."
     },
     {
       "id": "vthc",
@@ -465,7 +558,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "check by hand"
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
     }
   ]
 }
