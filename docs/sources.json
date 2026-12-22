@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T00:05+11:00",
+  "generated": "2026-12-23T00:06+11:00",
   "sources": [
     {
       "id": "greens",
@@ -490,6 +490,42 @@
       "accessibility": "Couldn't read it",
       "score": "red",
       "score_why": "Blocks bots, or draws the list with JavaScript."
+    },
+    {
+      "id": "electronic-frontiers-australia",
+      "name": "Electronic Frontiers Australia",
+      "party": "electronic-frontiers-australia",
+      "party_name": "Electronic Frontiers Australia",
+      "lean": "unplaced",
+      "human_url": "https://efa.org.au/",
+      "our_url": "https://efa.org.au/",
+      "our_access": "link only",
+      "needs_browser": false,
+      "method": "",
+      "last_ok": "",
+      "error": "",
+      "status": "blocked by a bot check",
+      "accessibility": "Blocks bots",
+      "score": "red",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand."
+    },
+    {
+      "id": "accountability-round-table",
+      "name": "Accountability Round Table",
+      "party": "accountability-round-table",
+      "party_name": "Accountability Round Table",
+      "lean": "unplaced",
+      "human_url": "https://accountabilityrt.org/events/",
+      "our_url": "https://accountabilityrt.org/events/",
+      "our_access": "link only",
+      "needs_browser": false,
+      "method": "",
+      "last_ok": "",
+      "error": "",
+      "status": "blocked by a bot check",
+      "accessibility": "Blocks bots",
+      "score": "red",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand."
     },
     {
       "id": "council-watch",

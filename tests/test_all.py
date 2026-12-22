@@ -481,6 +481,11 @@ class Site(unittest.TestCase):
         level, why = site_builder.accessibility("labor-wa", {}, {"labor-wa": "blocked by a bot check"})
         self.assertEqual((level, site_builder.LIGHTS[level]), ("Blocks bots", "red"))
         self.assertIn("never try to get around", why)
+        # and the whole site still builds with that status in the data (a missing wording once crashed it)
+        watched = {"labor-wa": "blocked by a bot check"}
+        self.assertIn("bot check", site_builder.sources_page([], watched, NOW, 0))
+        self.assertIn("Blocks bots", site_builder.admin_page(NOW, [], watched, []))
+        self.assertIn("labor-wa", site_builder.sources_data([], watched, NOW))
 
     def test_every_level_has_a_traffic_light(self):
         self.assertEqual(set(site_builder.LIGHTS), set(site_builder.ACCESS_ORDER))

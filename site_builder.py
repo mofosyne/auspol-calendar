@@ -323,7 +323,8 @@ def party_state(pid, status, watched):
                 "page has changed, may list events": "Events page may list events, not collected yet",
                 "could not be checked": "Events page could not be checked",
                 "behind a login": "Events are on a social network that needs a login: see the link",
-                "check by hand": "Events page not collected, check by hand"}[watched[pid]]
+                "blocked by a bot check": "Events page is behind a bot check, which we never get around: check by hand",
+                "check by hand": "Events page not collected, check by hand"}.get(watched[pid], "Events page not collected, check by hand")
     if p["checked"] and not p["website"]:
         return f"No website found (checked {long_date(p['checked'])})"
     if p["checked"]:
