@@ -61,10 +61,6 @@ def load_dates():
             else:
                 until = f" (until {end.day} {end:%b})" if end > start else ""
                 days.setdefault(start.isoformat(), []).append({**row, "until": until})
-                if end > start:  # the period's last day is marked too, without repeating its explanation
-                    name = re.sub(r"\s*\(.*", "", row["label"])  # "NAIDOC Week (dates not yet...)" -> "NAIDOC Week"
-                    days.setdefault(end.isoformat(), []).append(
-                        {**row, "label": f"Last day of {name}", "until": "", "about": "", "more": ""})
     return days
 
 
@@ -72,9 +68,10 @@ KEYDATES = load_dates()
 
 
 def load_observance_days():
-    """{iso day: state} for the yellow tint on commemoration days and every day of a period
-    (a festival, a week). The state is "VIC" or "all"; "all" wins when a day has both."""
-    days = {}
+    """({iso day: state}, {iso last day: state}): the yellow tint on commemoration days and every day
+    of a period (a festival, a week), and the last day of each period. The state is "VIC" or "all";
+    "all" wins when a day has both."""
+    days, ends = {}, {}
     with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             if row["kind"] != "observance":
@@ -84,15 +81,19 @@ def load_observance_days():
             for n in range((end - start).days + 1):
                 day = (start + timedelta(days=n)).isoformat()
                 days[day] = "all" if "all" in (days.get(day), row["state"] or "all") else row["state"]
-    return days
+            if end > start:  # a period's last day gets a small border on its right-hand side
+                state = row["state"] or "all"
+                ends[end.isoformat()] = "all" if "all" in (ends.get(end.isoformat()), state) else state
+    return days, ends
 
 
-OBSERVANCE_DAYS = load_observance_days()
+OBSERVANCE_DAYS, OBSERVANCE_ENDS = load_observance_days()
 
 
 def observance_attrs(day):
-    """Attribute for a day's table cell that tints it yellow, or ''."""
-    return f' data-obs="{OBSERVANCE_DAYS[day]}"' if day in OBSERVANCE_DAYS else ""
+    """Attributes for a day's table cell that tint it yellow, and mark the end of a period, or ''."""
+    attrs = f' data-obs="{OBSERVANCE_DAYS[day]}"' if day in OBSERVANCE_DAYS else ""
+    return attrs + (f' data-obs-end="{OBSERVANCE_ENDS[day]}"' if day in OBSERVANCE_ENDS else "")
 
 
 def keydates(day, tag="div"):

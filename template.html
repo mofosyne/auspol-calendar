@@ -139,6 +139,7 @@ table.big td:has(.kd[data-kind="holiday"]:not([hidden])) { background: light-dar
 .kdabout { font-weight: 400; color: var(--muted); }
 /* Commemoration days and periods tint yellow, like holidays tint red (which wins in the month view). */
 td[data-obs]:not([data-off]) { background: light-dark(#fff4c2, #3b361c); }
+td[data-obs-end]:not([data-end-off]) { box-shadow: inset -3px 0 0 light-dark(#d4a900, #ffd54f); }  /* a period's last day */
 #map { height: 70vh; min-height: 320px; border-radius: 6px; }
 .mapnote { color: var(--muted); }
 .leaflet-popup-content ul { list-style: none; margin: 0; padding: 0; max-height: 40vh; overflow: auto; }
@@ -540,6 +541,7 @@ function refresh() {
   // Victorian key dates (public holidays, Midsumma) only show for Victoria or all of Australia.
   for (const mark of document.querySelectorAll('.kd[data-state="VIC"]')) mark.hidden = !["VIC", "all"].includes(state);
   for (const cell of document.querySelectorAll('td[data-obs="VIC"]')) cell.toggleAttribute("data-off", !["VIC", "all"].includes(state));
+  for (const cell of document.querySelectorAll('td[data-obs-end="VIC"]')) cell.toggleAttribute("data-end-off", !["VIC", "all"].includes(state));
   // Online events, and ones whose state isn't known, show under every state.
   const inState = item => state === "all" || [state, "online", ""].includes(item.dataset.state);
   for (const group of document.querySelectorAll(".lean.sources, .party-group"))

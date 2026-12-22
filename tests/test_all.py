@@ -292,17 +292,14 @@ class KeyDates(unittest.TestCase):
         self.assertEqual(site_builder.observance_attrs("2027-01-18"), ' data-obs="VIC"')
         self.assertEqual(site_builder.observance_attrs("2027-12-25"), "")
 
-    def test_the_last_day_of_a_period_is_marked(self):
-        last = [k["label"] for k in site_builder.KEYDATES["2027-02-07"]]
-        self.assertIn("Last day of Midsumma Festival", last)
-        self.assertIn("Victoria's Pride", last)  # alongside the day's own commemoration
-        self.assertEqual([k["label"] for k in site_builder.KEYDATES["2027-06-03"]
-                          if k["label"].startswith("Last day")], ["Last day of National Reconciliation Week"])
-        naidoc = [k["label"] for k in site_builder.KEYDATES["2027-07-11"]]
-        self.assertEqual(naidoc, ["Last day of NAIDOC Week"])  # the "dates not yet announced" note is dropped
-        self.assertNotIn("Last day", " ".join(k["label"] for k in site_builder.KEYDATES["2027-02-03"]))  # sitting days
-        marker = next(k for k in site_builder.KEYDATES["2027-02-07"] if k["label"].startswith("Last day"))
-        self.assertEqual((marker["about"], marker["more"]), ("", ""))
+    def test_the_last_day_of_a_period_gets_a_border(self):
+        ends = site_builder.OBSERVANCE_ENDS
+        self.assertEqual((ends["2027-02-07"], ends["2027-06-03"], ends["2027-07-11"]), ("VIC", "all", "all"))
+        self.assertNotIn("2027-01-31", ends)  # a single day is not the end of a period
+        self.assertEqual(site_builder.observance_attrs("2027-02-07"), ' data-obs="VIC" data-obs-end="VIC"')
+        self.assertEqual(site_builder.observance_attrs("2027-01-18"), ' data-obs="VIC"')
+        for days in site_builder.KEYDATES.values():  # no text marker: the border says it
+            self.assertFalse([k for k in days if k["label"].startswith("Last day")])
 
     def test_a_date_with_no_context_shows_no_more_link(self):
         self.assertNotIn("More", site_builder.keydates("2027-01-26", "small"))  # a public holiday
