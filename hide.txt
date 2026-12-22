@@ -1,2 +1,3 @@
 # Events whose title matches a line here are left out (case ignored, regex allowed).
 branch meeting
+planning meeting

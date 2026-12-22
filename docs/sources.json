@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T22:48+11:00",
+  "generated": "2026-12-22T22:51+11:00",
   "sources": [
     {
       "id": "greens",
@@ -167,6 +167,20 @@
       "needs_browser": true,
       "method": "Reads the events list, which the site draws with JavaScript, so it needs a real browser window (python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps only its next four dates.",
       "last_ok": "",
+      "error": ""
+    },
+    {
+      "id": "pfirst",
+      "name": "Gerard Rennick People First",
+      "party": "gerard-rennick-people-first",
+      "party_name": "Gerard Rennick People First",
+      "lean": "right",
+      "human_url": "https://peoplesparty.org.au/events",
+      "our_url": "https://peoplesparty.org.au/events",
+      "our_access": "page layout",
+      "needs_browser": false,
+      "method": "Reads the events list: a heading per date, then each event's kind, title, time and place. Branch meetings are collected but hidden by hide.txt.",
+      "last_ok": "2026-12-22",
       "error": ""
     },
     {

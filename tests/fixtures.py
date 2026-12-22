@@ -230,3 +230,23 @@ def foe_page():
 
 
 PAGES[sources.FOE] = foe_page()
+
+
+def peoplefirst_page():
+    def row(href, kind, title, time, where, branch):
+        return (f'<a class="pf-ag-row" href="{href}"><span class="pf-ag-body"><span>{kind}</span><span>{title}</span>'
+                f'<span>{time}</span><span class="pf-ev-where"><svg></svg><span>{where}</span></span><span>{branch}</span></span></a>')
+    head = lambda d, n: f'<div class="pf-ag-head"><span class="d">{d}</span><span class="n">{n} event</span></div>'
+    return "<main>" + "".join([
+        head("Tuesday January 12", 1),
+        row("/events/branch-meeting-central-qld", "Meeting", "Branch Meeting - Central QLD", "7:00 PM",
+            "Gladstone Library Meeting Room (and ONLINE), Gladstone Central, QLD \u00b7 Online option available", "Central QLD Branch"),
+        head("Saturday March 20", 1),
+        row("/events/fundraiser-lunch", "Fundraiser", "People First Event - speakers", "1:30 PM",
+            "Lord Stanley Hotel, East Brisbane, QLD", "People First"),
+        head("Saturday July 17", 1),
+        row("/events/christmas-in-july", "Social", "Christmas in July 2027", "11:30 AM", "TBA", "People First"),
+    ]) + "</main>"
+
+
+PAGES[f"{sources.PEOPLE_FIRST}/events"] = peoplefirst_page()

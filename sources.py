@@ -466,6 +466,35 @@ def xr(get, today):
     return list(events.values())
 
 
+# ---------- Gerard Rennick People First (events page, server-rendered) ----------
+# A date heading ("Tuesday January 12", no year), then one link row per event holding a kind
+# ("Meeting", "Fundraiser"), the title, a time and "venue, suburb, STATE". Branch meetings are
+# collected like the rest; hide.txt leaves them off the calendar.
+PEOPLE_FIRST = "https://peoplesparty.org.au"
+PF_CLOCK = re.compile(CLOCK)
+
+
+def peoplefirst(get, today):
+    events = {}
+    day = None
+    for node in get(f"{PEOPLE_FIRST}/events").select(".pf-ag-head, a.pf-ag-row[href]"):
+        if "pf-ag-head" in node.get("class", []):
+            head = re.match(r"([A-Z][a-z]{2})[a-z]* ([A-Z][a-z]{2})[a-z]* (\d{1,2})", text(node.select_one(".d") or node))
+            day = find_year(head[1], f"{head[3]} {head[2]}", None, today) if head else None
+            continue
+        parts = [text(p) for p in node.select(".pf-ag-body > span")]
+        when = next((m for m in map(PF_CLOCK.search, parts) if m), None)
+        if day is None or len(parts) < 2 or not parts[1]:
+            continue
+        where = next((p for p in parts[2:] if re.search(STATE_CODE, p)), "")
+        place, state = address_place([where.split("·")[0].strip()])
+        url = urljoin(PEOPLE_FIRST, node["href"])
+        uid = f"pf-{urlparse(url).path.strip('/').split('/')[-1]}-{day}"
+        events[uid] = event(uid, parts[1], stamp(day, when[0] if when else None), url,
+                            place=place, state=state or ("online" if re.search(r"online", where, re.I) else ""))
+    return list(events.values())
+
+
 # ---------- Public iCal feeds (e.g. a Google Calendar a group embeds on its site) ----------
 # Such a calendar is often the group's whole diary, internal meetings included. The rule is what a
 # member of the public would want to know about and could attend: only events whose title matches
@@ -561,6 +590,7 @@ SOURCES = {
             humanitix("https://events.humanitix.com/host/theaustraliainstitute")),
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
     "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
+    "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
     "rahu-ical": ("Renters and Housing Union (public calendar)", "rahu",
                   ical(RAHU_FEED,
                        "https://www.rahu.org.au/events",
@@ -576,7 +606,7 @@ HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)"}
+          "democrats": "schema.org data", "tai": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
 HUMANITIX_HOW = ("Reads the host page's schema.org event data (the JSON-LD listing that search engines use). "
@@ -600,6 +630,8 @@ METHODS = {
              HUMANITIX_HOW + " (rahu.org.au itself refuses automated visitors, so it isn't read.)"),
     "democrats": ("https://events.humanitix.com/host/612c88a6a33c960e65615a90", HUMANITIX_HOW),
     "tai": ("https://events.humanitix.com/host/theaustraliainstitute", HUMANITIX_HOW),
+    "pfirst": (f"{PEOPLE_FIRST}/events", "Reads the events list: a heading per date, then each event's kind, title, time and "
+               "place. Branch meetings are collected but hidden by hide.txt."),
     "foe": (FOE, "Reads the events list, which the site draws with JavaScript, so it needs a real browser window "
                  "(python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps "
                  "only its next four dates."),

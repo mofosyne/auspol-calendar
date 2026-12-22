@@ -53,6 +53,18 @@ class Sources(unittest.TestCase):
         self.assertNotIn("Smith St", str(events))
         self.assertEqual(len({e["uid"] for e in events}), len(events))
 
+    def test_people_first(self):
+        events = by_title(sources.peoplefirst(fixtures.get, TODAY))
+        self.assertEqual(len(events), 3)
+        meeting = events["Branch Meeting - Central QLD"]
+        self.assertEqual((meeting["start"], meeting["place"], meeting["state"]), ("2027-01-12T19:00", "Gladstone Central", "QLD"))
+        fundraiser = events["People First Event - speakers"]  # no year on the page: the weekday settles it
+        self.assertEqual((fundraiser["start"], fundraiser["place"]), ("2027-03-20T13:30", "East Brisbane"))
+        social = events["Christmas in July 2027"]
+        self.assertEqual((social["start"], social["place"], social["state"]), ("2027-07-17T11:30", "", ""))
+        self.assertEqual(len({e["uid"] for e in events.values()}), 3)
+        self.assertIn("pfirst", update.SOURCES)
+
     def test_empty_humanitix_host_is_not_a_failure(self):
         rows, problems, _ = update.collect(fixtures.get, TODAY, [], {k: v for k, v in update.SOURCES.items() if k == "dod"})
         self.assertEqual((rows, problems), ([], {}))
