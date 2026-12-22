@@ -61,6 +61,10 @@ def load_dates():
             else:
                 until = f" (until {end.day} {end:%b})" if end > start else ""
                 days.setdefault(start.isoformat(), []).append({**row, "until": until})
+                if end > start:  # the period's last day is marked too, without repeating its explanation
+                    name = re.sub(r"\s*\(.*", "", row["label"])  # "NAIDOC Week (dates not yet...)" -> "NAIDOC Week"
+                    days.setdefault(end.isoformat(), []).append(
+                        {**row, "label": f"Last day of {name}", "until": "", "about": "", "more": ""})
     return days
 
 
@@ -68,9 +72,8 @@ KEYDATES = load_dates()
 
 
 def load_observance_days():
-    """{iso day: (shape, state)} for the yellow border around commemoration days: a one-day
-    observance is boxed; a period (a festival, a week) is outlined along its length, with
-    "start", "mid" and "end" cells. A day in several takes the box, and "all" over a state."""
+    """{iso day: state} for the yellow tint on commemoration days and every day of a period
+    (a festival, a week). The state is "VIC" or "all"; "all" wins when a day has both."""
     days = {}
     with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
@@ -78,13 +81,9 @@ def load_observance_days():
                 continue
             start = date.fromisoformat(row["start"])
             end = date.fromisoformat(row["end"]) if row["end"] else start
-            span = (end - start).days
-            for n in range(span + 1):
-                shape = "single" if span == 0 else "start" if n == 0 else "end" if n == span else "mid"
+            for n in range((end - start).days + 1):
                 day = (start + timedelta(days=n)).isoformat()
-                old_shape, old_state = days.get(day, (shape, row["state"] or "all"))
-                days[day] = ("single" if "single" in (old_shape, shape) else old_shape if old_shape != "mid" else shape,
-                             "all" if "all" in (old_state, row["state"] or "all") else old_state)
+                days[day] = "all" if "all" in (days.get(day), row["state"] or "all") else row["state"]
     return days
 
 
@@ -92,11 +91,8 @@ OBSERVANCE_DAYS = load_observance_days()
 
 
 def observance_attrs(day):
-    """Attributes for a day's table cell that draw its yellow commemoration border, or ''."""
-    if day not in OBSERVANCE_DAYS:
-        return ""
-    shape, state = OBSERVANCE_DAYS[day]
-    return f' data-obs="{shape}" data-obs-state="{state}"'
+    """Attribute for a day's table cell that tints it yellow, or ''."""
+    return f' data-obs="{OBSERVANCE_DAYS[day]}"' if day in OBSERVANCE_DAYS else ""
 
 
 def keydates(day, tag="div"):

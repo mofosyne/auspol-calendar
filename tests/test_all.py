@@ -282,17 +282,27 @@ class KeyDates(unittest.TestCase):
         self.assertIn(march["about"][:30], site_builder.keydates("2027-01-31", "div"))  # tooltip
         self.assertNotIn(">More<", site_builder.keydates("2027-01-31", "div"))  # tiny cells stay short
 
-    def test_commemoration_days_and_periods_get_a_border(self):
-        shape = lambda day: site_builder.OBSERVANCE_DAYS.get(day)
-        self.assertEqual(shape("2027-03-08"), ("single", "all"))  # International Women's Day
-        self.assertEqual(shape("2027-01-31"), ("single", "VIC"))  # the Pride March, inside the festival
-        self.assertEqual(shape("2027-01-18"), ("mid", "VIC"))
-        self.assertEqual(shape("2027-02-06"), ("mid", "VIC"))
-        self.assertEqual(shape("2027-05-27")[0], "start")  # National Reconciliation Week
-        self.assertEqual(shape("2027-06-03"), ("end", "all"))
-        self.assertIsNone(shape("2027-12-25"))  # Christmas Day is a holiday, not a commemoration
-        self.assertIn('data-obs="single" data-obs-state="all"', site_builder.observance_attrs("2027-03-08"))
+    def test_commemoration_days_and_periods_are_tinted(self):
+        days = site_builder.OBSERVANCE_DAYS
+        self.assertEqual(days["2027-03-08"], "all")  # International Women's Day
+        self.assertEqual(days["2027-01-18"], "VIC")  # inside the Midsumma Festival
+        self.assertEqual(days["2027-01-31"], "VIC")  # the Pride March
+        self.assertEqual((days["2027-05-27"], days["2027-06-03"]), ("all", "all"))  # National Reconciliation Week
+        self.assertNotIn("2027-12-25", days)  # Christmas Day is a holiday, not a commemoration
+        self.assertEqual(site_builder.observance_attrs("2027-01-18"), ' data-obs="VIC"')
         self.assertEqual(site_builder.observance_attrs("2027-12-25"), "")
+
+    def test_the_last_day_of_a_period_is_marked(self):
+        last = [k["label"] for k in site_builder.KEYDATES["2027-02-07"]]
+        self.assertIn("Last day of Midsumma Festival", last)
+        self.assertIn("Victoria's Pride", last)  # alongside the day's own commemoration
+        self.assertEqual([k["label"] for k in site_builder.KEYDATES["2027-06-03"]
+                          if k["label"].startswith("Last day")], ["Last day of National Reconciliation Week"])
+        naidoc = [k["label"] for k in site_builder.KEYDATES["2027-07-11"]]
+        self.assertEqual(naidoc, ["Last day of NAIDOC Week"])  # the "dates not yet announced" note is dropped
+        self.assertNotIn("Last day", " ".join(k["label"] for k in site_builder.KEYDATES["2027-02-03"]))  # sitting days
+        marker = next(k for k in site_builder.KEYDATES["2027-02-07"] if k["label"].startswith("Last day"))
+        self.assertEqual((marker["about"], marker["more"]), ("", ""))
 
     def test_a_date_with_no_context_shows_no_more_link(self):
         self.assertNotIn("More", site_builder.keydates("2027-01-26", "small"))  # a public holiday
