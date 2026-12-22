@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>For site admins | Political events, Australia</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+:root { color-scheme: light dark; --muted: light-dark(#595959, #a8a8a8); --line: light-dark(#ddd, #3c3c3c); }
+body { font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+.muted { color: var(--muted); }
+code { background: light-dark(#f0f0f0, #2a2a2a); padding: 0 .25em; border-radius: 3px; }
+li { margin-bottom: .4rem; }
+</style>
+</head>
+<body>
+<p><a href="./">← Back to the calendar</a> · <a href="sources.html">How events are collected</a></p>
+<h1>For site admins</h1>
+<p class="muted">Page built 22 December 2026. If you run a party's or group's website and saw <code>auspol-calendar</code> in your logs, this is who we are and how you can make this easier for both of us.</p>
+
+<h2>Who we are</h2>
+<p>A free, non-commercial calendar of political events across Australia, so people can see what is on near them in one place. It is made with AI help and is not affiliated with any party or group. Each event links back to your own page, which stays the canonical one.</p>
+<p>We read your events page about once a week, one request a second, with the user agent <code>auspol-calendar/1.0</code> and a link to this project. We keep only the title, time, suburb, state and link of each event. We leave out street addresses, contact details and meeting links.</p>
+
+<h2>What makes your events easy to share</h2>
+<p>From lightest for you and us, to heaviest:</p>
+<ol>
+<li><strong>A public iCal feed</strong> (an <code>.ics</code> address), linked from your events page. A public Google Calendar's address works. We read it with one request and get times and end times right.</li>
+<li><strong>schema.org <code>Event</code> data</strong> on your events page, as JSON-LD. Humanitix, Eventbrite and many event plugins already add it for search engines.</li>
+<li><strong>A plain events page</strong> where each event's title, date, time and suburb are in the page's text, not drawn only by JavaScript or an embedded widget.</li>
+</ol>
+<p>A few other things that help:</p>
+<ul>
+<li><strong>Don't put a bot wall in front of the events page.</strong> A "checking your browser" or hard block (some Cloudflare settings) locks us out, and we never try to get around one. If you need protection elsewhere, please leave the events page and feed open to ordinary requests.</li>
+<li><strong>Give an end time and a suburb and state</strong>, not just a start time. We don't want street addresses.</li>
+<li><strong>Say when there is nothing on</strong> ("No upcoming events"), so we can tell a quiet month from a broken page.</li>
+<li><strong>Say which events are open to the public.</strong> We list what a member of the public would want to know and could attend, and skip events described as members only.</li>
+<li><strong>Keep event addresses stable</strong>, so a link in someone's calendar keeps working.</li>
+</ul>
+
+<h2>Keeping abusive bots out without locking out polite ones</h2>
+<p>Bot floods are a real problem, and protecting your site is reasonable. These keep the damage down while still letting a once-a-week reader through:</p>
+<ul>
+<li><strong>Limit by request rate, not by who is asking.</strong> A rule like "no more than N requests a minute from one address" stops a flood and doesn't touch a visitor that makes a handful of requests a week. Blocking whole categories of "bots" catches the polite ones too.</li>
+<li><strong>Protect the expensive parts and leave the events page open.</strong> Challenges and blocks belong on logins, search, forms and anything that writes data. If your firewall allows it, add an exception (a "skip" rule) for the events page and the feed.</li>
+<li><strong>Serve the events page and feed from a cache.</strong> A public events page or <code>.ics</code> file that a CDN or static file serves costs your site almost nothing per request, so even a flood can't hurt it. Generating the feed as a static file is the cheapest option.</li>
+<li><strong>Name the good bots you allow.</strong> A user agent that carries a link to a page like this one (ours does) lets you see who is polite and allow them, and ignore the rest.</li>
+<li><strong>Ask for what you can't give.</strong> If you must keep a challenge on the events page, tell us (see below) and we'll link to your page and leave it to a person.</li>
+</ul>
+
+<h2>What we won't do</h2>
+<ul>
+<li>Get past a block, a login or a "prove you're human" check. If we can't read your page we link to it and say so.</li>
+<li>Read events that sit behind a login, such as most Facebook event pages. We link to them and say they are behind a login.</li>
+<li>Republish personal details, or send more than a request a second.</li>
+</ul>
+
+<h2>Tell us</h2>
+<p>To share a feed, fix a wrong or missing event, or ask us to stop listing your group, <a href="https://github.com/mofosyne/auspol-calendar/issues">open an issue on GitHub</a>. We'll remove a group on request. What we read for each group, and how, is on the <a href="sources.html">collection page</a> and in <a href="sources.json">sources.json</a>.</p>
+</body>
+</html>

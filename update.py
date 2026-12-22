@@ -23,7 +23,7 @@ STATUS_FIELDS = ["source", "last_ok", "error"]
 def get(url, raw=False):
     time.sleep(1)  # be polite
     response = requests.get(
-        url, timeout=30, headers={"User-Agent": "auspol-calendar/1.0 (weekly personal events calendar; https://github.com/mofosyne/auspol-calendar)"}
+        url, timeout=30, headers={"User-Agent": "auspol-calendar/1.0 (weekly personal events calendar; https://github.com/mofosyne/auspol-calendar; site admins: https://mofosyne.github.io/auspol-calendar/for-site-admins.html)"}
     )
     response.raise_for_status()
     return response.content if raw else BeautifulSoup(response.content, "html.parser")
@@ -225,6 +225,7 @@ def publish(rows, status, watched, now):
     (docs / ".nojekyll").touch()
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)
+    (docs / "for-site-admins.html").write_text(site_builder.admin_page(now), encoding="utf-8")
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual, rows), encoding="utf-8")
     (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now), encoding="utf-8")
     for lean in LEANS:

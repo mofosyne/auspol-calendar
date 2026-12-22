@@ -396,6 +396,14 @@ class Site(unittest.TestCase):
         html = site_builder.sources_page([], {}, NOW, 0)
         self.assertGreater(html.count('<img class="logo"'), 20)  # in the status table (and the others)
 
+    def test_site_admin_page(self):
+        html = site_builder.admin_page(NOW)
+        for phrase in ("iCal feed", "schema.org", "bot wall", "never try to get around", "open an issue", "sources.json",
+                       "Limit by request rate", "from a cache"):
+            self.assertIn(phrase, html)
+        self.assertIn("for-site-admins.html", site_builder.sources_page([], {}, NOW, 0))  # linked from the sources page
+        self.assertIn("for-site-admins", (update.ROOT / "update.py").read_text(encoding="utf-8"))  # and the user agent
+
     def test_sources_page_names_the_human_page(self):
         html = site_builder.sources_page([], {}, NOW, 0)
         self.assertIn("Human page (canonical)", html)
