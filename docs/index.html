@@ -30,6 +30,12 @@ header p { margin: .25rem 0 1rem; color: var(--muted); }
 .subscribe { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .subscribe a { padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; }
 .warn { border-left: 4px solid #c62828; padding-left: .75rem; }
+nav.site { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin: 0 0 1rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--line, #ddd); font-size: .95rem; }
+nav.site a { color: inherit; text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
+nav.site a:hover { border-bottom-color: var(--muted, #888); }
+nav.site a[aria-current] { font-weight: 700; border-bottom-color: currentColor; }
+nav.site .gh { margin-left: auto; color: var(--muted, #595959); }
 .notice { margin: 0 0 1rem; padding: .6rem .8rem; border: 1px solid var(--line); border-left: 4px solid light-dark(#b26a00, #ffb74d); border-radius: .25rem; font-size: .9rem; }
 .day li { position: relative; padding-left: 3.4rem !important; min-height: 2.6rem; }
 img.ilogo { position: absolute; left: .6rem; top: .2rem; width: 2.4rem; height: 2.4rem; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: .3rem; }
@@ -180,10 +186,11 @@ td[data-obs-end]:not([data-end-off]) { box-shadow: inset -3px 0 0 light-dark(#d4
 </style>
 </head>
 <body>
+<nav class="site" aria-label="Site"><a href="./" aria-current="page">Calendar</a><a href="sources.html">How events are collected</a><a href="for-site-admins.html">For site admins</a><a class="gh" href="https://github.com/mofosyne/auspol-calendar">Source on GitHub</a></nav>
 <p class="notice"><strong>Made with AI, run by one person.</strong> The scripts that collect these events were written with Claude, an AI model, and may misread a page. Not affiliated with any party. Check the event's own page before you go.</p>
 <header>
 <h1><img src="logo.svg" alt="" class="logo">Political events, Australia</h1>
-<p>December 2026 to November 2027. Events last collected 22 December 2026. Page built 22 December 2026, 10:47pm, Melbourne time. <a href="sources.html">How events are collected</a> · <a href="for-site-admins.html">For site admins</a></p>
+<p>December 2026 to November 2027. Events last collected 22 December 2026. Page built 22 December 2026, 10:47pm, Melbourne time.</p>
 </header>
 <div class="subscribe">
 <a id="subscribe" href="events.ics">Subscribe (.ics)</a> <span id="feedname"></span>

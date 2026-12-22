@@ -12,10 +12,16 @@ body { font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; p
 .muted { color: var(--muted); }
 code { background: light-dark(#f0f0f0, #2a2a2a); padding: 0 .25em; border-radius: 3px; }
 li { margin-bottom: .4rem; }
+nav.site { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin: 0 0 1rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--line, #ddd); font-size: .95rem; }
+nav.site a { color: inherit; text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
+nav.site a:hover { border-bottom-color: var(--muted, #888); }
+nav.site a[aria-current] { font-weight: 700; border-bottom-color: currentColor; }
+nav.site .gh { margin-left: auto; color: var(--muted, #595959); }
 </style>
 </head>
 <body>
-<p><a href="./">← Back to the calendar</a> · <a href="sources.html">How events are collected</a></p>
+<nav class="site" aria-label="Site"><a href="./">Calendar</a><a href="sources.html">How events are collected</a><a href="for-site-admins.html" aria-current="page">For site admins</a><a class="gh" href="https://github.com/mofosyne/auspol-calendar">Source on GitHub</a></nav>
 <h1>For site admins</h1>
 <p class="muted">Page built 22 December 2026. If you run a party's or group's website and saw <code>auspol-calendar</code> in your logs, this is who we are and how you can make this easier for both of us.</p>
 

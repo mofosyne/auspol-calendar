@@ -245,6 +245,8 @@ def page(rows, status, watched, now):
         "{{ORGS}}": "\n".join(party_group(lean, status, watched, "org") for lean in LEANS),
         "{{UPDATED}}": long_date(collected) if collected else "never",
         "{{BUILT}}": f"{long_date(now.date().isoformat())}, {clock(now.strftime('%Y-%m-%dT%H:%M'))}",
+        "{{NAV}}": site_nav("calendar"),
+        "{{NAVCSS}}": SITE_NAV_CSS,
     }.items():
         template = template.replace(key, value)
     return template
@@ -508,6 +510,25 @@ SEARCH_ORDER = ["Collecting events", "Read, nothing upcoming", "Not read yet", "
                 "Page may list events", "Check by hand", "Behind a login", "No events page found", "Not looked at yet"]
 
 
+# The top bar shared by the calendar, "How events are collected" and "For site admins".
+SITE_PAGES = [("calendar", "./", "Calendar"), ("sources", "sources.html", "How events are collected"),
+              ("admins", "for-site-admins.html", "For site admins")]
+SITE_NAV_CSS = """nav.site { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin: 0 0 1rem;
+  padding: .4rem 0; border-bottom: 1px solid var(--line, #ddd); font-size: .95rem; }
+nav.site a { color: inherit; text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
+nav.site a:hover { border-bottom-color: var(--muted, #888); }
+nav.site a[aria-current] { font-weight: 700; border-bottom-color: currentColor; }
+nav.site .gh { margin-left: auto; color: var(--muted, #595959); }"""
+
+
+def site_nav(current):
+    """The top bar: every page of the site, with the current one marked."""
+    links = "".join(f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
+                    for key, href, label in SITE_PAGES)
+    return (f'<nav class="site" aria-label="Site">{links}'
+            '<a class="gh" href="https://github.com/mofosyne/auspol-calendar">Source on GitHub</a></nav>')
+
+
 def named(pid):
     """A party or group's name, with its logo beside it if there is one (the sources page)."""
     image = logo(pid)
@@ -552,10 +573,11 @@ body {{ font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; 
 .muted {{ color: var(--muted); }}
 code {{ background: light-dark(#f0f0f0, #2a2a2a); padding: 0 .25em; border-radius: 3px; }}
 li {{ margin-bottom: .4rem; }}
+{SITE_NAV_CSS}
 </style>
 </head>
 <body>
-<p><a href="./">← Back to the calendar</a> · <a href="sources.html">How events are collected</a></p>
+{site_nav("admins")}
 <h1>For site admins</h1>
 <p class="muted">Page built {now:%-d %B %Y}. If you run a party's or group's website and saw <code>auspol-calendar</code> in your logs, this is who we are and how you can make this easier for both of us.</p>
 
@@ -665,11 +687,12 @@ th {{ color: var(--muted); font-weight: 600; }}
 td a {{ overflow-wrap: anywhere; }}
 .bad {{ color: light-dark(#c62828, #ef7070); font-weight: 600; }}
 .muted {{ color: var(--muted); }}
+{SITE_NAV_CSS}
 img.logo {{ height: 1.4rem; width: 1.4rem; object-fit: contain; vertical-align: middle; border-radius: 3px; }}
 </style>
 </head>
 <body>
-<p><a href="./">← Back to the calendar</a></p>
+{site_nav("sources")}
 <h1>How events are collected</h1>
 <p class="muted">Page built {now:%-d %B %Y, %-I:%M%p}, Melbourne time. Generated from the same code that collects the events
 (<a href="https://github.com/mofosyne/auspol-calendar">source on GitHub</a>).</p>

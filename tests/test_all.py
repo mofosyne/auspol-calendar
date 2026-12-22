@@ -396,6 +396,19 @@ class Site(unittest.TestCase):
         html = site_builder.sources_page([], {}, NOW, 0)
         self.assertGreater(html.count('<img class="logo"'), 20)  # in the status table (and the others)
 
+    def test_every_page_has_the_same_top_bar(self):
+        pages = {"calendar": site_builder.page([], [], {}, NOW), "sources": site_builder.sources_page([], {}, NOW, 0),
+                 "admins": site_builder.admin_page(NOW)}
+        for current, html in pages.items():
+            self.assertEqual(html.count('<nav class="site"'), 1, current)
+            bar = html[html.index('<nav class="site"'):].split("</nav>")[0]
+            for _, href, label in site_builder.SITE_PAGES:
+                self.assertIn(f'href="{href}"', bar, (current, href))
+            self.assertEqual(bar.count("aria-current"), 1, current)  # one page marked as current
+            self.assertIn("nav.site {", html)  # and the bar is styled
+        self.assertIn('aria-current="page">How events are collected', pages["sources"])
+        self.assertIn('aria-current="page">Calendar', pages["calendar"])
+
     def test_site_admin_page(self):
         html = site_builder.admin_page(NOW)
         for phrase in ("iCal feed", "schema.org", "bot wall", "never try to get around", "open an issue", "sources.json",
