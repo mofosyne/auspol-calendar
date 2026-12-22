@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 import site_builder
 from parties import DEFAULT_LEANS, LEANS, PARTIES
-from sources import SOURCES, STATES
+from sources import SOURCES, STATES, NeedsBrowser, needs_browser
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
@@ -27,6 +27,18 @@ def get(url):
     )
     response.raise_for_status()
     return BeautifulSoup(response.content, "html.parser")
+
+
+def routed(plain, browser=None):
+    """get(url) for the sources: plain requests, except sites that need a real browser window.
+    Without one (the weekly GitHub run), those raise NeedsBrowser and are skipped, not failed."""
+    def get(url):
+        if not needs_browser(url):
+            return plain(url)
+        if browser is None:
+            raise NeedsBrowser(url)
+        return browser.get(url)
+    return get
 
 
 def nominatim(place):
@@ -125,6 +137,9 @@ def collect(get, today, previous, sources, status=()):
             print(f"{name}: {len(found)} events")
             rows |= past | {r["uid"]: r for r in found}
             last_ok[key] = today.isoformat()
+        except NeedsBrowser:
+            print(f"{name}: skipped, needs --browser (keeping old events)")
+            rows |= old
         except Exception as error:  # one broken site must not stop the others
             print(f"{name}: FAILED, keeping old events ({error})")
             problems[key] = str(error)
@@ -133,8 +148,9 @@ def collect(get, today, previous, sources, status=()):
     return list(rows.values()), problems, status
 
 
-def check_watched(get, parties, sources):
-    """Return {party id: status} for events pages that have no reader yet."""
+def check_watched(get, parties, sources, previous=None):
+    """Return {party id: status} for events pages that have no reader yet.
+    A page that needs --browser keeps its status from the last run that had one."""
     read = {party for _, party, _ in sources.values()}
     results = {}
     for pid, p in parties.items():
@@ -146,6 +162,8 @@ def check_watched(get, parties, sources):
             try:
                 page = " ".join(get(url).get_text(" ").split())
                 status = "no events listed" if empty_text in page else "page has changed, may list events"
+            except NeedsBrowser:
+                status = (previous or {}).get(pid, "check by hand")
             except Exception as error:  # reported, and the link is still shown
                 print(f"{name}: could not check ({error})")
                 status = "could not be checked"
@@ -164,16 +182,28 @@ def main():
         watched = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
         publish(rows + manual_rows(ROOT / "manual.csv"), read_csv(ROOT / "status.csv"), watched, now)
         return
-    rows, problems, status = collect(
-        get, now.date(), read_csv(ROOT / "events.csv"), SOURCES, read_csv(ROOT / "status.csv")
-    )
-    write_csv(ROOT / "status.csv", status, STATUS_FIELDS)
+    # --browser: read the sites that refuse plain requests through a real Chromium window.
+    # It opens a window you can click in if a site shows a "verify you are human" check.
+    browser = None
+    if "--browser" in sys.argv:
+        from browser import Browser
+        browser = Browser(headless="--headless" in sys.argv).__enter__()
+    try:
+        fetch = routed(get, browser)
+        rows, problems, status = collect(
+            fetch, now.date(), read_csv(ROOT / "events.csv"), SOURCES, read_csv(ROOT / "status.csv")
+        )
+        write_csv(ROOT / "status.csv", status, STATUS_FIELDS)
 
-    hide = read_patterns(ROOT / "hide.txt")
-    kept = [r for r in rows if not any(p.search(r["title"]) for p in hide)]
-    print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
+        hide = read_patterns(ROOT / "hide.txt")
+        kept = [r for r in rows if not any(p.search(r["title"]) for p in hide)]
+        print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
 
-    watched = check_watched(get, PARTIES, SOURCES)
+        before = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
+        watched = check_watched(fetch, PARTIES, SOURCES, before)
+    finally:
+        if browser:
+            browser.__exit__(None, None, None)
     write_csv(ROOT / "watched.csv", [{"party": k, "status": v} for k, v in watched.items()], ["party", "status"])
     locate(kept + manual_rows(ROOT / "manual.csv"), ROOT / "localities.csv", nominatim)
     publish(kept + manual_rows(ROOT / "manual.csv"), status, watched, now)

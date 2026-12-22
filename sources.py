@@ -16,6 +16,19 @@ from bs4 import BeautifulSoup
 
 CLOCK = r"\d{1,2}:\d{2} ?[apAP][mM]"
 
+# Sites that turn plain requests away. `python update.py --browser` reads them through a real
+# browser window (see browser.py). Without --browser they are skipped and their last result kept.
+BROWSER_HOSTS = ("citizensparty.org.au", "eventbrite.com.au", "trybooking.com", "rahu.org.au")
+
+
+class NeedsBrowser(Exception):
+    """A page that can only be read with `python update.py --browser`."""
+
+
+def needs_browser(url):
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in BROWSER_HOSTS)
+
 
 def text(node):
     """Visible text on one line, without icon-font characters."""

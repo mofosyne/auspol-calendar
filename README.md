@@ -20,6 +20,19 @@ The script reads the official sources, then writes `events.csv`, `docs/index.htm
 
 Subscribers only see changes after you push. Their calendar app then picks them up on its own schedule.
 
+## Pages that refuse automated visitors (co-browsing)
+
+A few sites answer plain requests with a 403 or a bot check (Citizens Party, and the Eventbrite, TryBooking and RAHU pages). On your own computer you can read them through a real, visible Chromium window instead:
+
+```
+pip install playwright             # first time only; uses your system Chromium or Chrome if found
+python update.py --browser
+```
+
+A window opens and the script drives it, one page at a time, with a saved profile in `.browser-profile/` (not committed). If a site shows a "verify you are human" check, the script says so and waits up to three minutes while you click through it in the window. It never tries to solve checks itself. Set `BROWSER_PATH` to use a particular Chrome or Chromium. `--headless` hides the window but most of these sites refuse that, so it's only for pages that don't need you.
+
+The sites that need this are listed in `BROWSER_HOSTS` in `sources.py`. The weekly GitHub run has no screen and no one to click, so it skips them: a reader's old events stay and a watched page keeps the status it had from your last `--browser` run, without turning the run red. Run `python update.py --browser` now and then and push the result.
+
 ## Publish it (once)
 
 In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pages.yml` then publishes `docs/` each time a push changes it. To publish without a change, run **Publish site** by hand from the Actions tab.

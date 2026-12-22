@@ -1,5 +1,6 @@
 import sys
 import unittest
+import unittest.mock
 from datetime import date, datetime
 from pathlib import Path
 
@@ -9,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import fixtures
 import site_builder
 import sources
+import browser
 import update
 
 TODAY = date(2026, 12, 18)
@@ -143,6 +145,89 @@ class Watch(unittest.TestCase):
         self.assertNotIn("greens", watched)
         self.assertEqual(watched["labor"], "no events listed")
         self.assertEqual(watched["animal-justice"], "check by hand")
+
+
+class FakePage:
+    """Stands in for a Playwright page: shows each (status, title, body) in turn as visits and polls happen."""
+    def __init__(self, *views):
+        self.views, self.polls = list(views), 0
+
+    def goto(self, url, **kw):
+        self.url, self.polls = url, 0
+        return type("R", (), {"status": self.views[0][0]})()
+
+    def wait_for_load_state(self, *a, **kw):
+        pass
+
+    def _view(self):
+        return self.views[min(self.polls, len(self.views) - 1)]
+
+    def inner_text(self, sel):
+        self.polls += 1
+        return self._view()[2]
+
+    def title(self):
+        return self._view()[1]
+
+    def content(self):
+        return f"<html><body>{self._view()[2]}</body></html>"
+
+
+class Cobrowse(unittest.TestCase):
+    REAL = "Events " * 100
+
+    def test_telling_a_refusal_from_a_page(self):
+        self.assertTrue(browser.looks_blocked(200, "Just a moment...", "Checking"))
+        self.assertTrue(browser.looks_blocked(403, "", ""))
+        self.assertFalse(browser.looks_blocked(200, "Events", self.REAL))
+        self.assertFalse(browser.looks_blocked(200, "Just a moment for the climate", self.REAL * 10))
+
+    def test_reads_the_page(self):
+        with browser.Browser(delay=0, launch=lambda: FakePage((200, "Events", self.REAL))) as b:
+            self.assertIn("Events", b.get("https://x.org").get_text())
+
+    def test_waits_for_the_visitor_to_pass_a_check(self):
+        page = FakePage((403, "Just a moment...", "Checking"), (403, "Just a moment...", "Checking"), (200, "Events", self.REAL))
+        with browser.Browser(delay=0, patience=30, launch=lambda: page) as b, \
+                unittest.mock.patch("time.sleep"):
+            self.assertIn("Events", b.get("https://x.org").get_text())
+
+    def test_gives_up_when_no_one_clicks(self):
+        page = FakePage((403, "Just a moment...", "Checking"))
+        with browser.Browser(delay=0, patience=0, launch=lambda: page) as b, unittest.mock.patch("time.sleep"):
+            with self.assertRaisesRegex(RuntimeError, "still blocked"):
+                b.get("https://x.org")
+        with browser.Browser(delay=0, headless=True, launch=lambda: page) as b:
+            with self.assertRaisesRegex(RuntimeError, "checking for a human"):
+                b.get("https://x.org")
+
+    def test_only_listed_sites_use_the_browser(self):
+        self.assertTrue(sources.needs_browser("https://citizensparty.org.au/events"))
+        self.assertTrue(sources.needs_browser("https://www.eventbrite.com.au/o/x"))
+        self.assertFalse(sources.needs_browser("https://greens.org.au/events"))
+        self.assertFalse(sources.needs_browser("https://notcitizensparty.org.au/"))
+
+    def test_routing(self):
+        seen = []
+        plain = lambda url: seen.append(("plain", url)) or "p"
+        win = type("B", (), {"get": lambda self, url: seen.append(("browser", url)) or "b"})()
+        self.assertEqual(update.routed(plain, win)("https://citizensparty.org.au/e"), "b")
+        self.assertEqual(update.routed(plain, win)("https://greens.org.au/e"), "p")
+        with self.assertRaises(sources.NeedsBrowser):
+            update.routed(plain)("https://citizensparty.org.au/e")
+
+    def test_without_a_browser_old_results_are_kept(self):
+        def fetch(get, today):
+            get("https://citizensparty.org.au/events")
+        old = [{"uid": "u", "source": "k", "party": "greens", "lean": "left", "title": "T", "start": "2027-02-01",
+                "end": "", "place": "", "state": "VIC", "url": "https://x.org"}]
+        status = [{"source": "k", "last_ok": "2026-12-01", "error": ""}]
+        rows, problems, status = update.collect(update.routed(fixtures.get), TODAY, old, {"k": ("K", "greens", fetch)}, status)
+        self.assertEqual((len(rows), problems, status[0]["last_ok"]), (1, {}, "2026-12-01"))
+        parties = {"x": {"name": "X", "events_url": "https://citizensparty.org.au/events", "empty_text": "No events"}}
+        found = update.check_watched(update.routed(fixtures.get), parties, {}, {"x": "no events listed"})
+        self.assertEqual(found, {"x": "no events listed"})
+        self.assertEqual(update.check_watched(update.routed(fixtures.get), parties, {}), {"x": "check by hand"})
 
 
 class Site(unittest.TestCase):
