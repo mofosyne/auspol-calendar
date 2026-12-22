@@ -1,0 +1,69 @@
+# Philosophy
+
+Why this project makes the choices it does. The README says how things work; this says what to decide when a new case isn't covered. When a rule here and a convenient shortcut disagree, the rule wins.
+
+## Who it's for
+
+The aim is a general public resource: a place anyone can use to see what political events are on near them. For now the scope is deliberately personal, built around the maintainer's own interests and Victoria first, because it's easier to test in real life when one person depends on it. Features and sources get proven by actually using them before they're offered to everyone.
+
+What follows from that:
+
+- **Build it as if it were public already.** The rules below (what's kept, how sites are treated, how failure shows) apply now, not later. A personal tool is the cheapest place to get them right.
+- **Don't promise what hasn't been tested.** The page isn't indexed by search engines and says it's AI-made and unaffiliated. It opens up when it has earned that, not before.
+- **Write for someone who has never heard of it.** Labels, filters and explanations should make sense to a newcomer who doesn't know the maintainer's context.
+- **Personal choices are visible, not hidden.** Where the maintainer's taste decides something (which groups are listed, what's hidden), it sits in a plain file anyone can read and change, so it can be replaced by a broader rule later.
+
+## Why one calendar for many parties
+
+Every party and group already publishes its own events, so a calendar of one party adds little. What's missing is the view across all of them: one place to see what is on, filter it by state, lean and importance, and one feed to subscribe to.
+
+- **Breadth is the point.** A party's own page tells you what that party wants you to see. Putting parties and advocacy groups side by side shows what is happening, and where, across politics.
+- **No party is the default.** Left-leaning and unplaced parties show first and the right-leaning ones sit behind a toggle with their own feed. That is a display choice for filtering, not a ranking, and the reason for each lean is shown.
+- **Small and unfamiliar groups count.** The pages hardest to find and read (the ones that refuse bots, publish only a feed, or are linked from nowhere) are where a combined calendar helps most, which is why so much of this project is about access.
+- **Where a source can't be read, say so.** A party we can't collect from is listed as "check by hand", never silently left out, so a gap on the calendar isn't mistaken for a quiet party.
+
+## 1. Publish what the public would want to know
+
+The test for any event is: **would a member of the public want to know about it, and could they attend?** Rallies, forums, launches, conferences and AGMs pass. Internal logistics don't: committee meetings, casework check-ins, anything described as for members.
+
+- Whether something is *public* and whether it's *worth listing* are separate questions. A group's own public page showing an event settles the first. It doesn't settle the second.
+- Context decides what's public. A calendar a group embeds on its own events page is the group publishing it. Don't treat that as sensitive, and don't treat a hidden link as permission either.
+- Filtering is an editorial choice, so keep it visible: `hide.txt`, `importance.csv` and each reader's allow-list. An event someone would expect to see shouldn't vanish silently. If a reader drops it, a rule says why.
+
+## 2. Keep as little as possible
+
+Only the **title, time, suburb, state and link** are kept. No street addresses, contacts or meeting links (Zoom, Teams, Jitsi). Some events are at people's homes, and a link to join a call is an invitation to the people it was sent to. Where a source offers more, the reader drops it. The event's own link takes people to the group, who can decide what to share.
+
+## 3. Two kinds of access: human and ours
+
+Every source has a **human page** (what a person opens, and what the group built for people) and **our access** (what we actually fetch). They are often the same. They differ when a lighter, steadier route exists.
+
+Prefer the lightest route that works, in this order:
+
+1. **A feed made for machines** (iCal, JSON).
+2. **Structured data in the page** (schema.org JSON-LD).
+3. **The page's layout.** This is the most fragile, so it fails loudest.
+4. **A real browser window**, only for sites that refuse everything else, and only on the maintainer's own computer.
+
+Each source's human page, our page, how we read it and whether that needs a browser are recorded in `docs/sources.json` and on the "How events are collected" page, so other scrapers can reuse the list instead of rediscovering it.
+
+## 4. Be a polite visitor
+
+- Once a week, one request a second, with a user agent that names this repo.
+- Never contact a site to rebuild the page (`--build-only`).
+- Open a detail page only if the listing lacks something we need.
+- **Never defeat a check.** If a site wants proof of a human, a human does it in the browser window (`--browser`), or we don't read that site. We don't solve CAPTCHAs, rotate identities or hide what we are.
+- If a site doesn't want to be read, the answer is to link to it and check by hand.
+- **Social networks (Facebook and the like) are linked, never requested.** Their events sit behind a login, so the card says "behind a login", not "no events", and a group that only posts there doesn't look quiet.
+
+## 5. Fail loudly, keep what we had
+
+A broken reader keeps its old events, the page says so, and the run goes red. An empty page is a failure unless emptiness is normal for that source, so a layout change is never mistaken for a quiet month. A source that can't run here (one that needs the browser, in the weekly GitHub run) is skipped, not failed, and keeps what it had.
+
+## 6. Say what it is
+
+The page says it was made with AI and isn't affiliated with any party. A party's lean is a rough grouping for filtering, never a verdict, and each card shows its reason. A group is listed because it is of interest to the maintainer and its events may interest others. Listing isn't endorsement.
+
+## 7. Check against the real thing
+
+Tests use pages rebuilt from what the sites showed on a given day, not their real HTML, so they prove our logic, not the site. When a reader is added or changed, run it against the live source once and look at the output before trusting it.
