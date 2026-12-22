@@ -388,6 +388,13 @@ class Site(unittest.TestCase):
         e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
         self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
 
+    def test_sources_page_names_the_human_page(self):
+        html = site_builder.sources_page([], {}, NOW, 0)
+        self.assertIn("Human page (canonical)", html)
+        row = next(r for r in html.split("<tr>") if "Renters and Housing Union (public calendar)" in r)
+        self.assertIn("rahu.org.au/events", row)  # the page people open
+        self.assertIn("basic.ics", row)  # the feed we fetch
+
     def test_search_status_table(self):
         rows = [{"party": "greens", "start": "2027-01-10"}, {"party": "greens", "start": "2020-01-01"}]
         status = [{"source": "greens", "last_ok": "2026-12-18", "error": ""}, {"source": "fusion", "last_ok": "", "error": "boom"}]

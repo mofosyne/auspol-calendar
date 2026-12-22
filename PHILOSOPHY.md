@@ -36,7 +36,7 @@ Only the **title, time, suburb, state and link** are kept. No street addresses, 
 
 ## 3. Two kinds of access: human and ours
 
-Every source has a **human page** (what a person opens, and what the group built for people) and **our access** (what we actually fetch). They are often the same. They differ when a lighter, steadier route exists.
+Every source has a **human page**, which is canonical (what a person opens, what the group built for people, and what the calendar links to) and **our access** (what we actually fetch). They are often the same. They differ when a lighter, steadier route exists.
 
 Prefer the lightest route that works, in this order:
 

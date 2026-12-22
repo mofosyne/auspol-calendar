@@ -93,7 +93,7 @@ Federal-only parties' placements come from how they are commonly described (each
 
 ## Source list for other scrapers
 
-`docs/sources.json` lists every events page this project knows: the sources it reads, the pages it only watches, and for each the page a person opens (`human_url`), what we actually fetch (`our_url`, often the same page), how we read it (`our_access`: `iCal feed`, `schema.org data`, `page layout`, `watched` or `link only`), whether that needs a real browser (`needs_browser`), its party or group and lean and how the last read went. It is rebuilt with the site, so other tools can reuse the list.
+`docs/sources.json` lists every events page this project knows: the sources it reads, the pages it only watches, and for each the canonical page a person opens (`human_url`, the one the calendar links to), what we actually fetch (`our_url`, often the same page), how we read it (`our_access`: `iCal feed`, `schema.org data`, `page layout`, `watched` or `link only`), whether that needs a real browser (`needs_browser`), its party or group and lean and how the last read went. It is rebuilt with the site, so other tools can reuse the list.
 
 ## Being a polite bot
 

@@ -550,15 +550,13 @@ def sources_page(status, watched, now, manual_count, rows=()):
     ]
     link = lambda url: f'<a href="{escape(url)}">{escape(url.split("//")[-1].rstrip("/"))}</a>'
 
-    human = lambda key, url: (f'<br><small>For people: {link(HUMAN_PAGE[key])}</small>'
-                              if HUMAN_PAGE.get(key, url) != url else "")
     read = []
     for key, (name, pid, _) in SOURCES.items():
         url, how = METHODS[key]
         s = status.get(key, {})
         result = (f'<span class="bad">Failed: {escape(s["error"])}</span>' if s.get("error")
                   else f"OK, {long_date(s['last_ok'])}" if s.get("last_ok") else "Not read yet")
-        read.append(f"<tr><td>{escape(name)}</td><td>{escape(PARTIES[pid]['name'])}</td><td>{link(url)}{human(key, url)}</td>"
+        read.append(f"<tr><td>{escape(name)}</td><td>{escape(PARTIES[pid]['name'])}</td><td>{link(HUMAN_PAGE.get(key, url))}</td><td>{link(url)}</td>"
                     f"<td>{escape(ACCESS[key])}</td><td>{escape(how)}</td><td>{result}</td></tr>")
 
     watch, missing = [], []
@@ -608,7 +606,8 @@ td a {{ overflow-wrap: anywhere; }}
 
 <h2>Read automatically</h2>
 <p>These official pages are read once a week (and when the maintainer runs it by hand). Only the title, time, suburb, state and link of each event are kept: no street addresses or contact details.</p>
-<table><thead><tr><th>Source</th><th>Party or group</th><th>What we fetch</th><th>How</th><th>Method</th><th>Last weekly read</th></tr></thead>
+<p>Each source has two addresses. The <strong>human page</strong> is the events page the group built for people, and it is the canonical one: it is what the calendar links to, and where to go to check or correct anything. <strong>What we fetch</strong> is whatever is lightest and steadiest to read, often the same page, but sometimes a feed or structured data behind it (an iCal calendar, a page's schema.org data). Both are listed for other tools in <a href="sources.json">sources.json</a> as <code>human_url</code> and <code>our_url</code>.</p>
+<table><thead><tr><th>Source</th><th>Party or group</th><th>Human page (canonical)</th><th>What we fetch</th><th>How</th><th>Method</th><th>Last weekly read</th></tr></thead>
 <tbody>{"".join(read)}</tbody></table>
 
 <h2>Watched, not read</h2>
