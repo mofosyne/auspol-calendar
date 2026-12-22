@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T00:06+11:00",
+  "generated": "2026-12-23T00:14+11:00",
   "sources": [
     {
       "id": "greens",
@@ -402,6 +402,24 @@
       "score_why": "Refuses plain requests."
     },
     {
+      "id": "australian-christians",
+      "name": "Australian Christians",
+      "party": "australian-christians",
+      "party_name": "Australian Christians",
+      "lean": "right",
+      "human_url": "https://www.australianchristians.org.au/events/",
+      "our_url": "https://www.australianchristians.org.au/events/",
+      "our_access": "link only",
+      "needs_browser": false,
+      "method": "",
+      "last_ok": "",
+      "error": "",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
+    },
+    {
       "id": "david-pocock",
       "name": "David Pocock",
       "party": "david-pocock",
@@ -409,6 +427,24 @@
       "lean": "left",
       "human_url": "https://www.davidpocock.com.au/events",
       "our_url": "https://www.davidpocock.com.au/events",
+      "our_access": "link only",
+      "needs_browser": false,
+      "method": "",
+      "last_ok": "",
+      "error": "",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
+      "score": "red",
+      "score_why": "Blocks bots, or draws the list with JavaScript."
+    },
+    {
+      "id": "heart-party",
+      "name": "Health Environment Accountability Rights Transparency (HEART)",
+      "party": "heart-party",
+      "party_name": "Health Environment Accountability Rights Transparency (HEART)",
+      "lean": "unplaced",
+      "human_url": "https://heartparty.com.au/category/all/events/",
+      "our_url": "https://heartparty.com.au/category/all/events/",
       "our_access": "link only",
       "needs_browser": false,
       "method": "",
