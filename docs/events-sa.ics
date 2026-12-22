@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-local-government-elections-doo
  rknock-aldgate-bridgewater@auspol-calendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART:20270108T233000Z
 SUMMARY:Local Government Elections Doorknock - Aldgate & Bridgewater (Austr
  alian Greens)
@@ -20,7 +20,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-local-government-elections-doo
  rknock-mount-barker@auspol-calendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART:20270109T233000Z
 SUMMARY:Local Government Elections Doorknock - Mount Barker (Australian Gre
  ens)
@@ -34,7 +34,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-campaign-working-bee@auspol-ca
  lendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART:20270112T070000Z
 SUMMARY:Campaign Working Bee (Australian Greens)
 LOCATION:Adelaide
@@ -46,7 +46,7 @@ URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26478&reset=
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-dump-santos-rally-january-2027@auspol-calendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:★ Dump Santos Rally January 2027 (Green Left / Socialist Alliance
@@ -62,7 +62,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -72,7 +72,7 @@ URL:https://www.victoriangreens.org/blak-greens-january-meeting
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-survival-day-sa-2027@auspol-calendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Survival Day SA 2027 (Green Left / Socialist Alliance)
@@ -83,7 +83,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-
  workshop@auspol-calendar
-DTSTAMP:20261222T094458Z
+DTSTAMP:20261222T094559Z
 DTSTART:20270130T003000Z
 SUMMARY:Turning Priorities into Power Workshop (Australian Greens)
 LOCATION:Adelaide

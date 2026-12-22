@@ -388,6 +388,25 @@ class Site(unittest.TestCase):
         e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
         self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
 
+    def test_search_status_table(self):
+        rows = [{"party": "greens", "start": "2027-01-10"}, {"party": "greens", "start": "2020-01-01"}]
+        status = [{"source": "greens", "last_ok": "2026-12-18", "error": ""}, {"source": "fusion", "last_ok": "", "error": "boom"}]
+        watched = {"labor": "no events listed", "citizens-party": "check by hand"}
+        by = lambda pid: site_builder.search_status(pid, {s["source"]: s for s in status}, watched, {"greens": 1}.get(pid, 0))
+        self.assertEqual(by("greens")[0], "Collecting events")
+        self.assertEqual(site_builder.search_status("rahu", {"rahu": {"last_ok": "2026-12-18", "error": ""}}, {}, 0)[0], "Read, nothing upcoming")
+        self.assertEqual(site_builder.search_status("rahu", {}, {}, 0)[0], "Not read yet")  # a reader that has not run
+        self.assertIn("browser", site_builder.search_status("foe-melbourne", {}, {}, 0)[1])
+        self.assertEqual(by("fusion")[0], "Read failed")
+        self.assertEqual(by("labor")[0], "Page lists no events")
+        category, detail = by("citizens-party")
+        self.assertEqual(category, "Check by hand")
+        self.assertIn("browser", detail)
+        html = site_builder.sources_page(status, watched, NOW, 0, rows)
+        self.assertIn('id="status"', html)
+        self.assertIn("Collecting events: 1", html)  # the old Greens event is not upcoming
+        self.assertEqual(html.count(f"<tr><td>{site_builder.PARTIES['greens']['name']}</td><td>Party</td>"), 1)
+
     def test_sources_page(self):
         html = site_builder.sources_page(self.status, {"labor": "no events listed"}, NOW, 2)
         self.assertIn("greens.org.au/events/all", html)

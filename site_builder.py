@@ -504,9 +504,50 @@ def sources_data(status, watched, now):
                       indent=2, ensure_ascii=False) + "\n"
 
 
-def sources_page(status, watched, now, manual_count):
-    """docs/sources.html: what is read, from where, how, and how it went last time."""
+SEARCH_ORDER = ["Collecting events", "Read, nothing upcoming", "Not read yet", "Read failed", "Page lists no events",
+                "Page may list events", "Check by hand", "Behind a login", "No events page found", "Not looked at yet"]
+
+
+def search_status(pid, status, watched, upcoming):
+    """(category, detail) saying how the search for one group's events is going."""
+    detail = party_state(pid, status, watched)
+    key = READ_BY.get(pid)
+    if key:
+        failed = status.get(key, {}).get("error")
+        if not failed and not status.get(key, {}).get("last_ok"):  # a reader that has never run here
+            browser = " (needs a browser window)" if needs_browser(METHODS[key][0]) else ""
+            return "Not read yet", "Reader written, not run yet" + browser
+        return ("Read failed" if failed else "Collecting events" if upcoming else "Read, nothing upcoming"), detail
+    p = PARTIES[pid]
+    if pid in watched:
+        state = watched[pid]
+        category = {"no events listed": "Page lists no events", "page has changed, may list events": "Page may list events",
+                    "behind a login": "Behind a login"}.get(state, "Check by hand")
+        if category == "Check by hand" and needs_browser(p["events_url"]):
+            detail += " (needs a browser window)"
+        return category, detail
+    return ("No events page found" if p["checked"] else "Not looked at yet"), detail
+
+
+def sources_page(status, watched, now, manual_count, rows=()):
+    """docs/sources.html: what is read, from where, how, and how it went last time.
+    rows are the events, used to count each group's upcoming ones."""
     status = {s["source"]: s for s in status}
+    today = now.date().isoformat()
+    upcoming = {}
+    for r in rows:
+        if r["start"][:10] >= today:
+            upcoming[r["party"]] = upcoming.get(r["party"], 0) + 1
+    found = {pid: search_status(pid, status, watched, upcoming.get(pid, 0)) for pid in PARTIES}
+    tally = {c: sum(1 for cat, _ in found.values() if cat == c) for c in SEARCH_ORDER}
+    summary = " · ".join(f"{c}: {n}" for c, n in tally.items() if n)
+    overview = [
+        f"<tr><td>{escape(PARTIES[pid]['name'])}</td><td>{PARTIES[pid]['kind'].title()}</td>"
+        f"<td>{escape(LEANS[PARTIES[pid]['lean']])}</td><td>{escape(cat)}</td>"
+        f"<td>{upcoming.get(pid, 0) or ''}</td><td>{escape(detail)}</td></tr>"
+        for pid, (cat, detail) in sorted(found.items(), key=lambda kv: (SEARCH_ORDER.index(kv[1][0]),
+                                                                       -upcoming.get(kv[0], 0), PARTIES[kv[0]]["name"]))
+    ]
     link = lambda url: f'<a href="{escape(url)}">{escape(url.split("//")[-1].rstrip("/"))}</a>'
 
     human = lambda key, url: (f'<br><small>For people: {link(HUMAN_PAGE[key])}</small>'
@@ -559,6 +600,11 @@ td a {{ overflow-wrap: anywhere; }}
 <h1>How events are collected</h1>
 <p class="muted">Page built {now:%-d %B %Y, %-I:%M%p}, Melbourne time. Generated from the same code that collects the events
 (<a href="https://github.com/mofosyne/auspol-calendar">source on GitHub</a>).</p>
+
+<h2 id="status">Search status</h2>
+<p>How the search for each party's and group's events is going. {escape(summary)}. Many are quiet at this time of year, so "nothing upcoming" doesn't mean a reader is broken.</p>
+<table><thead><tr><th>Party or group</th><th>Kind</th><th>Lean</th><th>Search status</th><th>Upcoming events</th><th>Details</th></tr></thead>
+<tbody>{"".join(overview)}</tbody></table>
 
 <h2>Read automatically</h2>
 <p>These official pages are read once a week (and when the maintainer runs it by hand). Only the title, time, suburb, state and link of each event are kept: no street addresses or contact details.</p>
