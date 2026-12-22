@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T22:51+11:00",
+  "generated": "2026-12-22T22:54+11:00",
   "sources": [
     {
       "id": "greens",
@@ -346,6 +346,66 @@
       "last_ok": "",
       "error": "",
       "status": ""
+    },
+    {
+      "id": "labor-nsw",
+      "name": "Australian Labor Party - NSW Branch",
+      "party": "labor-nsw",
+      "party_name": "Australian Labor Party - NSW Branch",
+      "lean": "left",
+      "human_url": "https://www.nswlabor.org.au/events",
+      "our_url": "https://www.nswlabor.org.au/events",
+      "our_access": "watched",
+      "needs_browser": false,
+      "method": "Page text 'no upcoming events' means no events.",
+      "last_ok": "",
+      "error": "",
+      "status": "no events listed"
+    },
+    {
+      "id": "labor-wa",
+      "name": "Australian Labor Party - WA Branch",
+      "party": "labor-wa",
+      "party_name": "Australian Labor Party - WA Branch",
+      "lean": "left",
+      "human_url": "https://www.walabor.org.au/events",
+      "our_url": "https://www.walabor.org.au/events",
+      "our_access": "link only",
+      "needs_browser": false,
+      "method": "",
+      "last_ok": "",
+      "error": "",
+      "status": "check by hand"
+    },
+    {
+      "id": "nationals-nsw",
+      "name": "National Party of Australia - NSW",
+      "party": "nationals-nsw",
+      "party_name": "National Party of Australia - NSW",
+      "lean": "right",
+      "human_url": "https://www.nswnationals.org.au/events/",
+      "our_url": "https://www.nswnationals.org.au/events/",
+      "our_access": "watched",
+      "needs_browser": false,
+      "method": "Page text 'Upcoming Events CONTENTS' means no events.",
+      "last_ok": "",
+      "error": "",
+      "status": "no events listed"
+    },
+    {
+      "id": "animal-justice-nsw",
+      "name": "Animal Justice Party - NSW",
+      "party": "animal-justice-nsw",
+      "party_name": "Animal Justice Party - NSW",
+      "lean": "left",
+      "human_url": "https://nsw.animaljusticeparty.org/events",
+      "our_url": "https://nsw.animaljusticeparty.org/events",
+      "our_access": "link only",
+      "needs_browser": false,
+      "method": "",
+      "last_ok": "",
+      "error": "",
+      "status": "check by hand"
     },
     {
       "id": "council-watch",

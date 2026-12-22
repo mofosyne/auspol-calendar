@@ -400,6 +400,14 @@ class Site(unittest.TestCase):
         e = sources.greenleft_event(BeautifulSoup(html, "html.parser"), "https://x/2027-01/event/a", "T", date(2027, 1, 2))
         self.assertEqual((e["place"], e["state"]), ("Carlton", "VIC"))
 
+    def test_state_branches_share_their_partys_logo_and_are_watched(self):
+        self.assertEqual(site_builder.logo("labor-nsw"), site_builder.logo("labor"))
+        self.assertTrue(site_builder.logo("labor-nsw"))
+        self.assertEqual(site_builder.logo("some-new-party"), "")
+        self.assertIn("labor-nsw", update.PARTIES)
+        watched = update.check_watched(fixtures.get, {k: v for k, v in update.PARTIES.items() if k == "labor-nsw"}, {})
+        self.assertEqual(watched["labor-nsw"], "no events listed")
+
     def test_sources_page_shows_logos_only_where_they_exist(self):
         with_logo = next(p for p in site_builder.PARTIES if site_builder.logo(p))
         without = next(p for p in site_builder.PARTIES if not site_builder.logo(p))

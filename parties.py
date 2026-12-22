@@ -27,8 +27,11 @@ for _party in PARTIES.values():
 
 
 def logo(party_id):
-    """Logo path relative to docs/, or '' if there isn't one."""
-    for ext in ("png", "jpg", "svg", "webp"):
-        if (ROOT / "docs" / "logos" / f"{party_id}.{ext}").exists():
-            return f"logos/{party_id}.{ext}"
+    """Logo path relative to docs/, or '' if there isn't one. A state branch ("labor-nsw") shares
+    its party's logo."""
+    base = party_id.rsplit("-", 1)[0] if party_id.rsplit("-", 1)[-1] in {"act", "nsw", "nt", "qld", "sa", "tas", "wa"} else party_id
+    for name in (party_id, base):
+        for ext in ("png", "jpg", "svg", "webp"):
+            if (ROOT / "docs" / "logos" / f"{name}.{ext}").exists():
+                return f"logos/{name}.{ext}"
     return ""
