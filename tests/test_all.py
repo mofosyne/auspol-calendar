@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 import unittest.mock
@@ -30,6 +31,27 @@ class Sources(unittest.TestCase):
         self.assertEqual((night["start"], night["end"], night["place"]), ("2027-02-11T18:00", "2027-02-11T20:00", "Fitzroy"))
         self.assertEqual(events["Encryption webinar"]["place"], "Online")
         self.assertNotIn("Example St", str(events))
+
+    def test_ical_keeps_only_public_titles_and_no_street_addresses(self):
+        events = by_title(sources.SOURCES["rahu-ical"][2](fixtures.get, TODAY))
+        self.assertEqual(set(events), {"May Day rally", "Online renters forum"})  # meetings, members-only and past events dropped
+        may = events["May Day rally"]
+        self.assertEqual((may["start"], may["end"], may["place"], may["state"]), ("2027-05-01T11:00", "2027-05-01T13:00", "Melbourne", "VIC"))
+        forum = events["Online renters forum"]
+        self.assertEqual((forum["start"], forum["place"], forum["state"]), ("2027-02-10T19:30", "Online", "online"))
+        self.assertNotIn("Swanston", str(events))
+        self.assertNotIn("zoom", str(events))
+
+    def test_foe_keeps_distinct_events_and_a_few_of_a_repeating_one(self):
+        events = sources.foe(fixtures.get, TODAY)
+        meetings = [e for e in events if "collective meeting" in e["title"]]
+        self.assertEqual([e["start"] for e in meetings],
+                         ["2027-01-06T18:00", "2027-01-13T18:00", "2027-01-20T18:00", "2027-01-27T18:00"])
+        fair = by_title(events)["Climate Adaptation Fair 2027"]  # " | RSVP" dropped, no time = all day
+        self.assertEqual((fair["start"], fair["place"], fair["state"]), ("2027-03-06", "Carlton", "VIC"))
+        self.assertEqual(meetings[0]["place"], "Collingwood")
+        self.assertNotIn("Smith St", str(events))
+        self.assertEqual(len({e["uid"] for e in events}), len(events))
 
     def test_empty_humanitix_host_is_not_a_failure(self):
         rows, problems, _ = update.collect(fixtures.get, TODAY, [], {k: v for k, v in update.SOURCES.items() if k == "dod"})
@@ -140,6 +162,15 @@ class Watch(unittest.TestCase):
         self.assertEqual(self.status("<p>Conference</p>"), "page has changed, may list events")
         self.assertEqual(self.status(None), "could not be checked")
 
+    def test_social_pages_are_linked_but_never_requested(self):
+        def get(url):
+            raise AssertionError("requested " + url)
+        parties = {"x": {"name": "X", "events_url": "https://www.facebook.com/x/events", "empty_text": ""}}
+        self.assertEqual(update.check_watched(get, parties, {})["x"], "behind a login")
+        # a card for such a group says so, rather than "no events"
+        pid = next(iter(update.PARTIES))
+        self.assertIn("needs a login", site_builder.party_state(pid, {}, {pid: "behind a login"}))
+
     def test_parties_with_a_reader_are_not_watched(self):
         watched = update.check_watched(fixtures.get, update.PARTIES, update.SOURCES)
         self.assertNotIn("greens", watched)
@@ -201,6 +232,17 @@ class Cobrowse(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "checking for a human"):
                 b.get("https://x.org")
 
+    def test_a_site_that_redirects_itself_is_read_where_it_lands(self):
+        page = FakePage((200, "Events", self.REAL))
+        real_goto = page.goto
+
+        def goto(url, **kw):
+            real_goto(url)
+            raise RuntimeError("Page.goto: Navigation to x is interrupted by another navigation to y")
+        page.goto = goto
+        with browser.Browser(delay=0, launch=lambda: page) as b:
+            self.assertIn("Events", b.get("https://x.org").get_text())
+
     def test_only_listed_sites_use_the_browser(self):
         self.assertTrue(sources.needs_browser("https://citizensparty.org.au/events"))
         self.assertTrue(sources.needs_browser("https://www.eventbrite.com.au/o/x"))
@@ -228,6 +270,54 @@ class Cobrowse(unittest.TestCase):
         found = update.check_watched(update.routed(fixtures.get), parties, {}, {"x": "no events listed"})
         self.assertEqual(found, {"x": "no events listed"})
         self.assertEqual(update.check_watched(update.routed(fixtures.get), parties, {}), {"x": "check by hand"})
+
+
+class KeyDates(unittest.TestCase):
+    def test_a_commemoration_explains_itself_and_links_to_more(self):
+        march = next(k for k in site_builder.KEYDATES["2027-01-31"] if k["label"] == "Midsumma Pride March")
+        self.assertTrue(march["about"] and march["more"].startswith("https://"))
+        day = site_builder.keydates("2027-01-31", "small")
+        self.assertIn("◆ Midsumma Pride March", day)
+        self.assertIn(f'<a href="{march["more"]}">More</a>', day)
+        self.assertIn(march["about"][:30], site_builder.keydates("2027-01-31", "div"))  # tooltip
+        self.assertNotIn(">More<", site_builder.keydates("2027-01-31", "div"))  # tiny cells stay short
+
+    def test_commemoration_days_and_periods_get_a_border(self):
+        shape = lambda day: site_builder.OBSERVANCE_DAYS.get(day)
+        self.assertEqual(shape("2027-03-08"), ("single", "all"))  # International Women's Day
+        self.assertEqual(shape("2027-01-31"), ("single", "VIC"))  # the Pride March, inside the festival
+        self.assertEqual(shape("2027-01-18"), ("mid", "VIC"))
+        self.assertEqual(shape("2027-02-06"), ("mid", "VIC"))
+        self.assertEqual(shape("2027-05-27")[0], "start")  # National Reconciliation Week
+        self.assertEqual(shape("2027-06-03"), ("end", "all"))
+        self.assertIsNone(shape("2027-12-25"))  # Christmas Day is a holiday, not a commemoration
+        self.assertIn('data-obs="single" data-obs-state="all"', site_builder.observance_attrs("2027-03-08"))
+        self.assertEqual(site_builder.observance_attrs("2027-12-25"), "")
+
+    def test_a_date_with_no_context_shows_no_more_link(self):
+        self.assertNotIn("More", site_builder.keydates("2027-01-26", "small"))  # a public holiday
+
+    def test_every_more_link_is_a_web_link(self):
+        for days in site_builder.KEYDATES.values():
+            for k in days:
+                self.assertTrue(not k["more"] or k["more"].startswith(("http://", "https://")), k["label"])
+        self.assertIn("About", site_builder.sources_page([], {}, NOW, 0))
+
+
+class Export(unittest.TestCase):
+    def test_sources_json(self):
+        data = json.loads(site_builder.sources_data([], {"citizens-party": "no events listed"}, NOW))
+        by_id = {s["id"]: s for s in data["sources"]}
+        rahu = by_id["rahu-ical"]
+        self.assertEqual((rahu["our_access"], rahu["needs_browser"]), ("iCal feed", False))
+        self.assertTrue(rahu["our_url"].endswith("basic.ics"))
+        self.assertEqual(rahu["human_url"], "https://www.rahu.org.au/events")  # what a person opens
+        self.assertEqual(by_id["greens"]["our_access"], "page layout")
+        self.assertEqual(by_id["greens"]["human_url"], by_id["greens"]["our_url"])
+        self.assertTrue(by_id["citizens-party"]["needs_browser"])
+        self.assertEqual((by_id["citizens-party"]["our_access"], by_id["citizens-party"]["status"]), ("watched", "no events listed"))
+        self.assertTrue(all(s["human_url"].startswith("http") and s["our_url"].startswith("http") for s in data["sources"]))
+        self.assertEqual(len({s["id"] for s in data["sources"]}), len(data["sources"]))
 
 
 class Site(unittest.TestCase):

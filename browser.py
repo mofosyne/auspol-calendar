@@ -81,7 +81,13 @@ class Browser:
         wait = self.delay - (time.monotonic() - self._last)
         if wait > 0:
             time.sleep(wait)  # be polite
-        response = self.page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        try:
+            response = self.page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        except Exception as error:
+            if "interrupted by another navigation" not in str(error):
+                self._fresh_page()  # a failed load can leave the tab stuck for every page after it
+                raise
+            response = None  # the site redirected itself (often a bot check); read where it landed
         self._settle()
         status = response.status if response else 0
         if self._blocked(status):
@@ -97,6 +103,15 @@ class Browser:
             self._settle()
         self._last = time.monotonic()
         return BeautifulSoup(self.page.content(), "html.parser")
+
+    def _fresh_page(self):
+        if not self._context:
+            return
+        old, self.page = self.page, self._context.new_page()
+        try:
+            old.close()
+        except Exception:
+            pass
 
     def _settle(self):
         try:  # let scripts that draw the event list finish

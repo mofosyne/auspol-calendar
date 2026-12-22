@@ -4,6 +4,8 @@ Keep track of interesting events from all parties and political organisations/ad
 
 A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow. Pushing a change to the page's code or data rebuilds the page from the events already collected, without contacting any site (`python update.py --build-only`).
 
+The rules behind its choices (what gets listed, what is kept, how sources are read) are in [PHILOSOPHY.md](PHILOSOPHY.md).
+
 ## Update it
 
 **On GitHub:** Actions tab > **Update events** > Run workflow. It collects events, commits them and publishes the site. If a source fails, its old events stay, the site still publishes, and the run goes red. It also runs by itself every Monday morning, Melbourne time.
@@ -22,7 +24,7 @@ Subscribers only see changes after you push. Their calendar app then picks them 
 
 ## Pages that refuse automated visitors (co-browsing)
 
-A few sites answer plain requests with a 403 or a bot check (Citizens Party, and the Eventbrite, TryBooking and RAHU pages). On your own computer you can read them through a real, visible Chromium window instead:
+A few sites answer plain requests with a 403 or a bot check (Citizens Party, and the Eventbrite and TryBooking pages). On your own computer you can read them through a real, visible Chromium window instead:
 
 ```
 pip install playwright             # first time only; uses your system Chromium or Chrome if found
@@ -53,6 +55,7 @@ Events come from these readers in `sources.py`:
 | Victorian Socialists | victorian-socialists | victoriansocialists.org.au/events |
 | Fusion | fusion | fusionparty.org.au/events |
 | Green Left (Socialist Alliance and other left groups) | socialist-alliance | greenleft.org.au/events |
+| RAHU public calendar (iCal feed; only titles that look public) | rahu | the Google Calendar on rahu.org.au/events |
 
 Any other party with an `events_url` is **watched**: if `empty_text` is set, the script says when that text disappears from the page (Labor, Nationals, One Nation and Libertarians were all empty on 18 December 2026). Without it, the page is listed as "check by hand" (Animal Justice Party).
 
@@ -88,6 +91,10 @@ Feeds, all of the leans shown by default: `events-vic.ics`, `events-nsw.ics` and
 
 Federal-only parties' placements come from how they are commonly described (each card says), not from how-to-vote cards, which the dataset only has for Victoria.
 
+## Source list for other scrapers
+
+`docs/sources.json` lists every events page this project knows: the sources it reads, the pages it only watches, and for each the page a person opens (`human_url`), what we actually fetch (`our_url`, often the same page), how we read it (`our_access`: `iCal feed`, `schema.org data`, `page layout`, `watched` or `link only`), whether that needs a real browser (`needs_browser`), its party or group and lean and how the last read went. It is rebuilt with the site, so other tools can reuse the list.
+
 ## Being a polite bot
 
 The site's **How events are collected** page (`docs/sources.html`) lists every source, the page it reads, the method and how the last read went, plus the watched pages and the parties with no events page. It is generated from `METHODS` in `sources.py`, so update the method text there when a reader changes.
@@ -101,4 +108,4 @@ Every event is `key`, `regular` or `groundwork`. The first row of `importance.cs
 
 ## Key dates
 
-`dates.csv` lists days events may be aimed at: Victorian public holidays, parliament sitting days, elections and budgets, and commemorations (`start`, `end`, `kind`, `state`, `label`, `source`). Every row links its official source; add a date only once its source publishes it. Sitting days show on every day of their range; other ranges (festivals, weeks) show on their first day with "until ...". Rows with `state` VIC show only when Victoria or all of Australia is chosen. The list, with sources, is on the "How events are collected" page.
+`dates.csv` lists days events may be aimed at: Victorian public holidays, parliament sitting days, elections and budgets, and commemorations (`start`, `end`, `kind`, `state`, `label`, `source`). Every row links its official source; add a date only once its source publishes it. A row can also have `about` (one line of context, in your own words or lifted from the linked page) and `more` (any link that explains it best: Wikipedia, the organiser or the UN). With `about` set, the day's heading shows the line with a **More** link, and the tooltip and the sources page carry it too. Leave both blank for self-explanatory dates like public holidays. In the calendar grids, public holidays tint their day red, and `observance` rows get a yellow border: a box for a single day, an outline along the days of a period such as a festival or a week. Victorian ones hide when another state is chosen. Sitting days show on every day of their range; other ranges (festivals, weeks) show on their first day with "until ...". Rows with `state` VIC show only when Victoria or all of Australia is chosen. The list, with sources, is on the "How events are collected" page.

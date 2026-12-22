@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 import site_builder
 from parties import DEFAULT_LEANS, LEANS, PARTIES
-from sources import SOURCES, STATES, NeedsBrowser, needs_browser
+from sources import SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
@@ -20,21 +20,21 @@ FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "s
 STATUS_FIELDS = ["source", "last_ok", "error"]
 
 
-def get(url):
+def get(url, raw=False):
     time.sleep(1)  # be polite
     response = requests.get(
         url, timeout=30, headers={"User-Agent": "auspol-calendar/1.0 (weekly personal events calendar; https://github.com/mofosyne/auspol-calendar)"}
     )
     response.raise_for_status()
-    return BeautifulSoup(response.content, "html.parser")
+    return response.content if raw else BeautifulSoup(response.content, "html.parser")
 
 
 def routed(plain, browser=None):
     """get(url) for the sources: plain requests, except sites that need a real browser window.
     Without one (the weekly GitHub run), those raise NeedsBrowser and are skipped, not failed."""
-    def get(url):
+    def get(url, raw=False):
         if not needs_browser(url):
-            return plain(url)
+            return plain(url, raw=True) if raw else plain(url)
         if browser is None:
             raise NeedsBrowser(url)
         return browser.get(url)
@@ -158,6 +158,9 @@ def check_watched(get, parties, sources, previous=None):
         if not url or pid in read:
             continue
         status = "check by hand"
+        if behind_wall(url):
+            results[pid] = "behind a login"  # linked, never requested
+            continue
         if empty_text:
             try:
                 page = " ".join(get(url).get_text(" ").split())
@@ -223,6 +226,7 @@ def publish(rows, status, watched, now):
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual), encoding="utf-8")
+    (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now), encoding="utf-8")
     for lean in LEANS:
         if lean not in DEFAULT_LEANS:
             picked = [r for r in rows if r["lean"] == lean]

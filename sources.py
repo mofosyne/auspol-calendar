@@ -18,7 +18,17 @@ CLOCK = r"\d{1,2}:\d{2} ?[apAP][mM]"
 
 # Sites that turn plain requests away. `python update.py --browser` reads them through a real
 # browser window (see browser.py). Without --browser they are skipped and their last result kept.
-BROWSER_HOSTS = ("citizensparty.org.au", "eventbrite.com.au", "trybooking.com", "rahu.org.au")
+BROWSER_HOSTS = ("citizensparty.org.au", "eventbrite.com.au", "trybooking.com", "melbournefoe.org.au")
+
+
+# Social networks keep events behind a login. We link to them but never request them: the card
+# says "behind a login" so such a group doesn't look like one with nothing on.
+WALL_HOSTS = ("facebook.com", "fb.com", "instagram.com", "x.com", "twitter.com", "linkedin.com", "tiktok.com")
+
+
+def behind_wall(url):
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in WALL_HOSTS)
 
 
 class NeedsBrowser(Exception):
@@ -456,6 +466,80 @@ def xr(get, today):
     return list(events.values())
 
 
+# ---------- Public iCal feeds (e.g. a Google Calendar a group embeds on its site) ----------
+# Such a calendar is often the group's whole diary, internal meetings included. The rule is what a
+# member of the public would want to know about and could attend: only events whose title matches
+# `allow` are kept, and never one whose own description says it is for members only. Recurring events are expanded a year ahead. Only title,
+# time, suburb and link are kept: the location is reduced to a suburb, and meeting links
+# (Zoom, Jitsi) become "Online".
+def ical(feed_url, page_url, allow, state=""):
+    allow = re.compile(allow, re.I)
+
+    def fetch(get, today):
+        import icalendar
+        import recurring_ical_events
+        calendar = icalendar.Calendar.from_ical(get(feed_url, raw=True))
+        found = recurring_ical_events.of(calendar).between(today, today + timedelta(days=365))
+        events = {}
+        for item in found:
+            title = " ".join(str(item.get("SUMMARY") or "").split())
+            if not title or not allow.search(title) or str(item.get("STATUS") or "") == "CANCELLED":
+                continue
+            if re.search(r"\bmembers?[- ]only\b|\bfor (?:\w+ )?members\b", str(item.get("DESCRIPTION") or ""), re.I):
+                continue
+            where = " ".join(str(item.get("LOCATION") or "").replace("\\,", ",").split())
+            place, here = address_place([where]) if where and not where.startswith("http") else ("", "")
+            here = here or ("online" if where.startswith("http") else "") or state_of(where) or state
+            start, end = ical_time(item["DTSTART"].dt, here), ical_time(item["DTEND"].dt, here) if "DTEND" in item else ""
+            url = str(item.get("URL") or page_url)
+            events[f"ical-{slug(title)}-{start}"] = event(
+                f"ical-{slug(title)}-{start}", title, start, url, end=end if end > start else "",
+                place="Online" if here == "online" else place, state=here)
+        return list(events.values())
+    fetch.may_be_empty = True  # a diary with nothing public on it is normal
+    return fetch
+
+
+def ical_time(value, state):
+    """A date or datetime from an iCal feed as '2027-01-20' or wall-clock '2027-01-20T18:30' in the state's zone."""
+    if not isinstance(value, datetime):
+        return value.isoformat()
+    if value.tzinfo:
+        value = value.astimezone(ZoneInfo(ZONES.get(state, ZONES["VIC"])))
+    return value.strftime("%Y-%m-%dT%H:%M")
+
+
+RAHU_FEED = "https://calendar.google.com/calendar/ical/oh69cs5b4lkddffi21tfm0k8hc%40group.calendar.google.com/public/basic.ics"  # the calendar embedded on rahu.org.au/events
+
+# ---------- Friends of the Earth Melbourne (events page drawn by JavaScript: needs the browser) ----------
+# Each event is a .listing-container: a title link, a bold "Wed 23 Dec 2026 at 6:00 PM" and an italic address.
+# One weekly meeting is listed for years ahead, so a title that repeats keeps only its next few dates.
+FOE = "https://www.melbournefoe.org.au/events"
+FOE_WHEN = re.compile(rf"(\d{{1,2}} [A-Z][a-z]+ \d{{4}})(?: at ({CLOCK}))?")
+
+
+def foe(get, today, repeats=4):
+    found = []
+    for card in get(FOE).select(".listing-container"):
+        link, when, where = card.select_one("h5 a[href]"), card.select_one("strong"), card.select_one("em")
+        match = FOE_WHEN.search(text(when)) if when else None
+        if not link or not match:
+            continue
+        day = parse_date(match[1])
+        title = re.sub(r"\s*\|\s*RSVP$", "", text(link))
+        place, state = address_place([text(where)]) if where else ("", "")
+        url = urljoin(FOE, link["href"])
+        found.append(event(f"foe-{urlparse(url).path.strip('/')}", title, stamp(day, match[2]), url,
+                           place=place, state=state or state_of(text(where) if where else "")))
+    seen = {}
+    kept = []
+    for e in sorted(found, key=lambda e: e["start"]):
+        seen[e["title"]] = seen.get(e["title"], 0) + 1
+        if seen[e["title"]] <= repeats:
+            kept.append(e)
+    return kept
+
+
 # key: (name shown on the page, party or group id in parties.csv/orgs.csv, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
@@ -476,7 +560,23 @@ SOURCES = {
     "tai": ("The Australia Institute (Humanitix)", "australia-institute",
             humanitix("https://events.humanitix.com/host/theaustraliainstitute")),
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
+    "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
+    "rahu-ical": ("Renters and Housing Union (public calendar)", "rahu",
+                  ical(RAHU_FEED,
+                       "https://www.rahu.org.au/events",
+                       r"\b(rally|march|protest|forum|town hall|may day|launch|picnic|action day)\b", state="VIC")),
 }
+
+# The page a person opens, where that isn't what the reader fetches (the "human access" link).
+# Every other source's human page is the page it reads ("our access").
+HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
+
+# How each source prefers to be read, shown on the "How events are collected" page. A source's
+# way in is the lightest one that works: a feed made for machines, then structured data in
+# the page, then the page's layout, and a real browser window only for sites that refuse the rest.
+ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
+          "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
+          "democrats": "schema.org data", "tai": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
 HUMANITIX_HOW = ("Reads the host page's schema.org event data (the JSON-LD listing that search engines use). "
@@ -500,6 +600,13 @@ METHODS = {
              HUMANITIX_HOW + " (rahu.org.au itself refuses automated visitors, so it isn't read.)"),
     "democrats": ("https://events.humanitix.com/host/612c88a6a33c960e65615a90", HUMANITIX_HOW),
     "tai": ("https://events.humanitix.com/host/theaustraliainstitute", HUMANITIX_HOW),
+    "foe": (FOE, "Reads the events list, which the site draws with JavaScript, so it needs a real browser window "
+                 "(python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps "
+                 "only its next four dates."),
+    "rahu-ical": (RAHU_FEED,
+                  "Reads the public Google Calendar that the union shows on its events page (an iCal feed). It is the union's whole "
+                  "diary, mostly branch and committee meetings for members, so only events a member of the public would "
+                  "want to know of (rally, forum, march, May Day...) are kept, and none described as for members."),
     "xr": ("https://ausrebellion.earth/events/",
            "Reads Extinction Rebellion Australia's events listing and keeps Victorian and online events "
            "(title and date; times are in the description, so events are all-day)."),

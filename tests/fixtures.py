@@ -198,5 +198,35 @@ from parties import PARTIES
 PAGES |= {p["events_url"]: f"<p>{p['empty_text']}.</p>" for p in PARTIES.values() if p["empty_text"]}
 
 
-def get(url):
-    return BeautifulSoup(PAGES[url], "html.parser")
+def get(url, raw=False):
+    return PAGES[url].encode() if raw else BeautifulSoup(PAGES[url], "html.parser")
+
+
+RAHU_ICAL = sources.RAHU_FEED
+PAGES[RAHU_ICAL] = "\r\n".join([
+    "BEGIN:VCALENDAR", "VERSION:2.0",
+    "BEGIN:VEVENT", "UID:a", "SUMMARY:May Day rally", "DTSTART;TZID=Australia/Melbourne:20270501T110000",
+    "DTEND;TZID=Australia/Melbourne:20270501T130000", "LOCATION:State Library\\, 328 Swanston St\\, Melbourne VIC 3000", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:b", "SUMMARY:Operations Committee Meeting", "DTSTART:20270105T090000Z",
+    "RRULE:FREQ=WEEKLY;COUNT=3", "LOCATION:https://zoom.us/j/1", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:c", "SUMMARY:Online renters forum", "DTSTART:20270210T083000Z", "LOCATION:https://zoom.us/j/2", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:e", "SUMMARY:Action day planning", "DTSTART:20270301T090000Z",
+    "DESCRIPTION:Open to members only.", "END:VEVENT",
+    "BEGIN:VEVENT", "UID:d", "SUMMARY:Old rally", "DTSTART;VALUE=DATE:20200101", "END:VEVENT",
+    "END:VCALENDAR", ""])
+
+
+def foe_page():
+    cards = [(f"Join us for a Sustainable Cities collective meeting!", f"Wed {d} Jan 2027 at 6:00 PM",
+              "312 Smith St, Wurundjeri Country, Collingwood, VIC 3066, Australia", f"sustainable_cities_2027010{i}")
+             for i, d in enumerate((6, 13, 20, 27, "3 Feb", "10 Feb"), 1)]
+    cards[4] = (cards[4][0], "Wed 3 Feb 2027 at 6:00 PM", cards[4][2], cards[4][3])
+    cards[5] = (cards[5][0], "Wed 10 Feb 2027 at 6:00 PM", cards[5][2], cards[5][3])
+    cards.append(("Climate Adaptation Fair 2027 | RSVP", "Sat 6 Mar 2027", "Carlton Gardens, Carlton, VIC 3053, Australia", "climate_adaptation_fair"))
+    html = "".join(
+        f'<div class="listing-container"><h5><a href="https://www.melbournefoe.org.au/{s}">{t}</a></h5>'
+        f'<div><strong>{w}</strong></div><div><em>{a}</em></div></div>' for t, w, a, s in cards)
+    return f"<main>{html}</main>"
+
+
+PAGES[sources.FOE] = foe_page()

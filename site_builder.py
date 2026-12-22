@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from parties import DEFAULT_LEANS, LEANS, PARTIES, logo
-from sources import METHODS, SOURCES, STATES, ZONES
+from sources import ACCESS, HUMAN_PAGE, METHODS, SOURCES, STATES, ZONES, behind_wall, needs_browser
 
 MELBOURNE = ZoneInfo("Australia/Melbourne")
 DEFAULT_STATE = "VIC"  # the state the page opens on; events.ics is this state's feed
@@ -19,7 +19,9 @@ def in_state(r, state):
     """Online events, and events whose state isn't known, belong to every state."""
     return state == "all" or r["state"] in (state, "online", "")
 NAMES = {key: name for key, (name, _, _) in SOURCES.items()} | {"manual": "Added by hand"}
-READ_BY = {party: key for key, (_, party, _) in SOURCES.items()}
+READ_BY = {}
+for _key, (_, _party, _) in SOURCES.items():
+    READ_BY.setdefault(_party, _key)  # a group read two ways shows its first source's status
 
 # Hashtags: a tag applies when its pattern matches the event title (case ignored). Edit tags.csv.
 with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _f:
@@ -51,6 +53,8 @@ def load_dates():
             end = date.fromisoformat(row["end"]) if row["end"] else start
             if row["kind"] not in KINDS:
                 raise ValueError(f"dates.csv: unknown kind {row['kind']!r}")
+            if row.get("more") and not row["more"].startswith(("http://", "https://")):
+                raise ValueError(f"dates.csv: 'more' must be a web link: {row['label']!r}")
             if row["kind"] == "sitting":
                 for n in range((end - start).days + 1):
                     days.setdefault((start + timedelta(days=n)).isoformat(), []).append({**row, "until": ""})
@@ -63,14 +67,51 @@ def load_dates():
 KEYDATES = load_dates()
 
 
+def load_observance_days():
+    """{iso day: (shape, state)} for the yellow border around commemoration days: a one-day
+    observance is boxed; a period (a festival, a week) is outlined along its length, with
+    "start", "mid" and "end" cells. A day in several takes the box, and "all" over a state."""
+    days = {}
+    with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["kind"] != "observance":
+                continue
+            start = date.fromisoformat(row["start"])
+            end = date.fromisoformat(row["end"]) if row["end"] else start
+            span = (end - start).days
+            for n in range(span + 1):
+                shape = "single" if span == 0 else "start" if n == 0 else "end" if n == span else "mid"
+                day = (start + timedelta(days=n)).isoformat()
+                old_shape, old_state = days.get(day, (shape, row["state"] or "all"))
+                days[day] = ("single" if "single" in (old_shape, shape) else old_shape if old_shape != "mid" else shape,
+                             "all" if "all" in (old_state, row["state"] or "all") else old_state)
+    return days
+
+
+OBSERVANCE_DAYS = load_observance_days()
+
+
+def observance_attrs(day):
+    """Attributes for a day's table cell that draw its yellow commemoration border, or ''."""
+    if day not in OBSERVANCE_DAYS:
+        return ""
+    shape, state = OBSERVANCE_DAYS[day]
+    return f' data-obs="{shape}" data-obs-state="{state}"'
+
+
 def keydates(day, tag="div"):
-    """The key-date labels for one day; the page hides Victorian ones when another state is chosen."""
-    return "".join(
-        f'<{tag} class="kd" data-kind="{k["kind"]}" data-state="{k["state"] or "all"}" '
-        f'title="{escape(KINDS[k["kind"]] + ": " + k["label"] + k["until"])}">'
-        f'{MARKS[k["kind"]]}{escape(k["label"] + k["until"])}</{tag}>'
-        for k in KEYDATES.get(day, [])
-    )
+    """The key-date labels for one day; the page hides Victorian ones when another state is chosen.
+    A date with an `about` line shows it in the tooltip, and in the day's own listing (the "small"
+    tag) beside a link to whatever explains it best (Wikipedia, the organiser, the UN...)."""
+    def one(k):
+        tip = KINDS[k["kind"]] + ": " + k["label"] + k["until"] + (f". {k['about']}" if k.get("about") else "")
+        more = ""
+        if tag == "small" and k.get("about"):
+            link = f' <a href="{escape(k["more"])}">More</a>' if k.get("more") else ""
+            more = f'<span class="kdabout"> {escape(k["about"])}{link}</span>'
+        return (f'<{tag} class="kd" data-kind="{k["kind"]}" data-state="{k["state"] or "all"}" '
+                f'title="{escape(tip)}">{MARKS[k["kind"]]}{escape(k["label"] + k["until"])}{more}</{tag}>')
+    return "".join(one(k) for k in KEYDATES.get(day, []))
 
 
 def importance(r):
@@ -283,6 +324,7 @@ def party_state(pid, status, watched):
         return {"no events listed": "Events page has no events listed",
                 "page has changed, may list events": "Events page may list events, not collected yet",
                 "could not be checked": "Events page could not be checked",
+                "behind a login": "Events are on a social network that needs a login: see the link",
                 "check by hand": "Events page not collected, check by hand"}[watched[pid]]
     if p["checked"] and not p["website"]:
         return f"No website found (checked {long_date(p['checked'])})"
@@ -340,7 +382,7 @@ def month_grid(month, by_day):
             inner = str(number)
         marks = keydates(day, "b")
         tip = "; ".join(k["label"] + k["until"] for k in KEYDATES.get(day, []))
-        cells.append(f'<td data-day="{day}"{f" class=\"haskd\" title=\"{escape(tip)}\"" if marks else ""}>{inner}{marks}</td>')
+        cells.append(f'<td data-day="{day}"{observance_attrs(day)}{f" class=\"haskd\" title=\"{escape(tip)}\"" if marks else ""}>{inner}{marks}</td>')
     cells += ["<td></td>"] * (-len(cells) % 7)
     weeks = "".join(f"<tr>{''.join(cells[i:i + 7])}</tr>" for i in range(0, len(cells), 7))
     heads = "".join(f'<th scope="col">{d}</th>' for d in "MTWTFSS")
@@ -354,7 +396,7 @@ def big_month(month, by_day):
         day = month.replace(day=number).isoformat()
         chips = "".join(chip(r) for r in by_day.get(day, []))
         num = f'<a class="num" href="#d{day}">{number}</a>' if chips else f'<span class="num">{number}</span>'
-        cells.append(f'<td data-day="{day}">{num}{keydates(day)}<ul>{chips}</ul></td>')
+        cells.append(f'<td data-day="{day}"{observance_attrs(day)}>{num}{keydates(day)}<ul>{chips}</ul></td>')
     cells += ['<td class="blank"></td>'] * (-len(cells) % 7)
     weeks = "".join(f"<tr>{''.join(cells[i:i + 7])}</tr>" for i in range(0, len(cells), 7))
     heads = "".join(f'<th scope="col">{d}</th>' for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))
@@ -430,10 +472,40 @@ def key_rows():
     with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
         rows = sorted(csv.DictReader(f), key=lambda r: r["start"])
     span = lambda r: long_date(r["start"]) + (f" to {long_date(r['end'])}" if r["end"] else "")
-    return [f"<tr><td>{span(r)}</td><td>{escape(r['label'])}</td><td>{KINDS[r['kind']]}</td>"
+    about = lambda r: (escape(r["about"]) + (f' <a href="{escape(r["more"])}">More</a>' if r["more"] else "")) if r["about"] else ""
+    return [f"<tr><td>{span(r)}</td><td>{escape(r['label'])}</td><td>{KINDS[r['kind']]}</td><td>{about(r)}</td>"
             f"<td>{'Victoria' if r['state'] == 'VIC' else 'Australia'}</td>"
             f'<td><a href="{escape(r["source"])}">{escape(r["source"].split("//")[-1].split("/")[0])}</a></td></tr>'
             for r in rows]
+
+
+def sources_data(status, watched, now):
+    """docs/sources.json: every events page this project knows, for other scrapers to reuse.
+    human_url is the page a person opens; our_url is what is fetched (often the same page).
+    our_access is how it is read: "iCal feed", "schema.org data", "page layout", or for a page
+    with no reader "watched" / "link only". needs_browser: our_url refuses plain requests."""
+    status = {s["source"]: s for s in status}
+    sources = []
+    for key, (name, pid, _) in SOURCES.items():
+        url, how = METHODS[key]
+        s = status.get(key, {})
+        sources.append({"id": key, "name": name, "party": pid, "party_name": PARTIES[pid]["name"],
+                        "lean": PARTIES[pid]["lean"], "human_url": HUMAN_PAGE.get(key, url),
+                        "our_url": url, "our_access": ACCESS[key],
+                        "needs_browser": needs_browser(url), "method": how,
+                        "last_ok": s.get("last_ok", ""), "error": s.get("error", "")})
+    read = {pid for _, pid, _ in SOURCES.values()}
+    for pid, p in PARTIES.items():
+        if p["events_url"] and pid not in read:
+            sources.append({"id": pid, "name": p["name"], "party": pid, "party_name": p["name"],
+                            "lean": p["lean"], "human_url": p["events_url"], "our_url": p["events_url"],
+                            "our_access": ("behind a login" if behind_wall(p["events_url"]) else
+                                           "watched" if p["empty_text"] else "link only"),
+                            "needs_browser": needs_browser(p["events_url"]),
+                            "method": f"Page text {p['empty_text']!r} means no events." if p["empty_text"] else "",
+                            "last_ok": "", "error": "", "status": watched.get(pid, "")})
+    return json.dumps({"generated": now.isoformat(timespec="minutes"), "sources": sources},
+                      indent=2, ensure_ascii=False) + "\n"
 
 
 def sources_page(status, watched, now, manual_count):
@@ -441,22 +513,27 @@ def sources_page(status, watched, now, manual_count):
     status = {s["source"]: s for s in status}
     link = lambda url: f'<a href="{escape(url)}">{escape(url.split("//")[-1].rstrip("/"))}</a>'
 
+    human = lambda key, url: (f'<br><small>For people: {link(HUMAN_PAGE[key])}</small>'
+                              if HUMAN_PAGE.get(key, url) != url else "")
     read = []
     for key, (name, pid, _) in SOURCES.items():
         url, how = METHODS[key]
         s = status.get(key, {})
         result = (f'<span class="bad">Failed: {escape(s["error"])}</span>' if s.get("error")
                   else f"OK, {long_date(s['last_ok'])}" if s.get("last_ok") else "Not read yet")
-        read.append(f"<tr><td>{escape(name)}</td><td>{escape(PARTIES[pid]['name'])}</td><td>{link(url)}</td>"
-                    f"<td>{escape(how)}</td><td>{result}</td></tr>")
+        read.append(f"<tr><td>{escape(name)}</td><td>{escape(PARTIES[pid]['name'])}</td><td>{link(url)}{human(key, url)}</td>"
+                    f"<td>{escape(ACCESS[key])}</td><td>{escape(how)}</td><td>{result}</td></tr>")
 
     watch, missing = [], []
     for pid, p in PARTIES.items():
         if pid in READ_BY:
             continue
         if p["events_url"]:
-            how = (f"Checked weekly for the words \u201c{escape(p['empty_text'])}\u201d; if they go, the page "
+            how = ("On a social network that needs a login. Linked, never requested. Check it by hand." if behind_wall(p["events_url"]) else
+                   f"Checked weekly for the words \u201c{escape(p['empty_text'])}\u201d; if they go, the page "
                    "is flagged as maybe listing events." if p["empty_text"] else "Linked only. Check it by hand.")
+            if needs_browser(p["events_url"]):
+                how += " Refuses plain requests: read only when the maintainer runs it with a browser window."
             watch.append(f"<tr><td>{escape(p['name'])}</td><td>{link(p['events_url'])}</td><td>{how}</td>"
                          f"<td>{escape(party_state(pid, status, watched))}</td></tr>")
         else:
@@ -489,7 +566,7 @@ td a {{ overflow-wrap: anywhere; }}
 
 <h2>Read automatically</h2>
 <p>These official pages are read once a week (and when the maintainer runs it by hand). Only the title, time, suburb, state and link of each event are kept: no street addresses or contact details.</p>
-<table><thead><tr><th>Source</th><th>Party or group</th><th>Page</th><th>Method</th><th>Last weekly read</th></tr></thead>
+<table><thead><tr><th>Source</th><th>Party or group</th><th>What we fetch</th><th>How</th><th>Method</th><th>Last weekly read</th></tr></thead>
 <tbody>{"".join(read)}</tbody></table>
 
 <h2>Watched, not read</h2>
@@ -502,7 +579,7 @@ td a {{ overflow-wrap: anywhere; }}
 
 <h2 id="dates">Key dates</h2>
 <p>Shown on the calendar to help see which days events may be aimed at. Each comes from the source linked; dates not yet published (Victorian sitting days for the new Parliament, the Victorian Budget, council by-elections) are added when they are.</p>
-<table><thead><tr><th>Date</th><th>What</th><th>Kind</th><th>Where</th><th>Source</th></tr></thead>
+<table><thead><tr><th>Date</th><th>What</th><th>Kind</th><th>About</th><th>Where</th><th>Source</th></tr></thead>
 <tbody>{"".join(key_rows())}</tbody></table>
 
 <h2>Added by hand</h2>
