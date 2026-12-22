@@ -455,6 +455,15 @@ class Site(unittest.TestCase):
         for html in (site_builder.admin_page(NOW), site_builder.sources_page([], {}, NOW, 0)):
             self.assertIn("td img.logo { height: 1.4rem", html)
 
+    def test_every_level_has_a_traffic_light(self):
+        self.assertEqual(set(site_builder.LIGHTS), set(site_builder.ACCESS_ORDER))
+        self.assertIn("light green", site_builder.light("Open: iCal feed"))
+        self.assertIn("light yellow", site_builder.light("Needs a browser window"))
+        self.assertIn("light red", site_builder.light("Couldn't read it"))
+        html = site_builder.admin_page(NOW)
+        self.assertIn("Green</span>", html)  # the colour is always also written as a word
+        self.assertIn("<th>Score</th>", html)
+
     def test_admin_page_grades_every_group(self):
         html = site_builder.admin_page(NOW, [], {"labor-nsw": "no events listed", "labor-wa": "check by hand"}, [])
         self.assertIn('id="accessibility"', html)

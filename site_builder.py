@@ -519,6 +519,11 @@ nav.site a { color: inherit; text-decoration: none; padding: .1rem 0; border-bot
 nav.site a:hover { border-bottom-color: var(--muted, #888); }
 nav.site a[aria-current] { font-weight: 700; border-bottom-color: currentColor; }
 nav.site .gh { margin-left: auto; color: var(--muted, #595959); }
+.light { font-weight: 600; white-space: nowrap; }
+.light.green { color: light-dark(#1b7f3b, #5fd07f); }
+.light.yellow { color: light-dark(#8a6500, #f2c230); }
+.light.red { color: light-dark(#c62828, #ef7070); }
+.light.grey { color: var(--muted, #595959); }
 td img.logo { height: 1.4rem; width: 1.4rem; object-fit: contain; vertical-align: middle; border-radius: 3px; }"""
 
 
@@ -612,6 +617,18 @@ ACCESS_ORDER = ["Open: iCal feed", "Open: schema.org data", "Open: page layout",
                 "Needs a browser window", "Couldn't read it", "Behind a login", "No events page found", "Not looked at yet"]
 
 
+LIGHTS = {"Open: iCal feed": "green", "Open: schema.org data": "green", "Open: page layout": "green",
+          "Open: page loads": "yellow", "Needs a browser window": "yellow", "Couldn't read it": "red",
+          "Behind a login": "red", "No events page found": "red", "Not looked at yet": "grey"}
+LIGHT_WORDS = {"green": "Green", "yellow": "Yellow", "red": "Red", "grey": "Not scored"}
+
+
+def light(level):
+    """Traffic-light score for an accessibility level, as a coloured dot plus its word."""
+    colour = LIGHTS[level]
+    return f'<span class="light {colour}"><span aria-hidden="true">\u25cf</span> {LIGHT_WORDS[colour]}</span>'
+
+
 def accessibility(pid, status, watched):
     """(level, note): how easy it is for a polite bot to read this group's events page."""
     p = PARTIES[pid]
@@ -644,7 +661,7 @@ def admin_page(now, status=(), watched=None, rows=()):
     graded = {pid: accessibility(pid, status, watched) for pid in PARTIES}
     tally = " · ".join(f"{lvl}: {n}" for lvl in ACCESS_ORDER if (n := sum(1 for l, _ in graded.values() if l == lvl)))
     table = "".join(
-        f"<tr><td>{named(pid)}</td><td>{escape(lvl)}</td><td>{escape(note)}</td></tr>"
+        f"<tr><td>{named(pid)}</td><td>{light(lvl)}</td><td>{escape(lvl)}</td><td>{escape(note)}</td></tr>"
         for pid, (lvl, note) in sorted(graded.items(), key=lambda kv: (ACCESS_ORDER.index(kv[1][0]), PARTIES[kv[0]]["name"])))
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
@@ -714,9 +731,10 @@ th {{ color: var(--muted); font-weight: 600; }}
 </ul>
 
 <h2 id="accessibility">How readable is each party's and group's events page?</h2>
+<p class="lights"><span class="light green">\u25cf Green</span> a bot can read the events with no fuss. <span class="light yellow">\u25cf Yellow</span> the page loads but has no list we can read, or it needs a real browser window. <span class="light red">\u25cf Red</span> we can't read it, it is behind a login, or we found no events page. Groups we haven't looked at yet aren't scored.</p>
 <p>Where each group stands today, best first. This is the page a polite bot sees, not how good your site is for people. If your group is in the lower rows, the sections above are the quickest fixes. {escape(tally)}.</p>
 <table>
-<tr><th>Party or group</th><th>How easy to read</th><th>Why</th></tr>
+<tr><th>Party or group</th><th>Score</th><th>How easy to read</th><th>Why</th></tr>
 {table}
 </table>
 
