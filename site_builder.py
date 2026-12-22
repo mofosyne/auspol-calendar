@@ -69,7 +69,7 @@ KEYDATES = load_dates()
 
 def load_observance_days():
     """({iso day: state}, {iso last day: state}): the yellow tint on commemoration days and every day
-    of a period (a festival, a week), and the last day of each period. The state is "VIC" or "all";
+    of a period (a festival, a week), and the last day of each commemoration (a single day is its own last day, so it stands apart from days next to it). The state is "VIC" or "all";
     "all" wins when a day has both."""
     days, ends = {}, {}
     with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
@@ -81,9 +81,8 @@ def load_observance_days():
             for n in range((end - start).days + 1):
                 day = (start + timedelta(days=n)).isoformat()
                 days[day] = "all" if "all" in (days.get(day), row["state"] or "all") else row["state"]
-            if end > start:  # a period's last day gets a small border on its right-hand side
-                state = row["state"] or "all"
-                ends[end.isoformat()] = "all" if "all" in (ends.get(end.isoformat()), state) else state
+            state = row["state"] or "all"  # every commemoration's last day gets a small right-hand border
+            ends[end.isoformat()] = "all" if "all" in (ends.get(end.isoformat()), state) else state
     return days, ends
 
 

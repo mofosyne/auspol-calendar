@@ -292,10 +292,11 @@ class KeyDates(unittest.TestCase):
         self.assertEqual(site_builder.observance_attrs("2027-01-18"), ' data-obs="VIC"')
         self.assertEqual(site_builder.observance_attrs("2027-12-25"), "")
 
-    def test_the_last_day_of_a_period_gets_a_border(self):
+    def test_the_last_day_of_a_commemoration_gets_a_border(self):
         ends = site_builder.OBSERVANCE_ENDS
         self.assertEqual((ends["2027-02-07"], ends["2027-06-03"], ends["2027-07-11"]), ("VIC", "all", "all"))
-        self.assertNotIn("2027-01-31", ends)  # a single day is not the end of a period
+        self.assertEqual((ends["2027-01-31"], ends["2027-03-08"]), ("VIC", "all"))  # a single day ends itself
+        self.assertNotIn("2027-01-18", ends)  # the middle of a period does not
         self.assertEqual(site_builder.observance_attrs("2027-02-07"), ' data-obs="VIC" data-obs-end="VIC"')
         self.assertEqual(site_builder.observance_attrs("2027-01-18"), ' data-obs="VIC"')
         for days in site_builder.KEYDATES.values():  # no text marker: the border says it
