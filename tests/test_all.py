@@ -451,6 +451,10 @@ class Site(unittest.TestCase):
             self.assertIn(link, html)
         self.assertIn("&lt;script type=&quot;application/ld+json&quot;&gt;", html)  # example code is escaped, not live
 
+    def test_logos_are_sized_on_every_page_that_shows_them(self):
+        for html in (site_builder.admin_page(NOW), site_builder.sources_page([], {}, NOW, 0)):
+            self.assertIn("td img.logo { height: 1.4rem", html)
+
     def test_admin_page_grades_every_group(self):
         html = site_builder.admin_page(NOW, [], {"labor-nsw": "no events listed", "labor-wa": "check by hand"}, [])
         self.assertIn('id="accessibility"', html)

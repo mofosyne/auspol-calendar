@@ -518,7 +518,8 @@ SITE_NAV_CSS = """nav.site { display: flex; flex-wrap: wrap; gap: .25rem 1rem; a
 nav.site a { color: inherit; text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
 nav.site a:hover { border-bottom-color: var(--muted, #888); }
 nav.site a[aria-current] { font-weight: 700; border-bottom-color: currentColor; }
-nav.site .gh { margin-left: auto; color: var(--muted, #595959); }"""
+nav.site .gh { margin-left: auto; color: var(--muted, #595959); }
+td img.logo { height: 1.4rem; width: 1.4rem; object-fit: contain; vertical-align: middle; border-radius: 3px; }"""
 
 
 def site_nav(current):
@@ -806,7 +807,6 @@ td a {{ overflow-wrap: anywhere; }}
 .bad {{ color: light-dark(#c62828, #ef7070); font-weight: 600; }}
 .muted {{ color: var(--muted); }}
 {SITE_NAV_CSS}
-img.logo {{ height: 1.4rem; width: 1.4rem; object-fit: contain; vertical-align: middle; border-radius: 3px; }}
 </style>
 </head>
 <body>
