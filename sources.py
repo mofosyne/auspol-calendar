@@ -458,6 +458,10 @@ SOURCES = {
             humanitix("https://events.humanitix.com/host/designing-open-democracy")),
     "rahu": ("Renters and Housing Union (Humanitix)", "rahu",
              humanitix("https://events.humanitix.com/host/renters-and-housing-union")),
+    "democrats": ("Australian Democrats (Humanitix)", "democrats",
+                  humanitix("https://events.humanitix.com/host/612c88a6a33c960e65615a90")),
+    "tai": ("The Australia Institute (Humanitix)", "australia-institute",
+            humanitix("https://events.humanitix.com/host/theaustraliainstitute")),
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
 }
 
@@ -481,6 +485,8 @@ METHODS = {
     "dod": ("https://events.humanitix.com/host/designing-open-democracy", HUMANITIX_HOW),
     "rahu": ("https://events.humanitix.com/host/renters-and-housing-union",
              HUMANITIX_HOW + " (rahu.org.au itself refuses automated visitors, so it isn't read.)"),
+    "democrats": ("https://events.humanitix.com/host/612c88a6a33c960e65615a90", HUMANITIX_HOW),
+    "tai": ("https://events.humanitix.com/host/theaustraliainstitute", HUMANITIX_HOW),
     "xr": ("https://ausrebellion.earth/events/",
            "Reads Extinction Rebellion Australia's events listing and keeps Victorian and online events "
            "(title and date; times are in the description, so events are all-day)."),
