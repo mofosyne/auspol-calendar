@@ -429,6 +429,28 @@ class Site(unittest.TestCase):
         self.assertIn('aria-current="page">How events are collected', pages["sources"])
         self.assertIn('aria-current="page">Calendar', pages["calendar"])
 
+    def test_the_examples_for_admins_really_work(self):
+        # The iCal example, read the way a real feed is read.
+        import icalendar
+        cal = icalendar.Calendar.from_ical(site_builder.EXAMPLE_ICAL.replace("\n", "\r\n"))
+        event = next(iter(cal.walk("VEVENT")))
+        self.assertEqual(str(event["SUMMARY"]), "Renters' rights forum")
+        self.assertEqual(event["DTSTART"].dt.isoformat(), "2027-03-01T07:30:00+00:00")
+        # The schema.org example, read by the same code that reads Humanitix hosts.
+        data = json.loads(site_builder.EXAMPLE_JSONLD.split(">", 1)[1].rsplit("</script", 1)[0])
+        parsed = [sources.humanitix_event(e, "https://example.org") for e in sources.ld_events(data)]
+        self.assertEqual(len(parsed), 1)
+        self.assertEqual((parsed[0]["start"], parsed[0]["end"], parsed[0]["place"], parsed[0]["state"]),
+                         ("2027-03-01T18:30", "2027-03-01T20:30", "Fitzroy", "VIC"))
+        self.assertIn('datetime="2027-03-01T18:30+11:00"', site_builder.EXAMPLE_HTML)
+        # And the page shows them, with links to learn more.
+        html = site_builder.admin_page(NOW)
+        self.assertEqual(html.count("<details>"), 3)
+        for link in ("en.wikipedia.org/wiki/ICalendar", "rfc5545", "schema.org/Event", "validator.schema.org",
+                     "developer.mozilla.org", "icalendar.org/validator"):
+            self.assertIn(link, html)
+        self.assertIn("&lt;script type=&quot;application/ld+json&quot;&gt;", html)  # example code is escaped, not live
+
     def test_site_admin_page(self):
         html = site_builder.admin_page(NOW)
         for phrase in ("iCal feed", "schema.org", "bot wall", "never try to get around", "open an issue", "sources.json",

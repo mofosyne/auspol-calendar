@@ -12,6 +12,12 @@ body { font: 1rem/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; p
 .muted { color: var(--muted); }
 code { background: light-dark(#f0f0f0, #2a2a2a); padding: 0 .25em; border-radius: 3px; }
 li { margin-bottom: .4rem; }
+h3 { margin: 1.4rem 0 .2rem; font-size: 1.05rem; }
+.learn { font-size: .9rem; color: var(--muted); margin: .2rem 0 .6rem; }
+details { margin: .4rem 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; }
+summary { cursor: pointer; font-weight: 600; padding: .2rem 0; }
+pre { overflow-x: auto; background: light-dark(#f6f6f6, #222); padding: .6rem .8rem; border-radius: 4px; font-size: .82rem; line-height: 1.4; }
+pre code { background: none; padding: 0; }
 nav.site { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin: 0 0 1rem;
   padding: .4rem 0; border-bottom: 1px solid var(--line, #ddd); font-size: .95rem; }
 nav.site a { color: inherit; text-decoration: none; padding: .1rem 0; border-bottom: 2px solid transparent; }
@@ -30,15 +36,72 @@ nav.site .gh { margin-left: auto; color: var(--muted, #595959); }
 <p>We read your events page about once a week, one request a second, with the user agent <code>auspol-calendar/1.0</code> and a link to this project. We keep only the title, time, suburb, state and link of each event. We leave out street addresses, contact details and meeting links.</p>
 
 <h2>What makes your events easy to share</h2>
-<p>From lightest for you and us, to heaviest:</p>
-<ol>
-<li><strong>A public iCal feed</strong> (an <code>.ics</code> address), linked from your events page. A public Google Calendar's address works. We read it with one request and get times and end times right.</li>
-<li><strong>schema.org <code>Event</code> data</strong> on your events page, as JSON-LD. Humanitix, Eventbrite and many event plugins already add it for search engines.</li>
-<li><strong>A plain events page</strong> where each event's title, date, time and suburb are in the page's text, not drawn only by JavaScript or an embedded widget.</li>
-</ol>
-<p>A few other things that help:</p>
+<p>Pick whichever is easiest for you. From lightest for you and us, to heaviest:</p>
+
+<h3>1. A public iCal feed</h3>
+<p>An <code>.ics</code> address, linked from your events page, that anyone can subscribe to. It is the best option: we read it with one request, and so can every calendar app. A public Google Calendar already has one.</p>
+<p class="learn">Learn more: <a href="https://en.wikipedia.org/wiki/ICalendar">iCalendar on Wikipedia</a> · <a href="https://datatracker.ietf.org/doc/html/rfc5545">the spec (RFC 5545)</a> · <a href="https://support.google.com/calendar/answer/37083">make a Google Calendar public</a> · <a href="https://icalendar.org/validator.html">check your feed</a></p>
+<details><summary>Example feed</summary>
+<pre><code>BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example Group//Events//EN
+X-WR-CALNAME:Example Group events
+BEGIN:VEVENT
+UID:renters-forum-2027-03-01@example.org
+DTSTAMP:20261201T000000Z
+DTSTART:20270301T073000Z
+DTEND:20270301T093000Z
+SUMMARY:Renters&#x27; rights forum
+LOCATION:Fitzroy VIC
+URL:https://example.org/events/renters-forum
+END:VEVENT
+END:VCALENDAR</code></pre>
+<p class="muted">Times in UTC (the trailing <code>Z</code>) are the simplest to get right. 07:30 UTC is 6:30pm in Melbourne during daylight saving. Keep <code>UID</code> the same for an event for good, so calendars update it instead of duplicating it. Suburb and state are enough for <code>LOCATION</code>.</p></details>
+
+<h3>2. schema.org <code>Event</code> data on your events page</h3>
+<p>A small block of JSON in the page that tells search engines, and us, exactly what each event is. Humanitix, Eventbrite and many event plugins already add it. If you build your own page, add one block per event.</p>
+<p class="learn">Learn more: <a href="https://schema.org/Event">schema.org/Event</a> · <a href="https://developers.google.com/search/docs/appearance/structured-data/event">Google's guide to event data</a> · <a href="https://en.wikipedia.org/wiki/JSON-LD">JSON-LD on Wikipedia</a> · <a href="https://validator.schema.org/">check your page</a></p>
+<details><summary>Example event</summary>
+<pre><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;Event&quot;,
+  &quot;name&quot;: &quot;Renters&#x27; rights forum&quot;,
+  &quot;startDate&quot;: &quot;2027-03-01T18:30:00+11:00&quot;,
+  &quot;endDate&quot;: &quot;2027-03-01T20:30:00+11:00&quot;,
+  &quot;eventStatus&quot;: &quot;https://schema.org/EventScheduled&quot;,
+  &quot;eventAttendanceMode&quot;: &quot;https://schema.org/OfflineEventAttendanceMode&quot;,
+  &quot;location&quot;: {
+    &quot;@type&quot;: &quot;Place&quot;,
+    &quot;name&quot;: &quot;Fitzroy Town Hall&quot;,
+    &quot;address&quot;: {
+      &quot;@type&quot;: &quot;PostalAddress&quot;,
+      &quot;addressLocality&quot;: &quot;Fitzroy&quot;,
+      &quot;addressRegion&quot;: &quot;VIC&quot;,
+      &quot;addressCountry&quot;: &quot;AU&quot;
+    }
+  },
+  &quot;url&quot;: &quot;https://example.org/events/renters-forum&quot;
+}
+&lt;/script&gt;</code></pre>
+<p class="muted"><code>startDate</code> and <code>endDate</code> carry the time zone offset, so there is no doubt about the time. The suburb and state are all we need from <code>address</code>: leave out the street. Use <code>"eventStatus": "https://schema.org/EventCancelled"</code> for a cancelled event instead of deleting it.</p></details>
+
+<h3>3. A plain events page</h3>
+<p>If neither is possible, a page where each event's title, date, time and suburb are written in the page itself (not drawn only by JavaScript or an embedded widget) is still readable. Marking the date up with a <code>&lt;time&gt;</code> element helps a lot.</p>
+<p class="learn">Learn more: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time">the <code>&lt;time&gt;</code> element on MDN</a> · <a href="https://en.wikipedia.org/wiki/Structured_data">structured data on Wikipedia</a></p>
+<details><summary>Example event</summary>
+<pre><code>&lt;article&gt;
+  &lt;h3&gt;&lt;a href=&quot;/events/renters-forum&quot;&gt;Renters&#x27; rights forum&lt;/a&gt;&lt;/h3&gt;
+  &lt;p&gt;
+    &lt;time datetime=&quot;2027-03-01T18:30+11:00&quot;&gt;Monday 1 March 2027, 6:30pm&lt;/time&gt;
+    to &lt;time datetime=&quot;2027-03-01T20:30+11:00&quot;&gt;8:30pm&lt;/time&gt;
+  &lt;/p&gt;
+  &lt;p&gt;Fitzroy, VIC&lt;/p&gt;
+&lt;/article&gt;</code></pre></details>
+
+<h3>A few other things that help</h3>
 <ul>
-<li><strong>Don't put a bot wall in front of the events page.</strong> A "checking your browser" or hard block (some Cloudflare settings) locks us out, and we never try to get around one. If you need protection elsewhere, please leave the events page and feed open to ordinary requests.</li>
+<li><strong>Don't put a bot wall in front of the events page.</strong> A "checking your browser" page or a hard block (some Cloudflare settings) locks us out, and we never try to get around one. See the next section for protecting your site without that.</li>
 <li><strong>Give an end time and a suburb and state</strong>, not just a start time. We don't want street addresses.</li>
 <li><strong>Say when there is nothing on</strong> ("No upcoming events"), so we can tell a quiet month from a broken page.</li>
 <li><strong>Say which events are open to the public.</strong> We list what a member of the public would want to know and could attend, and skip events described as members only.</li>
@@ -48,9 +111,9 @@ nav.site .gh { margin-left: auto; color: var(--muted, #595959); }
 <h2>Keeping abusive bots out without locking out polite ones</h2>
 <p>Bot floods are a real problem, and protecting your site is reasonable. These keep the damage down while still letting a once-a-week reader through:</p>
 <ul>
-<li><strong>Limit by request rate, not by who is asking.</strong> A rule like "no more than N requests a minute from one address" stops a flood and doesn't touch a visitor that makes a handful of requests a week. Blocking whole categories of "bots" catches the polite ones too.</li>
+<li><strong>Limit by request rate, not by who is asking</strong> (<a href="https://en.wikipedia.org/wiki/Rate_limiting">rate limiting</a>). A rule like "no more than N requests a minute from one address" stops a flood and doesn't touch a visitor that makes a handful of requests a week. Blocking whole categories of "bots" catches the polite ones too.</li>
 <li><strong>Protect the expensive parts and leave the events page open.</strong> Challenges and blocks belong on logins, search, forms and anything that writes data. If your firewall allows it, add an exception (a "skip" rule) for the events page and the feed.</li>
-<li><strong>Serve the events page and feed from a cache.</strong> A public events page or <code>.ics</code> file that a CDN or static file serves costs your site almost nothing per request, so even a flood can't hurt it. Generating the feed as a static file is the cheapest option.</li>
+<li><strong>Serve the events page and feed from a cache</strong> (a <a href="https://en.wikipedia.org/wiki/Content_delivery_network">CDN</a> does this for you). A public events page or <code>.ics</code> file that a CDN or static file serves costs your site almost nothing per request, so even a flood can't hurt it. Generating the feed as a static file is the cheapest option.</li>
 <li><strong>Name the good bots you allow.</strong> A user agent that carries a link to a page like this one (ours does) lets you see who is polite and allow them, and ignore the rest.</li>
 <li><strong>Ask for what you can't give.</strong> If you must keep a challenge on the events page, tell us (see below) and we'll link to your page and leave it to a person.</li>
 </ul>
