@@ -61,7 +61,7 @@ Any other party with an `events_url` is **watched**: if `empty_text` is set, the
 
 Each party card also shows a short summary of the party's published policies and a policies link, copied from political-dataset (`analysis/party_overview.yaml`, machine-written there, and `entities/entities.yaml`).
 
-Logos are copied from political-dataset's `logos/`: the versions registered with the Victorian or Australian Electoral Commission. Some federal-only parties have no logo yet. Logos of advocacy groups and think tanks come from the group's own website, or Wikimedia where that site blocks automated visits. Each belongs to its party or group and is used only to identify it.
+Logos are copied from political-dataset's `logos/`: the versions registered with the Victorian or Australian Electoral Commission. A few federal-only parties use the logo from their own website instead, and some have none yet. Logos of advocacy groups and think tanks come from the group's own website, or Wikimedia where that site blocks automated visits. Each belongs to its party or group and is used only to identify it.
 
 ## Change what shows
 
