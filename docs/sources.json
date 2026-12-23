@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T01:10+11:00",
+  "generated": "2026-12-24T01:15+11:00",
   "sources": [
     {
       "id": "greens",
@@ -514,6 +514,26 @@
       "needs_browser": false,
       "local_only": false,
       "method": "Page text 'No upcoming events.' means no events.",
+      "last_ok": "",
+      "error": "",
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
+    },
+    {
+      "id": "dai-le-frank-carbone",
+      "name": "Dai Le & Frank Carbone W.S.C.",
+      "party": "dai-le-frank-carbone",
+      "party_name": "Dai Le & Frank Carbone W.S.C.",
+      "lean": "unplaced",
+      "human_url": "https://daile.com.au/whats-on/",
+      "our_url": "https://daile.com.au/whats-on/",
+      "our_access": "watched",
+      "needs_browser": false,
+      "local_only": false,
+      "method": "Page text 'Upcoming Events Previous Events' means no events.",
       "last_ok": "",
       "error": "",
       "status": "no events listed",
