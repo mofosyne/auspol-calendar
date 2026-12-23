@@ -410,9 +410,10 @@ class Site(unittest.TestCase):
 
     def test_sources_page_shows_logos_only_where_they_exist(self):
         with_logo = next(p for p in site_builder.PARTIES if site_builder.logo(p))
-        without = next(p for p in site_builder.PARTIES if not site_builder.logo(p))
         self.assertIn(f'<img class="logo" src="{site_builder.logo(with_logo)}"', site_builder.named(with_logo))
-        self.assertNotIn("<img", site_builder.named(without))
+        # Every party and group may have a logo, so take one away to check the other case.
+        with unittest.mock.patch.object(site_builder, "logo", return_value=""):
+            self.assertNotIn("<img", site_builder.named(with_logo))
         html = site_builder.sources_page([], {}, NOW, 0)
         self.assertGreater(html.count('<img class="logo"'), 20)  # in the status table (and the others)
 
