@@ -56,8 +56,11 @@ Events come from these readers in `sources.py`:
 | Fusion | fusion | fusionparty.org.au/events |
 | Green Left (Socialist Alliance and other left groups) | socialist-alliance | greenleft.org.au/events |
 | RAHU public calendar (iCal feed; only titles that look public) | rahu | the Google Calendar on rahu.org.au/events |
+| Animal Justice Party (Victoria, NSW), Legalise Cannabis Party, Family First, David Pocock | animal-justice, animal-justice-nsw, legalise-cannabis, family-first, david-pocock | their NationBuilder `/events` pages (one reader, two page designs) |
 
-Any other party with an `events_url` is **watched**: if `empty_text` is set, the script says when that text disappears from the page (Labor, Nationals, One Nation and Libertarians were all empty on 18 December 2026). Without it, the page is listed as "check by hand" (Animal Justice Party).
+The NationBuilder sites turn GitHub's servers away (HTTP 403) but load from the maintainer's own computer with the same plain request, so the weekly GitHub run skips them and keeps their old events, and `python update.py` run locally reads them (`LOCAL_ONLY_HOSTS` in `sources.py`). A watched page that blocks only GitHub keeps the status the last local run found. The site-admins page scores these "Needs a local run".
+
+Any other party with an `events_url` is **watched**: if `empty_text` is set, the script says when that text disappears from the page (Labor, Nationals, One Nation and Libertarians were all empty on 18 December 2026). Without it, the page is listed as "check by hand".
 
 Each party card also shows a short summary of the party's published policies and a policies link, copied from political-dataset (`analysis/party_overview.yaml`, machine-written there, and `entities/entities.yaml`).
 

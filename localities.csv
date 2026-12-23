@@ -19,6 +19,7 @@ place,lat,lon
 "chatswood, nsw",-33.7967,151.1814
 "chittering, wa",-31.3602,116.0674
 "coburg, vic",-37.745,144.9643
+"collingwood, vic",-37.8021,144.9881
 "crows nest, nsw",-33.8256,151.2015
 "dandenong, vic",-37.9901,145.2098
 "djilang / geelong, vic",-38.1493,144.3598
@@ -34,6 +35,7 @@ place,lat,lon
 "glenunga, sa",-34.9506,138.6392
 "gungahlin, act",-35.1789,149.1237
 "hamilton hill, wa",-32.0845,115.7795
+"hotham heights, vic",-37.0238,147.1462
 "kensington, vic",-37.7939,144.9306
 "keysborough, vic",-38.0054,145.1674
 "little river, vic",-37.8875,144.4718
@@ -43,9 +45,11 @@ place,lat,lon
 "mordialloc, vic",-38.0059,145.0873
 "mount barker, sa",-35.0641,138.8586
 "mount larcom, qld",-23.7606,151.0243
+"mt buller, vic",-37.2695,146.4009
 "naarm / melbourne, vic",-37.8142,144.9632
 "newcastle, nsw",-32.9193,151.7795
 "newport, vic",-37.8423,144.8836
+"nicholls, act",-35.1872,149.0965
 "norlane, vic",-38.0919,144.3537
 "north melbourne, vic",-37.8076,144.9424
 "nowra, nsw",-34.8741,150.6005
@@ -63,13 +67,17 @@ place,lat,lon
 "st kilda, vic",-37.8638,144.9816
 "stanwell park, nsw",-34.2289,150.9881
 "sunbury, vic",-37.5797,144.7295
+"sutherland, nsw",-34.0717,151.0493
 "sydney, nsw",-33.8698,151.2083
+"tawonga, vic",-36.6738,147.1712
 "thirroul, nsw",-34.3165,150.9189
 "thornbury, vic",-37.755,144.9986
 "torquay, vic",-38.3267,144.3134
 "warriewood, nsw",-33.6903,151.2943
 "waterloo, nsw",-33.9003,151.2073
+"watson, act",-35.2348,149.1594
 "werribee, vic",-37.8995,144.6609
 "western sydney, nsw",-33.7531,150.6589
+"wickham, nsw",-32.9233,151.7594
 "wolli creek, nsw",-33.9285,151.154
 "zetland, nsw",-33.9077,151.2082

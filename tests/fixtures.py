@@ -250,3 +250,41 @@ def peoplefirst_page():
 
 
 PAGES[f"{sources.PEOPLE_FIRST}/events"] = peoplefirst_page()
+
+
+# ---- NationBuilder calendars, as the sites showed on 23 Dec 2026 (card design and tile design) ----
+def nb_page(*blocks, body="page-type-calendar page-pages-show-calendar"):
+    return f'<html><body class="{body}"><div id="content">' + "".join(blocks) + "</div></body></html>"
+
+
+def nb_card(href, title, when, where):
+    return (f'<div class="col-md-4 mb-5"><div class="item-thumbnail"><a href="{href}"><style>#x {{ height: 220px }}</style></a></div>'
+            f'<div class="item-content p-3"><h4><a href="{href}">{title}</a></h4><div class="py-1"><strong>{when}</strong></div>'
+            f'<div class="py-1"><em>{where}</em></div><div>Come along to one of our events...</div></div></div>')
+
+
+def nb_tile(href, title, day, clock, *address):
+    lines = "<br/>".join(address)
+    return (f'<div class="item-content card"><h1 class="event-date-heading">{day}</h1><h3><a href="{href}">{title}</a></h3>'
+            f'<h5 class="mb-0">{clock}</h5><h5 class="vsmall"><div>{lines}</div></h5></div>')
+
+
+PAGES["https://www.davidpocock.com.au/events"] = nb_page(
+    nb_card("/mobile_office_1_february", "Mobile Office 1 February 2027", "Monday 1 Feb 2027 at 09:00 AM",
+            "Northside Garden Cafe\n      in Nicholls , Australia"),
+    nb_card("/mobile_office_2_mar_2027", "Mobile Office 2 March 2027", "Tuesday 2 Mar 2027 at 09:00 AM",
+            "The Knox Made in Watson in Watson , Australia"),
+    nb_card("/town_hall_2_march_2027", "Town Hall 2 March", "Tuesday 2 Mar 2027 at 06:00 PM - 07:30 PM",
+            "Kambri ANU in Canberra, Australia"),
+    '<div class="item-content"><p>A news item with no link title</p></div>')
+PAGES["https://www.legalisecannabis.org.au/events"] = nb_page(
+    nb_card("/chill_chat_bondi", "Chill &amp; Chat, Bondi", "Saturday 16 Jan 2027 at 04:00 PM", "TBA\n  in Bondi, Australia"))
+PAGES["https://nsw.animaljusticeparty.org/events"] = nb_page(
+    nb_tile("/parkrun_with_francesco_corda", "Animal Justice Party NSW — parkrun with Francesco Corda", "16 JAN", "7:30am - 9:30am",
+            "Saint Mary Mackillop Reserve", "Cnr Canterbury Road and Berna Street,", "Canterbury, NSW 2193,", "Australia,"),
+    nb_tile("/markets", "Animal Justice Party Stall at Wickham Park Markets", "31 JAN", "8am - 1pm",
+            "Wickham Park", "22 Albert St, Wickham, NSW 2293, Australia,"))
+# Nothing on: the page is the intro text and no list at all (Animal Justice Victoria), or says so (Family First).
+PAGES["https://vic.animaljusticeparty.org/events"] = nb_page("<h1>Upcoming Events</h1><p>Campaign events, volunteer days.</p>")
+PAGES["https://www.familyfirstparty.org.au/events"] = nb_page("<p>Check out our upcoming events on the map and calendar below. No events yet.</p>",
+                                                              body="page-type-calendar page-pages-show-calendar-wide")

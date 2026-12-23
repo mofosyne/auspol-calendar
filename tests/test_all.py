@@ -65,6 +65,66 @@ class Sources(unittest.TestCase):
         self.assertEqual(len({e["uid"] for e in events.values()}), 3)
         self.assertIn("pfirst", update.SOURCES)
 
+    def test_nationbuilder_cards_and_tiles(self):
+        today = date(2026, 12, 23)
+        cards = by_title(sources.SOURCES["pocock"][2](fixtures.get, today))
+        self.assertEqual(len(cards), 3)  # the block with no link is not an event
+        a = cards["Mobile Office 1 February 2027"]
+        self.assertEqual((a["start"], a["place"], a["state"]), ("2027-02-01T09:00", "Nicholls", "ACT"))
+        self.assertEqual(cards["Mobile Office 2 March 2027"]["place"], "Watson")  # "Made in Watson in Watson": the last "in"
+        hall = cards["Town Hall 2 March"]
+        self.assertEqual((hall["start"], hall["end"], hall["place"]), ("2027-03-02T18:00", "2027-03-02T19:30", "Canberra"))
+        self.assertEqual(hall["url"], "https://www.davidpocock.com.au/town_hall_2_march_2027")
+        bondi = sources.SOURCES["lcp"][2](fixtures.get, today)[0]
+        self.assertEqual((bondi["title"], bondi["start"], bondi["place"], bondi["state"]), ("Chill & Chat, Bondi", "2027-01-16T16:00", "Bondi", ""))
+        tiles = by_title(sources.SOURCES["ajp-nsw"][2](fixtures.get, today))
+        run = tiles["Animal Justice Party NSW — parkrun with Francesco Corda"]  # no year on the page: the next 16 Jan
+        self.assertEqual((run["start"], run["end"], run["place"], run["state"]), ("2027-01-16T07:30", "2027-01-16T09:30", "Canterbury", "NSW"))
+        stall = tiles["Animal Justice Party Stall at Wickham Park Markets"]  # "8am - 1pm" has no minutes
+        self.assertEqual((stall["start"], stall["end"], stall["place"]), ("2027-01-31T08:00", "2027-01-31T13:00", "Wickham"))
+        for e in list(cards.values()) + list(tiles.values()):
+            self.assertNotRegex(e["place"], r"\d")  # suburb only, never a street address
+        # a day in January, seen in late December, is next year's; seen in mid January it is this year's
+        self.assertEqual(sources.next_day("16 JAN", date(2027, 1, 16)), date(2027, 1, 16))
+        self.assertEqual(sources.next_day("16 JAN", date(2027, 1, 17)), date(2028, 1, 16))
+
+    def test_nationbuilder_empty_calendar_is_fine_but_a_changed_page_is_not(self):
+        today = date(2026, 12, 23)
+        self.assertEqual(sources.SOURCES["ajp-vic"][2](fixtures.get, today), [])
+        self.assertEqual(sources.SOURCES["family-first"][2](fixtures.get, today), [])
+        other = lambda url, raw=False: fixtures.BeautifulSoup("<html><body class='home'><h1>Welcome</h1></body></html>", "html.parser")
+        with self.assertRaises(ValueError):
+            sources.SOURCES["ajp-vic"][2](other, today)
+        rows, problems, _ = update.collect(fixtures.get, today, [], {k: sources.SOURCES[k] for k in ("ajp-vic", "pocock")})
+        self.assertEqual((problems, len(rows)), ({}, 3))
+
+    def test_local_only_sites_are_skipped_on_github_and_keep_their_status(self):
+        import os, requests
+        today = date(2026, 12, 23)
+        old = [{"source": "pocock", "uid": "u1", "title": "Old", "start": "2027-02-01T09:00", "end": "", "place": "", "state": "ACT",
+                "url": "https://www.davidpocock.com.au/x", "party": "david-pocock", "lean": "unplaced"}]
+        asked = []
+        def refuse(url, raw=False):
+            asked.append(url)
+            response = requests.Response(); response.status_code = 403
+            raise requests.HTTPError("403 Forbidden", response=response)
+        try:
+            os.environ["GITHUB_ACTIONS"] = "true"
+            rows, problems, _ = update.collect(update.routed(refuse), today, old, {"pocock": sources.SOURCES["pocock"]})
+            self.assertEqual((asked, problems, [r["uid"] for r in rows]), ([], {}, ["u1"]))  # not asked, not failed, old events kept
+            # a watched page that blocks only GitHub keeps what the maintainer's computer last saw
+            parties = {"labor-wa": update.PARTIES["labor-wa"]}
+            kept = update.check_watched(refuse, parties, {}, {"labor-wa": "no events listed"})
+            self.assertEqual(kept["labor-wa"], "no events listed")
+            fresh = update.check_watched(refuse, parties, {}, {})
+            self.assertEqual(fresh["labor-wa"], update.BLOCKED)  # never seen before: recorded as seen
+            os.environ["GITHUB_ACTIONS"] = "false"  # on the maintainer's computer a block is a real result
+            self.assertEqual(update.check_watched(refuse, parties, {}, {"labor-wa": "no events listed"})["labor-wa"], update.BLOCKED)
+            rows, problems, _ = update.collect(update.routed(refuse), today, old, {"pocock": sources.SOURCES["pocock"]})
+            self.assertIn("pocock", problems)  # locally a 403 is a failure worth knowing about
+        finally:
+            os.environ.pop("GITHUB_ACTIONS", None)
+
     def test_empty_humanitix_host_is_not_a_failure(self):
         rows, problems, _ = update.collect(fixtures.get, TODAY, [], {k: v for k, v in update.SOURCES.items() if k == "dod"})
         self.assertEqual((rows, problems), ([], {}))
@@ -187,7 +247,8 @@ class Watch(unittest.TestCase):
         watched = update.check_watched(fixtures.get, update.PARTIES, update.SOURCES)
         self.assertNotIn("greens", watched)
         self.assertEqual(watched["labor"], "no events listed")
-        self.assertEqual(watched["animal-justice"], "check by hand")
+        self.assertNotIn("animal-justice", watched)  # read now, by the NationBuilder reader
+        self.assertEqual(watched["libertarian"], "no events listed")
 
 
 class FakePage:
@@ -512,6 +573,14 @@ class Site(unittest.TestCase):
         data = json.loads(site_builder.sources_data([], blocked, NOW, {"labor-wa": "works"}))["sources"]
         self.assertEqual({s["party"]: s["real_browser"] for s in data}["labor-wa"], "works")
         self.assertEqual({s["party"]: s["real_browser"] for s in data}["labor-nsw"], "not tried")
+
+    def test_local_only_readers_are_scored_and_exported(self):
+        level, why = site_builder.accessibility("david-pocock", {}, {})
+        self.assertEqual((level, site_builder.LIGHTS[level]), ("Needs a local run", "yellow"))
+        self.assertIn("GitHub", why)
+        data = {s["id"]: s for s in json.loads(site_builder.sources_data([], {}, NOW))["sources"]}
+        self.assertTrue(data["pocock"]["local_only"])
+        self.assertFalse(data["greens"]["local_only"])
 
     def test_every_level_has_a_traffic_light(self):
         self.assertEqual(set(site_builder.LIGHTS), set(site_builder.ACCESS_ORDER))

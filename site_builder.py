@@ -9,7 +9,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from parties import DEFAULT_LEANS, LEANS, PARTIES, logo
-from sources import ACCESS, HUMAN_PAGE, METHODS, SOURCES, STATES, ZONES, behind_wall, needs_browser
+from sources import ACCESS, HUMAN_PAGE, METHODS, SOURCES, STATES, ZONES, behind_wall, needs_browser, needs_local
 
 MELBOURNE = ZoneInfo("Australia/Melbourne")
 DEFAULT_STATE = "VIC"  # the state the page opens on; events.ics is this state's feed
@@ -491,6 +491,7 @@ def sources_data(status, watched, now, browser=None):
     human_url is the page a person opens; our_url is what is fetched (often the same page).
     our_access is how it is read: "iCal feed", "schema.org data", "page layout", or for a page
     with no reader "watched" / "link only". needs_browser: our_url refuses plain requests.
+    local_only: it loads from the maintainer's computer but refuses GitHub's servers (read locally).
     accessibility / score / score_why: how easy the page is for a polite bot (green, yellow, red,
     grey), worked out by the same code as the table on the site-admins page."""
     status = {s["source"]: s for s in status}
@@ -501,7 +502,7 @@ def sources_data(status, watched, now, browser=None):
         sources.append({"id": key, "name": name, "party": pid, "party_name": PARTIES[pid]["name"],
                         "lean": PARTIES[pid]["lean"], "human_url": HUMAN_PAGE.get(key, url),
                         "our_url": url, "our_access": ACCESS[key],
-                        "needs_browser": needs_browser(url), "method": how,
+                        "needs_browser": needs_browser(url), "local_only": needs_local(url), "method": how,
                         "last_ok": s.get("last_ok", ""), "error": s.get("error", ""),
                         **score_fields(pid, status, watched, browser)})
     read = {pid for _, pid, _ in SOURCES.values()}
@@ -511,7 +512,7 @@ def sources_data(status, watched, now, browser=None):
                             "lean": p["lean"], "human_url": p["events_url"], "our_url": p["events_url"],
                             "our_access": ("behind a login" if behind_wall(p["events_url"]) else
                                            "watched" if p["empty_text"] else "link only"),
-                            "needs_browser": needs_browser(p["events_url"]),
+                            "needs_browser": needs_browser(p["events_url"]), "local_only": needs_local(p["events_url"]),
                             "method": f"Page text {p['empty_text']!r} means no events." if p["empty_text"] else "",
                             "last_ok": "", "error": "", "status": watched.get(pid, ""),
                             **score_fields(pid, status, watched, browser)})
@@ -627,11 +628,11 @@ EXAMPLE_HTML = """<article>
 
 
 ACCESS_ORDER = ["Open: iCal feed", "Open: schema.org data", "Open: page layout", "Open: page loads",
-                "Needs a browser window", "Blocks bots", "Couldn't read it", "Behind a login", "No events page found", "Not looked at yet"]
+                "Needs a browser window", "Needs a local run", "Blocks bots", "Couldn't read it", "Behind a login", "No events page found", "Not looked at yet"]
 
 
 LIGHTS = {"Open: iCal feed": "green", "Open: schema.org data": "green", "Open: page layout": "green",
-          "Open: page loads": "yellow", "Needs a browser window": "yellow", "Blocks bots": "red", "Couldn't read it": "red",
+          "Open: page loads": "yellow", "Needs a browser window": "yellow", "Needs a local run": "yellow", "Blocks bots": "red", "Couldn't read it": "red",
           "Behind a login": "red", "No events page found": "red", "Not looked at yet": "grey"}
 LIGHT_WORDS = {"green": "Green", "yellow": "Yellow", "red": "Red", "grey": "Not scored"}
 
@@ -663,6 +664,8 @@ def _accessibility(pid, status, watched):
         url = METHODS[key][0]
         if needs_browser(url):
             return "Needs a browser window", f"Refuses plain requests. Read as {ACCESS[key]} once a browser is open."
+        if needs_local(url):
+            return "Needs a local run", "Loads from the maintainer's computer but not from GitHub's servers, so it is read when the maintainer runs the update locally."
         if status.get(key, {}).get("error"):
             return "Couldn't read it", "Last read failed."
         return f"Open: {ACCESS[key]}", "Read every week."

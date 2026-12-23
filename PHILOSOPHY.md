@@ -58,7 +58,7 @@ Each source's human page, our page, how we read it and whether that needs a brow
 
 ## 5. Fail loudly, keep what we had
 
-A broken reader keeps its old events, the page says so, and the run goes red. An empty page is a failure unless emptiness is normal for that source, so a layout change is never mistaken for a quiet month. A source that can't run here (one that needs the browser, in the weekly GitHub run) is skipped, not failed, and keeps what it had.
+A broken reader keeps its old events, the page says so, and the run goes red. An empty page is a failure unless emptiness is normal for that source, so a layout change is never mistaken for a quiet month. A source that can't run here (one that needs the browser, or that turns GitHub's servers away but not the maintainer's computer, in the weekly GitHub run) is skipped, not failed, and keeps what it had. Likewise a block seen only from GitHub never overwrites what a local run found.
 
 ## 6. Say what it is
 

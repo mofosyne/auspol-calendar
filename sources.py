@@ -7,6 +7,7 @@ state is a code from STATES, "online", or "" if the page doesn't say.
 """
 import copy
 import json
+import os
 import re
 from datetime import date, datetime, timedelta
 from urllib.parse import urljoin, urlparse
@@ -31,8 +32,26 @@ def behind_wall(url):
     return any(host == h or host.endswith("." + h) for h in WALL_HOSTS)
 
 
+# NationBuilder sites that turn away GitHub's servers (HTTP 403) but load from the maintainer's own
+# computer with the same plain request. Nothing is hidden or worked around: the weekly GitHub run
+# just doesn't ask, keeps what it had, and `python update.py` run locally reads them.
+LOCAL_ONLY_HOSTS = ("animaljusticeparty.org", "legalisecannabis.org.au", "familyfirstparty.org.au",
+                    "davidpocock.com.au")
+
+
+def needs_local(url):
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == h or host.endswith("." + h) for h in LOCAL_ONLY_HOSTS)
+
+
+def on_github():
+    """True in the weekly GitHub Actions run."""
+    return os.environ.get("GITHUB_ACTIONS") == "true"
+
+
 class NeedsBrowser(Exception):
-    """A page that can only be read with `python update.py --browser`."""
+    """A page that can only be read with `python update.py --browser`, or (needs_local) from the
+    maintainer's computer. The run skips it and keeps what it had, and is not counted as failed."""
 
 
 def needs_browser(url):
@@ -495,6 +514,69 @@ def peoplefirst(get, today):
     return list(events.values())
 
 
+# ---------- NationBuilder calendars (Animal Justice Party, Legalise Cannabis, Family First, David Pocock) ----------
+# One platform, two page designs. Both list events in `.item-content` blocks:
+#  - cards: a link title in <h4>, "Saturday 16 Jan 2027 at 04:00 PM" in <strong>, and the venue in <em>
+#    ("The Knox Made in Watson in Watson , Australia": the suburb is what follows the last " in ");
+#  - tiles: a big "16 JAN" heading (no year or weekday), the title in <h3>, the time in <h5> and the
+#    address in <h5 class="vsmall"> ("... Canterbury, NSW 2193, Australia"). The year is the next one that
+#    puts that day on or after today, since the page lists upcoming events.
+# A calendar with nothing on is normal and shows no list at all, so an empty one is fine; a page that is
+# no longer a NationBuilder calendar is not.
+
+def nb_clocks(value):
+    """['7:30 AM', '1:00 PM'] from '7:30am - 1pm'."""
+    return [f"{int(h)}:{m or '00'} {ap.upper()}" for h, m, ap in re.findall(r"\b(\d{1,2})(?::(\d{2}))? ?([ap]m)\b", value, re.I)]
+
+
+def next_day(day_month, today):
+    """The first date on or after today for '16 JAN'."""
+    day, month = day_month.split()
+    for year in (today.year, today.year + 1):
+        found = datetime.strptime(f"{int(day)} {month[:3].title()} {year}", "%d %b %Y").date()
+        if found >= today:
+            return found
+    raise ValueError(f"no date for {day_month}")
+
+
+def nationbuilder(page_url, state=""):
+    def fetch(get, today):
+        page = get(page_url)
+        if not page.select_one("[class*=page-type-calendar]"):
+            raise ValueError("not a NationBuilder calendar page any more: its layout changed")
+        events = {}
+        for block in page.select(".item-content"):
+            heading = block.select_one(".event-date-heading")
+            link = block.select_one("h3 a[href]" if heading else "h4 a[href]")
+            if not link:
+                continue
+            title = text(link)
+            if heading:  # tile design
+                day = next_day(text(heading), today)
+                shown = [text(h) for h in block.select("h5") if "vsmall" not in (h.get("class") or [])]
+                clocks = nb_clocks(" ".join(shown))
+                address = [text(h).replace(" ,", ",") for h in block.select("h5.vsmall")]
+                place, found_state = address_place(address)
+            else:  # card design
+                when = re.search(r"(\d{1,2} [A-Z][a-z]{2}) (\d{4})", text(block.select_one("strong") or block))
+                if not when:
+                    continue
+                day = parse_date(f"{when[1]} {when[2]}")
+                clocks = nb_clocks(text(block.select_one("strong")))
+                where = text(block.select_one("em") or "")
+                head = where.split(",")[0]
+                place = suburb(head.rsplit(" in ", 1)[1]) if " in " in head else ""
+                found_state = (re.search(STATE_CODE, where) or [""])[0]
+            url = urljoin(page_url, link["href"])
+            uid = f"nb-{urlparse(page_url).hostname}-{urlparse(url).path.strip('/')}-{day}"
+            events[uid] = event(uid, title, stamp(day, clocks[0] if clocks else None), url,
+                                end=stamp(day, clocks[1]) if len(clocks) > 1 else "",
+                                place=place, state=found_state or state)
+        return list(events.values())
+    fetch.may_be_empty = True
+    return fetch
+
+
 # ---------- Public iCal feeds (e.g. a Google Calendar a group embeds on its site) ----------
 # Such a calendar is often the group's whole diary, internal meetings included. The rule is what a
 # member of the public would want to know about and could attend: only events whose title matches
@@ -591,6 +673,11 @@ SOURCES = {
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
     "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
     "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
+    "ajp-vic": ("Animal Justice Party Victoria", "animal-justice", nationbuilder("https://vic.animaljusticeparty.org/events", "VIC")),
+    "ajp-nsw": ("Animal Justice Party NSW", "animal-justice-nsw", nationbuilder("https://nsw.animaljusticeparty.org/events", "NSW")),
+    "lcp": ("Legalise Cannabis Party", "legalise-cannabis", nationbuilder("https://www.legalisecannabis.org.au/events")),
+    "family-first": ("Family First", "family-first", nationbuilder("https://www.familyfirstparty.org.au/events")),
+    "pocock": ("David Pocock", "david-pocock", nationbuilder("https://www.davidpocock.com.au/events", "ACT")),
     "rahu-ical": ("Renters and Housing Union (public calendar)", "rahu",
                   ical(RAHU_FEED,
                        "https://www.rahu.org.au/events",
@@ -606,12 +693,21 @@ HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout"}
+          "democrats": "schema.org data", "tai": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout",
+          "ajp-vic": "page layout", "ajp-nsw": "page layout", "lcp": "page layout", "family-first": "page layout", "pocock": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
 HUMANITIX_HOW = ("Reads the host page's schema.org event data (the JSON-LD listing that search engines use). "
                  "One request a week.")
+NATIONBUILDER_HOW = ("Reads the NationBuilder events list (title, date, time, suburb); street addresses are dropped. "
+                     "The site refuses GitHub's servers but not the maintainer's computer, so the weekly GitHub run "
+                     "skips it and keeps the old events; `python update.py` run locally reads it. An empty calendar shows no list.")
 METHODS = {
+    "ajp-vic": ("https://vic.animaljusticeparty.org/events", NATIONBUILDER_HOW),
+    "ajp-nsw": ("https://nsw.animaljusticeparty.org/events", NATIONBUILDER_HOW),
+    "lcp": ("https://www.legalisecannabis.org.au/events", NATIONBUILDER_HOW),
+    "family-first": ("https://www.familyfirstparty.org.au/events", NATIONBUILDER_HOW),
+    "pocock": ("https://www.davidpocock.com.au/events", NATIONBUILDER_HOW),
     "greens": ("https://greens.org.au/events/all",
                "Reads the event listing for each state and territory (a few pages each). Shifts of the same event "
                "on one day are merged. One request per listing page; event pages aren't opened."),

@@ -12,7 +12,7 @@ from bs4 import BeautifulSoup
 
 import site_builder
 from parties import DEFAULT_LEANS, LEANS, PARTIES
-from sources import SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser
+from sources import SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser, needs_local, on_github
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
@@ -33,6 +33,8 @@ def routed(plain, browser=None):
     """get(url) for the sources: plain requests, except sites that need a real browser window.
     Without one (the weekly GitHub run), those raise NeedsBrowser and are skipped, not failed."""
     def get(url, raw=False):
+        if needs_local(url) and on_github():
+            raise NeedsBrowser(url)  # these sites turn GitHub's servers away; skipped, old events kept
         if not needs_browser(url):
             return plain(url, raw=True) if raw else plain(url)
         if browser is None:
@@ -198,8 +200,13 @@ def check_watched(get, parties, sources, previous=None):
         except requests.HTTPError as error:
             code = error.response.status_code if error.response is not None else 0
             print(f"{name}: could not check ({error})")
-            # 403/429/503 is a bot check or block. We note it and leave it alone: we never get around one.
-            status = BLOCKED if code in (401, 403, 429, 503) else ("could not be checked" if empty_text else status)
+            if code in (401, 403, 429, 503):
+                # A bot check or block. We note it and leave it alone: we never get around one. But GitHub's
+                # servers are turned away by sites that load fine from the maintainer's computer, so a block
+                # seen only there must not overwrite what a local run found.
+                status = (previous or {}).get(pid, BLOCKED) if on_github() else BLOCKED
+            else:
+                status = "could not be checked" if empty_text else status
         except Exception as error:  # reported, and the link is still shown
             print(f"{name}: could not check ({error})")
             status = "could not be checked" if empty_text else status
