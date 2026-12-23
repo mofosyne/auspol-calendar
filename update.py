@@ -58,6 +58,39 @@ def nominatim(place):
     return (round(float(found[0]["lat"]), 4), round(float(found[0]["lon"]), 4)) if found else None
 
 
+def nominatim_state(place):
+    """The state code for a suburb name that a page gave without one ('Bondi' -> 'NSW'), or None.
+    Only when every match in Australia agrees: 'Richmond' is in five states, so it stays blank."""
+    time.sleep(1)
+    response = requests.get(
+        "https://nominatim.openstreetmap.org/search",
+        params={"q": f"{place}, Australia", "format": "jsonv2", "limit": 10, "countrycodes": "au", "addressdetails": 1},
+        timeout=30,
+        headers={"User-Agent": "auspol-calendar (https://github.com/mofosyne/auspol-calendar)"},
+    )
+    response.raise_for_status()
+    codes = {code for hit in response.json() for code, name in STATES.items() if hit.get("address", {}).get("state") == name}
+    return codes.pop() if len(codes) == 1 else None
+
+
+def fill_states(rows, path, lookup):
+    """Give an event whose page named a suburb but no state the suburb's state, from suburb_states.csv
+    (place, state). New suburbs are looked up once and kept: a blank state means ambiguous or unknown, so
+    it isn't looked up again (fix by hand). Events with a state, or no suburb, are left alone."""
+    known = {r["place"]: r["state"] for r in read_csv(path)}
+    for place in sorted({r["place"] for r in rows if r["place"] and not r["state"]} - set(known)):
+        try:
+            known[place] = lookup(place) or ""
+        except Exception as error:  # try again next run
+            print(f"State: could not look up {place} ({error})")
+            continue
+        print(f"State: {place} -> {known[place] or 'not sure'}")
+    for r in rows:
+        if r["place"] and not r["state"] and known.get(r["place"]):
+            r["state"] = known[r["place"]]
+    write_csv(path, [{"place": p, "state": s} for p, s in sorted(known.items())], ["place", "state"])
+
+
 def locate(rows, path, lookup):
     """Add any new suburbs to localities.csv (place, lat, lon). Not-found places get blank
     coordinates so they aren't looked up again; fix them by hand."""
@@ -252,6 +285,7 @@ def main():
         if browser:
             browser.__exit__(None, None, None)
     write_csv(ROOT / "watched.csv", [{"party": k, "status": v} for k, v in watched.items()], ["party", "status"])
+    fill_states(kept, ROOT / "suburb_states.csv", nominatim_state)
     locate(kept + manual_rows(ROOT / "manual.csv"), ROOT / "localities.csv", nominatim)
     publish(kept + manual_rows(ROOT / "manual.csv"), status, watched, now)
     print("\nOther official pages (add their events to manual.csv):")

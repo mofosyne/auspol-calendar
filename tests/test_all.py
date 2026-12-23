@@ -88,6 +88,29 @@ class Sources(unittest.TestCase):
         self.assertEqual(sources.next_day("16 JAN", date(2027, 1, 16)), date(2027, 1, 16))
         self.assertEqual(sources.next_day("16 JAN", date(2027, 1, 17)), date(2028, 1, 16))
 
+    def test_a_suburb_with_no_state_is_filled_in_only_when_unambiguous(self):
+        import tempfile
+        from pathlib import Path
+        asked = []
+        def lookup(place):
+            asked.append(place)
+            return {"Bondi": "NSW", "Richmond": None}[place]
+        rows = [{"place": "Bondi", "state": ""}, {"place": "Richmond", "state": ""}, {"place": "Fitzroy", "state": "VIC"},
+                {"place": "", "state": ""}, {"place": "Bondi", "state": ""}]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "suburb_states.csv"
+            update.fill_states(rows, path, lookup)
+            self.assertEqual([r["state"] for r in rows], ["NSW", "", "VIC", "", "NSW"])
+            self.assertEqual(sorted(asked), ["Bondi", "Richmond"])  # each suburb once; Fitzroy already has a state
+            rows2 = [{"place": "Bondi", "state": ""}, {"place": "Richmond", "state": ""}]
+            update.fill_states(rows2, path, lambda place: self.fail("looked up again"))  # kept, including 'not sure'
+            self.assertEqual([r["state"] for r in rows2], ["NSW", ""])
+            def down(place): raise OSError("offline")
+            rows3 = [{"place": "Carlton", "state": ""}]
+            update.fill_states(rows3, path, down)  # a failed lookup is retried next run, never stored
+            self.assertEqual(rows3[0]["state"], "")
+            self.assertNotIn("Carlton", path.read_text())
+
     def test_nationbuilder_empty_calendar_is_fine_but_a_changed_page_is_not(self):
         today = date(2026, 12, 23)
         self.assertEqual(sources.SOURCES["ajp-vic"][2](fixtures.get, today), [])
