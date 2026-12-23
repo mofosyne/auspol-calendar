@@ -5,12 +5,15 @@ place,lat,lon
 "alderley, qld",-27.4258,153.0023
 "alexandria, nsw",-33.9092,151.1921
 "auburn, nsw",-33.8546,151.0256
+"ballarat east, vic",-37.5646,143.897
 "ballarat, vic",-37.5623,143.8606
 "bayswater, wa",-31.909,115.9039
 "bendigo, vic",-36.759,144.2827
 "bridgewater, sa",-35.0094,138.7624
 "brunswick, vic",-37.7665,144.9613
 "bull creek, wa",-32.0471,115.8541
+"camperdown, nsw",-33.8896,151.1801
+"canberra, act",-35.2976,149.1013
 "canterbury, nsw",-33.913,151.117
 "carlton, vic",-37.8004,144.9684
 "chatswood, nsw",-33.7967,151.1814
@@ -20,6 +23,7 @@ place,lat,lon
 "dandenong, vic",-37.9901,145.2098
 "djilang / geelong, vic",-38.1493,144.3598
 "doncaster, vic",-37.7848,145.1238
+"east brisbane, qld",-27.4831,153.0464
 "ellenbrook, wa",-31.7827,115.9666
 "fitzroy north, vic",-37.7833,144.9837
 "fitzroy, vic",-37.801,144.9793
@@ -27,6 +31,7 @@ place,lat,lon
 "frankston, vic",-38.1457,145.1264
 "geelong, vic",-38.1493,144.3598
 "glebe, nsw",-33.8778,151.1862
+"glenunga, sa",-34.9506,138.6392
 "gungahlin, act",-35.1789,149.1237
 "kensington, vic",-37.7939,144.9306
 "keysborough, vic",-38.0054,145.1674
@@ -36,6 +41,7 @@ place,lat,lon
 "melbourne, vic",-37.8142,144.9632
 "mordialloc, vic",-38.0059,145.0873
 "mount barker, sa",-35.0641,138.8586
+"mount larcom, qld",-23.7606,151.0243
 "naarm / melbourne, vic",-37.8142,144.9632
 "newcastle, nsw",-32.9193,151.7795
 "newport, vic",-37.8423,144.8836
@@ -44,10 +50,12 @@ place,lat,lon
 "nowra, nsw",-34.8741,150.6005
 "pakenham, vic",-38.0806,145.4863
 "parramatta, nsw",-33.814,151.0027
+"payneham, sa",-34.8989,138.6422
 "perth, wa",-31.9559,115.8606
 "prahran, vic",-37.85,144.9898
 "preston, vic",-37.7419,145.0078
 "reservoir, vic",-37.7168,145.007
+"ridgelands, qld",-23.2489,150.2848
 "ringwood, vic",-37.8159,145.2291
 "spotswood, vic",-37.8307,144.8859
 "springvale, vic",-37.9497,145.1539
