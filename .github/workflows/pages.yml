@@ -5,7 +5,9 @@ name: Publish site
 on:
   push:
     branches: [main]
-    paths: [docs/**, .github/workflows/pages.yml]
+    # Not logos: "Update events" runs for those, rebuilds the page and publishes it. If both ran,
+    # this one could finish last and put the page from before the rebuild back up.
+    paths: [docs/**, "!docs/logos/**", .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:
