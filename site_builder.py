@@ -340,7 +340,8 @@ def party_group(lean, status, watched, kind):
         image = logo(pid)
         img = f'<img src="{image}" alt="" loading="lazy">' if image else '<span class="nologo"></span>'
         links = [(label, p[key]) for label, key in
-                 (("Website", "website"), ("Policies", "policies_url"), ("Events", "events_url")) if p[key]]
+                 (("Website", "website"), ("Policies", "policies_url"), ("Events", "events_url"),
+                  ("Wikipedia", "wikipedia")) if p[key]]
         links_html = " · ".join(f'<a href="{escape(url)}">{label}</a>' for label, url in links)
         about = f'<p class="about">{escape(p["about"])}</p>' if p["about"] else ""
         if p["topic"]:

@@ -616,6 +616,14 @@ class Site(unittest.TestCase):
         self.assertIn("Registered: federal (AEC), Victoria", html)  # Greens
         self.assertIn("Katter", html)  # federal-only parties listed
 
+    def test_cards_link_to_wikipedia_only_if_there_is_a_page(self):
+        for pid, p in update.PARTIES.items():
+            self.assertRegex(p["wikipedia"], r"^(https://en\.wikipedia\.org/wiki/\S+)?$", pid)
+        self.assertIn(">Wikipedia</a>", site_builder.party_group("left", {}, {}, "org"))
+        one = {"power-2-people": update.PARTIES["power-2-people"]}
+        with unittest.mock.patch.object(site_builder, "PARTIES", one):
+            self.assertNotIn("Wikipedia", site_builder.party_group("unplaced", {}, {}, "party"))
+
     def test_every_party_has_a_logo(self):
         from parties import logo
         self.assertEqual([p for p, v in update.PARTIES.items() if "VIC" in v["registered"] and not logo(p)], [])
