@@ -24,7 +24,13 @@ for _key, (_, _party, _) in SOURCES.items():
     READ_BY.setdefault(_party, _key)  # a group read two ways shows its first source's status
 
 # Hashtags: a tag applies when its pattern matches the event title (case ignored). Edit tags.rec.
-TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in recfile.read(Path(__file__).parent / "tags.rec")}
+_TAG_ROWS = recfile.read(Path(__file__).parent / "tags.rec")
+TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in _TAG_ROWS}
+# How the "Only show" filter is grouped, so a person can pick what they'd do and what it's about.
+TAG_GROUPS = [("Highlights", ["key"]),
+              ("What you'd do", [*(r["tag"] for r in _TAG_ROWS if r["group"] == "activity"), "groundwork"]),
+              ("What it's about", [r["tag"] for r in _TAG_ROWS if r["group"] == "topic"]),
+              ("Kind of group", [r["tag"] for r in _TAG_ROWS if r["group"] == "kind"])]
 
 
 # Importance: "key", "regular" or "groundwork". The first row of importance.rec whose
@@ -137,6 +143,18 @@ def tags_for(r):
     return ([level] if level != "regular" else []) + found
 
 
+def tag_filter(shown):
+    """The "Only show" checkboxes in labelled groups, leaving out tags no shown event has."""
+    present = {tag for r in shown for tag in tags_for(r)}
+    groups = []
+    for label, tags in TAG_GROUPS:
+        boxes = "".join(f'<label><input type="checkbox" name="tag" value="{tag}"> #{tag}</label>'
+                        for tag in tags if tag in present)
+        if boxes:
+            groups.append(f'<div class="taggroup"><span>{escape(label)}:</span> {boxes}</div>')
+    return "".join(groups)
+
+
 def is_all_day(row):
     return len(row["start"]) == 10
 
@@ -220,10 +238,7 @@ def page(rows, status, watched, now):
         "{{RANGE}}": f"{months[0]:%B %Y} to {months[-1]:%B %Y}",
         "{{WARNING}}": warning,
         "{{FILTERS}}": filters(shown),
-        "{{TAGS}}": "".join(
-            f'<label><input type="checkbox" name="tag" value="{tag}"> #{tag}</label>'
-            for tag in ["key", "groundwork", *TAGS] if any(tag in tags_for(r) for r in shown)
-        ),
+        "{{TAGS}}": tag_filter(shown),
         "{{DEFAULT_LEANS}}": " ".join(sorted(DEFAULT_LEANS)),
         "{{STATES}}": "".join(
             f'<label><input type="radio" name="state" value="{code}"{" checked" if code == DEFAULT_STATE else ""}> {label}</label>'

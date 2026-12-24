@@ -49,6 +49,7 @@ img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3re
 .parties .links a { margin-right: .1rem; }
 .tags { gap: .25rem .9rem; font-size: .9rem; margin-top: -.5rem; }
 .tags span { color: var(--muted); }
+.taggroup { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; width: 100%; }
 .tag { color: var(--muted); margin-left: .35rem; }
 fieldset { border: 0; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 fieldset label { padding: .25rem 0; }
@@ -199,7 +200,8 @@ td[data-obs-end]:not([data-end-off]) { box-shadow: inset -3px 0 0 light-dark(#d4
 {{FILTERS}}
 </fieldset>
 <fieldset class="tags" aria-label="Only show events tagged">
-<span>Only show:</span> {{TAGS}}
+<span class="taghead">Only show events:</span>
+{{TAGS}}
 </fieldset>
 
 <nav class="tabs" aria-label="View">

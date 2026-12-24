@@ -733,6 +733,14 @@ class Site(unittest.TestCase):
         self.assertIn('value="digital-rights"', html)
         self.assertEqual(update.PARTIES["ipa"]["lean"], "right")
 
+    def test_tag_filter_is_grouped_and_every_tag_has_a_group(self):
+        grouped = [t for _, tags in site_builder.TAG_GROUPS for t in tags]
+        self.assertEqual(sorted(grouped), sorted(["key", "groundwork", *site_builder.TAGS]))
+        html = site_builder.page(self.rows, self.status, {}, NOW)
+        for label in ("What you&#x27;d do:", "What it&#x27;s about:"):
+            self.assertIn(label, html)
+        self.assertLess(html.index("What you&#x27;d do:"), html.index("What it&#x27;s about:"))
+
     def test_feed(self):
         feed = site_builder.feed(self.rows, NOW)
         self.assertTrue(all(len(line.encode()) <= 75 for line in feed.split("\r\n")))

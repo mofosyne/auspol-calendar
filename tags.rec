@@ -1,58 +1,77 @@
 %rec: Tag
 %key: tag
-%mandatory: tag pattern
-%allowed: tag pattern
+%mandatory: tag group pattern
+%allowed: tag group pattern
+%type: group enum activity topic kind
 
 tag: rally
+group: activity
 pattern: rally|protest|march\b|picket|contingent|speak.?out|blockade|strike
 
 tag: meeting
+group: activity
 pattern: meeting|branch|caucus|\bagm\b|local.meetings|catch.?up
 
 tag: social
+group: activity
 pattern: party|picnic|\bsocial\b|celebrat|bbq|barbecue|lunch|drinks|pint|dinner|gala|lanterns
 
 tag: volunteer
+group: activity
 pattern: shift|stall|working.bee|poster.run|door.?knock|set.?up|pack.?down|banner|sign.with|clean.?up
 
 tag: talk
+group: activity
 pattern: forum|lecture|\btalk|panel|politics.over|what.is|q&a|debrief
 
 tag: training
+group: activity
 pattern: training|workshop|school|education
 
 tag: conference
+group: activity
 pattern: conference
 
 tag: campaign
+group: activity
 pattern: campaign|launch|by-election|candidate|you.yangs
 
 tag: treaty
+group: topic
 pattern: treaty|invasion.day|blak
 
 tag: pride
+group: topic
 pattern: pride|midsumma|queer
 
 tag: palestine
+group: topic
 pattern: palestine|genocide|zionis
 
 tag: climate
+group: topic
 pattern: climate|santos|coal|forest
 
 tag: digital-rights
+group: topic
 pattern: privacy|surveillance|encrypt|digital.rights|data.retention|online.safety
 
 tag: democracy
+group: topic
 pattern: democra|electoral|citizens.?(jury|assembl)|sortition|integrity|accountabil|proportional.representation
 
 tag: think-tank
+group: kind
 pattern: (?!x)x
 
 tag: campaigning
+group: kind
 pattern: (?!x)x
 
 tag: housing
+group: topic
 pattern: \brent|renter|tenant|public.housing|housing
 
 tag: unions
+group: topic
 pattern: \bunion|workers|wage|delegate
