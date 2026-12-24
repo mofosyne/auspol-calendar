@@ -143,6 +143,9 @@ def tags_for(r):
     return ([level] if level != "regular" else []) + found
 
 
+KIND_LABELS = {"party": "Parties", "org": "Advocacy and community groups"}
+
+
 def tag_filter(shown):
     """The "Only show" checkboxes in labelled groups, leaving out tags no shown event has."""
     present = {tag for r in shown for tag in tags_for(r)}
@@ -239,6 +242,9 @@ def page(rows, status, watched, now):
         "{{WARNING}}": warning,
         "{{FILTERS}}": filters(shown),
         "{{TAGS}}": tag_filter(shown),
+        "{{KINDS}}": "".join(
+            f'<label><input type="checkbox" name="kind" value="{kind}" checked> {label}</label>'
+            for kind, label in KIND_LABELS.items()),
         "{{DEFAULT_LEANS}}": " ".join(sorted(DEFAULT_LEANS)),
         "{{STATES}}": "".join(
             f'<label><input type="radio" name="state" value="{code}"{" checked" if code == DEFAULT_STATE else ""}> {label}</label>'
@@ -275,7 +281,7 @@ def filters(shown):
             count = sum(r["party"] == pid for r in shown)
             note = "" if count else ' <span class="none">(no events)</span>'
             out.append(
-                f'<label data-color="{pid}" data-lean="{lean}"{"" if count else " class=\"empty\""}>'
+                f'<label data-color="{pid}" data-lean="{lean}" data-kind="{p["kind"]}"{"" if count else " class=\"empty\""}>'
                 f'<input type="checkbox" name="party" value="{pid}" checked> '
                 f"{badge({'party': pid}, 'flogo')}{escape(short(p['name']))}{note}</label>"
             )
@@ -418,7 +424,7 @@ def chip(r):
     last = (r["end"] or r["start"])[:10]
     label = f'{when}{r["title"]} ({who(r)})'
     return (
-        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
+        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-kind="{PARTIES[r["party"]]["kind"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
         f'data-color="{r["party"]}" data-last="{last}" data-state="{r["state"]}" data-importance="{importance(r)}">'
         f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{star(r)}{escape(when + r["title"])}</a></li>'
     )
@@ -444,7 +450,7 @@ def event_item(r):
     tags = tags_for(r)
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
-        f'<li data-uid="{escape(r["uid"])}" data-importance="{importance(r)}" data-party="{r["party"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
+        f'<li data-uid="{escape(r["uid"])}" data-importance="{importance(r)}" data-party="{r["party"]}" data-kind="{PARTIES[r["party"]]["kind"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
         f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
         f'data-place="{escape(place_key(r["place"], r["state"]))}" data-state="{r["state"]}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{star(r)}{escape(r["title"])}</a>'

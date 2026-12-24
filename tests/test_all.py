@@ -741,6 +741,13 @@ class Site(unittest.TestCase):
             self.assertIn(label, html)
         self.assertLess(html.index("What you&#x27;d do:"), html.index("What it&#x27;s about:"))
 
+    def test_kind_filter_marks_events_and_groups(self):
+        html = site_builder.page(self.rows, self.status, {}, NOW)
+        self.assertIn('name="kind" value="party" checked', html)
+        self.assertIn('name="kind" value="org" checked', html)
+        self.assertIn('data-kind="party"', html)
+        self.assertIn('label data-color="ipa" data-lean="right" data-kind="org"', html)
+
     def test_feed(self):
         feed = site_builder.feed(self.rows, NOW)
         self.assertTrue(all(len(line.encode()) <= 75 for line in feed.split("\r\n")))

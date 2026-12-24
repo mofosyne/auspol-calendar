@@ -48,7 +48,8 @@ img.badge { height: 1em; width: auto; vertical-align: -.15em; margin-right: .3re
 .parties .about { margin: .35rem 0; font-size: .875rem; color: CanvasText; }
 .parties .links a { margin-right: .1rem; }
 .tags { gap: .25rem .9rem; font-size: .9rem; margin-top: -.5rem; }
-.tags span { color: var(--muted); }
+.tags span, .kinds span { color: var(--muted); }
+.kinds { gap: .25rem .9rem; font-size: .9rem; }
 .taggroup { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; width: 100%; }
 .tag { color: var(--muted); margin-left: .35rem; }
 fieldset { border: 0; padding: 0; margin: 1.25rem 0; display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -195,6 +196,9 @@ td[data-obs-end]:not([data-end-off]) { box-shadow: inset -3px 0 0 light-dark(#d4
 {{WARNING}}
 <fieldset class="states" aria-label="State" data-default-state="{{DEFAULT_STATE}}">
 <span>State:</span> {{STATES}}
+</fieldset>
+<fieldset class="kinds" aria-label="Kind of group">
+<span>Show:</span> {{KINDS}}
 </fieldset>
 <fieldset aria-label="Show events from" data-default="{{DEFAULT_LEANS}}">
 {{FILTERS}}
@@ -537,6 +541,8 @@ try {
 function refresh() {
   const leans = new Set([...document.querySelector("fieldset[data-default]").dataset.default.split(" "), ...leanBoxes.filter(box => box.checked).map(box => box.value)]);
   const parties = new Set([...document.querySelectorAll('input[name="party"]:checked')].map(box => box.value));
+  const kinds = new Set([...document.querySelectorAll('input[name="kind"]:checked')].map(box => box.value));
+  for (const label of document.querySelectorAll("label[data-kind]")) label.hidden = !kinds.has(label.dataset.kind);
   try { localStorage.setItem("leans", JSON.stringify(leanBoxes.filter(b => b.checked).map(b => b.value))); } catch {}
   const tags = tagBoxes.filter(box => box.checked).map(box => box.value);
   const state = (stateBoxes.find(box => box.checked) || {}).value || "VIC";
@@ -551,7 +557,7 @@ function refresh() {
   for (const group of document.querySelectorAll(".lean.sources, .party-group"))
     group.hidden = !leans.has(group.dataset.lean);
   for (const item of document.querySelectorAll("li[data-party]"))
-    item.hidden = !parties.has(item.dataset.party) || !leans.has(item.dataset.lean) || item.dataset.last < today || !inState(item)
+    item.hidden = !parties.has(item.dataset.party) || !kinds.has(item.dataset.kind) || !leans.has(item.dataset.lean) || item.dataset.last < today || !inState(item)
       || (tags.length > 0 && !tags.some(tag => item.dataset.tags.split(" ").includes(tag)));
   for (const dot of document.querySelectorAll(".year td i[data-party]")) {
     const day = dot.closest("td").dataset.day;
