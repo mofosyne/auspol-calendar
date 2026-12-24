@@ -1,5 +1,6 @@
-"""Run by hand: official sources + manual.csv -> events.csv -> docs/ (page and calendar feed)."""
+"""Run by hand: official sources + manual.rec -> events.rec -> docs/ (page, calendar feeds, CSV and JSON)."""
 import csv
+import json
 import re
 import sys
 import time
@@ -10,13 +11,22 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 
+import recfile
 import site_builder
 from parties import DEFAULT_LEANS, LEANS, PARTIES
 from sources import SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser, needs_local, on_github
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
-FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url", "importance"]
+FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url", "importance",
+          "first_seen", "last_seen"]
+MANUAL_FIELDS = ["party", "title", "start", "end", "place", "url", "state", "importance"]
+EVENTS_HEAD = recfile.header(
+    "Event", FIELDS, key="uid", mandatory=["uid", "source", "party", "title", "start", "url"],
+    enum={"state": [*STATES, "online"], "importance": ["key", "regular", "groundwork"], "lean": [*LEANS]})
+MANUAL_HEAD = recfile.header(
+    "Manual", MANUAL_FIELDS, mandatory=["party", "title", "start", "url"],
+    enum={"state": [*STATES, "online"], "importance": ["key", "regular", "groundwork"]})
 STATUS_FIELDS = ["source", "last_ok", "error"]
 
 
@@ -145,13 +155,25 @@ def check(row):
     return row
 
 
-def manual_rows(path):
-    return [
-        check({**row, "state": row.get("state") or "VIC", "source": "manual",
-               "lean": PARTIES.get(row["party"], {}).get("lean", ""),
-               "uid": f"manual-{row['start'][:10]}-{i}"})
-        for i, row in enumerate(read_csv(path), 1)
-    ]
+def read_events(path):
+    return recfile.read(path, FIELDS)
+
+
+def manual_rows(path, previous=(), today=None):
+    """Rows typed into manual.rec. first_seen/last_seen carry over from `previous` (events.rec);
+    with `today` they are stamped, without it (a build-only run) they are left as they were."""
+    before = {r["uid"]: r for r in previous}
+    rows = []
+    for i, row in enumerate(recfile.read(path, MANUAL_FIELDS), 1):
+        uid = f"manual-{row['start'][:10]}-{i}"
+        seen = before.get(uid, {})
+        rows.append(check({
+            **row, "state": row.get("state") or "VIC", "source": "manual",
+            "lean": PARTIES.get(row["party"], {}).get("lean", ""), "uid": uid,
+            "first_seen": seen.get("first_seen") or today or "",
+            "last_seen": today or seen.get("last_seen", ""),
+        }))
+    return rows
 
 
 def collect(get, today, previous, sources, status=()):
@@ -167,6 +189,9 @@ def collect(get, today, previous, sources, status=()):
         past = {uid: r for uid, r in old.items() if r["start"][:10] < today.isoformat()}
         try:
             found = [check({"source": key, **tags, **e}) for e in fetch(get, today)]
+            for r in found:  # when we first saw each event, and that we saw it again this run
+                r["first_seen"] = old.get(r["uid"], {}).get("first_seen") or today.isoformat()
+                r["last_seen"] = today.isoformat()
             if not found and not getattr(fetch, "may_be_empty", False):
                 raise ValueError("no events found: page empty, or its layout changed")
             print(f"{name}: {len(found)} events")
@@ -254,9 +279,10 @@ def main():
         # Rebuild the page from the events already collected, with no requests to any
         # site: for changes to the page's code or data between the weekly collections.
         rows = [{"state": "VIC", **r, "lean": PARTIES[r["party"]]["lean"]}
-                for r in read_csv(ROOT / "events.csv") if r["source"] != "manual"]
+                for r in read_events(ROOT / "events.rec") if r["source"] != "manual"]
         watched = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
-        publish(rows + manual_rows(ROOT / "manual.csv"), read_csv(ROOT / "status.csv"), watched, now)
+        previous = read_events(ROOT / "events.rec")
+        publish(rows + manual_rows(ROOT / "manual.rec", previous), read_csv(ROOT / "status.csv"), watched, now)
         return
     # --browser: read the sites that refuse plain requests through a real Chromium window.
     # It opens a window you can click in if a site shows a "verify you are human" check.
@@ -267,7 +293,7 @@ def main():
     try:
         fetch = routed(get, browser)
         rows, problems, status = collect(
-            fetch, now.date(), read_csv(ROOT / "events.csv"), SOURCES, read_csv(ROOT / "status.csv")
+            fetch, now.date(), read_events(ROOT / "events.rec"), SOURCES, read_csv(ROOT / "status.csv")
         )
         write_csv(ROOT / "status.csv", status, STATUS_FIELDS)
 
@@ -286,9 +312,10 @@ def main():
             browser.__exit__(None, None, None)
     write_csv(ROOT / "watched.csv", [{"party": k, "status": v} for k, v in watched.items()], ["party", "status"])
     fill_states(kept, ROOT / "suburb_states.csv", nominatim_state)
-    locate(kept + manual_rows(ROOT / "manual.csv"), ROOT / "localities.csv", nominatim)
-    publish(kept + manual_rows(ROOT / "manual.csv"), status, watched, now)
-    print("\nOther official pages (add their events to manual.csv):")
+    manual = manual_rows(ROOT / "manual.rec", read_events(ROOT / "events.rec"), now.date().isoformat())
+    locate(kept + manual, ROOT / "localities.csv", nominatim)
+    publish(kept + manual, status, watched, now)
+    print("\nOther official pages (add their events to manual.rec):")
     for pid, state in watched.items():
         mark = "" if state == "no events listed" else "  <-- look"
         print(f"  {PARTIES[pid]['name']}: {state}{mark}\n    {PARTIES[pid]['events_url']}")
@@ -303,9 +330,14 @@ def browser_results():
 
 def publish(rows, status, watched, now):
     rows = sorted(rows, key=lambda r: (r["start"], r["uid"]))
-    write_csv(ROOT / "events.csv", rows)
+    recfile.write(ROOT / "events.rec", EVENTS_HEAD, rows, FIELDS)
     docs = ROOT / "docs"
     docs.mkdir(exist_ok=True)
+    # The same events in formats that spreadsheets and other programs read.
+    write_csv(docs / "events.csv", rows)
+    (docs / "events.json").write_text(
+        json.dumps({"generated": now.isoformat(timespec="minutes"), "events": rows}, indent=1, ensure_ascii=False) + "\n",
+        encoding="utf-8")
     (docs / ".nojekyll").touch()
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)

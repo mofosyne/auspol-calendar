@@ -29,7 +29,7 @@ with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _
 
 
 # Importance: "key", "regular" or "groundwork". The first row of importance.csv whose
-# pattern matches the title decides (case ignored); no match is "regular". A manual.csv
+# pattern matches the title decides (case ignored); no match is "regular". A manual.rec
 # row can set its own in an importance column.
 with open(Path(__file__).parent / "importance.csv", newline="", encoding="utf-8") as _f:
     IMPORTANCE = [(row["level"], re.compile(row["pattern"], re.I)) for row in csv.DictReader(_f)]
@@ -889,7 +889,10 @@ td a {{ overflow-wrap: anywhere; }}
 <tbody>{"".join(key_rows())}</tbody></table>
 
 <h2>Added by hand</h2>
-<p>{manual_count} event{"" if manual_count == 1 else "s"} added by hand from official pages (<code>manual.csv</code>).</p>
+<p>{manual_count} event{"" if manual_count == 1 else "s"} added by hand from official pages (<code>manual.rec</code>).</p>
+
+<h2>Download the events</h2>
+<p>Every event in the calendar, including past ones: <a href="events.csv">events.csv</a> (opens in a spreadsheet) and <a href="events.json">events.json</a>. <code>first_seen</code> and <code>last_seen</code> are the dates a weekly collection first and last found the event. Organisers can change or cancel an event after we collect it, so check the original link before you go.</p>
 
 <h2>Map locations</h2>
 <p>Each suburb is looked up once with <a href="https://nominatim.openstreetmap.org/">OpenStreetMap Nominatim</a> and saved. Pins mark the suburb, not the venue.</p>

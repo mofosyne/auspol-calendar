@@ -18,7 +18,7 @@ python update.py
 git add -A && git commit -m "Update events" && git push
 ```
 
-The script reads the official sources, then writes `events.csv`, `docs/index.html` and the `.ics` feeds. If a source fails, its old events stay, and both the script and the page say so.
+The script reads the official sources, then writes `events.rec`, `docs/index.html`, the `.ics` feeds, and `docs/events.csv` and `docs/events.json`. If a source fails, its old events stay, and both the script and the page say so.
 
 Subscribers only see changes after you push. Their calendar app then picks them up on its own schedule.
 
@@ -68,7 +68,7 @@ Logos are copied from political-dataset's `logos/`: the versions registered with
 
 ## Change what shows
 
-- **Add an event:** add a row to `manual.csv`. `party` is an id from `parties.csv` or `orgs.csv`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be blank.
+- **Add an event:** add a record to `manual.rec` (copy one that is there). `party` is an id from `parties.csv` or `orgs.csv`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be left out. The header at the top of the file lists the allowed fields, and a typo in a field name or state stops the build with the record's number.
 - **Hide events:** add a word or regex to `hide.txt`. Branch meetings are hidden to start with.
 - **Hashtags:** `tags.csv` gives each tag a regex. An event gets every tag whose pattern matches its title. Tags show on the page, can filter it, and go in the feed as categories.
 - **Add a reader:** write a function in `sources.py` and add it to `SOURCES` with its party id.
@@ -90,6 +90,8 @@ The Map tab shows events in the next two months, one pin per suburb (never the v
 
 Every event has a `state`: `ACT`, `NSW`, `NT`, `QLD`, `SA`, `TAS`, `VIC`, `WA`, `online`, or blank if the page doesn't say. The page opens on Victoria (`DEFAULT_STATE` in `site_builder.py`); online events and ones with no state show under every state. Times are wall-clock time in the event's own state, and times in QLD, SA, NT and WA are labelled as such.
 
+The same events as a spreadsheet and as JSON: `docs/events.csv` and `docs/events.json`. Use them rather than reading `events.rec`.
+
 Feeds, all of the leans shown by default: `events-vic.ics`, `events-nsw.ics` and so on for each state, `events-all.ics` for all of Australia, and `events.ics`, which is the Victorian feed (its address predates the other states). Right-leaning events from every state are in `events-right.ics`.
 
 Federal-only parties' placements come from how they are commonly described (each card says), not from how-to-vote cards, which the dataset only has for Victoria.
@@ -107,8 +109,14 @@ Each source is read once a week (plus when you press "Run workflow"), one reques
 
 ## Importance
 
-Every event is `key`, `regular` or `groundwork`. The first row of `importance.csv` whose pattern matches the title decides; no match is `regular`. Key events (AGMs and general meetings, conferences, preselections, launches, forums, debates, rallies and marches, but not "contingent" feeder groups) get a ★ and bold title, bigger pins on the map that don't fade, and `PRIORITY:1` in the feeds. Groundwork is doorknocking, flyering, stalls, poster runs and phone banks. Both levels are also hashtags (#key, #groundwork), so the "Only show" filter can pick them. A `manual.csv` row can set its own level in the `importance` column.
+Every event is `key`, `regular` or `groundwork`. The first row of `importance.csv` whose pattern matches the title decides; no match is `regular`. Key events (AGMs and general meetings, conferences, preselections, launches, forums, debates, rallies and marches, but not "contingent" feeder groups) get a ★ and bold title, bigger pins on the map that don't fade, and `PRIORITY:1` in the feeds. Groundwork is doorknocking, flyering, stalls, poster runs and phone banks. Both levels are also hashtags (#key, #groundwork), so the "Only show" filter can pick them. A `manual.rec` record can set its own level in the `importance` column.
 
 ## Key dates
 
 `dates.csv` lists days events may be aimed at: Victorian public holidays, parliament sitting days, elections and budgets, and commemorations (`start`, `end`, `kind`, `state`, `label`, `source`). Every row links its official source; add a date only once its source publishes it. A row can also have `about` (one line of context, in your own words or lifted from the linked page) and `more` (any link that explains it best: Wikipedia, the organiser or the UN). With `about` set, the day's heading shows the line with a **More** link, and the tooltip and the sources page carry it too. Leave both blank for self-explanatory dates like public holidays. In the calendar grids, public holidays tint their day red, and `observance` rows tint yellow, for a single day or every day of a period such as a festival or a week, and each one's last day (a single day, or the end of a period) gets a small border on its right-hand side, so a day next to a period stands apart from it. Victorian ones hide when another state is chosen. Sitting days show on every day of their range; other ranges (festivals, weeks) show on their first day with "until ...". Rows with `state` VIC show only when Victoria or all of Australia is chosen. The list, with sources, is on the "How events are collected" page.
+
+## How the data is stored
+
+The events are kept in [recfiles](https://www.gnu.org/software/recutils/): plain text, one `Field: value` per line, a blank line between records, and a header that declares the fields. `events.rec` holds every event collected (past ones too, never deleted) and `manual.rec` the ones added by hand. `first_seen` and `last_seen` on each event say when a weekly run first and last found it, so an event that disappears from its source can be told from one that was never there. Both files are checked on every read: unique `uid`, required fields, and states, leans and importance levels from a fixed list. `recfile.py` is a small reader and writer for the part of the format used here, so the `recutils` tools are optional (`recsel`, `recfix` work on these files). The spreadsheets (`parties.csv` and friends) stay CSV, since they are edited by hand. Exports for everyone else are `docs/events.csv` and `docs/events.json`.
+
+This is an events tracker, not an archive: we keep only the title, time, suburb, state and link, and don't save copies of the pages. An organiser can change or cancel an event after we collect it, and `last_seen` shows only when we last found it listed, so check the original link before going.

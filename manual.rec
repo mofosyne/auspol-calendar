@@ -1,0 +1,52 @@
+%rec: Manual
+%mandatory: party title start url
+%allowed: party title start end place url state importance
+%type: state enum ACT NSW NT QLD SA TAS VIC WA online
+%type: importance enum key regular groundwork
+
+party: cpac-australia
+title: CPAC WA 2027 conference and gala dinner
+start: 2027-02-20T08:45
+end: 2027-02-20T23:00
+place: Perth
+url: https://www.cpac.network/event/cpac-wa-2027-6
+state: WA
+importance: key
+
+party: vthc
+title: Midsumma Pride March 2027: union contingent
+start: 2027-01-31
+place: St Kilda
+url: https://events.weareunion.org.au/
+state: VIC
+
+party: vthc
+title: Extreme Heat @ Work: Melbourne emergency town hall
+start: 2027-02-04T18:00
+place: Melbourne
+url: https://events.weareunion.org.au/
+state: VIC
+importance: key
+
+party: vthc
+title: Extreme Heat @ Work: Greater Geelong emergency town hall
+start: 2027-02-25T18:00
+place: Geelong
+url: https://events.weareunion.org.au/
+state: VIC
+importance: key
+
+party: vthc
+title: International Working Women's Day training
+start: 2027-03-05T09:00
+place: Melbourne
+url: https://events.weareunion.org.au/
+state: VIC
+
+party: australian-christians
+title: Australia Day family celebration and 2027 launch
+start: 2027-01-26T08:30
+end: 2027-01-26T11:30
+place: Hamilton Hill
+url: https://www.australianchristians.org.au/events/
+state: WA

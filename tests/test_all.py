@@ -1,5 +1,6 @@
 import json
 import sys
+import tempfile
 import unittest
 import unittest.mock
 from datetime import date, datetime
@@ -12,6 +13,7 @@ import fixtures
 import site_builder
 import sources
 import browser
+import recfile
 import update
 
 TODAY = date(2026, 12, 18)
@@ -738,6 +740,84 @@ class Site(unittest.TestCase):
         self.assertIn("DTSTART:20270108T073000Z\r\nDTEND:20270110T070000Z", flat)  # AEDT is UTC+11
         self.assertIn("SUMMARY:Stall\\; tea\\, <b>cake</b> (Australian Greens)", flat)
         self.assertIn("CATEGORIES:key,rally,treaty", flat)
+
+
+class Recfiles(unittest.TestCase):
+    HEAD = recfile.header("T", ["id", "state", "note"], key="id", mandatory=["id"], enum={"state": ["VIC", "NSW"]})
+
+    def test_round_trip_keeps_multiline_and_drops_empty_fields(self):
+        rows = [{"id": "a", "state": "VIC", "note": "one\ntwo"}, {"id": "b", "state": "", "note": ""}]
+        text = recfile.dumps(self.HEAD, rows, ["id", "state", "note"])
+        self.assertNotIn("state:", text.split("\n\n")[2])  # empty fields are left out
+        self.assertIn("+ two", text)
+        schema, back = recfile.parse(text)
+        self.assertEqual(back, rows[:1] + [{"id": "b"}])
+        self.assertEqual(schema["key"], "id")
+
+    def test_bad_records_are_refused(self):
+        def bad(body):
+            schema, rows = recfile.parse(self.HEAD + "\n\n" + body)
+            with self.assertRaises(recfile.RecError) as caught:
+                recfile.validate(schema, rows)
+            return str(caught.exception)
+        self.assertIn("used twice", bad("id: a\n\nid: a"))
+        self.assertIn("must be one of", bad("id: a\nstate: QLD"))
+        self.assertIn("not an allowed field", bad("id: a\nstat: VIC"))
+        self.assertIn("id is required", bad("state: VIC"))
+        with self.assertRaises(recfile.RecError):
+            recfile.parse("%rec: T\n\nid: a\nid: b")
+
+    def test_events_survive_write_and_read(self):
+        row = {**{f: "" for f in update.FIELDS}, "uid": "x-1", "source": "xr", "party": "xr-victoria", "lean": "unplaced",
+               "title": "Vigil: with, commas \"and quotes\"", "start": "2027-01-08T18:30", "state": "VIC",
+               "url": "https://example.org/e", "first_seen": "2026-12-21", "last_seen": "2026-12-24"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "events.rec"
+            recfile.write(path, update.EVENTS_HEAD, [row], update.FIELDS)
+            self.assertEqual(update.read_events(path), [row])
+
+    def test_committed_data_files_are_valid(self):
+        events = update.read_events(update.ROOT / "events.rec")
+        self.assertGreater(len(events), 50)
+        self.assertTrue(all(r["first_seen"] <= r["last_seen"] for r in events))
+        update.manual_rows(update.ROOT / "manual.rec")  # every record passes check()
+
+    def test_first_seen_is_kept_and_last_seen_moves(self):
+        old = {"uid": "xr-a-2027-02-01", "source": "xr", "title": "A", "start": "2027-02-01", "url": "https://e.org/a",
+               "state": "VIC", "first_seen": "2026-12-01", "last_seen": "2026-12-08"}
+        def fetch(get, today):
+            return [{"uid": "xr-a-2027-02-01", "title": "A", "start": "2027-02-01", "end": "", "url": "https://e.org/a", "state": "VIC"},
+                    {"uid": "xr-b-2027-02-02", "title": "B", "start": "2027-02-02", "end": "", "url": "https://e.org/b", "state": "VIC"}]
+        fetch.may_be_empty = True
+        rows, _, _ = update.collect(lambda u: None, date(2026, 12, 24), [old], {"xr": ("XR", "xr-victoria", fetch)})
+        by = {r["uid"]: r for r in rows}
+        self.assertEqual((by["xr-a-2027-02-01"]["first_seen"], by["xr-a-2027-02-01"]["last_seen"]), ("2026-12-01", "2026-12-24"))
+        self.assertEqual((by["xr-b-2027-02-02"]["first_seen"], by["xr-b-2027-02-02"]["last_seen"]), ("2026-12-24", "2026-12-24"))
+
+    def test_failed_source_keeps_last_seen(self):
+        old = {"uid": "xr-a-2027-02-01", "source": "xr", "title": "A", "start": "2027-02-01", "url": "https://e.org/a",
+               "state": "VIC", "first_seen": "2026-12-01", "last_seen": "2026-12-08"}
+        def fetch(get, today):
+            raise ValueError("down")
+        rows, problems, _ = update.collect(lambda u: None, date(2026, 12, 24), [old], {"xr": ("XR", "xr-victoria", fetch)})
+        self.assertEqual(rows[0]["last_seen"], "2026-12-08")
+        self.assertIn("xr", problems)
+
+    def test_publish_writes_rec_csv_and_json_exports(self):
+        import csv as _csv
+        row = {**{f: "" for f in update.FIELDS}, "uid": "x-1", "source": "xr", "party": "xr-victoria", "lean": "unplaced",
+               "title": "Vigil", "start": "2027-01-08", "state": "VIC", "url": "https://example.org/e"}
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.object(update, "ROOT", Path(tmp)):
+            update.publish([row], [], {}, NOW)
+            self.assertEqual(update.read_events(Path(tmp) / "events.rec"), [row])
+            with open(Path(tmp) / "docs" / "events.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual(list(_csv.DictReader(f)), [row])
+            data = json.loads((Path(tmp) / "docs" / "events.json").read_text(encoding="utf-8"))
+            self.assertEqual(data["events"], [row])
+            self.assertIn("generated", data)
+            page = (Path(tmp) / "docs" / "sources.html").read_text(encoding="utf-8")
+            self.assertIn('href="events.csv"', page)
+            self.assertIn("check the original link", page)
 
 
 if __name__ == "__main__":

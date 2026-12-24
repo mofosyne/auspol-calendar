@@ -18,7 +18,8 @@ on:
       - orgs.csv
       - tags.csv
       - hide.txt
-      - manual.csv
+      - manual.rec
+      - recfile.py
       - localities.csv
       - docs/logos/**
       - .github/workflows/update.yml
@@ -64,7 +65,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.csv status.csv watched.csv localities.csv docs
+          git add events.rec status.csv watched.csv localities.csv docs
           git diff --cached --quiet || git commit -m "Update events"
           git push
 

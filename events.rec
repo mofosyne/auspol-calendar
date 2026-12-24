@@ -1,0 +1,1660 @@
+%rec: Event
+%key: uid
+%mandatory: uid source party title start url
+%allowed: uid source party lean title start end place state url importance first_seen last_seen
+%type: state enum ACT NSW NT QLD SA TAS VIC WA online
+%type: importance enum key regular groundwork
+%type: lean enum left right unplaced
+
+uid: xr-friday-vigil-for-climate-parliament-house-melbourne-2026-01-08
+source: xr
+party: xr-victoria
+lean: unplaced
+title: Friday Vigil for Climate, Parliament House, Melbourne
+start: 2026-01-08
+state: VIC
+url: https://www.facebook.com/events/1126217883754974
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2026-12-18
+source: xr
+party: xr-victoria
+lean: unplaced
+title: FITZROY FRIDAYS: CLIMATE VIGIL AT SARAH WITTY'S OFFICE
+start: 2026-12-18
+state: VIC
+url: https://www.facebook.com/events/1441929717180438/1601272091246199/
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: xr-friday-vigil-for-climate-parliament-house-melbourne-2026-12-18
+source: xr
+party: xr-victoria
+lean: unplaced
+title: Friday Vigil for Climate, Parliament House, Melbourne
+start: 2026-12-18
+state: VIC
+url: https://www.facebook.com/events/2225446564848847
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2026-12-protest-no-dont-let-royal-commission-silence-dissent
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Protest: No, don't let the Royal commission silence dissent.
+start: 2026-12-18T13:00
+place: Melbourne
+state: VIC
+url: https://www.greenleft.org.au/2026-12/event/protest-no-dont-let-royal-commission-silence-dissent
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-paint-for-treaty-2026-12-18-springvale
+source: greens
+party: greens
+lean: left
+title: Paint for treaty: Springvale
+start: 2026-12-18T16:00
+place: Springvale
+state: VIC
+url: https://www.victoriangreens.org/paint-for-treaty
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4061
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Preston Campaign Debrief & Celebration!
+start: 2026-12-18T18:00
+place: Preston
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4061
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4066
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Politics over a pint: Treaty and the fight against racism
+start: 2026-12-18T18:00
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4066
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4049
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Professional Socialists (PA/FSU) - End of Year Meeting
+start: 2026-12-18T18:30
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4049
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2026-12-socialist-alliance-2026-end-year-party-naarm-melbourne
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Socialist Alliance 2026 End of Year Party in Naarm/Melbourne
+start: 2026-12-19T13:00
+end: 2026-12-19T17:00
+place: Coburg
+state: VIC
+url: https://www.greenleft.org.au/2026-12/event/socialist-alliance-2026-end-year-party-naarm-melbourne
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-paint-for-treaty-2026-12-19-keysborough
+source: greens
+party: greens
+lean: left
+title: Paint for treaty: Keysborough
+start: 2026-12-19T14:00
+place: Keysborough
+state: VIC
+url: https://www.victoriangreens.org/paint-for-treaty
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-south-east-metro-campaign-celebration-2026-12-19-south-east-metro-campaign-celebration
+source: greens
+party: greens
+lean: left
+title: South East Metro Campaign Celebration
+start: 2026-12-19T18:30
+place: Dandenong
+state: VIC
+url: https://www.victoriangreens.org/south-east-metro-campaign-celebration
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4107
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Protect Treaty Working Bee
+start: 2026-12-20T11:00
+place: Reservoir
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4107
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4109
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Brunswick Defends Treaty
+start: 2026-12-20T11:00
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4109
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-make-a-treaty-rally-sign-with-us-2026-12-20-make-a-treaty-rally-sign-with-us
+source: greens
+party: greens
+lean: left
+title: Make a Treaty rally sign with us ❤️💛🖤
+start: 2026-12-20T12:00
+place: North Melbourne
+state: VIC
+url: https://www.victoriangreens.org/make-a-treaty-rally-sign-with-us
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-maroondah-knox-greens-end-of-year-picnic-2026-12-20-maroondah-knox-greens-end-of-year-picnic
+source: greens
+party: greens
+lean: left
+title: Maroondah-Knox Greens End-of-Year Picnic
+start: 2026-12-20T12:00
+place: Ringwood
+state: VIC
+url: https://www.victoriangreens.org/maroondah-knox-greens-end-of-year-picnic
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-3969
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Mordialloc Socialists - End Of Year Catch Up
+start: 2026-12-20T12:00
+place: Mordialloc
+state: VIC
+url: https://www.victoriansocialists.org.au/events/3969
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4108
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Defend Treaty Working Bee – Melbourne
+start: 2026-12-20T15:00
+place: Kensington
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4108
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4113
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Together for Treaty Rally - Berwick-Pakenham Contingent
+start: 2026-12-21T07:00
+place: Pakenham
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4113
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: vicsoc-4152
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Together for Treaty - Sunbury Contingent
+start: 2026-12-21T07:00
+place: Sunbury
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4152
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: vicsoc-4090
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Together for Treaty Rally – Dandenong Contingent
+start: 2026-12-21T07:30
+place: Dandenong
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4090
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4114
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Williamstown contingent to Defend Treaty rally
+start: 2026-12-21T07:45
+place: Newport
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4114
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: vicsoc-4106
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Footscray contingent to defend treaty
+start: 2026-12-21T08:00
+place: Footscray
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4106
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2026-12-rally-parliament-together-treaty
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Rally at Parliament: Together for Treaty
+start: 2026-12-21T09:00
+end: 2026-12-21T11:00
+place: Naarm / Melbourne
+state: VIC
+url: https://www.greenleft.org.au/2026-12/event/rally-parliament-together-treaty
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: foe-sustainable_cities_collective_oct423_20261223
+source: foe
+party: foe-melbourne
+lean: left
+title: Join us for a Sustainable Cities collective meeting!
+start: 2026-12-23T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20261223
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: foe-sustainable_cities_collective_oct423_20261230
+source: foe
+party: foe-melbourne
+lean: left
+title: Join us for a Sustainable Cities collective meeting!
+start: 2026-12-30T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20261230
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: fusion-melbourne-nye-lunch
+source: fusion
+party: fusion
+lean: left
+title: Melbourne NYE Lunch
+start: 2026-12-31T12:00
+end: 2026-12-31T15:00
+place: Brunswick
+state: VIC
+url: https://www.fusionparty.org.au/events/melbourne-nye-lunch/
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4043
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Poster Run - Werribee
+start: 2027-01-04T17:00
+place: Werribee
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4043
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-05-greens-phonebank-pub-trivia
+source: greens
+party: greens
+lean: left
+title: Greens Phonebank & Pub Trivia
+start: 2027-01-05T17:00
+place: Camperdown
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26535&reset=1
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: foe-act_on_climate_collective_meeting_20270105
+source: foe
+party: foe-melbourne
+lean: left
+title: Act on Climate collective meeting & dinner (online and in-person)
+start: 2027-01-05T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/act_on_climate_collective_meeting_20270105
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-06-newtown-station-flyering-greens-for-newtown-campaign
+source: greens
+party: greens
+lean: left
+title: Newtown Station Flyering: Greens for Newtown Campaign
+start: 2027-01-06T16:45
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26484&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: foe-sustainable_cities_collective_oct423_20270106
+source: foe
+party: foe-melbourne
+lean: left
+title: Join us for a Sustainable Cities collective meeting!
+start: 2027-01-06T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20270106
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-06-intro-to-the-greens
+source: greens
+party: greens
+lean: left
+title: Intro To The Greens
+start: 2027-01-06T18:00
+place: Perth
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26450&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-evening
+source: greens
+party: greens
+lean: left
+title: 2027 Activism Goal Setting Evening
+start: 2027-01-07T18:00
+place: Aitkenvale
+state: QLD
+url: https://contact-qld.greens.org.au/civicrm/event/register?id=26515&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-07-sturt-election-campaign-committee-meeting-stecc
+source: greens
+party: greens
+lean: left
+title: Sturt Election Campaign Committee Meeting (StECC)
+start: 2027-01-07T18:00
+place: Payneham
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26528&reset=1
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-weekly-friday-picket-against-israels-genocide-against-palestinian-people
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Weekly Friday picket against Israel's genocide against the Palestinian people
+start: 2027-01-08
+place: Newcastle
+state: NSW
+url: https://www.greenleft.org.au/2027-01/event/weekly-friday-picket-against-israels-genocide-against-palestinian-people
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-21st-socialist-alliance-national-conference
+source: greenleft
+party: socialist-alliance
+lean: left
+title: 21st Socialist Alliance National Conference
+start: 2027-01-08T18:30
+end: 2027-01-10T18:00
+place: Djilang / Geelong
+state: VIC
+url: https://www.greenleft.org.au/2027-01/event/21st-socialist-alliance-national-conference
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-09-greens-doorknocking-for-heathcote-campaign-stanwell-park
+source: greens
+party: greens
+lean: left
+title: Greens Doorknocking for Heathcote Campaign - Stanwell Park
+start: 2027-01-09T09:00
+place: Stanwell Park
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26415&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-you-yangs-campaign-hike-at-the-you-yangs-2027-01-09-you-yangs-campaign-hike-at-the-you-yangs
+source: greens
+party: greens
+lean: left
+title: You Yangs Campaign Hike at the You Yangs
+start: 2027-01-09T09:00
+place: Little River
+state: VIC
+url: https://www.victoriangreens.org/you-yangs-campaign-hike-at-the-you-yangs
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-09-greens-flyering-stall-for-auburn-campaign-auburn-shopping-village
+source: greens
+party: greens
+lean: left
+title: Greens Flyering Stall for Auburn Campaign - Auburn Shopping Village
+start: 2027-01-09T10:00
+place: Auburn
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26356&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-09-local-government-elections-doorknock-aldgate-bridgewater
+source: greens
+party: greens
+lean: left
+title: Local Government Elections Doorknock - Aldgate & Bridgewater
+start: 2027-01-09T10:00
+place: Bridgewater
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26516&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4148
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Socialists on the Tools January Organising Meeting
+start: 2027-01-09T12:00
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4148
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: greens-thank-you-supporters-party-ballaarat-and-district-greens-2027-01-09-thank-you-supporters-party-ballaarat-and-district-greens
+source: greens
+party: greens
+lean: left
+title: Thank You Supporters Party, Ballaarat and District Greens
+start: 2027-01-09T18:30
+place: Ballarat East
+state: VIC
+url: https://www.victoriangreens.org/thank-you-supporters-party-ballaarat-and-district-greens
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-10-local-government-election-doorknock-glenunga
+source: greens
+party: greens
+lean: left
+title: Local Government Election Doorknock - Glenunga
+start: 2027-01-10T10:00
+place: Glenunga
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26527&reset=1
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-10-local-government-elections-doorknock-mount-barker
+source: greens
+party: greens
+lean: left
+title: Local Government Elections Doorknock - Mount Barker
+start: 2027-01-10T10:00
+place: Mount Barker
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26517&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-10-coffee-connect-greens-bull-creek
+source: greens
+party: greens
+lean: left
+title: Coffee Connect Greens Bull Creek
+start: 2027-01-10T10:30
+place: Bull Creek
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26488&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: nb-nsw.animaljusticeparty.org-campaign_launch_dianne_becker-2027-01-10
+source: ajp-nsw
+party: animal-justice-nsw
+lean: left
+title: AJP Heathcote Campaign Launch: Dianne Becker
+start: 2027-01-10T14:00
+end: 2027-01-10T17:00
+place: Sutherland
+state: NSW
+url: https://nsw.animaljusticeparty.org/campaign_launch_dianne_becker
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-11-greens-flyering-at-parramatta-train-station
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Parramatta Train Station
+start: 2027-01-11T07:30
+place: Parramatta
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26499&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4105
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Socialists In Healthcare Organising Meeting
+start: 2027-01-11T18:30
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4105
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-12-greens-flyering-at-warriewood-b-line
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Warriewood B-Line
+start: 2027-01-12T07:30
+place: Warriewood
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26487&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-12-intro-to-the-greens
+source: greens
+party: greens
+lean: left
+title: Intro To The Greens
+start: 2027-01-12T17:00
+place: Perth
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26448&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-12-campaign-working-bee
+source: greens
+party: greens
+lean: left
+title: Campaign Working Bee
+start: 2027-01-12T17:30
+place: Adelaide
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26478&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4029
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: What is Socialism ? Werribee/Tarneit
+start: 2027-01-12T18:00
+place: Werribee
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4029
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4153
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: VS Merri-bek Council By-Election: Candidate Pre-Selection
+start: 2027-01-12T18:30
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4153
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-13-greens-flyering-at-canterbury-train-station
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Canterbury Train Station
+start: 2027-01-13T07:30
+place: Canterbury
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26498&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: foe-forest_collective_meeting_january_2027
+source: foe
+party: foe-melbourne
+lean: left
+title: Forest Collective Meeting January 2027
+start: 2027-01-13T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/forest_collective_meeting_january_2027
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: foe-sustainable_cities_collective_oct423_20270113
+source: foe
+party: foe-melbourne
+lean: left
+title: Join us for a Sustainable Cities collective meeting!
+start: 2027-01-13T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20270113
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-13-how-to-build-a-movement-lessons-from-the-uk-greens-wave
+source: greens
+party: greens
+lean: left
+title: How to build a movement. Lessons from the UK Greens Wave
+start: 2027-01-13T18:00
+place: Glebe
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26480&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-14-greens-flyering-at-crows-nest-metro
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Crows Nest Metro
+start: 2027-01-14T07:30
+place: Crows Nest
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26500&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-14-waterloo-metro-greens-flyering-for-newtown-and-heffron
+source: greens
+party: greens
+lean: left
+title: Waterloo Metro: Greens Flyering for Newtown and Heffron
+start: 2027-01-14T16:45
+place: Waterloo
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-01-15-western-metro
+source: greens
+party: greens
+lean: left
+title: Local meetings: Western Metro
+start: 2027-01-15T17:30
+place: Footscray
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-dump-santos-rally-january-2027
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Dump Santos Rally January 2027
+start: 2027-01-16
+place: Adelaide
+state: SA
+url: https://www.greenleft.org.au/2027-01/event/dump-santos-rally-january-2027
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: nb-nsw.animaljusticeparty.org-parkrun_with_francesco_corda-2027-01-16
+source: ajp-nsw
+party: animal-justice-nsw
+lean: left
+title: Animal Justice Party NSW — parkrun with Francesco Corda
+start: 2027-01-16T07:30
+end: 2027-01-16T09:30
+place: Canterbury
+state: NSW
+url: https://nsw.animaljusticeparty.org/parkrun_with_francesco_corda
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-16-greens-doorknocking-for-heathcote-campaign-thirroul
+source: greens
+party: greens
+lean: left
+title: Greens Doorknocking for Heathcote Campaign - Thirroul
+start: 2027-01-16T09:00
+place: Thirroul
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26505&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-region-greens-summer-catch-up
+source: greens
+party: greens
+lean: left
+title: South West Region Greens Summer Catch Up
+start: 2027-01-16T11:00
+place: Torquay
+state: VIC
+url: https://www.victoriangreens.org/south-west-region-greens-summer-catch-up
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-01-16-northern-metro-darebin-whittlesea
+source: greens
+party: greens
+lean: left
+title: Local meetings: Northern Metro (Darebin & Whittlesea)
+start: 2027-01-16T12:00
+place: Thornbury
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-01-16-northern-metro-inner-city-yarra-melbourne
+source: greens
+party: greens
+lean: left
+title: Local meetings: Northern Metro (Inner City - Yarra & Melbourne)
+start: 2027-01-16T12:00
+place: Fitzroy
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-01-16-northern-metro-merri-bek-hume
+source: greens
+party: greens
+lean: left
+title: Local meetings: Northern Metro (Merri Bek & Hume)
+start: 2027-01-16T12:00
+place: Brunswick
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-01-16-northern-metro-outer
+source: greens
+party: greens
+lean: left
+title: Local meetings: Northern Metro (Outer)
+start: 2027-01-16T12:00
+place: Doncaster
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-01-16-south-eastern-metro
+source: greens
+party: greens
+lean: left
+title: Local meetings: South-Eastern Metro
+start: 2027-01-16T12:00
+place: Frankston
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-16-erskineville-doorknock-re-elect-jenny-leong-for-newtown
+source: greens
+party: greens
+lean: left
+title: ERSKINEVILLE DOORKNOCK: RE-ELECT JENNY LEONG FOR NEWTOWN
+start: 2027-01-16T14:00
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4115
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: CPSU Socialists talk about Socialism
+start: 2027-01-16T14:30
+place: Carlton
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4115
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: nb-www.legalisecannabis.org.au-chill_chat_bondi-2027-01-16
+source: lcp
+party: legalise-cannabis
+lean: left
+title: Chill & Chat, Bondi
+start: 2027-01-16T16:00
+place: Bondi
+state: NSW
+url: https://www.legalisecannabis.org.au/chill_chat_bondi
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-16-transgender-insurgency-campaign-catch-up
+source: greens
+party: greens
+lean: left
+title: Transgender Insurgency Campaign Catch-Up
+start: 2027-01-16T17:30
+place: Ellenbrook
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26502&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-rising-tide-non-violent-direct-action-training-muloobinba
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Rising Tide Non Violent Direct Action Training – Muloobinba
+start: 2027-01-17
+place: Newcastle
+state: NSW
+url: https://www.greenleft.org.au/2027-01/event/rising-tide-non-violent-direct-action-training-muloobinba
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-midsumma-carnival-2027-01-17
+source: greens
+party: greens
+lean: left
+title: Midsumma carnival
+start: 2027-01-17
+state: VIC
+url: https://www.victoriangreens.org/midsumma-carnival
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-cities
+source: greens
+party: greens
+lean: left
+title: Sunday Brunch: Sweltering Cities
+start: 2027-01-17T10:00
+place: Gungahlin
+state: ACT
+url: https://contact-act.greens.org.au/civicrm/event/register?id=26192&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-and-barbecue
+source: greens
+party: greens
+lean: left
+title: Yarra River Cleanup and Barbecue
+start: 2027-01-17T11:00
+state: VIC
+url: https://www.victoriangreens.org/yarra-river-cleanup-and-barbecue
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-in-the-park
+source: greens
+party: greens
+lean: left
+title: Brisbane Federal Campaign: BBQ in the park!
+start: 2027-01-17T15:00
+place: Alderley
+state: QLD
+url: https://contact-qld.greens.org.au/civicrm/event/register?id=26508&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-protecting-protest-all-community-forum
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Protecting Protest for All Community Forum
+start: 2027-01-19
+place: Western Sydney
+state: NSW
+url: https://www.greenleft.org.au/2027-01/event/protecting-protest-all-community-forum
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-19-greens-flyering-at-wolli-creek-train-station
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Wolli Creek Train Station
+start: 2027-01-19T07:30
+place: Wolli Creek
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26501&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4087
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Socialist Fightback: Class Struggle Education and Training
+start: 2027-01-19T18:00
+place: Brunswick
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4087
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-20-greens-flyering-at-chatswood-train-station
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Chatswood Train Station
+start: 2027-01-20T07:30
+place: Chatswood
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26504&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeting
+source: greens
+party: greens
+lean: left
+title: Blak Greens January Meeting
+start: 2027-01-20T19:00
+place: Online
+state: online
+url: https://www.victoriangreens.org/blak-greens-january-meeting
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-state-election-2027
+source: greens
+party: greens
+lean: left
+title: New Volunteer Welcome: NSW State Election 2027
+start: 2027-01-20T19:30
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26357&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-21-greens-flyering-at-manly-wharf
+source: greens
+party: greens
+lean: left
+title: Greens Flyering at Manly Wharf
+start: 2027-01-21T07:30
+place: Manly
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26509&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-21-sturt-election-campaign-committee-meeting-stecc
+source: greens
+party: greens
+lean: left
+title: Sturt Election Campaign Committee Meeting (StECC)
+start: 2027-01-21T18:00
+place: Payneham
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26529&reset=1
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2027-01-22
+source: xr
+party: xr-victoria
+lean: unplaced
+title: FITZROY FRIDAYS: CLIMATE VIGIL AT SARAH WITTY'S OFFICE
+start: 2027-01-22
+state: VIC
+url: https://www.facebook.com/events/1441929717180438/1601272101246198
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: foe-snow_gum_surveys_january_2027
+source: foe
+party: foe-melbourne
+lean: left
+title: Snow Gum surveys January 2027
+start: 2027-01-23T09:00
+place: Tawonga
+state: VIC
+url: https://www.melbournefoe.org.au/snow_gum_surveys_january_2027
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: foe-mt_buller_survey
+source: foe
+party: foe-melbourne
+lean: left
+title: Mt Buller survey
+start: 2027-01-23T09:30
+place: Mt Buller
+state: VIC
+url: https://www.melbournefoe.org.au/mt_buller_survey
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-23-zetland-greens-flyering-for-heffron-campaign
+source: greens
+party: greens
+lean: left
+title: Zetland: Greens Flyering for Heffron Campaign
+start: 2027-01-23T10:00
+place: Zetland
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26512&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-invasion-day-banner-painting-workshop-2027-01-23-invasion-day-banner-painting-workshop
+source: greens
+party: greens
+lean: left
+title: Invasion Day Banner Painting Workshop
+start: 2027-01-23T10:00
+place: Albion
+state: VIC
+url: https://www.victoriangreens.org/invasion-day-banner-painting-workshop
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: vicsoc-4158
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Invasion Day – Dandenong Banner & Sign Making
+start: 2027-01-23T10:00
+place: Dandenong
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4158
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-lanterns-pride-midsumma-festival-2027
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Lanterns of Pride - Midsumma Festival 2027
+start: 2027-01-23T11:00
+end: 2027-01-23T13:00
+place: Fitzroy North
+state: VIC
+url: https://www.greenleft.org.au/2027-01/event/lanterns-pride-midsumma-festival-2027
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-23-summer-hill-greens-campaign-launch
+source: greens
+party: greens
+lean: left
+title: Summer Hill Greens Campaign Launch
+start: 2027-01-23T15:00
+place: Marrickville
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26454&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: foe-snow_gum_survey_derricks_hut
+source: foe
+party: foe-melbourne
+lean: left
+title: Snow Gum survey at Derricks hut
+start: 2027-01-24T09:30
+place: Hotham Heights
+state: VIC
+url: https://www.melbournefoe.org.au/snow_gum_survey_derricks_hut
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-invasion-day-2027-gadigal-country-sydney-rally
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Invasion Day 2027 — Gadigal Country/Sydney rally
+start: 2027-01-26
+place: Sydney
+state: NSW
+url: https://www.greenleft.org.au/2027-01/event/invasion-day-2027-gadigal-country-sydney-rally
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-01-survival-day-sa-2027
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Survival Day SA 2027
+start: 2027-01-26
+place: Adelaide
+state: SA
+url: https://www.greenleft.org.au/2027-01/event/survival-day-sa-2027
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: manual-2027-01-26-6
+source: manual
+party: australian-christians
+lean: right
+title: Australia Day family celebration and 2027 launch
+start: 2027-01-26T08:30
+end: 2027-01-26T11:30
+place: Hamilton Hill
+state: WA
+url: https://www.australianchristians.org.au/events/
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: vicsoc-4157
+source: vicsoc
+party: victorian-socialists
+lean: left
+title: Invasion Day - Dandenong Contingent
+start: 2027-01-26T08:30
+place: Dandenong
+state: VIC
+url: https://www.victoriansocialists.org.au/events/4157
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-27-green-square-station-flyering-for-heffron-campaign
+source: greens
+party: greens
+lean: left
+title: Green Square Station: Flyering for Heffron Campaign
+start: 2027-01-27T17:00
+place: Alexandria
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26511&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-the-south-coast
+source: greens
+party: greens
+lean: left
+title: Let's bring the Green Wave to the South Coast!
+start: 2027-01-29T18:30
+place: Nowra
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26453&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-workshop
+source: greens
+party: greens
+lean: left
+title: Turning Priorities into Power Workshop
+start: 2027-01-30T11:00
+place: Adelaide
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26355&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-catch-up
+source: greens
+party: greens
+lean: left
+title: WA Greens Drinks in the pub catch-up
+start: 2027-01-30T15:00
+place: Chittering
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26507&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: manual-2027-01-31-2
+source: manual
+party: vthc
+lean: left
+title: Midsumma Pride March 2027: union contingent
+start: 2027-01-31
+place: St Kilda
+state: VIC
+url: https://events.weareunion.org.au/
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: nb-nsw.animaljusticeparty.org-ajp_stall_wickham_park_markets-2027-01-31
+source: ajp-nsw
+party: animal-justice-nsw
+lean: left
+title: Animal Justice Party Stall at Wickham Park Markets
+start: 2027-01-31T08:00
+end: 2027-01-31T13:00
+place: Wickham
+state: NSW
+url: https://nsw.animaljusticeparty.org/ajp_stall_wickham_park_markets
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-midsumma-march-2027-01-31-midsumma-pride-march
+source: greens
+party: greens
+lean: left
+title: Midsumma Pride March
+start: 2027-01-31T09:30
+place: St Kilda
+state: VIC
+url: https://www.victoriangreens.org/midsumma-march
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford
+source: greens
+party: greens
+lean: left
+title: Coffee with Tim Clifford
+start: 2027-01-31T10:00
+place: Bayswater
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26506&reset=1
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-01-31-queer-greens-pride-march
+source: greens
+party: greens
+lean: left
+title: Queer Greens Pride march
+start: 2027-01-31T10:00
+place: St Kilda
+state: VIC
+url: https://contact-vic.greens.org.au/civicrm/event/register?id=26184&reset=1
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: greens-you-yangs-campaign-launch-2027-01-31-you-yangs-campaign-launch
+source: greens
+party: greens
+lean: left
+title: You Yangs Campaign Launch
+start: 2027-01-31T12:00
+place: Norlane
+state: VIC
+url: https://www.victoriangreens.org/you-yangs-campaign-launch
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: nb-www.davidpocock.com.au-mobile_office_1_february-2027-02-01
+source: pocock
+party: david-pocock
+lean: left
+title: Mobile Office 1 February 2027
+start: 2027-02-01T09:00
+place: Nicholls
+state: ACT
+url: https://www.davidpocock.com.au/mobile_office_1_february
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: foe-west_community_heat_dinner_2027feb
+source: foe
+party: foe-melbourne
+lean: left
+title: West Community Heat Dinner | Act on Climate x Sweltering Cities
+start: 2027-02-01T18:00
+place: Footscray
+state: VIC
+url: https://www.melbournefoe.org.au/west_community_heat_dinner_2027feb
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: pf-south-brisbane-people-first-policy-discussion-3-2027-02-01
+source: pfirst
+party: gerard-rennick-people-first
+lean: right
+title: South Brisbane People First Policy Discussion #3
+start: 2027-02-01T18:00
+url: https://peoplesparty.org.au/events/south-brisbane-people-first-policy-discussion-3
+first_seen: 2026-12-22
+last_seen: 2026-12-24
+
+uid: greens-civicrm/event/register-2027-02-03-intro-to-the-greens
+source: greens
+party: greens
+lean: left
+title: Intro To The Greens
+start: 2027-02-03T18:00
+place: Perth
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26449&reset=1
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: manual-2027-02-04-3
+source: manual
+party: vthc
+lean: left
+title: Extreme Heat @ Work: Melbourne emergency town hall
+start: 2027-02-04T18:00
+place: Melbourne
+state: VIC
+url: https://events.weareunion.org.au/
+importance: key
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greenleft-2027-02-people-planet-profit-socialist-alliance-nsw-election-launch
+source: greenleft
+party: socialist-alliance
+lean: left
+title: People & Planet Before Profit: Socialist Alliance NSW election launch
+start: 2027-02-06
+place: Sydney
+state: NSW
+url: https://www.greenleft.org.au/2027-02/event/people-planet-profit-socialist-alliance-nsw-election-launch
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-02-06-eastern-vic
+source: greens
+party: greens
+lean: left
+title: Local meetings: Eastern Vic
+start: 2027-02-06T12:00
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-02-06-north-eastern-metro
+source: greens
+party: greens
+lean: left
+title: Local meetings: North-Eastern Metro
+start: 2027-02-06T12:00
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-02-06-northern-vic
+source: greens
+party: greens
+lean: left
+title: Local meetings: Northern Vic
+start: 2027-02-06T12:00
+place: Bendigo
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-02-06-southern-metro
+source: greens
+party: greens
+lean: left
+title: Local meetings: Southern Metro
+start: 2027-02-06T12:00
+place: Prahran
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-branch-social-event-grazeland-spotswood-2027-02-06-branch-social-event-grazeland-spotswood
+source: greens
+party: greens
+lean: left
+title: Branch Social Event: Grazeland Spotswood
+start: 2027-02-06T15:00
+place: Spotswood
+state: VIC
+url: https://www.victoriangreens.org/branch-social-event-grazeland-spotswood
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-02-rising-tide-non-violent-direct-action-training-muloobinba
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Rising Tide Non Violent Direct Action Training – Muloobinba
+start: 2027-02-07
+place: Newcastle
+state: NSW
+url: https://www.greenleft.org.au/2027-02/event/rising-tide-non-violent-direct-action-training-muloobinba
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greens-pride-street-party-2027-02-07
+source: greens
+party: greens
+lean: left
+title: Pride street party
+start: 2027-02-07
+place: Fitzroy
+state: VIC
+url: https://www.victoriangreens.org/pride-street-party
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: manual-2027-02-20-1
+source: manual
+party: cpac-australia
+lean: right
+title: CPAC WA 2027 conference and gala dinner
+start: 2027-02-20T08:45
+end: 2027-02-20T23:00
+place: Perth
+state: WA
+url: https://www.cpac.network/event/cpac-wa-2027-6
+importance: key
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival
+source: greens
+party: greens
+lean: left
+title: Greens at the Geelong Rainbow Festival
+start: 2027-02-20T10:00
+place: Geelong
+state: VIC
+url: https://www.victoriangreens.org/geelong-rainbow-festival
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-meeting
+source: greens
+party: greens
+lean: left
+title: Queer Greens General Meeting
+start: 2027-02-21T15:00
+state: VIC
+url: https://www.victoriangreens.org/queer-greens-general-meeting
+first_seen: 2026-12-20
+last_seen: 2026-12-24
+
+uid: greenleft-2027-02-student-strike-climate-gadigal-country-sydney
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Student strike for climate — Gadigal Country (Sydney)
+start: 2027-02-23
+place: Sydney
+state: NSW
+url: https://www.greenleft.org.au/2027-02/event/student-strike-climate-gadigal-country-sydney
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027
+source: greenleft
+party: socialist-alliance
+lean: left
+title: The People's Blockade of the World's Largest Coal Port 2027
+start: 2027-02-25
+place: Newcastle
+state: NSW
+url: https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-largest-coal-port-2027
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: manual-2027-02-25-4
+source: manual
+party: vthc
+lean: left
+title: Extreme Heat @ Work: Greater Geelong emergency town hall
+start: 2027-02-25T18:00
+place: Geelong
+state: VIC
+url: https://events.weareunion.org.au/
+importance: key
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: nb-www.davidpocock.com.au-mobile_office_2_mar_2027_20270201-2027-03-02
+source: pocock
+party: david-pocock
+lean: left
+title: Mobile Office 2 March 2027
+start: 2027-03-02T09:00
+place: Watson
+state: ACT
+url: https://www.davidpocock.com.au/mobile_office_2_mar_2027_20270201
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: nb-www.davidpocock.com.au-town_hall_2_march_2027-2027-03-02
+source: pocock
+party: david-pocock
+lean: left
+title: Town Hall 2 March
+start: 2027-03-02T18:00
+place: Canberra
+state: ACT
+url: https://www.davidpocock.com.au/town_hall_2_march_2027
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: manual-2027-03-05-5
+source: manual
+party: vthc
+lean: left
+title: International Working Women's Day training
+start: 2027-03-05T09:00
+place: Melbourne
+state: VIC
+url: https://events.weareunion.org.au/
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: greenleft-2027-03-march-march-forests
+source: greenleft
+party: socialist-alliance
+lean: left
+title: March in March for the Forests
+start: 2027-03-07
+place: Newcastle
+state: NSW
+url: https://www.greenleft.org.au/2027-03/event/march-march-forests
+first_seen: 2026-12-21
+last_seen: 2026-12-24
+
+uid: foe-climate_adaptation_fair_2027
+source: foe
+party: foe-melbourne
+lean: left
+title: Climate Adaptation Fair 2027
+start: 2027-03-14T11:00
+place: North Melbourne
+state: VIC
+url: https://www.melbournefoe.org.au/climate_adaptation_fair_2027
+first_seen: 2026-12-24
+last_seen: 2026-12-24
+
+uid: pf-people-first-event-chris-reynolds-and-deb-yule-as-speakers-2027-03-20
+source: pfirst
+party: gerard-rennick-people-first
+lean: right
+title: People First Event - Chris Reynolds and Deb Yuille as speakers
+start: 2027-03-20T13:30
+place: East Brisbane
+state: QLD
+url: https://peoplesparty.org.au/events/people-first-event-chris-reynolds-and-deb-yule-as-speakers
+first_seen: 2026-12-22
+last_seen: 2026-12-24
+
+uid: ical-may-day-2027-05-01
+source: rahu-ical
+party: rahu
+lean: unplaced
+title: May Day 🚩🏴
+start: 2027-05-01
+end: 2027-05-02
+state: VIC
+url: https://www.rahu.org.au/events
+first_seen: 2026-12-23
+last_seen: 2026-12-24
+
+uid: pf-ridgelands-show-2027-2027-05-29
+source: pfirst
+party: gerard-rennick-people-first
+lean: right
+title: Ridgelands Show 2027
+start: 2027-05-29T08:00
+place: Ridgelands
+state: QLD
+url: https://peoplesparty.org.au/events/ridgelands-show-2027
+first_seen: 2026-12-22
+last_seen: 2026-12-24
+
+uid: pf-mt-larcom-show-2027-2027-06-19
+source: pfirst
+party: gerard-rennick-people-first
+lean: right
+title: Mt Larcom Show 2027
+start: 2027-06-19T08:30
+place: Mount Larcom
+state: QLD
+url: https://peoplesparty.org.au/events/mt-larcom-show-2027
+first_seen: 2026-12-22
+last_seen: 2026-12-24
+
+uid: pf-christmas-in-july-2027-07-17
+source: pfirst
+party: gerard-rennick-people-first
+lean: right
+title: Christmas in July 2027
+start: 2027-07-17T11:30
+url: https://peoplesparty.org.au/events/christmas-in-july
+first_seen: 2026-12-22
+last_seen: 2026-12-24
