@@ -651,7 +651,7 @@ def foe(get, today, repeats=4):
     return kept
 
 
-# key: (name shown on the page, party or group id in parties.csv/orgs.csv, reader)
+# key: (name shown on the page, party or group id in parties.rec/orgs.rec, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
     "greens": ("Australian Greens", "greens", greens),

@@ -1,0 +1,76 @@
+%rec: Watched
+%key: party
+%mandatory: party status
+%allowed: party status
+
+party: labor
+status: no events listed
+
+party: sustainable-australia
+status: no events listed
+
+party: nationals
+status: no events listed
+
+party: one-nation
+status: no events listed
+
+party: libertarian
+status: no events listed
+
+party: citizens-party
+status: no events listed
+
+party: australian-christians
+status: check by hand
+
+party: community-strong
+status: no events listed
+
+party: heart-party
+status: check by hand
+
+party: labor-nsw
+status: no events listed
+
+party: labor-wa
+status: check by hand
+
+party: nationals-nsw
+status: no events listed
+
+party: electronic-frontiers-australia
+status: blocked by a bot check
+
+party: accountability-round-table
+status: blocked by a bot check
+
+party: council-watch
+status: check by hand
+
+party: democracy-in-colour
+status: no events listed
+
+party: ipa
+status: no events listed
+
+party: vthc
+status: check by hand
+
+party: turning-point-australia
+status: no events listed
+
+party: cpac-australia
+status: check by hand
+
+party: australian-christian-lobby
+status: check by hand
+
+party: cis
+status: check by hand
+
+party: menzies-research-centre
+status: check by hand
+
+party: dai-le-frank-carbone
+status: no events listed

@@ -1,0 +1,8 @@
+%rec: SuburbState
+%key: place
+%mandatory: place
+%allowed: place state
+%type: state enum ACT NSW NT QLD SA TAS VIC WA
+
+place: Bondi
+state: NSW

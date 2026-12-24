@@ -14,13 +14,17 @@ on:
       - sources.py
       - update.py
       - parties.py
-      - parties.csv
-      - orgs.csv
-      - tags.csv
+      - parties.rec
+      - orgs.rec
+      - tags.rec
       - hide.txt
       - manual.rec
       - recfile.py
-      - localities.csv
+      - tables.py
+      - importance.rec
+      - dates.rec
+      - suburb_states.rec
+      - localities.rec
       - docs/logos/**
       - .github/workflows/update.yml
   schedule:
@@ -65,7 +69,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.rec status.csv watched.csv localities.csv docs
+          git add events.rec status.rec watched.rec localities.rec suburb_states.rec browser.rec docs
           git diff --cached --quiet || git commit -m "Update events"
           git push
 

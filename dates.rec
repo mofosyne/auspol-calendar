@@ -1,0 +1,297 @@
+%rec: Date
+%mandatory: start kind label source
+%allowed: start end kind state label source about more
+%type: kind enum holiday sitting election observance
+%type: state enum ACT NSW NT QLD SA TAS VIC WA
+
+start: 2026-12-25
+kind: holiday
+state: VIC
+label: Christmas Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+
+start: 2026-12-26
+kind: holiday
+state: VIC
+label: Boxing Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+
+start: 2026-12-28
+kind: holiday
+state: VIC
+label: Boxing Day holiday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+
+start: 2027-01-01
+kind: holiday
+state: VIC
+label: New Year's Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-01-26
+kind: holiday
+state: VIC
+label: Australia Day public holiday / Invasion Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-03-08
+kind: holiday
+state: VIC
+label: Labour Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-03-26
+kind: holiday
+state: VIC
+label: Good Friday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-03-27
+kind: holiday
+state: VIC
+label: Easter Saturday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-03-28
+kind: holiday
+state: VIC
+label: Easter Sunday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-03-29
+kind: holiday
+state: VIC
+label: Easter Monday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-04-25
+kind: holiday
+state: VIC
+label: Anzac Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-06-14
+kind: holiday
+state: VIC
+label: King's Birthday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-11-02
+kind: holiday
+state: VIC
+label: Melbourne Cup Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-12-25
+kind: holiday
+state: VIC
+label: Christmas Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-12-26
+kind: holiday
+state: VIC
+label: Boxing Day
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-12-27
+kind: holiday
+state: VIC
+label: Christmas Day holiday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-12-28
+kind: holiday
+state: VIC
+label: Boxing Day holiday
+source: https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
+start: 2027-02-02
+end: 2027-02-04
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-02-08
+end: 2027-02-11
+kind: sitting
+label: Federal Parliament sits (House only)
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-03-09
+end: 2027-03-11
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-03-22
+end: 2027-03-24
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-04-06
+end: 2027-04-08
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-05-11
+end: 2027-05-13
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-05-24
+end: 2027-05-27
+kind: sitting
+label: Federal Parliament sits (House only)
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-06-01
+end: 2027-06-03
+kind: sitting
+label: Federal Parliament sits (House only)
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-06-21
+end: 2027-06-24
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-06-28
+end: 2027-07-01
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-08-16
+kind: sitting
+label: Federal Parliament sits (Senate only)
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-08-17
+end: 2027-08-19
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-08-23
+end: 2027-08-26
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-09-13
+end: 2027-09-16
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-10-05
+end: 2027-10-07
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-10-11
+end: 2027-10-14
+kind: sitting
+label: Federal Parliament sits (House only)
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-11-08
+end: 2027-11-11
+kind: sitting
+label: Federal Parliament sits (Senate only)
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-11-15
+end: 2027-11-18
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-11-29
+end: 2027-12-02
+kind: sitting
+label: Federal Parliament sits
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+
+start: 2027-05-11
+kind: election
+label: Federal Budget
+source: https://www.pmc.gov.au/resources/parliamentary-sittings
+about: The federal government's statement of expected revenue and spending for the coming financial year.
+more: https://en.wikipedia.org/wiki/Australian_federal_budget
+
+start: 2027-01-17
+end: 2027-02-07
+kind: observance
+state: VIC
+label: Midsumma Festival
+source: https://www.midsumma.org.au/
+about: A celebration of LGBTQIA+ arts and cultures held each year over about three weeks in January and February in Melbourne.
+more: https://en.wikipedia.org/wiki/Midsumma_Festival
+
+start: 2027-01-17
+kind: observance
+state: VIC
+label: Midsumma Carnival
+source: https://www.midsumma.org.au/
+about: The opening-day event of the Midsumma Festival, Melbourne's annual LGBTQIA+ arts and culture celebration.
+more: https://en.wikipedia.org/wiki/Midsumma_Festival
+
+start: 2027-01-31
+kind: observance
+state: VIC
+label: Midsumma Pride March
+source: https://www.midsumma.org.au/
+about: The pride march held during the Midsumma Festival, Melbourne's annual LGBTQIA+ arts and culture celebration.
+more: https://en.wikipedia.org/wiki/Midsumma_Festival
+
+start: 2027-02-07
+kind: observance
+state: VIC
+label: Victoria's Pride
+source: https://www.midsumma.org.au/
+about: A closing event of the Midsumma Festival, Melbourne's annual LGBTQIA+ arts and culture celebration.
+more: https://en.wikipedia.org/wiki/Midsumma_Festival
+
+start: 2027-03-08
+kind: observance
+label: International Women's Day
+source: https://www.un.org/en/observances/womens-day
+about: Marked on 8 March each year, commemorating women's fight for equality and the women's rights movement.
+more: https://en.wikipedia.org/wiki/International_Women's_Day
+
+start: 2027-05-27
+end: 2027-06-03
+kind: observance
+label: National Reconciliation Week
+source: https://www.reconciliation.org.au/our-work/national-reconciliation-week/
+about: A week to celebrate Indigenous history and culture and encourage discussion of reconciliation. It began in 1993 as a Week of Prayer for Reconciliation.
+more: https://en.wikipedia.org/wiki/National_Reconciliation_Week
+
+start: 2027-07-04
+end: 2027-07-11
+kind: observance
+label: NAIDOC Week (first week of July; 2027 dates not yet announced)
+source: https://www.naidoc.org.au/
+about: An Australian observance running from the first Sunday in July for a week, celebrating the history, culture and achievements of Aboriginal and Torres Strait Islander peoples. NAIDOC stands for National Aborigines and Islanders Day Observance Committee.
+more: https://en.wikipedia.org/wiki/NAIDOC_Week
+
+start: 2027-09-15
+kind: observance
+label: International Day of Democracy
+source: https://www.un.org/en/observances/democracy-day
+about: Observed on 15 September since the United Nations General Assembly resolved in 2007 to promote and uphold the principles of democracy.
+more: https://en.wikipedia.org/wiki/International_Day_of_Democracy
+
+start: 2027-12-10
+kind: observance
+label: Human Rights Day
+source: https://www.un.org/en/observances/human-rights-day
+about: Observed around the world on 10 December each year.
+more: https://en.wikipedia.org/wiki/Human_Rights_Day

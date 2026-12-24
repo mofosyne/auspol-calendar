@@ -1,0 +1,58 @@
+%rec: Tag
+%key: tag
+%mandatory: tag pattern
+%allowed: tag pattern
+
+tag: rally
+pattern: rally|protest|march\b|picket|contingent|speak.?out|blockade|strike
+
+tag: meeting
+pattern: meeting|branch|caucus|\bagm\b|local.meetings|catch.?up
+
+tag: social
+pattern: party|picnic|\bsocial\b|celebrat|bbq|barbecue|lunch|drinks|pint|dinner|gala|lanterns
+
+tag: volunteer
+pattern: shift|stall|working.bee|poster.run|door.?knock|set.?up|pack.?down|banner|sign.with|clean.?up
+
+tag: talk
+pattern: forum|lecture|\btalk|panel|politics.over|what.is|q&a|debrief
+
+tag: training
+pattern: training|workshop|school|education
+
+tag: conference
+pattern: conference
+
+tag: campaign
+pattern: campaign|launch|by-election|candidate|you.yangs
+
+tag: treaty
+pattern: treaty|invasion.day|blak
+
+tag: pride
+pattern: pride|midsumma|queer
+
+tag: palestine
+pattern: palestine|genocide|zionis
+
+tag: climate
+pattern: climate|santos|coal|forest
+
+tag: digital-rights
+pattern: privacy|surveillance|encrypt|digital.rights|data.retention|online.safety
+
+tag: democracy
+pattern: democra|electoral|citizens.?(jury|assembl)|sortition|integrity|accountabil|proportional.representation
+
+tag: think-tank
+pattern: (?!x)x
+
+tag: campaigning
+pattern: (?!x)x
+
+tag: housing
+pattern: \brent|renter|tenant|public.housing|housing
+
+tag: unions
+pattern: \bunion|workers|wage|delegate

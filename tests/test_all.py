@@ -14,6 +14,7 @@ import site_builder
 import sources
 import browser
 import recfile
+import tables
 import update
 
 TODAY = date(2026, 12, 18)
@@ -100,7 +101,7 @@ class Sources(unittest.TestCase):
         rows = [{"place": "Bondi", "state": ""}, {"place": "Richmond", "state": ""}, {"place": "Fitzroy", "state": "VIC"},
                 {"place": "", "state": ""}, {"place": "Bondi", "state": ""}]
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "suburb_states.csv"
+            path = Path(folder) / "suburb_states.rec"
             update.fill_states(rows, path, lookup)
             self.assertEqual([r["state"] for r in rows], ["NSW", "", "VIC", "", "NSW"])
             self.assertEqual(sorted(asked), ["Bondi", "Richmond"])  # each suburb once; Fitzroy already has a state
@@ -467,10 +468,10 @@ class Site(unittest.TestCase):
             asked.append(place)
             return None if place.startswith("nowhere") else (-37.8, 145.0)
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "localities.csv"
+            path = Path(tmp) / "localities.rec"
             update.locate(rows, path, lookup)
             update.locate(rows, path, lookup)  # cached: nothing asked again
-            saved = update.read_csv(path)
+            saved = update.read_table(path)
         self.assertEqual(asked, ["brunswick, Victoria", "nowhere, Victoria", "richmond, New South Wales", "st kilda, Victoria"])
         self.assertEqual([(r["place"], r["lat"]) for r in saved],
                          [("brunswick, vic", "-37.8"), ("nowhere, vic", ""), ("richmond, nsw", "-37.8"), ("st kilda, vic", "-37.8")])
@@ -773,8 +774,16 @@ class Recfiles(unittest.TestCase):
                "url": "https://example.org/e", "first_seen": "2026-12-21", "last_seen": "2026-12-24"}
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "events.rec"
-            recfile.write(path, update.EVENTS_HEAD, [row], update.FIELDS)
+            tables.write(path, [row])
             self.assertEqual(update.read_events(path), [row])
+
+    def test_every_table_file_matches_its_schema(self):
+        for name in tables.TABLES:
+            text = (update.ROOT / name).read_text(encoding="utf-8")
+            self.assertTrue(text.startswith(tables.head(name) + "\n"), f"{name}: header differs from tables.py")
+            schema, records = recfile.parse(text, name)
+            recfile.validate(schema, records, name)
+            self.assertEqual(schema["allowed"], tables.fields(name))
 
     def test_committed_data_files_are_valid(self):
         events = update.read_events(update.ROOT / "events.rec")

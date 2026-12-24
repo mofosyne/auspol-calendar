@@ -1,0 +1,61 @@
+%rec: Status
+%key: source
+%mandatory: source
+%allowed: source last_ok error
+
+source: greens
+last_ok: 2026-12-24
+
+source: vicsoc
+last_ok: 2026-12-24
+
+source: fusion
+last_ok: 2026-12-24
+
+source: greenleft
+last_ok: 2026-12-24
+
+source: drw
+last_ok: 2026-12-24
+
+source: cip
+last_ok: 2026-12-24
+
+source: dod
+last_ok: 2026-12-24
+
+source: rahu
+last_ok: 2026-12-24
+
+source: democrats
+last_ok: 2026-12-24
+
+source: tai
+last_ok: 2026-12-24
+
+source: xr
+last_ok: 2026-12-24
+
+source: foe
+last_ok: 2026-12-24
+
+source: pfirst
+last_ok: 2026-12-24
+
+source: ajp-vic
+last_ok: 2026-12-24
+
+source: ajp-nsw
+last_ok: 2026-12-24
+
+source: lcp
+last_ok: 2026-12-24
+
+source: family-first
+last_ok: 2026-12-24
+
+source: pocock
+last_ok: 2026-12-24
+
+source: rahu-ical
+last_ok: 2026-12-24

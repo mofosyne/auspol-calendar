@@ -94,12 +94,13 @@ def validate(schema, records, path="<text>"):
 
 
 def read(path, fields=None):
-    """Records as dicts. With `fields`, every record has all of them ("" when missing)."""
+    """Records as dicts, each with every field of the file's header (or of `fields`) and "" where left out."""
     path = Path(path)
     if not path.exists():
         return []
     schema, records = parse(path.read_text(encoding="utf-8"), path.name)
     validate(schema, records, path.name)
+    fields = fields or schema["allowed"]
     return [{f: r.get(f, "") for f in fields} for r in records] if fields else records
 
 

@@ -1,0 +1,33 @@
+%rec: Browser
+%key: party
+%mandatory: party result
+%allowed: party result date
+%type: result enum works blocked error
+
+party: citizens-party
+result: blocked
+date: 2026-12-24
+
+party: electronic-frontiers-australia
+result: works
+date: 2026-12-24
+
+party: accountability-round-table
+result: blocked
+date: 2026-12-24
+
+party: council-watch
+result: works
+date: 2026-12-24
+
+party: democracy-in-colour
+result: works
+date: 2026-12-24
+
+party: foe-melbourne
+result: works
+date: 2026-12-24
+
+party: reform-australia
+result: blocked
+date: 2026-12-23

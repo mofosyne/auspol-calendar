@@ -1,0 +1,332 @@
+%rec: Locality
+%key: place
+%mandatory: place
+%allowed: place lat lon
+
+place: adelaide, sa
+lat: -34.9282
+lon: 138.5999
+
+place: aitkenvale, qld
+lat: -19.2988
+lon: 146.7694
+
+place: albion, vic
+lat: -37.7772
+lon: 144.8244
+
+place: alderley, qld
+lat: -27.4258
+lon: 153.0023
+
+place: alexandria, nsw
+lat: -33.9092
+lon: 151.1921
+
+place: auburn, nsw
+lat: -33.8546
+lon: 151.0256
+
+place: ballarat east, vic
+lat: -37.5646
+lon: 143.897
+
+place: ballarat, vic
+lat: -37.5623
+lon: 143.8606
+
+place: bayswater, wa
+lat: -31.909
+lon: 115.9039
+
+place: bendigo, vic
+lat: -36.759
+lon: 144.2827
+
+place: bridgewater, sa
+lat: -35.0094
+lon: 138.7624
+
+place: brunswick, vic
+lat: -37.7665
+lon: 144.9613
+
+place: bull creek, wa
+lat: -32.0471
+lon: 115.8541
+
+place: camperdown, nsw
+lat: -33.8896
+lon: 151.1801
+
+place: canberra, act
+lat: -35.2976
+lon: 149.1013
+
+place: canterbury, nsw
+lat: -33.913
+lon: 151.117
+
+place: carlton, vic
+lat: -37.8004
+lon: 144.9684
+
+place: chatswood, nsw
+lat: -33.7967
+lon: 151.1814
+
+place: chittering, wa
+lat: -31.3602
+lon: 116.0674
+
+place: coburg, vic
+lat: -37.745
+lon: 144.9643
+
+place: collingwood, vic
+lat: -37.8021
+lon: 144.9881
+
+place: crows nest, nsw
+lat: -33.8256
+lon: 151.2015
+
+place: dandenong, vic
+lat: -37.9901
+lon: 145.2098
+
+place: djilang / geelong, vic
+lat: -38.1493
+lon: 144.3598
+
+place: doncaster, vic
+lat: -37.7848
+lon: 145.1238
+
+place: east brisbane, qld
+lat: -27.4831
+lon: 153.0464
+
+place: ellenbrook, wa
+lat: -31.7827
+lon: 115.9666
+
+place: fitzroy north, vic
+lat: -37.7833
+lon: 144.9837
+
+place: fitzroy, vic
+lat: -37.801
+lon: 144.9793
+
+place: footscray, vic
+lat: -37.7981
+lon: 144.8973
+
+place: frankston, vic
+lat: -38.1457
+lon: 145.1264
+
+place: geelong, vic
+lat: -38.1493
+lon: 144.3598
+
+place: glebe, nsw
+lat: -33.8778
+lon: 151.1862
+
+place: glenunga, sa
+lat: -34.9506
+lon: 138.6392
+
+place: gungahlin, act
+lat: -35.1789
+lon: 149.1237
+
+place: hamilton hill, wa
+lat: -32.0845
+lon: 115.7795
+
+place: hotham heights, vic
+lat: -37.0238
+lon: 147.1462
+
+place: kensington, vic
+lat: -37.7939
+lon: 144.9306
+
+place: keysborough, vic
+lat: -38.0054
+lon: 145.1674
+
+place: little river, vic
+lat: -37.8875
+lon: 144.4718
+
+place: manly, nsw
+lat: -33.7972
+lon: 151.288
+
+place: marrickville, nsw
+lat: -33.9104
+lon: 151.1561
+
+place: melbourne, vic
+lat: -37.8142
+lon: 144.9632
+
+place: mordialloc, vic
+lat: -38.0059
+lon: 145.0873
+
+place: mount barker, sa
+lat: -35.0641
+lon: 138.8586
+
+place: mount larcom, qld
+lat: -23.7606
+lon: 151.0243
+
+place: mt buller, vic
+lat: -37.2695
+lon: 146.4009
+
+place: naarm / melbourne, vic
+lat: -37.8142
+lon: 144.9632
+
+place: newcastle, nsw
+lat: -32.9193
+lon: 151.7795
+
+place: newport, vic
+lat: -37.8423
+lon: 144.8836
+
+place: nicholls, act
+lat: -35.1872
+lon: 149.0965
+
+place: norlane, vic
+lat: -38.0919
+lon: 144.3537
+
+place: north melbourne, vic
+lat: -37.8076
+lon: 144.9424
+
+place: nowra, nsw
+lat: -34.8741
+lon: 150.6005
+
+place: pakenham, vic
+lat: -38.0806
+lon: 145.4863
+
+place: parramatta, nsw
+lat: -33.814
+lon: 151.0027
+
+place: payneham, sa
+lat: -34.8989
+lon: 138.6422
+
+place: perth, wa
+lat: -31.9559
+lon: 115.8606
+
+place: prahran, vic
+lat: -37.85
+lon: 144.9898
+
+place: preston, vic
+lat: -37.7419
+lon: 145.0078
+
+place: reservoir, vic
+lat: -37.7168
+lon: 145.007
+
+place: ridgelands, qld
+lat: -23.2489
+lon: 150.2848
+
+place: ringwood, vic
+lat: -37.8159
+lon: 145.2291
+
+place: spotswood, vic
+lat: -37.8307
+lon: 144.8859
+
+place: springvale, vic
+lat: -37.9497
+lon: 145.1539
+
+place: st kilda, vic
+lat: -37.8638
+lon: 144.9816
+
+place: stanwell park, nsw
+lat: -34.2289
+lon: 150.9881
+
+place: sunbury, vic
+lat: -37.5797
+lon: 144.7295
+
+place: sutherland, nsw
+lat: -34.0717
+lon: 151.0493
+
+place: sydney, nsw
+lat: -33.8698
+lon: 151.2083
+
+place: tawonga, vic
+lat: -36.6738
+lon: 147.1712
+
+place: thirroul, nsw
+lat: -34.3165
+lon: 150.9189
+
+place: thornbury, vic
+lat: -37.755
+lon: 144.9986
+
+place: torquay, vic
+lat: -38.3267
+lon: 144.3134
+
+place: warriewood, nsw
+lat: -33.6903
+lon: 151.2943
+
+place: waterloo, nsw
+lat: -33.9003
+lon: 151.2073
+
+place: watson, act
+lat: -35.2348
+lon: 149.1594
+
+place: werribee, vic
+lat: -37.8995
+lon: 144.6609
+
+place: western sydney, nsw
+lat: -33.7531
+lon: 150.6589
+
+place: wickham, nsw
+lat: -32.9233
+lon: 151.7594
+
+place: wolli creek, nsw
+lat: -33.9285
+lon: 151.154
+
+place: zetland, nsw
+lat: -33.9077
+lon: 151.2082

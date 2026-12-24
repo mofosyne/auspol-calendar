@@ -1,0 +1,455 @@
+%rec: Party
+%key: id
+%mandatory: id name lean
+%allowed: id name lean registered lean_basis website events_url empty_text checked about policies_url wikipedia
+%type: lean enum left right unplaced
+
+id: labor
+name: Australian Labor Party - Victorian Branch
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://www.viclabor.org.au
+events_url: https://www.viclabor.org.au/events
+empty_text: No upcoming events available
+checked: 2026-12-18
+about: Steady, government-led growth: public investment in jobs, health and services, and a planned shift to clean energy that keeps workers in work.
+policies_url: https://viclabor.com.au/wp-content/uploads/2024/08/Platform-22-26-VicLabor.pdf
+wikipedia: https://en.wikipedia.org/wiki/Victorian_Labor_Party
+
+id: greens
+name: Australian Greens Victoria
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://greens.org.au/vic
+events_url: https://greens.org.au/events/vic/all
+checked: 2026-12-18
+about: A more equal society and a protected natural world: a larger role for government in the economy, stronger rights for workers and renters, and urgent action on climate and ecosystems.
+policies_url: https://greens.org.au/vic/policies
+wikipedia: https://en.wikipedia.org/wiki/Victorian_Greens
+
+id: victorian-socialists
+name: Victorian Socialists
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://www.victoriansocialists.org.au
+events_url: https://www.victoriansocialists.org.au/events
+checked: 2026-12-18
+about: Shifting wealth and power from the rich and big business to working people, mainly through public housing, public services and taxing the wealthy.
+policies_url: https://www.victoriansocialists.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Victorian_Socialists
+
+id: socialist-alliance
+name: Socialist Alliance
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://socialist-alliance.org
+events_url: https://www.greenleft.org.au/events
+checked: 2026-12-18
+about: Replacing profit with public ownership: nationalising key industries, heavily taxing wealth, guaranteeing housing and health, and expanding civil and minority rights.
+policies_url: https://socialist-alliance.org/policy
+wikipedia: https://en.wikipedia.org/wiki/Socialist_Alliance_(Australia)
+
+id: animal-justice
+name: Animal Justice Party
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://vic.animaljusticeparty.org
+events_url: https://vic.animaljusticeparty.org/events
+checked: 2026-12-18
+about: Treating animals as beings with their own interests: ending their use for food, sport and entertainment where it causes suffering, alongside a broader push for environmental protection.
+policies_url: https://www.animaljusticeparty.org/our_policies
+wikipedia: https://en.wikipedia.org/wiki/Animal_Justice_Party
+
+id: legalise-cannabis
+name: Legalise Cannabis Victoria
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://www.lcvicparty.org.au
+events_url: https://www.legalisecannabis.org.au/events
+checked: 2026-12-22
+about: Ending the criminalisation of cannabis and treating its use as a health matter, with a wider social-justice focus.
+wikipedia: https://en.wikipedia.org/wiki/Legalise_Cannabis_Australia
+
+id: sustainable-australia
+name: Affordable Housing Now – Sustainable Australia Party
+lean: left
+registered: AEC VIC
+lean_basis: Grouped with the left-leaning how-to-vote registrants
+website: https://www.sustainableaustralia.org.au
+events_url: https://www.sustainableaustralia.org.au/events
+empty_text: No events found
+checked: 2026-12-21
+about: Slowing population growth to make housing affordable and cities liveable, with a cleaner, less donor-driven politics.
+policies_url: https://www.sustainableaustralia.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Sustainable_Australia_Party
+
+id: fusion
+name: Fusion Party
+lean: left
+registered: AEC
+lean_basis: Policy compass: economic −0.25, social −0.28
+website: https://www.fusionparty.org.au
+events_url: https://www.fusionparty.org.au/events/
+checked: 2026-12-18
+about: Redesigning systems from first principles: a guaranteed income, tax reform built on land, better public transport and a more representative, transparent democracy.
+policies_url: https://vic.fusionparty.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Fusion_Party_(Australia)
+
+id: democrats
+name: Australian Democrats
+lean: left
+registered: AEC VIC
+lean_basis: A centrist, social-liberal party, often described as centre-left (its card data alone didn't place it)
+website: https://vic.democrats.org.au
+events_url: https://events.humanitix.com/host/612c88a6a33c960e65615a90
+checked: 2026-12-22
+about: Practical, evidence-based government with tighter accountability, especially over how big public projects are approved and spent.
+policies_url: https://vic.democrats.org.au/policies/
+wikipedia: https://en.wikipedia.org/wiki/Australian_Democrats
+
+id: liberal
+name: Liberal Party of Australia – Victorian Division
+lean: right
+registered: AEC VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://vicliberal.org.au
+checked: 2026-12-18
+about: Lower costs through smaller government: fewer taxes and less red tape for business, cheaper energy over climate targets, lower immigration and a firm line on crime and borders.
+policies_url: https://vicliberal.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Victorian_Liberal_Party
+
+id: nationals
+name: National Party of Australia - Victoria
+lean: right
+registered: AEC VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://vic.nationals.org.au
+events_url: https://vic.nationals.org.au/events/list/
+empty_text: There are no upcoming events
+checked: 2026-12-18
+about: A better deal for regional Victoria: lower taxes and housing costs, a fair share of infrastructure, and more police and tougher bail.
+policies_url: https://vic.nationals.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Victorian_National_Party
+
+id: one-nation
+name: One Nation Victoria
+lean: right
+registered: AEC VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://vic.onenation.org.au
+events_url: https://vic.onenation.org.au/events
+empty_text: Nothing can be found right now
+checked: 2026-12-18
+about: Putting Australia first: cheaper energy from its own resources, less international and climate commitment, and less government spending and regulation.
+policies_url: https://vic.onenation.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/One_Nation
+
+id: libertarian
+name: Libertarian Party (formerly Liberal Democrats)
+lean: right
+registered: AEC VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://www.vic.libertarians.org.au
+events_url: https://www.vic.libertarians.org.au/events
+empty_text: There are currently no upcoming events
+checked: 2026-12-18
+about: Less government in people's lives: open markets, personal choice in schooling and energy, and individual rights, paired with a tough line on repeat violent crime.
+policies_url: https://www.libertarians.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Libertarian_Party_(Australia)
+
+id: family-first
+name: Family First Victoria
+lean: right
+registered: AEC VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://www.familyfirstparty.org.au
+events_url: https://www.familyfirstparty.org.au/events
+checked: 2026-12-22
+about: Strengthening traditional families: helping parents raise their own children, protecting religious freedom and resisting progressive social change.
+policies_url: https://www.familyfirstparty.org.au/policy
+wikipedia: https://en.wikipedia.org/wiki/Family_First_Party_(2021)
+
+id: shooters-fishers-farmers
+name: Shooters, Fishers and Farmers Party Victoria
+lean: right
+registered: AEC VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://www.vicshootersfishersandfarmers.org.au
+checked: 2026-12-21
+about: Standing up for regional and outdoor Australia: protecting farming, fishing and hunting access and cheap reliable energy from city-made rules and climate regulation.
+policies_url: https://www.vicshootersfishersandfarmers.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Shooters,_Fishers_and_Farmers_Party
+
+id: dlp
+name: Democratic Labour Party (DLP)
+lean: right
+registered: VIC
+lean_basis: Grouped with the right-leaning how-to-vote registrants
+website: https://www.dlp.net.au
+checked: 2026-12-23
+about: Social conservatism with a pro-worker economy: support for families and homemakers, local manufacturing, lower immigration and traditional values.
+wikipedia: https://en.wikipedia.org/wiki/Democratic_Labour_Party_(Australia,_1978)
+
+id: citizens-party
+name: Australian Citizens Party (Victorian Division)
+lean: right
+registered: AEC VIC
+lean_basis: Left-leaning parties' how-to-vote cards ranked it below Labor every time (102 shared cards)
+website: https://citizensparty.org.au
+events_url: https://citizensparty.org.au/events
+empty_text: No events scheduled at this time
+checked: 2026-12-21
+about: Taking finance and essential services back into public hands: public banking and electricity, curbs on speculation, and a foreign policy independent of allies.
+policies_url: https://citizensparty.org.au/policies
+wikipedia: https://en.wikipedia.org/wiki/Australian_Citizens_Party
+
+id: republican-maga
+name: The Republican Make Australia Great Again
+lean: right
+registered: VIC
+lean_basis: Left-leaning parties' how-to-vote cards ranked it below Labor every time (232 shared cards)
+website: https://www.therepublican.org.au
+checked: 2026-12-21
+about: Easing everyday pressure on households and small businesses, with better local services and safer communities.
+policies_url: https://www.therepublican.org.au/policies/
+wikipedia: https://en.wikipedia.org/wiki/The_Republican_Make_Australia_Great_Again
+
+id: christian-alliance
+name: Christian Alliance Party - Reform AU
+lean: right
+registered: VIC
+lean_basis: Registered as End Mass Immigration – Reform AU until the VEC approved its rename on 10 August 2026
+checked: 2026-12-24
+wikipedia: https://en.wikipedia.org/wiki/Christian_Alliance_Party_%E2%80%93_Reform_AU
+
+id: west-party
+name: The West Party
+lean: unplaced
+registered: VIC
+lean_basis: Cards from both sides ranked it above Labor, so they don't place it
+website: https://thewestparty.com.au
+checked: 2026-12-21
+about: A fair deal for Melbourne's west: infrastructure and services before more housing, protected green space and safer streets.
+wikipedia: https://en.wikipedia.org/wiki/The_West_Party
+
+id: safety-victoria
+name: Safety Victoria - Violent Crime Prevention
+lean: unplaced
+registered: VIC
+lean_basis: Too few how-to-vote cards to place it (19 shared cards)
+website: https://www.safetyvictoria.org
+checked: 2026-12-21
+about: Cracking down on violent crime, with harsher penalties and more community and citizen control over policing.
+
+id: australian-christians
+name: Australian Christians
+lean: right
+registered: AEC
+lean_basis: Described as socially conservative and Christian-conservative
+website: https://www.australianchristians.org.au
+events_url: https://www.australianchristians.org.au/events/
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Australian_Christians_(political_party)
+
+id: australias-voice
+name: Australia's Voice
+lean: left
+registered: AEC
+lean_basis: Founded by former Labor senator Fatima Payman; described as progressive
+website: https://australiasvoice.com.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Australia's_Voice
+
+id: better-together
+name: Better Together Party
+lean: unplaced
+registered: AEC
+lean_basis: Not looked at yet
+website: https://bettertogetherparty.com.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Better_Together_Party
+
+id: centre-alliance
+name: Centre Alliance
+lean: unplaced
+registered: AEC
+lean_basis: Described as social-liberal and populist
+checked: 2026-12-23
+about: Founded as the Nick Xenophon Team in South Australia. Still on the federal register in December 2026, but its website is offline and it looks inactive.
+wikipedia: https://en.wikipedia.org/wiki/Centre_Alliance
+
+id: united-australia-party
+name: Clive Palmer's United Australia Party
+lean: right
+registered: AEC
+lean_basis: Described as right-wing to far-right
+website: https://www.unitedaustraliaparty.org.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/United_Australia_Party_(2013)
+
+id: community-strong
+name: Community Strong Australia
+lean: unplaced
+registered: AEC
+lean_basis: A new party of community independents whose MPs get a free vote, not placed on left or right
+website: https://www.communitystrong.org.au
+events_url: https://www.communitystrong.org.au/events/
+empty_text: No upcoming events.
+checked: 2026-12-23
+about: Community-led politics run as a party: policies developed with communities and experts, integrity in politics, and MPs free to vote for their community. Plans to run in both houses at the 2028 federal election.
+wikipedia: https://en.wikipedia.org/wiki/Community_Strong_Party
+
+id: country-liberal-party
+name: Country Liberal Party (NT)
+lean: right
+registered: AEC
+lean_basis: The Liberal and National party of the Northern Territory
+website: https://clp.org.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Country_Liberal_Party
+
+id: dai-le-frank-carbone
+name: Dai Le & Frank Carbone W.S.C.
+lean: unplaced
+registered: AEC
+lean_basis: Western Sydney local independents
+website: https://daile.com.au
+events_url: https://daile.com.au/whats-on/
+empty_text: Upcoming Events Previous Events
+checked: 2026-12-24
+wikipedia: https://en.wikipedia.org/wiki/Western_Sydney_Community
+
+id: david-pocock
+name: David Pocock
+lean: left
+registered: AEC
+lean_basis: Independent senator's party, described as environmentalist and progressive
+website: https://www.davidpocock.com.au
+events_url: https://www.davidpocock.com.au/events
+checked: 2026-12-22
+wikipedia: https://en.wikipedia.org/wiki/David_Pocock
+
+id: gerard-rennick-people-first
+name: Gerard Rennick People First
+lean: right
+registered: AEC
+lean_basis: Founded by a former LNP senator; described as socially conservative and nationalist
+website: https://peoplesparty.org.au
+events_url: https://peoplesparty.org.au/events
+checked: 2026-12-22
+wikipedia: https://en.wikipedia.org/wiki/Gerard_Rennick_People_First
+
+id: heart-party
+name: Health Environment Accountability Rights Transparency (HEART)
+lean: unplaced
+registered: AEC
+lean_basis: Anti-vaccination and anti-fluoridation party, not placed on left or right
+website: https://heartparty.com.au
+events_url: https://heartparty.com.au/category/all/events/
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/HEART_Party
+
+id: indigenous-aboriginal-party
+name: Indigenous - Aboriginal Party of Australia
+lean: unplaced
+registered: AEC
+lean_basis: Not looked at yet
+website: https://www.indigenouspartyofaustralia.com
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Indigenous-Aboriginal_Party_of_Australia
+
+id: jacqui-lambie-network
+name: Jacqui Lambie Network
+lean: unplaced
+registered: AEC
+lean_basis: Described as populist and Tasmanian-regionalist
+website: https://lambienetwork.com.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Jacqui_Lambie_Network
+
+id: katters-australian-party
+name: Katter's Australian Party (KAP)
+lean: right
+registered: AEC
+lean_basis: Described as right-wing populist; mixes agrarian-socialist economics with conservative social policy
+website: https://kattersaustralianparty.org.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Katter's_Australian_Party
+
+id: power-2-people
+name: Power 2 People
+lean: unplaced
+registered: AEC
+lean_basis: Not looked at yet
+checked: 2026-12-24
+
+id: reform-australia
+name: Reform Australia
+lean: right
+registered: AEC
+lean_basis: Formerly the Australian Federation Party (and Trumpet of Patriots), described as right-wing populist. Not the same party as Reform AU (Christian Alliance Party)
+website: https://www.reformaustralia.com.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/Reform_Australia
+
+id: tammy-tyrrell
+name: Tammy Tyrrell for Tasmania
+lean: unplaced
+registered: AEC
+lean_basis: Set up for a Tasmanian independent senator, who has since joined Labor
+checked: 2026-12-23
+about: Registered in December 2024 for Senator Tammy Tyrrell, who joined the Labor Party in May 2026. Still on the federal register in December 2026, but with no one in parliament.
+wikipedia: https://en.wikipedia.org/wiki/Tammy_Tyrrell
+
+id: great-australian-party
+name: The Great Australian Party
+lean: right
+registered: AEC
+lean_basis: Described as right-wing to far-right
+website: https://www.greataustralianparty.com.au
+checked: 2026-12-23
+wikipedia: https://en.wikipedia.org/wiki/The_Great_Australian_Party
+
+id: labor-nsw
+name: Australian Labor Party - NSW Branch
+lean: left
+lean_basis: Same party as Australian Labor Party - Victorian Branch, so placed the same way
+website: https://www.nswlabor.org.au
+events_url: https://www.nswlabor.org.au/events
+empty_text: no upcoming events
+checked: 2026-12-22
+wikipedia: https://en.wikipedia.org/wiki/New_South_Wales_Labor_Party
+
+id: labor-wa
+name: Australian Labor Party - WA Branch
+lean: left
+lean_basis: Same party as Australian Labor Party - Victorian Branch, so placed the same way
+website: https://www.walabor.org.au
+events_url: https://www.walabor.org.au/events
+checked: 2026-12-22
+wikipedia: https://en.wikipedia.org/wiki/Western_Australian_Labor_Party
+
+id: nationals-nsw
+name: National Party of Australia - NSW
+lean: right
+lean_basis: Same party as National Party of Australia - Victoria, so placed the same way
+website: https://www.nswnationals.org.au
+events_url: https://www.nswnationals.org.au/events/
+empty_text: Upcoming Events CONTENTS
+checked: 2026-12-22
+wikipedia: https://en.wikipedia.org/wiki/New_South_Wales_National_Party
+
+id: animal-justice-nsw
+name: Animal Justice Party - NSW
+lean: left
+lean_basis: Same party as Animal Justice Party, so placed the same way
+website: https://nsw.animaljusticeparty.org
+events_url: https://nsw.animaljusticeparty.org/events
+checked: 2026-12-22
+wikipedia: https://en.wikipedia.org/wiki/Animal_Justice_Party

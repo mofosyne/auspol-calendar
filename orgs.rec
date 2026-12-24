@@ -1,0 +1,258 @@
+%rec: Org
+%key: id
+%mandatory: id name lean
+%allowed: id name lean registered lean_basis website events_url empty_text checked about policies_url topic wikipedia
+%type: lean enum left right unplaced
+
+id: digital-rights-watch
+name: Digital Rights Watch
+lean: unplaced
+lean_basis: A single-issue digital-rights charity, not placed on left or right
+website: https://digitalrightswatch.org.au
+events_url: https://events.humanitix.com/host/digital-rights-watch
+checked: 2026-12-21
+about: A Melbourne-based charity campaigning for transparency, accountability and oversight over government and corporate use of personal data.
+topic: digital-rights
+wikipedia: https://en.wikipedia.org/wiki/Digital_Rights_Watch
+
+id: electronic-frontiers-australia
+name: Electronic Frontiers Australia
+lean: unplaced
+lean_basis: A single-issue digital-rights non-profit, not placed on left or right
+website: https://efa.org.au
+events_url: https://efa.org.au/
+checked: 2026-12-21
+about: Australia's longest-running digital rights group (since 1994), advocating for privacy, free expression and civil liberties online.
+topic: digital-rights
+wikipedia: https://en.wikipedia.org/wiki/Electronic_Frontiers_Australia
+
+id: australian-privacy-foundation
+name: Australian Privacy Foundation
+lean: unplaced
+lean_basis: A single-issue privacy group, not placed on left or right
+website: https://privacy.org.au
+checked: 2026-12-21
+about: A voluntary organisation defending privacy rights, working with civil liberties councils, consumer groups and other community groups.
+topic: digital-rights
+wikipedia: https://en.wikipedia.org/wiki/Australian_Privacy_Foundation
+
+id: designing-open-democracy
+name: Designing Open Democracy
+lean: unplaced
+lean_basis: A non-partisan forum
+website: https://www.designingopendemocracy.com
+events_url: https://events.humanitix.com/host/designing-open-democracy
+checked: 2026-12-21
+about: A Melbourne forum exploring how technology, engineering and social-systems design can improve democracy. Run by the maintainer of this calendar.
+topic: democracy
+
+id: accountability-round-table
+name: Accountability Round Table
+lean: unplaced
+lean_basis: A non-partisan citizens' group
+website: http://accountabilityrt.org
+events_url: https://accountabilityrt.org/events/
+checked: 2026-12-21
+about: Citizens, academics, lawyers, former politicians and journalists working to improve accountability, transparency and integrity in Australian government.
+topic: democracy
+
+id: australian-democracy-network
+name: Australian Democracy Network
+lean: unplaced
+lean_basis: A coalition of civil society organisations
+website: https://australiandemocracy.org.au
+checked: 2026-12-23
+about: A coalition of 200+ civil society organisations working on campaign finance reform, advocacy and protest rights, and countering disinformation.
+topic: democracy
+
+id: community-independents-project
+name: Community Independents Project
+lean: unplaced
+lean_basis: Supports non-partisan community independent candidates
+website: https://www.communityindependentsproject.org
+events_url: https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f
+checked: 2026-12-21
+about: The national support body for Australia's community independent movement, a network of local groups backing independent candidates.
+topic: democracy
+
+id: council-watch
+name: Council Watch
+lean: unplaced
+lean_basis: A single-issue local-government watchdog, not placed on left or right
+website: https://www.councilwatch.com.au
+events_url: https://www.trybooking.com/eventlist/communitymeetings
+checked: 2026-12-21
+about: A Victorian citizen watchdog on local council governance, tracking council CEO pay and campaigning on rate caps.
+topic: democracy
+
+id: sortition-foundation-australia
+name: Sortition Foundation Australia
+lean: unplaced
+lean_basis: A single-issue democracy group, not placed on left or right
+website: https://www.sortitionfoundation.org/become_a_member_australia
+checked: 2026-12-23
+about: The Australian chapter of the Sortition Foundation, holding community meetings and recruiting people for citizens' assemblies and council deliberations.
+topic: democracy
+
+id: prsa
+name: Australian Electoral Reform Society (formerly PRSA)
+lean: unplaced
+lean_basis: A single-issue electoral reform group, not placed on left or right
+website: https://www.prsa.org.au
+checked: 2026-12-21
+about: Australia's oldest electoral reform group, formerly the Proportional Representation Society of Australia, advocating Hare-Clark proportional representation (Single Transferable Vote).
+topic: democracy
+wikipedia: https://en.wikipedia.org/wiki/Proportional_Representation_Society_of_Australia
+
+id: democracy-in-colour
+name: Democracy in Colour
+lean: unplaced
+lean_basis: Not looked at yet
+website: https://democracyincolour.org
+events_url: https://www.eventbrite.com.au/o/democracy-in-colour-4525432825
+empty_text: Nothing planned right now
+checked: 2026-12-21
+about: A national racial justice organisation led by people of colour, campaigning to build the political power of communities of colour.
+topic: democracy
+
+id: getup
+name: GetUp
+lean: left
+lean_basis: Describes itself as working to build a progressive Australia, and is widely described as progressive
+website: https://www.getup.org.au
+checked: 2026-12-21
+about: A large independent campaigning group working on the environment, the economy, human rights and democracy, with local action groups.
+topic: campaigning
+wikipedia: https://en.wikipedia.org/wiki/GetUp!
+
+id: australia-institute
+name: The Australia Institute
+lean: left
+lean_basis: Says it takes a bipartisan approach, but is often described as progressive or left-leaning
+website: https://australiainstitute.org.au
+events_url: https://events.humanitix.com/host/theaustraliainstitute
+checked: 2026-12-22
+about: A Canberra-based public policy think tank researching economic, social, environmental and democracy issues.
+topic: think-tank
+wikipedia: https://en.wikipedia.org/wiki/The_Australia_Institute
+
+id: ipa
+name: Institute of Public Affairs
+lean: right
+lean_basis: A conservative, free-market think tank
+website: https://ipa.org.au
+events_url: https://ipa.org.au/events
+empty_text: More events will be here soon
+checked: 2026-12-21
+about: A Melbourne-based free-market public policy think tank, founded in 1943.
+topic: think-tank
+wikipedia: https://en.wikipedia.org/wiki/Institute_of_Public_Affairs
+
+id: rahu
+name: Renters and Housing Union
+lean: unplaced
+lean_basis: Says it is not affiliated with and doesn't endorse any political party
+website: https://www.rahu.org.au
+events_url: https://events.humanitix.com/host/renters-and-housing-union
+checked: 2026-12-22
+about: A member-run union of renters, public housing tenants and people in unstable housing, formed from the 2020 rent strike movement.
+topic: housing
+wikipedia: https://en.wikipedia.org/wiki/Renters_and_Housing_Union
+
+id: vthc
+name: Victorian Trades Hall Council
+lean: left
+lean_basis: The peak body of Victoria's union movement (the labour movement)
+website: https://www.weareunion.org.au
+events_url: https://events.weareunion.org.au/
+checked: 2026-12-22
+about: The peak body for Victorian unions, representing over 40 unions and around 500,000 members.
+topic: unions
+wikipedia: https://en.wikipedia.org/wiki/Victorian_Trades_Hall_Council
+
+id: foe-melbourne
+name: Friends of the Earth Melbourne
+lean: left
+lean_basis: An environmental-justice campaign group; placed left without an outside source yet
+website: https://www.melbournefoe.org.au
+events_url: https://www.melbournefoe.org.au/events
+checked: 2026-12-22
+about: A grassroots environmental campaigning group in Collingwood, with climate, forests, nuclear-free, transport and koala collectives. Its events page refuses automated visitors, so it isn't checked.
+topic: climate
+wikipedia: https://en.wikipedia.org/wiki/Friends_of_the_Earth_Australia
+
+id: xr-victoria
+name: Extinction Rebellion Victoria
+lean: unplaced
+lean_basis: A single-issue climate movement, not placed on left or right
+website: https://ausrebellion.earth
+events_url: https://ausrebellion.earth/events/
+checked: 2026-12-22
+about: The Victorian groups of Extinction Rebellion, a climate movement using non-violent direct action.
+topic: climate
+wikipedia: https://en.wikipedia.org/wiki/Extinction_Rebellion
+
+id: turning-point-australia
+name: Turning Point Australia
+lean: right
+lean_basis: A conservative activist group, affiliated with Turning Point USA
+website: https://tpaust.com.au
+events_url: https://tpaust.com.au/events/
+empty_text: NO UPCOMING EVENTS
+checked: 2026-12-23
+about: A conservative campaigning group that describes itself as a third-party campaigner rather than a political party. Not related to Turning Point, the addiction treatment service.
+topic: campaigning
+wikipedia: https://en.wikipedia.org/wiki/Turning_Point_Australia
+
+id: advance
+name: Advance
+lean: right
+lean_basis: A conservative political lobby group
+website: https://www.advanceaustralia.org.au
+checked: 2026-12-23
+about: A conservative campaigning group launched in 2018, running national issue and election campaigns.
+topic: campaigning
+wikipedia: https://en.wikipedia.org/wiki/Advance_(lobby_group)
+
+id: cpac-australia
+name: CPAC Australia
+lean: right
+lean_basis: Says its mission is a new era of principled conservative leadership
+website: https://www.cpac.network
+events_url: https://www.cpac.network/event
+checked: 2026-12-23
+about: Runs the Conservative Political Action Conference in Australia, with a national conference and a Western Australian one.
+topic: campaigning
+
+id: australian-christian-lobby
+name: Australian Christian Lobby
+lean: right
+lean_basis: A conservative Christian advocacy organisation
+website: https://www.acl.org.au
+events_url: https://www.acl.org.au/events/
+checked: 2026-12-23
+about: A Canberra-based Christian lobby group, founded in 1995, campaigning on issues such as abortion and gender policy.
+topic: campaigning
+wikipedia: https://en.wikipedia.org/wiki/Australian_Christian_Lobby
+
+id: cis
+name: Centre for Independent Studies
+lean: right
+lean_basis: Calls itself classical liberal, and is often grouped with right-leaning think tanks
+website: https://www.cis.org.au
+events_url: https://www.cis.org.au/events/
+checked: 2026-12-23
+about: A public policy think tank founded in 1976 by Greg Lindsay, favouring free markets and limited government.
+topic: think-tank
+wikipedia: https://en.wikipedia.org/wiki/Centre_for_Independent_Studies
+
+id: menzies-research-centre
+name: Menzies Research Centre
+lean: right
+lean_basis: A think tank affiliated with the Liberal Party
+website: https://www.menziesrc.org
+events_url: https://www.menziesrc.org/events
+checked: 2026-12-23
+about: A public policy think tank affiliated with the Liberal Party, running talks, book launches and dinners.
+topic: think-tank
+wikipedia: https://en.wikipedia.org/wiki/Menzies_Research_Centre

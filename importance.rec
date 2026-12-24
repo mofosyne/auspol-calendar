@@ -1,0 +1,13 @@
+%rec: Importance
+%mandatory: level pattern
+%allowed: level pattern
+%type: level enum key regular groundwork
+
+level: regular
+pattern: \bcontingent\b
+
+level: key
+pattern: \bAGM\b|annual general meeting|general meeting|\bconference\b|\bcongress\b|\bconvention\b|pre-?selection|\blaunch\b|\bsummit\b|\bforum\b|\bdebate\b|\brally\b|\bmarch\b
+
+level: groundwork
+pattern: door-?knock|\bflyer|leaflet|\bstall\b|poster run|phone ?bank|letterbox|canvass|street team

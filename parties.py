@@ -1,10 +1,11 @@
-"""parties.csv and orgs.csv: every party and advocacy group listed on the page.
+"""parties.rec and orgs.rec: every party and advocacy group listed on the page.
 
 Both go into PARTIES (one id space), each with a lean (left, right or unplaced)
 and a kind: "party" or "org". Advocacy groups also have a topic, used as a tag.
 """
-import csv
 from pathlib import Path
+
+import recfile
 
 ROOT = Path(__file__).parent
 
@@ -14,16 +15,15 @@ LEANS = {"left": "Left-leaning", "right": "Right-leaning", "unplaced": "Unplaced
 DEFAULT_LEANS = {"left", "unplaced"}
 
 PARTIES = {}
-for _file, _kind in (("parties.csv", "party"), ("orgs.csv", "org")):
-    with open(ROOT / _file, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["id"] in PARTIES:
-                raise ValueError(f"{_file}: id {row['id']!r} is used twice")
-            PARTIES[row["id"]] = {"topic": "", "registered": "", **row, "kind": _kind}
+for _file, _kind in (("parties.rec", "party"), ("orgs.rec", "org")):
+    for row in recfile.read(ROOT / _file):  # checked against the header: unique ids, known leans
+        if row["id"] in PARTIES:
+            raise ValueError(f"{_file}: id {row['id']!r} is used twice")
+        PARTIES[row["id"]] = {"topic": "", "registered": "", **row, "kind": _kind}
 
 for _party in PARTIES.values():
     if _party["lean"] not in LEANS:
-        raise ValueError(f"parties.csv: unknown lean {_party['lean']!r} for {_party['id']}")
+        raise ValueError(f"parties.rec: unknown lean {_party['lean']!r} for {_party['id']}")
 
 
 def logo(party_id):

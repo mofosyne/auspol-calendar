@@ -1,6 +1,5 @@
 """events -> the year page (HTML) and the calendar feed (.ics)."""
 import calendar
-import csv
 import json
 import re
 from datetime import date, datetime, timedelta, timezone
@@ -8,6 +7,7 @@ from html import escape
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import recfile
 from parties import DEFAULT_LEANS, LEANS, PARTIES, logo
 from sources import ACCESS, HUMAN_PAGE, METHODS, SOURCES, STATES, ZONES, behind_wall, needs_browser, needs_local
 
@@ -23,20 +23,18 @@ READ_BY = {}
 for _key, (_, _party, _) in SOURCES.items():
     READ_BY.setdefault(_party, _key)  # a group read two ways shows its first source's status
 
-# Hashtags: a tag applies when its pattern matches the event title (case ignored). Edit tags.csv.
-with open(Path(__file__).parent / "tags.csv", newline="", encoding="utf-8") as _f:
-    TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in csv.DictReader(_f)}
+# Hashtags: a tag applies when its pattern matches the event title (case ignored). Edit tags.rec.
+TAGS = {row["tag"]: re.compile(row["pattern"], re.I) for row in recfile.read(Path(__file__).parent / "tags.rec")}
 
 
-# Importance: "key", "regular" or "groundwork". The first row of importance.csv whose
+# Importance: "key", "regular" or "groundwork". The first row of importance.rec whose
 # pattern matches the title decides (case ignored); no match is "regular". A manual.rec
 # row can set its own in an importance column.
-with open(Path(__file__).parent / "importance.csv", newline="", encoding="utf-8") as _f:
-    IMPORTANCE = [(row["level"], re.compile(row["pattern"], re.I)) for row in csv.DictReader(_f)]
+IMPORTANCE = [(row["level"], re.compile(row["pattern"], re.I)) for row in recfile.read(Path(__file__).parent / "importance.rec")]
 LEVELS = ("key", "regular", "groundwork")
 
 
-# Key dates (dates.csv): public holidays, parliament sittings, elections and budgets, and
+# Key dates (dates.rec): public holidays, parliament sittings, elections and budgets, and
 # commemorations events tend to cluster around. Each row has its official source.
 KINDS = {"holiday": "Public holiday", "sitting": "Parliament sits", "election": "Election or budget",
          "observance": "Commemoration or awareness day"}
@@ -47,20 +45,19 @@ def load_dates():
     """{iso day: [row, ...]}. A sitting covers every day of its range; other ranges (festivals,
     weeks) are shown on their first day only, with "until ...", to keep busy cells readable."""
     days = {}
-    with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            start = date.fromisoformat(row["start"])
-            end = date.fromisoformat(row["end"]) if row["end"] else start
-            if row["kind"] not in KINDS:
-                raise ValueError(f"dates.csv: unknown kind {row['kind']!r}")
-            if row.get("more") and not row["more"].startswith(("http://", "https://")):
-                raise ValueError(f"dates.csv: 'more' must be a web link: {row['label']!r}")
-            if row["kind"] == "sitting":
-                for n in range((end - start).days + 1):
-                    days.setdefault((start + timedelta(days=n)).isoformat(), []).append({**row, "until": ""})
-            else:
-                until = f" (until {end.day} {end:%b})" if end > start else ""
-                days.setdefault(start.isoformat(), []).append({**row, "until": until})
+    for row in recfile.read(Path(__file__).parent / "dates.rec"):
+        start = date.fromisoformat(row["start"])
+        end = date.fromisoformat(row["end"]) if row["end"] else start
+        if row["kind"] not in KINDS:
+            raise ValueError(f"dates.rec: unknown kind {row['kind']!r}")
+        if row.get("more") and not row["more"].startswith(("http://", "https://")):
+            raise ValueError(f"dates.rec: 'more' must be a web link: {row['label']!r}")
+        if row["kind"] == "sitting":
+            for n in range((end - start).days + 1):
+                days.setdefault((start + timedelta(days=n)).isoformat(), []).append({**row, "until": ""})
+        else:
+            until = f" (until {end.day} {end:%b})" if end > start else ""
+            days.setdefault(start.isoformat(), []).append({**row, "until": until})
     return days
 
 
@@ -72,17 +69,16 @@ def load_observance_days():
     of a period (a festival, a week), and the last day of each commemoration (a single day is its own last day, so it stands apart from days next to it). The state is "VIC" or "all";
     "all" wins when a day has both."""
     days, ends = {}, {}
-    with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            if row["kind"] != "observance":
-                continue
-            start = date.fromisoformat(row["start"])
-            end = date.fromisoformat(row["end"]) if row["end"] else start
-            for n in range((end - start).days + 1):
-                day = (start + timedelta(days=n)).isoformat()
-                days[day] = "all" if "all" in (days.get(day), row["state"] or "all") else row["state"]
-            state = row["state"] or "all"  # every commemoration's last day gets a small right-hand border
-            ends[end.isoformat()] = "all" if "all" in (ends.get(end.isoformat()), state) else state
+    for row in recfile.read(Path(__file__).parent / "dates.rec"):
+        if row["kind"] != "observance":
+            continue
+        start = date.fromisoformat(row["start"])
+        end = date.fromisoformat(row["end"]) if row["end"] else start
+        for n in range((end - start).days + 1):
+            day = (start + timedelta(days=n)).isoformat()
+            days[day] = "all" if "all" in (days.get(day), row["state"] or "all") else row["state"]
+        state = row["state"] or "all"  # every commemoration's last day gets a small right-hand border
+        ends[end.isoformat()] = "all" if "all" in (ends.get(end.isoformat()), state) else state
     return days, ends
 
 
@@ -127,12 +123,9 @@ def place_key(place, state):
 
 
 def localities():
-    """{place key: (lat, lon)} from localities.csv, written by update.py."""
-    path = Path(__file__).parent / "localities.csv"
-    if not path.exists():
-        return {}
-    with open(path, newline="", encoding="utf-8") as f:
-        return {r["place"]: (float(r["lat"]), float(r["lon"])) for r in csv.DictReader(f) if r["lat"]}
+    """{place key: (lat, lon)} from localities.rec, written by update.py."""
+    return {r["place"]: (float(r["lat"]), float(r["lon"]))
+            for r in recfile.read(Path(__file__).parent / "localities.rec") if r["lat"]}
 
 
 def tags_for(r):
@@ -469,8 +462,7 @@ def clock(value):
 
 
 def key_rows():
-    with open(Path(__file__).parent / "dates.csv", newline="", encoding="utf-8") as f:
-        rows = sorted(csv.DictReader(f), key=lambda r: r["start"])
+    rows = sorted(recfile.read(Path(__file__).parent / "dates.rec"), key=lambda r: r["start"])
     span = lambda r: long_date(r["start"]) + (f" to {long_date(r['end'])}" if r["end"] else "")
     about = lambda r: (escape(r["about"]) + (f' <a href="{escape(r["more"])}">More</a>' if r["more"] else "")) if r["about"] else ""
     return [f"<tr><td>{span(r)}</td><td>{escape(r['label'])}</td><td>{KINDS[r['kind']]}</td><td>{about(r)}</td>"

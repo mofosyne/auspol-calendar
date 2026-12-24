@@ -13,21 +13,14 @@ from bs4 import BeautifulSoup
 
 import recfile
 import site_builder
+import tables
 from parties import DEFAULT_LEANS, LEANS, PARTIES
 from sources import SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser, needs_local, on_github
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
-FIELDS = ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url", "importance",
-          "first_seen", "last_seen"]
-MANUAL_FIELDS = ["party", "title", "start", "end", "place", "url", "state", "importance"]
-EVENTS_HEAD = recfile.header(
-    "Event", FIELDS, key="uid", mandatory=["uid", "source", "party", "title", "start", "url"],
-    enum={"state": [*STATES, "online"], "importance": ["key", "regular", "groundwork"], "lean": [*LEANS]})
-MANUAL_HEAD = recfile.header(
-    "Manual", MANUAL_FIELDS, mandatory=["party", "title", "start", "url"],
-    enum={"state": [*STATES, "online"], "importance": ["key", "regular", "groundwork"]})
-STATUS_FIELDS = ["source", "last_ok", "error"]
+FIELDS = tables.fields("events.rec")
+MANUAL_FIELDS = tables.fields("manual.rec")
 
 
 def get(url, raw=False):
@@ -55,7 +48,7 @@ def routed(plain, browser=None):
 
 def nominatim(place):
     """Suburb centre ('Fitzroy, Victoria') from OpenStreetMap's Nominatim, or None.
-    One request a second, results cached in localities.csv."""
+    One request a second, results cached in localities.rec."""
     time.sleep(1)
     response = requests.get(
         "https://nominatim.openstreetmap.org/search",
@@ -84,10 +77,10 @@ def nominatim_state(place):
 
 
 def fill_states(rows, path, lookup):
-    """Give an event whose page named a suburb but no state the suburb's state, from suburb_states.csv
+    """Give an event whose page named a suburb but no state the suburb's state, from suburb_states.rec
     (place, state). New suburbs are looked up once and kept: a blank state means ambiguous or unknown, so
     it isn't looked up again (fix by hand). Events with a state, or no suburb, are left alone."""
-    known = {r["place"]: r["state"] for r in read_csv(path)}
+    known = {r["place"]: r["state"] for r in read_table(path)}
     for place in sorted({r["place"] for r in rows if r["place"] and not r["state"]} - set(known)):
         try:
             known[place] = lookup(place) or ""
@@ -98,13 +91,13 @@ def fill_states(rows, path, lookup):
     for r in rows:
         if r["place"] and not r["state"] and known.get(r["place"]):
             r["state"] = known[r["place"]]
-    write_csv(path, [{"place": p, "state": s} for p, s in sorted(known.items())], ["place", "state"])
+    tables.write(path, [{"place": p, "state": s} for p, s in sorted(known.items())])
 
 
 def locate(rows, path, lookup):
-    """Add any new suburbs to localities.csv (place, lat, lon). Not-found places get blank
+    """Add any new suburbs to localities.rec (place, lat, lon). Not-found places get blank
     coordinates so they aren't looked up again; fix them by hand."""
-    known = {r["place"]: r for r in read_csv(path)}
+    known = {r["place"]: r for r in read_table(path)}
     wanted = {site_builder.place_key(r["place"], r["state"]) for r in rows if r["state"] in STATES}
     for place in sorted(wanted - set(known) - {""}):
         name, _, state = place.rpartition(", ")
@@ -116,17 +109,16 @@ def locate(rows, path, lookup):
             continue
         known[place] = {"place": place, "lat": spot[0] if spot else "", "lon": spot[1] if spot else ""}
         print(f"Map: {place} -> {spot}")
-    write_csv(path, sorted(known.values(), key=lambda r: r["place"]), ["place", "lat", "lon"])
+    tables.write(path, sorted(known.values(), key=lambda r: r["place"]))
 
 
-def read_csv(path):
-    if not path.exists():
-        return []
-    with open(path, newline="", encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def read_table(path):
+    """Records of a recfile as dicts with every field of its header ("" when left out); [] if no file."""
+    return recfile.read(path)
 
 
 def write_csv(path, rows, fields=FIELDS):
+    """Only for the downloadable export, docs/events.csv: the project keeps its data in recfiles."""
     with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fields, lineterminator="\n", restval="")
         writer.writeheader()
@@ -140,7 +132,7 @@ def read_patterns(path):
 
 def check(row):
     if row["party"] not in PARTIES:
-        raise ValueError(f"party must be an id from parties.csv: {row}")
+        raise ValueError(f"party must be an id from parties.rec: {row}")
     if row.get("importance", "") not in {"key", "regular", "groundwork", ""}:
         raise ValueError(f"importance must be key, regular, groundwork or blank: {row}")
     if row.get("state", "") not in {*STATES, "online", ""}:
@@ -156,7 +148,7 @@ def check(row):
 
 
 def read_events(path):
-    return recfile.read(path, FIELDS)
+    return recfile.read(path)
 
 
 def manual_rows(path, previous=(), today=None):
@@ -164,7 +156,7 @@ def manual_rows(path, previous=(), today=None):
     with `today` they are stamped, without it (a build-only run) they are left as they were."""
     before = {r["uid"]: r for r in previous}
     rows = []
-    for i, row in enumerate(recfile.read(path, MANUAL_FIELDS), 1):
+    for i, row in enumerate(recfile.read(path), 1):
         uid = f"manual-{row['start'][:10]}-{i}"
         seen = before.get(uid, {})
         rows.append(check({
@@ -181,7 +173,7 @@ def collect(get, today, previous, sources, status=()):
     rows, problems = {}, {}
     last_ok = {s["source"]: s["last_ok"] for s in status}
     for key, (name, party, fetch) in sources.items():
-        # The lean comes from parties.csv, so changing it there relabels old rows too.
+        # The lean comes from parties.rec, so changing it there relabels old rows too.
         tags = {"party": party, "lean": PARTIES[party]["lean"]}
         # Rows from before the calendar went Australia-wide have no state; they were all Victorian.
         old = {r["uid"]: {"state": "VIC", **{k: v for k, v in r.items() if v or k != "state"}, **tags}
@@ -209,7 +201,6 @@ def collect(get, today, previous, sources, status=()):
 
 
 BLOCKED = "blocked by a bot check"
-BROWSER_FIELDS = ["party", "result", "date"]
 
 
 def browser_check(browser, url):
@@ -274,15 +265,15 @@ def check_watched(get, parties, sources, previous=None):
 
 def main():
     now = datetime.now(MELBOURNE)
-    # (Until the first full run has saved watched.csv, a build-only run collects instead.)
-    if "--build-only" in sys.argv and (ROOT / "watched.csv").exists():
+    # (Until the first full run has saved watched.rec, a build-only run collects instead.)
+    if "--build-only" in sys.argv and (ROOT / "watched.rec").exists():
         # Rebuild the page from the events already collected, with no requests to any
         # site: for changes to the page's code or data between the weekly collections.
         rows = [{"state": "VIC", **r, "lean": PARTIES[r["party"]]["lean"]}
                 for r in read_events(ROOT / "events.rec") if r["source"] != "manual"]
-        watched = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
+        watched = {r["party"]: r["status"] for r in read_table(ROOT / "watched.rec")}
         previous = read_events(ROOT / "events.rec")
-        publish(rows + manual_rows(ROOT / "manual.rec", previous), read_csv(ROOT / "status.csv"), watched, now)
+        publish(rows + manual_rows(ROOT / "manual.rec", previous), read_table(ROOT / "status.rec"), watched, now)
         return
     # --browser: read the sites that refuse plain requests through a real Chromium window.
     # It opens a window you can click in if a site shows a "verify you are human" check.
@@ -293,27 +284,27 @@ def main():
     try:
         fetch = routed(get, browser)
         rows, problems, status = collect(
-            fetch, now.date(), read_events(ROOT / "events.rec"), SOURCES, read_csv(ROOT / "status.csv")
+            fetch, now.date(), read_events(ROOT / "events.rec"), SOURCES, read_table(ROOT / "status.rec")
         )
-        write_csv(ROOT / "status.csv", status, STATUS_FIELDS)
+        tables.write(ROOT / "status.rec", status)
 
         hide = read_patterns(ROOT / "hide.txt")
         kept = [r for r in rows if not any(p.search(r["title"]) for p in hide)]
         print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
 
-        before = {r["party"]: r["status"] for r in read_csv(ROOT / "watched.csv")}
+        before = {r["party"]: r["status"] for r in read_table(ROOT / "watched.rec")}
         watched = check_watched(fetch, PARTIES, SOURCES, before)
         if browser:
-            seen = {r["party"]: r for r in read_csv(ROOT / "browser.csv")} if (ROOT / "browser.csv").exists() else {}
+            seen = {r["party"]: r for r in read_table(ROOT / "browser.rec")} if (ROOT / "browser.rec").exists() else {}
             tried = check_in_browser(browser, PARTIES, watched, now.date(), seen)
-            write_csv(ROOT / "browser.csv", [{"party": k, **v} for k, v in tried.items()], BROWSER_FIELDS)
+            tables.write(ROOT / "browser.rec", [{"party": k, **v} for k, v in tried.items()])
     finally:
         if browser:
             browser.__exit__(None, None, None)
-    write_csv(ROOT / "watched.csv", [{"party": k, "status": v} for k, v in watched.items()], ["party", "status"])
-    fill_states(kept, ROOT / "suburb_states.csv", nominatim_state)
+    tables.write(ROOT / "watched.rec", [{"party": k, "status": v} for k, v in watched.items()])
+    fill_states(kept, ROOT / "suburb_states.rec", nominatim_state)
     manual = manual_rows(ROOT / "manual.rec", read_events(ROOT / "events.rec"), now.date().isoformat())
-    locate(kept + manual, ROOT / "localities.csv", nominatim)
+    locate(kept + manual, ROOT / "localities.rec", nominatim)
     publish(kept + manual, status, watched, now)
     print("\nOther official pages (add their events to manual.rec):")
     for pid, state in watched.items():
@@ -323,14 +314,14 @@ def main():
 
 
 def browser_results():
-    """{party: "works" | "blocked" | "error"} from the last --browser run (browser.csv)."""
-    path = ROOT / "browser.csv"
-    return {r["party"]: r["result"] for r in read_csv(path)} if path.exists() else {}
+    """{party: "works" | "blocked" | "error"} from the last --browser run (browser.rec)."""
+    path = ROOT / "browser.rec"
+    return {r["party"]: r["result"] for r in read_table(path)} if path.exists() else {}
 
 
 def publish(rows, status, watched, now):
     rows = sorted(rows, key=lambda r: (r["start"], r["uid"]))
-    recfile.write(ROOT / "events.rec", EVENTS_HEAD, rows, FIELDS)
+    tables.write(ROOT / "events.rec", rows)
     docs = ROOT / "docs"
     docs.mkdir(exist_ok=True)
     # The same events in formats that spreadsheets and other programs read.

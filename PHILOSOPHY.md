@@ -28,7 +28,7 @@ The test for any event is: **would a member of the public want to know about it,
 
 - Whether something is *public* and whether it's *worth listing* are separate questions. A group's own public page showing an event settles the first. It doesn't settle the second.
 - Context decides what's public. A calendar a group embeds on its own events page is the group publishing it. Don't treat that as sensitive, and don't treat a hidden link as permission either.
-- Filtering is an editorial choice, so keep it visible: `hide.txt`, `importance.csv` and each reader's allow-list. An event someone would expect to see shouldn't vanish silently. If a reader drops it, a rule says why.
+- Filtering is an editorial choice, so keep it visible: `hide.txt`, `importance.rec` and each reader's allow-list. An event someone would expect to see shouldn't vanish silently. If a reader drops it, a rule says why.
 
 ## 2. Keep as little as possible
 
