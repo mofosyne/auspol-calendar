@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (Right-leaning)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:manual-2027-01-26-6@auspol-calendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270126T003000Z
 DTEND:20270126T033000Z
 SUMMARY:★ Australia Day family celebration and 2027 launch (Australian Ch
@@ -19,7 +19,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pf-south-brisbane-people-first-policy-discussion-3-2027-02-01@auspol-ca
  lendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270201T070000Z
 SUMMARY:South Brisbane People First Policy Discussion #3 (Gerard Rennick Pe
  ople First)
@@ -30,7 +30,7 @@ URL:https://peoplesparty.org.au/events/south-brisbane-people-first-policy-d
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-02-20-1@auspol-calendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270220T004500Z
 DTEND:20270220T150000Z
 SUMMARY:★ CPAC WA 2027 conference and gala dinner (CPAC Australia)
@@ -43,7 +43,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pf-people-first-event-chris-reynolds-and-deb-yule-as-speakers-2027-03-2
  0@auspol-calendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270320T033000Z
 SUMMARY:People First Event - Chris Reynolds and Deb Yuille as speakers (Ger
  ard Rennick People First)
@@ -55,7 +55,7 @@ URL:https://peoplesparty.org.au/events/people-first-event-chris-reynolds-an
 END:VEVENT
 BEGIN:VEVENT
 UID:pf-ridgelands-show-2027-2027-05-29@auspol-calendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270528T220000Z
 SUMMARY:Ridgelands Show 2027 (Gerard Rennick People First)
 LOCATION:Ridgelands
@@ -64,7 +64,7 @@ URL:https://peoplesparty.org.au/events/ridgelands-show-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:pf-mt-larcom-show-2027-2027-06-19@auspol-calendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270618T223000Z
 SUMMARY:Mt Larcom Show 2027 (Gerard Rennick People First)
 LOCATION:Mount Larcom
@@ -73,7 +73,7 @@ URL:https://peoplesparty.org.au/events/mt-larcom-show-2027
 END:VEVENT
 BEGIN:VEVENT
 UID:pf-christmas-in-july-2027-07-17@auspol-calendar
-DTSTAMP:20261224T115013Z
+DTSTAMP:20261224T115023Z
 DTSTART:20270717T013000Z
 SUMMARY:Christmas in July 2027 (Gerard Rennick People First)
 DESCRIPTION:https://peoplesparty.org.au/events/christmas-in-july
