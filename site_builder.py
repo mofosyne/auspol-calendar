@@ -765,7 +765,7 @@ th {{ color: var(--muted); font-weight: 600; }}
 <p class="lights"><span class="light green">\u25cf Green</span> a bot can read the events with no fuss. <span class="light yellow">\u25cf Yellow</span> the page loads but has no list we can read, or it needs a real browser window. <span class="light red">\u25cf Red</span> the site blocks bots (we never get around that), we can't read it, it is behind a login, or we found no events page. Groups we haven't looked at yet aren't scored.</p>
 <p>Where each group stands today, best first. This is the page a polite bot sees, not how good your site is for people. If your group is in the lower rows, the sections above are the quickest fixes. {escape(tally)}.</p>
 <table>
-<tr><th>Party or group</th><th>Score</th><th>How easy to read</th><th>Why</th></tr>
+<tr><th>Party or group</th><th>Score</th><th>Level of access</th><th>Why</th></tr>
 {table}
 </table>
 
