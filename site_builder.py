@@ -533,6 +533,53 @@ def sources_data(status, watched, now, browser=None):
                       indent=2, ensure_ascii=False) + "\n"
 
 
+SITE_URL = "https://mofosyne.github.io/auspol-calendar/"
+SITE_NAME = "Political events, Australia"
+
+
+def feeds_list(status, watched, now):
+    """The pointer list published as docs/feeds.json and docs/feeds.opml: this site's own feeds, and
+    the events pages (and iCal feeds, where there is one) of the groups it follows. Meant to be
+    copied: a group can publish the same shape next to its own events, so a crawler can start at any
+    one and walk to the others."""
+    ours = [{"title": f"{SITE_NAME}: {label}", "url": f"{SITE_URL}events-{state.lower()}.ics", "type": "text/calendar"}
+            for state, label in [("all", "all of Australia"), *STATES.items()]]
+    ours += [{"title": f"{SITE_NAME}: right-leaning groups", "url": f"{SITE_URL}events-right.ics", "type": "text/calendar"},
+             {"title": f"{SITE_NAME}: every event as JSON", "url": f"{SITE_URL}events.json", "type": "application/json"}]
+    follows = []
+    for src in json.loads(sources_data(status, watched, now))["sources"]:
+        if not src["human_url"] or src["our_access"] == "behind a login":
+            continue  # a social page is linked on the calendar, but isn't a feed to pass on
+        feed = src["our_url"] if src["our_access"] == "iCal feed" else ""
+        follows.append({"name": src["party_name"], "url": src["human_url"], **({"feed": feed} if feed else {})})
+    follows = list({f["url"]: f for f in follows}.values())
+    return {"name": SITE_NAME, "url": SITE_URL, "generated": now.isoformat(timespec="minutes"),
+            "feeds": ours, "follows": follows}
+
+
+def feeds_json(status, watched, now):
+    return json.dumps(feeds_list(status, watched, now), indent=2, ensure_ascii=False) + "\n"
+
+
+def feeds_opml(status, watched, now):
+    """The same list as OPML 2.0, the outline format podcast apps already read and write. Feeds are
+    type="text/calendar" outlines (OPML leaves the type open); a group with no feed is a plain link."""
+    data = feeds_list(status, watched, now)
+    q = lambda text: escape(text, quote=True)
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<opml version="2.0">', "<head>",
+             f"<title>{q(data['name'])}</title>", f"<dateModified>{now:%a, %d %b %Y %H:%M:%S %z}</dateModified>",
+             "</head>", "<body>", '<outline text="Our feeds">']
+    lines += [f'<outline type="{f["type"]}" text="{q(f["title"])}" url="{q(f["url"])}"/>' for f in data["feeds"]]
+    lines += ["</outline>", '<outline text="Groups we follow">']
+    for f in data["follows"]:
+        if f.get("feed"):
+            lines.append(f'<outline type="text/calendar" text="{q(f["name"])}" url="{q(f["feed"])}" htmlUrl="{q(f["url"])}"/>')
+        else:
+            lines.append(f'<outline type="link" text="{q(f["name"])}" url="{q(f["url"])}"/>')
+    lines += ["</outline>", "</body>", "</opml>"]
+    return "\n".join(lines) + "\n"
+
+
 SEARCH_ORDER = ["Collecting events", "Read, nothing upcoming", "Not read yet", "Read failed", "Page lists no events",
                 "Page may list events", "Check by hand", "Behind a login", "No events page found", "Not looked at yet"]
 
@@ -630,6 +677,32 @@ EXAMPLE_JSONLD = """<script type="application/ld+json">
 }
 </script>"""
 
+EXAMPLE_LINK = """<link rel="alternate" type="text/calendar" title="Our events" href="https://example.org/events.ics">"""
+EXAMPLE_FEEDS_JSON = """{
+  "name": "Example Renters' Union",
+  "url": "https://example.org/",
+  "feeds": [
+    {"title": "Our events", "url": "https://example.org/events.ics", "type": "text/calendar"}
+  ],
+  "follows": [
+    {"name": "Another group we work with", "url": "https://example.net/events", "feed": "https://example.net/events.ics"},
+    {"name": "A group with no feed", "url": "https://example.com/whats-on"}
+  ]
+}"""
+EXAMPLE_OPML = """<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+<head><title>Example Renters' Union</title></head>
+<body>
+<outline text="Our feeds">
+<outline type="text/calendar" text="Our events" url="https://example.org/events.ics"/>
+</outline>
+<outline text="Groups we follow">
+<outline type="text/calendar" text="Another group we work with" url="https://example.net/events.ics" htmlUrl="https://example.net/events"/>
+<outline type="link" text="A group with no feed" url="https://example.com/whats-on"/>
+<outline type="include" text="A friendly group's own list" url="https://example.net/feeds.opml"/>
+</outline>
+</body>
+</opml>"""
 EXAMPLE_HTML = """<article>
   <h3><a href="/events/renters-forum">Renters' rights forum</a></h3>
   <p>
@@ -764,6 +837,20 @@ th {{ color: var(--muted); font-weight: 600; }}
 <p class="learn">Learn more: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/time">the <code>&lt;time&gt;</code> element on MDN</a> · <a href="https://en.wikipedia.org/wiki/Structured_data">structured data on Wikipedia</a></p>
 <details><summary>Example event</summary>
 <pre><code>{escape(EXAMPLE_HTML)}</code></pre></details>
+
+<h3>4. Help other tools find your events, and each other</h3>
+<p>This one is in addition to 1 to 3, not instead of them. Calendar apps and personal crawlers can already read a feed, but they have to be told where it is, and nothing yet tells them about the other groups nearby. Podcasts solved this with a feed link on every show page and lists of feeds that apps swap. Two small habits give events the same thing. This is a proposal, in use on this site only so far: if it helps you, copy it, and tell us what to change.</p>
+<p><strong>Link your feed from every page.</strong> One line in the <code>&lt;head&gt;</code>, so a tool that finds any page of yours can find your feed.</p>
+<details><summary>Example link</summary>
+<pre><code>{escape(EXAMPLE_LINK)}</code></pre></details>
+<p><strong>Publish a list of feeds next to it</strong> at <code>/feeds.json</code> (or <code>/feeds.opml</code>). It has your own feeds, and the feeds or events pages of other groups you would point people to: partners, allies, the local branch. A tool that reads yours can follow those, and theirs in turn. We publish ours at <a href="feeds.json">feeds.json</a> and <a href="feeds.opml">feeds.opml</a>, built from the same list as <a href="sources.html">the sources page</a>.</p>
+<p class="learn">Learn more: <a href="https://en.wikipedia.org/wiki/OPML">OPML on Wikipedia</a> · <a href="http://opml.org/spec2.opml">the OPML 2.0 spec</a> (its <code>include</code> type is what lets one list pull in another) · <a href="https://en.wikipedia.org/wiki/Web_feed">web feeds on Wikipedia</a></p>
+<details><summary>Example feeds.json</summary>
+<pre><code>{escape(EXAMPLE_FEEDS_JSON)}</code></pre>
+<p class="muted"><code>follows</code> is optional, and so is <code>feed</code> inside it: a group with no feed is just a link. Only list groups you would be happy to send your own members to.</p></details>
+<details><summary>The same list as OPML</summary>
+<pre><code>{escape(EXAMPLE_OPML)}</code></pre>
+<p class="muted">OPML is the format podcast apps already import and export. The <code>type</code> of an outline is open in the spec, so feeds use <code>text/calendar</code>; a <code>type="include"</code> outline points at another list.</p></details>
 
 <h3>A few other things that help</h3>
 <ul>

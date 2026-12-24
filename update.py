@@ -335,6 +335,8 @@ def publish(rows, status, watched, now):
     (docs / "for-site-admins.html").write_text(site_builder.admin_page(now, status, watched, rows, browser_results()), encoding="utf-8")
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual, rows), encoding="utf-8")
     (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now, browser_results()), encoding="utf-8")
+    (docs / "feeds.json").write_text(site_builder.feeds_json(status, watched, now), encoding="utf-8")
+    (docs / "feeds.opml").write_text(site_builder.feeds_opml(status, watched, now), encoding="utf-8")
     for lean in LEANS:
         if lean not in DEFAULT_LEANS:
             picked = [r for r in rows if r["lean"] == lean]

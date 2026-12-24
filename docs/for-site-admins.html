@@ -108,6 +108,43 @@ END:VCALENDAR</code></pre>
   &lt;p&gt;Fitzroy, VIC&lt;/p&gt;
 &lt;/article&gt;</code></pre></details>
 
+<h3>4. Help other tools find your events, and each other</h3>
+<p>This one is in addition to 1 to 3, not instead of them. Calendar apps and personal crawlers can already read a feed, but they have to be told where it is, and nothing yet tells them about the other groups nearby. Podcasts solved this with a feed link on every show page and lists of feeds that apps swap. Two small habits give events the same thing. This is a proposal, in use on this site only so far: if it helps you, copy it, and tell us what to change.</p>
+<p><strong>Link your feed from every page.</strong> One line in the <code>&lt;head&gt;</code>, so a tool that finds any page of yours can find your feed.</p>
+<details><summary>Example link</summary>
+<pre><code>&lt;link rel=&quot;alternate&quot; type=&quot;text/calendar&quot; title=&quot;Our events&quot; href=&quot;https://example.org/events.ics&quot;&gt;</code></pre></details>
+<p><strong>Publish a list of feeds next to it</strong> at <code>/feeds.json</code> (or <code>/feeds.opml</code>). It has your own feeds, and the feeds or events pages of other groups you would point people to: partners, allies, the local branch. A tool that reads yours can follow those, and theirs in turn. We publish ours at <a href="feeds.json">feeds.json</a> and <a href="feeds.opml">feeds.opml</a>, built from the same list as <a href="sources.html">the sources page</a>.</p>
+<p class="learn">Learn more: <a href="https://en.wikipedia.org/wiki/OPML">OPML on Wikipedia</a> · <a href="http://opml.org/spec2.opml">the OPML 2.0 spec</a> (its <code>include</code> type is what lets one list pull in another) · <a href="https://en.wikipedia.org/wiki/Web_feed">web feeds on Wikipedia</a></p>
+<details><summary>Example feeds.json</summary>
+<pre><code>{
+  &quot;name&quot;: &quot;Example Renters&#x27; Union&quot;,
+  &quot;url&quot;: &quot;https://example.org/&quot;,
+  &quot;feeds&quot;: [
+    {&quot;title&quot;: &quot;Our events&quot;, &quot;url&quot;: &quot;https://example.org/events.ics&quot;, &quot;type&quot;: &quot;text/calendar&quot;}
+  ],
+  &quot;follows&quot;: [
+    {&quot;name&quot;: &quot;Another group we work with&quot;, &quot;url&quot;: &quot;https://example.net/events&quot;, &quot;feed&quot;: &quot;https://example.net/events.ics&quot;},
+    {&quot;name&quot;: &quot;A group with no feed&quot;, &quot;url&quot;: &quot;https://example.com/whats-on&quot;}
+  ]
+}</code></pre>
+<p class="muted"><code>follows</code> is optional, and so is <code>feed</code> inside it: a group with no feed is just a link. Only list groups you would be happy to send your own members to.</p></details>
+<details><summary>The same list as OPML</summary>
+<pre><code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;opml version=&quot;2.0&quot;&gt;
+&lt;head&gt;&lt;title&gt;Example Renters&#x27; Union&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;
+&lt;outline text=&quot;Our feeds&quot;&gt;
+&lt;outline type=&quot;text/calendar&quot; text=&quot;Our events&quot; url=&quot;https://example.org/events.ics&quot;/&gt;
+&lt;/outline&gt;
+&lt;outline text=&quot;Groups we follow&quot;&gt;
+&lt;outline type=&quot;text/calendar&quot; text=&quot;Another group we work with&quot; url=&quot;https://example.net/events.ics&quot; htmlUrl=&quot;https://example.net/events&quot;/&gt;
+&lt;outline type=&quot;link&quot; text=&quot;A group with no feed&quot; url=&quot;https://example.com/whats-on&quot;/&gt;
+&lt;outline type=&quot;include&quot; text=&quot;A friendly group&#x27;s own list&quot; url=&quot;https://example.net/feeds.opml&quot;/&gt;
+&lt;/outline&gt;
+&lt;/body&gt;
+&lt;/opml&gt;</code></pre>
+<p class="muted">OPML is the format podcast apps already import and export. The <code>type</code> of an outline is open in the spec, so feeds use <code>text/calendar</code>; a <code>type="include"</code> outline points at another list.</p></details>
+
 <h3>A few other things that help</h3>
 <ul>
 <li><strong>Don't put a bot wall in front of the events page.</strong> A "checking your browser" page or a hard block (some Cloudflare settings) locks us out, and we never try to get around one. See the next section for protecting your site without that.</li>

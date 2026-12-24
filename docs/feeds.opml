@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+<head>
+<title>Political events, Australia</title>
+<dateModified>Thu, 24 Dec 2026 22:50:13 +1100</dateModified>
+</head>
+<body>
+<outline text="Our feeds">
+<outline type="text/calendar" text="Political events, Australia: all of Australia" url="https://mofosyne.github.io/auspol-calendar/events-all.ics"/>
+<outline type="text/calendar" text="Political events, Australia: Australian Capital Territory" url="https://mofosyne.github.io/auspol-calendar/events-act.ics"/>
+<outline type="text/calendar" text="Political events, Australia: New South Wales" url="https://mofosyne.github.io/auspol-calendar/events-nsw.ics"/>
+<outline type="text/calendar" text="Political events, Australia: Northern Territory" url="https://mofosyne.github.io/auspol-calendar/events-nt.ics"/>
+<outline type="text/calendar" text="Political events, Australia: Queensland" url="https://mofosyne.github.io/auspol-calendar/events-qld.ics"/>
+<outline type="text/calendar" text="Political events, Australia: South Australia" url="https://mofosyne.github.io/auspol-calendar/events-sa.ics"/>
+<outline type="text/calendar" text="Political events, Australia: Tasmania" url="https://mofosyne.github.io/auspol-calendar/events-tas.ics"/>
+<outline type="text/calendar" text="Political events, Australia: Victoria" url="https://mofosyne.github.io/auspol-calendar/events-vic.ics"/>
+<outline type="text/calendar" text="Political events, Australia: Western Australia" url="https://mofosyne.github.io/auspol-calendar/events-wa.ics"/>
+<outline type="text/calendar" text="Political events, Australia: right-leaning groups" url="https://mofosyne.github.io/auspol-calendar/events-right.ics"/>
+<outline type="application/json" text="Political events, Australia: every event as JSON" url="https://mofosyne.github.io/auspol-calendar/events.json"/>
+</outline>
+<outline text="Groups we follow">
+<outline type="link" text="Australian Greens Victoria" url="https://greens.org.au/events/all"/>
+<outline type="link" text="Victorian Socialists" url="https://www.victoriansocialists.org.au/events"/>
+<outline type="link" text="Fusion Party" url="https://www.fusionparty.org.au/events/"/>
+<outline type="link" text="Socialist Alliance" url="https://www.greenleft.org.au/events"/>
+<outline type="link" text="Digital Rights Watch" url="https://events.humanitix.com/host/digital-rights-watch"/>
+<outline type="link" text="Community Independents Project" url="https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f"/>
+<outline type="link" text="Designing Open Democracy" url="https://events.humanitix.com/host/designing-open-democracy"/>
+<outline type="link" text="Renters and Housing Union" url="https://events.humanitix.com/host/renters-and-housing-union"/>
+<outline type="link" text="Australian Democrats" url="https://events.humanitix.com/host/612c88a6a33c960e65615a90"/>
+<outline type="link" text="The Australia Institute" url="https://events.humanitix.com/host/theaustraliainstitute"/>
+<outline type="link" text="Extinction Rebellion Victoria" url="https://ausrebellion.earth/events/"/>
+<outline type="link" text="Friends of the Earth Melbourne" url="https://www.melbournefoe.org.au/events"/>
+<outline type="link" text="Gerard Rennick People First" url="https://peoplesparty.org.au/events"/>
+<outline type="link" text="Animal Justice Party" url="https://vic.animaljusticeparty.org/events"/>
+<outline type="link" text="Animal Justice Party - NSW" url="https://nsw.animaljusticeparty.org/events"/>
+<outline type="link" text="Legalise Cannabis Victoria" url="https://www.legalisecannabis.org.au/events"/>
+<outline type="link" text="Family First Victoria" url="https://www.familyfirstparty.org.au/events"/>
+<outline type="link" text="David Pocock" url="https://www.davidpocock.com.au/events"/>
+<outline type="text/calendar" text="Renters and Housing Union" url="https://calendar.google.com/calendar/ical/oh69cs5b4lkddffi21tfm0k8hc%40group.calendar.google.com/public/basic.ics" htmlUrl="https://www.rahu.org.au/events"/>
+<outline type="link" text="Australian Labor Party - Victorian Branch" url="https://www.viclabor.org.au/events"/>
+<outline type="link" text="Affordable Housing Now – Sustainable Australia Party" url="https://www.sustainableaustralia.org.au/events"/>
+<outline type="link" text="National Party of Australia - Victoria" url="https://vic.nationals.org.au/events/list/"/>
+<outline type="link" text="One Nation Victoria" url="https://vic.onenation.org.au/events"/>
+<outline type="link" text="Libertarian Party (formerly Liberal Democrats)" url="https://www.vic.libertarians.org.au/events"/>
+<outline type="link" text="Australian Citizens Party (Victorian Division)" url="https://citizensparty.org.au/events"/>
+<outline type="link" text="Australian Christians" url="https://www.australianchristians.org.au/events/"/>
+<outline type="link" text="Community Strong Australia" url="https://www.communitystrong.org.au/events/"/>
+<outline type="link" text="Dai Le &amp; Frank Carbone W.S.C." url="https://daile.com.au/whats-on/"/>
+<outline type="link" text="Health Environment Accountability Rights Transparency (HEART)" url="https://heartparty.com.au/category/all/events/"/>
+<outline type="link" text="Australian Labor Party - NSW Branch" url="https://www.nswlabor.org.au/events"/>
+<outline type="link" text="Australian Labor Party - WA Branch" url="https://www.walabor.org.au/events"/>
+<outline type="link" text="National Party of Australia - NSW" url="https://www.nswnationals.org.au/events/"/>
+<outline type="link" text="Electronic Frontiers Australia" url="https://efa.org.au/"/>
+<outline type="link" text="Accountability Round Table" url="https://accountabilityrt.org/events/"/>
+<outline type="link" text="Council Watch" url="https://www.trybooking.com/eventlist/communitymeetings"/>
+<outline type="link" text="Democracy in Colour" url="https://www.eventbrite.com.au/o/democracy-in-colour-4525432825"/>
+<outline type="link" text="Institute of Public Affairs" url="https://ipa.org.au/events"/>
+<outline type="link" text="Victorian Trades Hall Council" url="https://events.weareunion.org.au/"/>
+<outline type="link" text="Turning Point Australia" url="https://tpaust.com.au/events/"/>
+<outline type="link" text="CPAC Australia" url="https://www.cpac.network/event"/>
+<outline type="link" text="Australian Christian Lobby" url="https://www.acl.org.au/events/"/>
+<outline type="link" text="Centre for Independent Studies" url="https://www.cis.org.au/events/"/>
+<outline type="link" text="Menzies Research Centre" url="https://www.menziesrc.org/events"/>
+</outline>
+</body>
+</opml>

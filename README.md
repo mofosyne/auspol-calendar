@@ -90,6 +90,8 @@ The Map tab shows events in the next two months, one pin per suburb (never the v
 
 Every event has a `state`: `ACT`, `NSW`, `NT`, `QLD`, `SA`, `TAS`, `VIC`, `WA`, `online`, or blank if the page doesn't say. The page opens on Victoria (`DEFAULT_STATE` in `site_builder.py`); online events and ones with no state show under every state. Times are wall-clock time in the event's own state, and times in QLD, SA, NT and WA are labelled as such.
 
+**Feed discovery.** `docs/feeds.json` and `docs/feeds.opml` list this site's own feeds and the events pages (and iCal feeds, where there is one) of every group it follows, so a calendar app or a personal crawler can start from one list and reach the rest. The calendar page links the OPML with `<link rel="alternate" type="text/x-opml">`. The same two habits are proposed to other groups on the For site admins page: link your feed from every page, and publish a `feeds.json` next to it. It is a proposal in use on this site only so far, built from existing formats (iCalendar and OPML) and not a new standard.
+
 The same events as a spreadsheet and as JSON: `docs/events.csv` and `docs/events.json`. Use them rather than reading `events.rec`.
 
 Feeds, all of the leans shown by default: `events-vic.ics`, `events-nsw.ics` and so on for each state, `events-all.ics` for all of Australia, and `events.ics`, which is the Victorian feed (its address predates the other states). Right-leaning events from every state are in `events-right.ics`.

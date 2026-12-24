@@ -1,0 +1,237 @@
+{
+  "name": "Political events, Australia",
+  "url": "https://mofosyne.github.io/auspol-calendar/",
+  "generated": "2026-12-24T22:50+11:00",
+  "feeds": [
+    {
+      "title": "Political events, Australia: all of Australia",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-all.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: Australian Capital Territory",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-act.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: New South Wales",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-nsw.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: Northern Territory",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-nt.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: Queensland",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-qld.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: South Australia",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-sa.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: Tasmania",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-tas.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: Victoria",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-vic.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: Western Australia",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-wa.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: right-leaning groups",
+      "url": "https://mofosyne.github.io/auspol-calendar/events-right.ics",
+      "type": "text/calendar"
+    },
+    {
+      "title": "Political events, Australia: every event as JSON",
+      "url": "https://mofosyne.github.io/auspol-calendar/events.json",
+      "type": "application/json"
+    }
+  ],
+  "follows": [
+    {
+      "name": "Australian Greens Victoria",
+      "url": "https://greens.org.au/events/all"
+    },
+    {
+      "name": "Victorian Socialists",
+      "url": "https://www.victoriansocialists.org.au/events"
+    },
+    {
+      "name": "Fusion Party",
+      "url": "https://www.fusionparty.org.au/events/"
+    },
+    {
+      "name": "Socialist Alliance",
+      "url": "https://www.greenleft.org.au/events"
+    },
+    {
+      "name": "Digital Rights Watch",
+      "url": "https://events.humanitix.com/host/digital-rights-watch"
+    },
+    {
+      "name": "Community Independents Project",
+      "url": "https://events.humanitix.com/host/61fa0c394d041b0bd0bba54f"
+    },
+    {
+      "name": "Designing Open Democracy",
+      "url": "https://events.humanitix.com/host/designing-open-democracy"
+    },
+    {
+      "name": "Renters and Housing Union",
+      "url": "https://events.humanitix.com/host/renters-and-housing-union"
+    },
+    {
+      "name": "Australian Democrats",
+      "url": "https://events.humanitix.com/host/612c88a6a33c960e65615a90"
+    },
+    {
+      "name": "The Australia Institute",
+      "url": "https://events.humanitix.com/host/theaustraliainstitute"
+    },
+    {
+      "name": "Extinction Rebellion Victoria",
+      "url": "https://ausrebellion.earth/events/"
+    },
+    {
+      "name": "Friends of the Earth Melbourne",
+      "url": "https://www.melbournefoe.org.au/events"
+    },
+    {
+      "name": "Gerard Rennick People First",
+      "url": "https://peoplesparty.org.au/events"
+    },
+    {
+      "name": "Animal Justice Party",
+      "url": "https://vic.animaljusticeparty.org/events"
+    },
+    {
+      "name": "Animal Justice Party - NSW",
+      "url": "https://nsw.animaljusticeparty.org/events"
+    },
+    {
+      "name": "Legalise Cannabis Victoria",
+      "url": "https://www.legalisecannabis.org.au/events"
+    },
+    {
+      "name": "Family First Victoria",
+      "url": "https://www.familyfirstparty.org.au/events"
+    },
+    {
+      "name": "David Pocock",
+      "url": "https://www.davidpocock.com.au/events"
+    },
+    {
+      "name": "Renters and Housing Union",
+      "url": "https://www.rahu.org.au/events",
+      "feed": "https://calendar.google.com/calendar/ical/oh69cs5b4lkddffi21tfm0k8hc%40group.calendar.google.com/public/basic.ics"
+    },
+    {
+      "name": "Australian Labor Party - Victorian Branch",
+      "url": "https://www.viclabor.org.au/events"
+    },
+    {
+      "name": "Affordable Housing Now – Sustainable Australia Party",
+      "url": "https://www.sustainableaustralia.org.au/events"
+    },
+    {
+      "name": "National Party of Australia - Victoria",
+      "url": "https://vic.nationals.org.au/events/list/"
+    },
+    {
+      "name": "One Nation Victoria",
+      "url": "https://vic.onenation.org.au/events"
+    },
+    {
+      "name": "Libertarian Party (formerly Liberal Democrats)",
+      "url": "https://www.vic.libertarians.org.au/events"
+    },
+    {
+      "name": "Australian Citizens Party (Victorian Division)",
+      "url": "https://citizensparty.org.au/events"
+    },
+    {
+      "name": "Australian Christians",
+      "url": "https://www.australianchristians.org.au/events/"
+    },
+    {
+      "name": "Community Strong Australia",
+      "url": "https://www.communitystrong.org.au/events/"
+    },
+    {
+      "name": "Dai Le & Frank Carbone W.S.C.",
+      "url": "https://daile.com.au/whats-on/"
+    },
+    {
+      "name": "Health Environment Accountability Rights Transparency (HEART)",
+      "url": "https://heartparty.com.au/category/all/events/"
+    },
+    {
+      "name": "Australian Labor Party - NSW Branch",
+      "url": "https://www.nswlabor.org.au/events"
+    },
+    {
+      "name": "Australian Labor Party - WA Branch",
+      "url": "https://www.walabor.org.au/events"
+    },
+    {
+      "name": "National Party of Australia - NSW",
+      "url": "https://www.nswnationals.org.au/events/"
+    },
+    {
+      "name": "Electronic Frontiers Australia",
+      "url": "https://efa.org.au/"
+    },
+    {
+      "name": "Accountability Round Table",
+      "url": "https://accountabilityrt.org/events/"
+    },
+    {
+      "name": "Council Watch",
+      "url": "https://www.trybooking.com/eventlist/communitymeetings"
+    },
+    {
+      "name": "Democracy in Colour",
+      "url": "https://www.eventbrite.com.au/o/democracy-in-colour-4525432825"
+    },
+    {
+      "name": "Institute of Public Affairs",
+      "url": "https://ipa.org.au/events"
+    },
+    {
+      "name": "Victorian Trades Hall Council",
+      "url": "https://events.weareunion.org.au/"
+    },
+    {
+      "name": "Turning Point Australia",
+      "url": "https://tpaust.com.au/events/"
+    },
+    {
+      "name": "CPAC Australia",
+      "url": "https://www.cpac.network/event"
+    },
+    {
+      "name": "Australian Christian Lobby",
+      "url": "https://www.acl.org.au/events/"
+    },
+    {
+      "name": "Centre for Independent Studies",
+      "url": "https://www.cis.org.au/events/"
+    },
+    {
+      "name": "Menzies Research Centre",
+      "url": "https://www.menziesrc.org/events"
+    }
+  ]
+}

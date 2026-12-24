@@ -533,11 +533,35 @@ class Site(unittest.TestCase):
         self.assertIn('datetime="2027-03-01T18:30+11:00"', site_builder.EXAMPLE_HTML)
         # And the page shows them, with links to learn more.
         html = site_builder.admin_page(NOW)
-        self.assertEqual(html.count("<details>"), 3)
+        self.assertEqual(html.count("<details>"), 6)
         for link in ("en.wikipedia.org/wiki/ICalendar", "rfc5545", "schema.org/Event", "validator.schema.org",
                      "developer.mozilla.org", "icalendar.org/validator"):
             self.assertIn(link, html)
         self.assertIn("&lt;script type=&quot;application/ld+json&quot;&gt;", html)  # example code is escaped, not live
+        # The pointer-list examples are valid too, and say the same things.
+        import xml.etree.ElementTree as ET
+        listed = json.loads(site_builder.EXAMPLE_FEEDS_JSON)
+        self.assertEqual(listed["feeds"][0]["type"], "text/calendar")
+        outlines = ET.fromstring(site_builder.EXAMPLE_OPML.split("?>", 1)[1]).findall(".//outline[@url]")
+        self.assertEqual({o.get("type") for o in outlines}, {"text/calendar", "link", "include"})
+        self.assertIn('rel="alternate"', site_builder.EXAMPLE_LINK)
+
+    def test_feeds_list_in_json_and_opml(self):
+        import xml.etree.ElementTree as ET
+        status = [{"source": "greens", "last_ok": "2026-12-24", "error": ""}]
+        data = json.loads(site_builder.feeds_json(status, {}, NOW))
+        urls = [f["url"] for f in data["feeds"]]
+        self.assertIn(site_builder.SITE_URL + "events-vic.ics", urls)
+        self.assertIn(site_builder.SITE_URL + "events.json", urls)
+        self.assertTrue(data["follows"])
+        self.assertTrue(all(f["url"].startswith("http") for f in data["follows"]))
+        self.assertEqual(len({f["url"] for f in data["follows"]}), len(data["follows"]))  # no repeats
+        self.assertNotIn("facebook.com", " ".join(f["url"] for f in data["follows"]))  # logins aren't passed on
+        opml = ET.fromstring(site_builder.feeds_opml(status, {}, NOW).split("?>", 1)[1])
+        self.assertEqual(opml.get("version"), "2.0")
+        outlines = opml.findall(".//outline[@url]")
+        self.assertEqual(len(outlines), len(data["feeds"]) + len(data["follows"]))
+        self.assertTrue(all(o.get("type") in ("text/calendar", "application/json", "link") for o in outlines))
 
     def test_logos_are_sized_on_every_page_that_shows_them(self):
         for html in (site_builder.admin_page(NOW), site_builder.sources_page([], {}, NOW, 0)):
