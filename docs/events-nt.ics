@@ -6,12 +6,52 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261225T122208Z
+DTSTAMP:20261225T192316Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
 CATEGORIES:meeting,treaty
 DESCRIPTION:https://www.victoriangreens.org/blak-greens-january-meeting
 URL:https://www.victoriangreens.org/blak-greens-january-meeting
+END:VEVENT
+BEGIN:VEVENT
+UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
+ ealthcare-3-2027-02-17@auspol-calendar
+DTSTAMP:20261225T192316Z
+DTSTART:20270217T020000Z
+DTEND:20270217T030000Z
+SUMMARY:Webinar: Supporting people with disability in their digital healthc
+ are Feb Daytime (People with Disability Australia (schema.org))
+CATEGORIES:campaigning
+DESCRIPTION:https://pwd.org.au/event/webinar-supporting-people-with-disabil
+ ity-in-their-digital-healthcare-3/
+URL:https://pwd.org.au/event/webinar-supporting-people-with-disability-in-t
+ heir-digital-healthcare-3/
+END:VEVENT
+BEGIN:VEVENT
+UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
+ ealthcare-feb-evening-2027-02-18@auspol-calendar
+DTSTAMP:20261225T192316Z
+DTSTART:20270218T070000Z
+DTEND:20270218T080000Z
+SUMMARY:Webinar: Supporting people with disability in their digital healthc
+ are Feb Evening (People with Disability Australia (schema.org))
+CATEGORIES:campaigning
+DESCRIPTION:https://pwd.org.au/event/webinar-supporting-people-with-disabil
+ ity-in-their-digital-healthcare-feb-evening/
+URL:https://pwd.org.au/event/webinar-supporting-people-with-disability-in-t
+ heir-digital-healthcare-feb-evening/
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
+ ting@auspol-calendar
+DTSTAMP:20261225T192316Z
+DTSTART:20270221T040000Z
+SUMMARY:★ Queer Greens General Meeting (Australian Greens)
+PRIORITY:1
+LOCATION:Online
+CATEGORIES:key,meeting,pride
+DESCRIPTION:https://www.victoriangreens.org/queer-greens-general-meeting
+URL:https://www.victoriangreens.org/queer-greens-general-meeting
 END:VEVENT
 END:VCALENDAR

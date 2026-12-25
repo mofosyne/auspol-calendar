@@ -43,6 +43,10 @@ place: bendigo, vic
 lat: -36.759
 lon: 144.2827
 
+place: bondi, nsw
+lat: -33.8931
+lon: 151.2633
+
 place: bridgewater, sa
 lat: -35.0094
 lon: 138.7624
@@ -215,6 +219,10 @@ place: north melbourne, vic
 lat: -37.8076
 lon: 144.9424
 
+place: north wollongong, nsw
+lat: -34.4121
+lon: 150.8914
+
 place: nowra, nsw
 lat: -34.8741
 lon: 150.6005
@@ -326,6 +334,10 @@ lon: 151.7594
 place: wolli creek, nsw
 lat: -33.9285
 lon: 151.154
+
+place: wollongong, nsw
+lat: -34.4278
+lon: 150.8931
 
 place: zetland, nsw
 lat: -33.9077
