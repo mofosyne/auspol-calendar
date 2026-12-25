@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-25T13:39+11:00",
+  "generated": "2026-12-25T19:29+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -99,6 +99,10 @@
     {
       "name": "The Australia Institute",
       "url": "https://events.humanitix.com/host/theaustraliainstitute"
+    },
+    {
+      "name": "People with Disability Australia",
+      "url": "https://pwd.org.au/events"
     },
     {
       "name": "Extinction Rebellion Victoria",
@@ -308,6 +312,42 @@
     {
       "name": "Sporting Shooters' Association of Australia",
       "url": "https://www.ssaa.org.au/events"
+    },
+    {
+      "name": "Equality Australia",
+      "url": "https://www.equalityaustralia.org.au/events"
+    },
+    {
+      "name": "Women's Electoral Lobby",
+      "url": "https://www.wel.org.au/events"
+    },
+    {
+      "name": "Australian Council of Social Service",
+      "url": "https://www.acoss.org.au/events"
+    },
+    {
+      "name": "Transparency International Australia",
+      "url": "https://transparency.org.au/events"
+    },
+    {
+      "name": "Centre for Public Integrity",
+      "url": "https://publicintegrity.org.au/events"
+    },
+    {
+      "name": "OpenAustralia Foundation",
+      "url": "https://www.openaustralia.org.au/events"
+    },
+    {
+      "name": "Media, Entertainment and Arts Alliance",
+      "url": "https://www.meaa.org/events"
+    },
+    {
+      "name": "Australians for War Powers Reform",
+      "url": "https://www.warpowersreform.org.au/events"
+    },
+    {
+      "name": "Independent and Peaceful Australia Network",
+      "url": "https://ipan.org.au/events"
     }
   ]
 }

@@ -6,6 +6,7 @@ Only title, time, suburb, state and link are kept. No street addresses or contac
 state is a code from STATES, "online", or "" if the page doesn't say.
 """
 import copy
+import html
 import json
 import os
 import re
@@ -385,7 +386,7 @@ def greenleft_time(value, near):
 # A host page (events.humanitix.com/host/<name>) lists its events as schema.org
 # JSON-LD for search engines: an ItemList whose items are Events. We read that,
 # not the page layout.
-def humanitix(host_url):
+def humanitix(host_url, prefix="humanitix"):
     def fetch(get, today):
         page = get(host_url)
         scripts = page.find_all("script", type="application/ld+json")
@@ -398,7 +399,7 @@ def humanitix(host_url):
             except ValueError:
                 continue
             for node in ld_events(data):
-                e = humanitix_event(node, host_url)
+                e = humanitix_event(node, host_url, prefix)
                 if e:
                     events[e["uid"]] = e
         return list(events.values())
@@ -422,9 +423,9 @@ def ld_events(node):
                 yield from ld_events(node[key])
 
 
-def humanitix_event(node, host_url):
+def humanitix_event(node, host_url, prefix="humanitix"):
     status = str(node.get("eventStatus") or "")
-    title = " ".join(str(node.get("name") or "").split())
+    title = " ".join(html.unescape(str(node.get("name") or "")).split())
     if not title or not ld_time(node.get("startDate"), "") or "Cancelled" in status or "Postponed" in status:
         return None
     place, state = "", ""
@@ -442,7 +443,7 @@ def humanitix_event(node, host_url):
     url = str(node.get("url") or host_url)
     start = ld_time(node.get("startDate"), state)
     end = ld_time(node.get("endDate"), state)
-    return event(f"humanitix-{slug(urlparse(url).path) or slug(title)}-{start[:10]}", title, start, url,
+    return event(f"{prefix}-{slug(urlparse(url).path) or slug(title)}-{start[:10]}", title, start, url,
                  end=end if end > start else "", place=place, state=state)
 
 
@@ -670,6 +671,8 @@ SOURCES = {
                   humanitix("https://events.humanitix.com/host/612c88a6a33c960e65615a90")),
     "tai": ("The Australia Institute (Humanitix)", "australia-institute",
             humanitix("https://events.humanitix.com/host/theaustraliainstitute")),
+    "pwda": ("People with Disability Australia (schema.org)", "pwda",
+             humanitix("https://pwd.org.au/events", "pwda")),
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
     "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
     "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
@@ -693,7 +696,7 @@ HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout",
+          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout",
           "ajp-vic": "page layout", "ajp-nsw": "page layout", "lcp": "page layout", "family-first": "page layout", "pocock": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
@@ -725,6 +728,7 @@ METHODS = {
     "rahu": ("https://events.humanitix.com/host/renters-and-housing-union",
              HUMANITIX_HOW + " (rahu.org.au itself refuses automated visitors, so it isn't read.)"),
     "democrats": ("https://events.humanitix.com/host/612c88a6a33c960e65615a90", HUMANITIX_HOW),
+    "pwda": ("https://pwd.org.au/events", HUMANITIX_HOW.replace("the host page's", "the events page's")),
     "tai": ("https://events.humanitix.com/host/theaustraliainstitute", HUMANITIX_HOW),
     "pfirst": (f"{PEOPLE_FIRST}/events", "Reads the events list: a heading per date, then each event's kind, title, time and "
                "place. Branch meetings are collected but hidden by hide.txt."),

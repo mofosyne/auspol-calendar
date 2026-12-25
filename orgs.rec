@@ -446,3 +446,103 @@ events_url: https://www.ssaa.org.au/events
 checked: 2026-12-25
 about: A national body for sport and recreational shooters, advocating on firearms law.
 topic: campaigning
+
+id: equality-australia
+name: Equality Australia
+lean: unplaced
+lean_basis: A rights advocacy group, not placed on left or right
+website: https://www.equalityaustralia.org.au
+events_url: https://www.equalityaustralia.org.au/events
+checked: 2026-12-25
+about: An LGBTIQ+ advocacy organisation working on law reform and community education.
+topic: pride
+
+id: wel-australia
+name: Women's Electoral Lobby
+lean: unplaced
+lean_basis: Describes itself as non-partisan
+website: https://www.wel.org.au
+events_url: https://www.wel.org.au/events
+checked: 2026-12-25
+about: A non-partisan feminist group lobbying for women's rights in public life since 1972.
+topic: campaigning
+
+id: pwda
+name: People with Disability Australia
+lean: unplaced
+lean_basis: A rights advocacy group, not placed on left or right
+website: https://pwd.org.au
+events_url: https://pwd.org.au/events
+checked: 2026-12-25
+about: A national disability rights and advocacy organisation run by and for people with disability.
+topic: campaigning
+
+id: acoss
+name: Australian Council of Social Service
+lean: unplaced
+lean_basis: A peak body for community services, not placed on left or right
+website: https://www.acoss.org.au
+events_url: https://www.acoss.org.au/events
+checked: 2026-12-25
+about: The national peak body for the community services sector, campaigning on poverty and inequality.
+topic: campaigning
+
+id: transparency-international-australia
+name: Transparency International Australia
+lean: unplaced
+lean_basis: An anti-corruption body, not placed on left or right
+website: https://transparency.org.au
+events_url: https://transparency.org.au/events
+checked: 2026-12-25
+about: The Australian chapter of the global anti-corruption movement.
+topic: democracy
+
+id: centre-for-public-integrity
+name: Centre for Public Integrity
+lean: unplaced
+lean_basis: A non-partisan integrity think tank
+website: https://publicintegrity.org.au
+events_url: https://publicintegrity.org.au/events
+checked: 2026-12-25
+about: An independent think tank working to prevent corruption and abuse of public power.
+topic: democracy
+
+id: openaustralia
+name: OpenAustralia Foundation
+lean: unplaced
+lean_basis: A non-partisan civic-tech charity
+website: https://www.openaustralia.org.au
+events_url: https://www.openaustralia.org.au/events
+checked: 2026-12-25
+about: A civic-tech charity that makes parliamentary information easier to follow.
+topic: democracy
+
+id: meaa
+name: Media, Entertainment and Arts Alliance
+lean: unplaced
+lean_basis: A union representing its members, not a party line
+website: https://www.meaa.org
+events_url: https://www.meaa.org/events
+checked: 2026-12-25
+about: The union and professional association for journalists, performers and other media workers.
+topic: unions
+
+id: war-powers-reform
+name: Australians for War Powers Reform
+lean: unplaced
+lean_basis: A single-issue campaign, not placed on left or right
+website: https://www.warpowersreform.org.au
+events_url: https://www.warpowersreform.org.au/events
+checked: 2026-12-25
+about: A campaign for parliament, not the executive, to decide when Australia goes to war.
+topic: campaigning
+
+id: ipan
+name: Independent and Peaceful Australia Network
+lean: unplaced
+lean_basis: A single-issue peace network, not placed on left or right
+website: https://ipan.org.au
+events_url: https://ipan.org.au/events
+checked: 2026-12-25
+about: A network of peace groups campaigning for an independent foreign policy.
+topic: campaigning

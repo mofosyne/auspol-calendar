@@ -2,7 +2,7 @@
 <opml version="2.0">
 <head>
 <title>Political events, Australia</title>
-<dateModified>Fri, 25 Dec 2026 13:39:37 +1100</dateModified>
+<dateModified>Fri, 25 Dec 2026 19:29:48 +1100</dateModified>
 </head>
 <body>
 <outline text="Our feeds">
@@ -29,6 +29,7 @@
 <outline type="link" text="Renters and Housing Union" url="https://events.humanitix.com/host/renters-and-housing-union"/>
 <outline type="link" text="Australian Democrats" url="https://events.humanitix.com/host/612c88a6a33c960e65615a90"/>
 <outline type="link" text="The Australia Institute" url="https://events.humanitix.com/host/theaustraliainstitute"/>
+<outline type="link" text="People with Disability Australia" url="https://pwd.org.au/events"/>
 <outline type="link" text="Extinction Rebellion Victoria" url="https://ausrebellion.earth/events/"/>
 <outline type="link" text="Friends of the Earth Melbourne" url="https://www.melbournefoe.org.au/events"/>
 <outline type="link" text="Gerard Rennick People First" url="https://peoplesparty.org.au/events"/>
@@ -81,6 +82,15 @@
 <outline type="link" text="NSW Council for Civil Liberties" url="https://www.nswccl.org.au/events"/>
 <outline type="link" text="Amnesty International Australia" url="https://www.amnesty.org.au/events"/>
 <outline type="link" text="Sporting Shooters&#x27; Association of Australia" url="https://www.ssaa.org.au/events"/>
+<outline type="link" text="Equality Australia" url="https://www.equalityaustralia.org.au/events"/>
+<outline type="link" text="Women&#x27;s Electoral Lobby" url="https://www.wel.org.au/events"/>
+<outline type="link" text="Australian Council of Social Service" url="https://www.acoss.org.au/events"/>
+<outline type="link" text="Transparency International Australia" url="https://transparency.org.au/events"/>
+<outline type="link" text="Centre for Public Integrity" url="https://publicintegrity.org.au/events"/>
+<outline type="link" text="OpenAustralia Foundation" url="https://www.openaustralia.org.au/events"/>
+<outline type="link" text="Media, Entertainment and Arts Alliance" url="https://www.meaa.org/events"/>
+<outline type="link" text="Australians for War Powers Reform" url="https://www.warpowersreform.org.au/events"/>
+<outline type="link" text="Independent and Peaceful Australia Network" url="https://ipan.org.au/events"/>
 </outline>
 </body>
 </opml>
