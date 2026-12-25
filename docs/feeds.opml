@@ -2,7 +2,7 @@
 <opml version="2.0">
 <head>
 <title>Political events, Australia</title>
-<dateModified>Fri, 25 Dec 2026 20:35:57 +1100</dateModified>
+<dateModified>Fri, 25 Dec 2026 23:19:24 +1100</dateModified>
 </head>
 <body>
 <outline text="Our feeds">
@@ -91,6 +91,13 @@
 <outline type="link" text="Media, Entertainment and Arts Alliance" url="https://www.meaa.org/events"/>
 <outline type="link" text="Australians for War Powers Reform" url="https://www.warpowersreform.org.au/events"/>
 <outline type="link" text="Independent and Peaceful Australia Network" url="https://ipan.org.au/events"/>
+<outline type="link" text="City of Melbourne council meetings" url="https://www.melbourne.vic.gov.au/council-meetings"/>
+<outline type="link" text="Brisbane City Council meetings" url="https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/council-meetings"/>
+<outline type="link" text="Engage Victoria" url="https://engage.vic.gov.au/"/>
+<outline type="link" text="NSW Government Have Your Say" url="https://www.nsw.gov.au/have-your-say"/>
+<outline type="link" text="Parliament of Australia committee hearings" url="https://www.aph.gov.au/Parliamentary_Business/Committees/Upcoming_hearings"/>
+<outline type="link" text="Landcare Victoria" url="https://landcarevic.org.au/events"/>
+<outline type="link" text="Clean Up Australia" url="https://www.cleanup.org.au/get-involved"/>
 </outline>
 </body>
 </opml>

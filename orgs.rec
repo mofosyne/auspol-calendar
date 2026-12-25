@@ -546,3 +546,73 @@ events_url: https://ipan.org.au/events
 checked: 2026-12-25
 about: A network of peace groups campaigning for an independent foreign policy.
 topic: campaigning
+
+id: city-of-melbourne
+name: City of Melbourne council meetings
+lean: unplaced
+lean_basis: A local council's public meetings, not a political group
+website: https://www.melbourne.vic.gov.au
+events_url: https://www.melbourne.vic.gov.au/council-meetings
+checked: 2026-12-25
+about: Public council and committee meeting dates for the City of Melbourne.
+topic: local-government
+
+id: brisbane-city-council
+name: Brisbane City Council meetings
+lean: unplaced
+lean_basis: A local council's public meetings, not a political group
+website: https://www.brisbane.qld.gov.au
+events_url: https://www.brisbane.qld.gov.au/about-council/governance-and-strategy/council-meetings
+checked: 2026-12-25
+about: Public council meeting dates for Brisbane City Council.
+topic: local-government
+
+id: engage-victoria
+name: Engage Victoria
+lean: unplaced
+lean_basis: A government consultation site, not a political group
+website: https://engage.vic.gov.au
+events_url: https://engage.vic.gov.au/
+checked: 2026-12-25
+about: The Victorian Government's consultation site, listing projects open for public comment with closing dates.
+topic: democracy
+
+id: nsw-have-your-say
+name: NSW Government Have Your Say
+lean: unplaced
+lean_basis: A government consultation site, not a political group
+website: https://www.nsw.gov.au
+events_url: https://www.nsw.gov.au/have-your-say
+checked: 2026-12-25
+about: The NSW Government's list of consultations open for public comment.
+topic: democracy
+
+id: aph-committees
+name: Parliament of Australia committee hearings
+lean: unplaced
+lean_basis: A parliamentary body's public hearings, not a political group
+website: https://www.aph.gov.au
+events_url: https://www.aph.gov.au/Parliamentary_Business/Committees/Upcoming_hearings
+checked: 2026-12-25
+about: Public hearings of federal parliamentary committees, which anyone can watch and many can make a submission to.
+topic: democracy
+
+id: landcare-victoria
+name: Landcare Victoria
+lean: unplaced
+lean_basis: A community land-care network, not placed on left or right
+website: https://landcarevic.org.au
+events_url: https://landcarevic.org.au/events
+checked: 2026-12-25
+about: The state body for Victoria's Landcare groups, listing planting days, workshops and field days.
+topic: community
+
+id: clean-up-australia
+name: Clean Up Australia
+lean: unplaced
+lean_basis: A community environmental charity, not placed on left or right
+website: https://www.cleanup.org.au
+events_url: https://www.cleanup.org.au/get-involved
+checked: 2026-12-25
+about: A community-driven environmental charity running local clean-up days.
+topic: community
