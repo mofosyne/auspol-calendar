@@ -2,7 +2,7 @@
 
 Keep track of interesting events from all parties and political organisations/advocacy of interest to me.
 
-A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated weekly by a GitHub Actions workflow. Pushing a change to the page's code or data rebuilds the page from the events already collected, without contacting any site (`python update.py --build-only`).
+A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated daily by a GitHub Actions workflow (the pages that are only watched for changes, weekly). Pushing a change to the page's code or data rebuilds the page from the events already collected, without contacting any site (`python update.py --build-only`).
 
 The rules behind its choices (what gets listed, what is kept, how sources are read) are in [PHILOSOPHY.md](PHILOSOPHY.md).
 
@@ -107,7 +107,7 @@ Federal-only parties' placements come from how they are commonly described (each
 The site's **How events are collected** page (`docs/sources.html`) lists every source, the page it reads, the method and how the last read went, plus the watched pages and the parties with no events page. It is generated from `METHODS` in `sources.py`, so update the method text there when a reader changes.
 
 
-Each source is read once a week (plus when you press "Run workflow"), one request a second, with a user agent that names this repo. Pushes never contact the sites. Event pages are opened only where the listing lacks something needed: Green Left event pages only for Victorian events, and Victorian Socialists event pages only when the listing gives no suburb. Suburb locations are looked up once each and cached in `localities.rec`.
+Each source with a reader is read once a day, and the pages that are only watched for changes once a week (plus when you press "Run workflow", which does both). `python update.py --events-only` is the daily run. An event's `last_seen` date moves on at most once a week, so the daily run doesn't rewrite every event, one request a second, with a user agent that names this repo. Pushes never contact the sites. Event pages are opened only where the listing lacks something needed: Green Left event pages only for Victorian events, and Victorian Socialists event pages only when the listing gives no suburb. Suburb locations are looked up once each and cached in `localities.rec`.
 
 ## Importance
 

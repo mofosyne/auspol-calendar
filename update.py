@@ -26,7 +26,7 @@ MANUAL_FIELDS = tables.fields("manual.rec")
 def get(url, raw=False):
     time.sleep(1)  # be polite
     response = requests.get(
-        url, timeout=30, headers={"User-Agent": "auspol-calendar/1.0 (weekly personal events calendar; https://github.com/mofosyne/auspol-calendar; site admins: https://mofosyne.github.io/auspol-calendar/for-site-admins.html)"}
+        url, timeout=30, headers={"User-Agent": "auspol-calendar/1.0 (personal events calendar; https://github.com/mofosyne/auspol-calendar; site admins: https://mofosyne.github.io/auspol-calendar/for-site-admins.html)"}
     )
     response.raise_for_status()
     return response.content if raw else BeautifulSoup(response.content, "html.parser")
@@ -168,6 +168,14 @@ def manual_rows(path, previous=(), today=None):
     return rows
 
 
+def last_seen_after(before, today):
+    """When we last saw an event. Moved on at most once a week, so a daily run doesn't rewrite
+    every event in events.rec each time (the git history stays readable)."""
+    if before and (today - date.fromisoformat(before)).days < 7:
+        return before
+    return today.isoformat()
+
+
 def collect(get, today, previous, sources, status=()):
     """Return (rows, problems, status). A failed source keeps the events it had last time."""
     rows, problems = {}, {}
@@ -183,7 +191,7 @@ def collect(get, today, previous, sources, status=()):
             found = [check({"source": key, **tags, **e}) for e in fetch(get, today)]
             for r in found:  # when we first saw each event, and that we saw it again this run
                 r["first_seen"] = old.get(r["uid"], {}).get("first_seen") or today.isoformat()
-                r["last_seen"] = today.isoformat()
+                r["last_seen"] = last_seen_after(old.get(r["uid"], {}).get("last_seen", ""), today)
             if not found and not getattr(fetch, "may_be_empty", False):
                 raise ValueError("no events found: page empty, or its layout changed")
             print(f"{name}: {len(found)} events")
@@ -293,8 +301,10 @@ def main():
         print(f"Hidden by hide.txt: {len(rows) - len(kept)}")
 
         before = {r["party"]: r["status"] for r in read_table(ROOT / "watched.rec")}
-        watched = check_watched(fetch, PARTIES, SOURCES, before)
-        if browser:
+        # --events-only (the daily run): read the sources that have readers, and leave the pages that
+        # are only watched for changes to the weekly run, keeping the status they had.
+        watched = before if "--events-only" in sys.argv else check_watched(fetch, PARTIES, SOURCES, before)
+        if browser and "--events-only" not in sys.argv:
             seen = {r["party"]: r for r in read_table(ROOT / "browser.rec")} if (ROOT / "browser.rec").exists() else {}
             tried = check_in_browser(browser, PARTIES, watched, now.date(), seen)
             tables.write(ROOT / "browser.rec", [{"party": k, **v} for k, v in tried.items()])

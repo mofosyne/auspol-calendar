@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T19:30+11:00",
+  "generated": "2026-12-25T20:35+11:00",
   "sources": [
     {
       "id": "greens",
@@ -17,7 +17,7 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -36,7 +36,7 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -55,7 +55,7 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -74,7 +74,7 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -93,7 +93,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -112,7 +112,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -131,7 +131,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -150,7 +150,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -169,7 +169,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -188,7 +188,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -207,7 +207,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -226,7 +226,7 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -264,7 +264,7 @@
       "error": "",
       "accessibility": "Open: page layout",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -378,7 +378,7 @@
       "error": "",
       "accessibility": "Open: schema.org data",
       "score": "green",
-      "score_why": "Read every week.",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {

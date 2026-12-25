@@ -754,7 +754,7 @@ def _accessibility(pid, status, watched):
             return "Needs a local run", "Loads from the maintainer's computer but not from GitHub's servers, so it is read when the maintainer runs the update locally."
         if status.get(key, {}).get("error"):
             return "Couldn't read it", "Last read failed."
-        return f"Open: {ACCESS[key]}", "Read every week."
+        return f"Open: {ACCESS[key]}", "Read every day."
     if p["events_url"]:
         if behind_wall(p["events_url"]):
             return "Behind a login", "On a social network. Linked, never requested."
@@ -813,7 +813,7 @@ th {{ color: var(--muted); font-weight: 600; }}
 
 <h2>Who we are</h2>
 <p>A free, non-commercial calendar of political events across Australia, so people can see what is on near them in one place. It is made with AI help and is not affiliated with any party or group. Each event links back to your own page, which stays the canonical one.</p>
-<p>We read your events page about once a week, one request a second, with the user agent <code>auspol-calendar/1.0</code> and a link to this project. We keep only the title, time, suburb, state and link of each event. We leave out street addresses, contact details and meeting links.</p>
+<p>We read your events page once a day if we have a reader for it, or about once a week if we only check it for changes, one request a second, with the user agent <code>auspol-calendar/1.0</code> and a link to this project. We keep only the title, time, suburb, state and link of each event. We leave out street addresses, contact details and meeting links.</p>
 
 <h2>What makes your events easy to share</h2>
 <p>Pick whichever is easiest for you. From lightest for you and us, to heaviest:</p>
@@ -970,9 +970,9 @@ td a {{ overflow-wrap: anywhere; }}
 <tbody>{"".join(overview)}</tbody></table>
 
 <h2>Read automatically</h2>
-<p>These official pages are read once a week (and when the maintainer runs it by hand). Only the title, time, suburb, state and link of each event are kept: no street addresses or contact details.</p>
+<p>These official pages are read once a day, or once a week where we only watch them for changes (and when the maintainer runs it by hand). Only the title, time, suburb, state and link of each event are kept: no street addresses or contact details.</p>
 <p>Each source has two addresses. The <strong>human page</strong> is the events page the group built for people, and it is the canonical one: it is what the calendar links to, and where to go to check or correct anything. <strong>What we fetch</strong> is whatever is lightest and steadiest to read, often the same page, but sometimes a feed or structured data behind it (an iCal calendar, a page's schema.org data). Both are listed for other tools in <a href="sources.json">sources.json</a> as <code>human_url</code> and <code>our_url</code>.</p>
-<table><thead><tr><th>Source</th><th>Party or group</th><th>Human page (canonical)</th><th>What we fetch</th><th>How</th><th>Method</th><th>Last weekly read</th></tr></thead>
+<table><thead><tr><th>Source</th><th>Party or group</th><th>Human page (canonical)</th><th>What we fetch</th><th>How</th><th>Method</th><th>Last read</th></tr></thead>
 <tbody>{"".join(read)}</tbody></table>
 
 <h2>Watched, not read</h2>

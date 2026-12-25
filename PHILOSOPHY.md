@@ -49,7 +49,7 @@ Each source's human page, our page, how we read it and whether that needs a brow
 
 ## 4. Be a polite visitor
 
-- Once a week, one request a second, with a user agent that names this repo.
+- Once a day for the sources we read, once a week for the pages we only watch, one request a second, with a user agent that names this repo.
 - Never contact a site to rebuild the page (`--build-only`).
 - Open a detail page only if the listing lacks something we need.
 - **Never defeat a check.** If a site wants proof of a human, a human does it in the browser window (`--browser`), or we don't read that site. We don't solve CAPTCHAs, rotate identities or hide what we are.

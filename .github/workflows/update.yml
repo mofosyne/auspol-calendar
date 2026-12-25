@@ -1,6 +1,7 @@
 name: Update events
 
-# Runs weekly, whenever the code or data that builds the page changes on main,
+# Runs daily (events from the sources that have readers), weekly (everything, including the pages
+# that are only watched for changes), whenever the code or data that builds the page changes on main,
 # or when you press "Run workflow" in the Actions tab. It collects events,
 # commits the result and publishes the site. (Its own commit is made with the
 # workflow token, so it doesn't start another run.)
@@ -28,7 +29,8 @@ on:
       - docs/logos/**
       - .github/workflows/update.yml
   schedule:
-    - cron: "17 19 * * 0"  # Sundays 19:17 UTC = Monday 6:17 am Melbourne (AEDT), 5:17 am (AEST)
+    - cron: "17 19 * * 1-6"  # daily, events only: 19:17 UTC = 6:17 am Melbourne (AEDT), 5:17 am (AEST) next day
+    - cron: "17 19 * * 0"    # Sundays, the full run including the watched pages (Monday morning in Melbourne)
 
 permissions:
   contents: write
@@ -56,10 +58,13 @@ jobs:
       - name: Collect events
         id: collect
         # A push only rebuilds the page from the events already collected: no requests to
-        # party sites. The weekly run and "Run workflow" collect events.
+        # party sites. The daily run reads only the sources that have readers; the weekly run and
+        # "Run workflow" also check the pages that are only watched for changes.
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             python update.py --build-only
+          elif [ "${{ github.event.schedule }}" = "17 19 * * 1-6" ]; then
+            python update.py --events-only || echo "failed=true" >> "$GITHUB_OUTPUT"
           else
             python update.py || echo "failed=true" >> "$GITHUB_OUTPUT"
           fi
