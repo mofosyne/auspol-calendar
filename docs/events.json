@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T23:19+11:00",
+ "generated": "2026-12-25T23:20+11:00",
  "events": [
   {
    "state": "VIC",
@@ -1702,7 +1702,7 @@
    "start": "2027-02-04T18:00",
    "end": "",
    "place": "Melbourne",
-   "url": "https://events.weareunion.org.au/",
+   "url": "https://www.australianunions.org.au/campaigns/extreme-heat-at-work/",
    "state": "VIC",
    "importance": "key",
    "source": "manual",
@@ -1912,7 +1912,7 @@
    "start": "2027-02-25T18:00",
    "end": "",
    "place": "Geelong",
-   "url": "https://events.weareunion.org.au/",
+   "url": "https://www.australianunions.org.au/campaigns/extreme-heat-at-work/",
    "state": "VIC",
    "importance": "key",
    "source": "manual",
