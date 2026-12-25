@@ -11,11 +11,11 @@ _PARTY = ["id", "name", "lean", "registered", "lean_basis", "website", "events_u
 # file name: (record type, fields in order, key, mandatory fields, {field: allowed words})
 TABLES = {
     "events.rec": ("Event", ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url",
-                             "importance", "first_seen", "last_seen"], "uid",
+                             "importance", "found_at", "first_seen", "last_seen"], "uid",
                    ["uid", "source", "party", "title", "start", "url"],
                    {"state": [*STATES, "online"], "importance": LEVELS, "lean": LEANS}),
-    "manual.rec": ("Manual", ["party", "title", "start", "end", "place", "url", "state", "importance"], "",
-                   ["party", "title", "start", "url"], {"state": [*STATES, "online"], "importance": LEVELS}),
+    "manual.rec": ("Manual", ["party", "title", "start", "end", "place", "url", "state", "importance", "found_at"], "",
+                   ["party", "title", "start", "url", "found_at"], {"state": [*STATES, "online"], "importance": LEVELS}),
     "parties.rec": ("Party", [*_PARTY, "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS}),
     "orgs.rec": ("Org", [*_PARTY, "topic", "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS}),
     "tags.rec": ("Tag", ["tag", "group", "pattern"], "tag", ["tag", "group", "pattern"],

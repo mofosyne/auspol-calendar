@@ -765,6 +765,12 @@ class Site(unittest.TestCase):
             self.assertIn(label, html)
         self.assertLess(html.index("What you&#x27;d do:"), html.index("What it&#x27;s about:"))
 
+    def test_hand_added_events_say_where_they_were_found(self):
+        row = {**self.rows[0], "found_at": "https://www.example.org/events/"}
+        item = site_builder.event_item(row)
+        self.assertIn('Found at <a href="https://www.example.org/events/">example.org</a>', item)
+        self.assertNotIn("Found at", site_builder.event_item({**row, "found_at": ""}))
+
     def test_kind_filter_marks_events_and_groups(self):
         html = site_builder.page(self.rows, self.status, {}, NOW)
         self.assertIn('name="kind" value="party" checked', html)

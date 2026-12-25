@@ -2,6 +2,7 @@
 import calendar
 import json
 import re
+from urllib.parse import urlparse
 from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
@@ -188,7 +189,8 @@ def feed(rows, now, label=""):
             lines.append(f"LOCATION:{ics_text(r['place'])}")
         if tags_for(r):
             lines.append("CATEGORIES:" + ",".join(tags_for(r)))
-        lines += [f"DESCRIPTION:{ics_text(r['url'])}", f"URL:{r['url']}", "END:VEVENT"]
+        said = f"\\nFound at {r['found_at']}" if r.get("found_at") else ""
+        lines += [f"DESCRIPTION:{ics_text(r['url'])}{said}", f"URL:{r['url']}", "END:VEVENT"]
     lines.append("END:VCALENDAR")
     return "\r\n".join(map(fold, lines)) + "\r\n"
 
@@ -454,8 +456,17 @@ def event_item(r):
         f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
         f'data-place="{escape(place_key(r["place"], r["state"]))}" data-state="{r["state"]}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{star(r)}{escape(r["title"])}</a>'
-        f'<small>{escape(meta)}</small><small class="who">{escape(who(r))} {chips}</small></li>'
+        f'<small>{escape(meta)}</small><small class="who">{escape(who(r))} {chips}</small>{found(r)}</li>'
     )
+
+
+def found(r):
+    """Events typed in by hand say where they were found, so a reader can check them."""
+    link = r.get("found_at", "")
+    if not link:
+        return ""
+    return f'<small class="found">Found at <a href="{escape(link)}">{escape(urlparse(link).netloc.removeprefix("www."))}</a></small>'
+
 
 
 def badge(r, kind="badge"):

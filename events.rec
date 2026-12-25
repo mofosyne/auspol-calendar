@@ -1,7 +1,7 @@
 %rec: Event
 %key: uid
 %mandatory: uid source party title start url
-%allowed: uid source party lean title start end place state url importance first_seen last_seen
+%allowed: uid source party lean title start end place state url importance found_at first_seen last_seen
 %type: state enum ACT NSW NT QLD SA TAS VIC WA online
 %type: importance enum key regular groundwork
 %type: lean enum left right unplaced
@@ -1178,6 +1178,7 @@ end: 2027-01-26T11:30
 place: Hamilton Hill
 state: WA
 url: https://www.australianchristians.org.au/events/
+found_at: https://www.australianchristians.org.au/events/
 first_seen: 2026-12-24
 last_seen: 2026-12-24
 
@@ -1250,6 +1251,7 @@ start: 2027-01-31
 place: St Kilda
 state: VIC
 url: https://events.weareunion.org.au/
+found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
 last_seen: 2026-12-24
 
@@ -1370,6 +1372,7 @@ place: Melbourne
 state: VIC
 url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
+found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
 last_seen: 2026-12-24
 
@@ -1478,6 +1481,7 @@ place: Perth
 state: WA
 url: https://www.cpac.network/event/cpac-wa-2027-6
 importance: key
+found_at: https://www.cpac.network/event/cpac-wa-2027-6
 first_seen: 2026-12-24
 last_seen: 2026-12-24
 
@@ -1538,6 +1542,7 @@ place: Geelong
 state: VIC
 url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
+found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
 last_seen: 2026-12-24
 
@@ -1574,6 +1579,7 @@ start: 2027-03-05T09:00
 place: Melbourne
 state: VIC
 url: https://events.weareunion.org.au/
+found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
 last_seen: 2026-12-24
 

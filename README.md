@@ -68,7 +68,7 @@ Logos are copied from political-dataset's `logos/`: the versions registered with
 
 ## Change what shows
 
-- **Add an event:** add a record to `manual.rec` (copy one that is there). `party` is an id from `parties.rec` or `orgs.rec`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `end` and `place` can be left out. The header at the top of the file lists the allowed fields, and a typo in a field name or state stops the build with the record's number.
+- **Add an event:** add a record to `manual.rec` (copy one that is there). `party` is an id from `parties.rec` or `orgs.rec`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `found_at` is required: the page where you found the event (it is shown as "Found at" on the page and in the calendar feeds, so a reader can check it). `end` and `place` can be left out. The header at the top of the file lists the allowed fields, and a typo in a field name or state stops the build with the record's number.
 - **Hide events:** add a word or regex to `hide.txt`. Branch meetings are hidden to start with.
 - **Hashtags:** `tags.rec` gives each tag a regex. An event gets every tag whose pattern matches its title. Tags show on the page, can filter it, and go in the feed as categories.
 - **Add a reader:** write a function in `sources.py` and add it to `SOURCES` with its party id.
