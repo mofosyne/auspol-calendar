@@ -83,3 +83,19 @@ pattern: \bbusiness|industry|chamber|employer
 tag: farming
 group: topic
 pattern: \bfarm|agricultur|regional|rural
+
+tag: community
+group: topic
+pattern: \bcommunity|club|fundrais
+
+tag: faith
+group: topic
+pattern: \bfaith|church|interfaith|synagogue|mosque
+
+tag: civil-liberties
+group: topic
+pattern: \bliberties|human rights|rule of law|privacy
+
+tag: local-government
+group: topic
+pattern: \bcouncil|councillor|local government

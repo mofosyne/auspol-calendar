@@ -346,3 +346,103 @@ events_url: https://www.nswfarmers.org.au/events
 checked: 2026-12-25
 about: New South Wales' peak farming body, with branch and policy events across the state.
 topic: farming
+
+id: lions-australia
+name: Lions Australia
+lean: unplaced
+lean_basis: A community service club, not a political group
+website: https://www.lions.org.au
+events_url: https://www.lions.org.au/events
+checked: 2026-12-25
+about: A community service club network running local fundraising and community events.
+topic: community
+
+id: ecaj
+name: Executive Council of Australian Jewry
+lean: unplaced
+lean_basis: A community representative body, not placed on left or right
+website: https://www.ecaj.org.au
+events_url: https://www.ecaj.org.au/events
+checked: 2026-12-25
+about: The national representative body of the Australian Jewish community.
+topic: faith
+
+id: lgnsw
+name: Local Government NSW
+lean: unplaced
+lean_basis: A body representing councils, not a party line
+website: https://lgnsw.org.au
+events_url: https://lgnsw.org.au/events
+checked: 2026-12-25
+about: The peak body for NSW councils, running conferences and training for councillors.
+topic: local-government
+
+id: mav
+name: Municipal Association of Victoria
+lean: unplaced
+lean_basis: A body representing councils, not a party line
+website: https://www.mav.asn.au
+events_url: https://www.mav.asn.au/events
+checked: 2026-12-25
+about: The peak body for Victorian councils, running forums and training.
+topic: local-government
+
+id: acf
+name: Australian Conservation Foundation
+lean: unplaced
+lean_basis: A single-issue environmental charity, not placed on left or right
+website: https://www.acf.org.au
+events_url: https://www.acf.org.au/events
+checked: 2026-12-25
+about: A national environmental advocacy charity campaigning on climate, nature and pollution.
+topic: climate
+
+id: wilderness-society
+name: The Wilderness Society
+lean: unplaced
+lean_basis: A single-issue environmental group, not placed on left or right
+website: https://www.wilderness.org.au
+events_url: https://www.wilderness.org.au/events
+checked: 2026-12-25
+about: An environmental campaign group working to protect forests, rivers and wild places.
+topic: climate
+
+id: liberty-victoria
+name: Liberty Victoria
+lean: unplaced
+lean_basis: A civil liberties group, not placed on left or right
+website: https://libertyvictoria.org.au
+events_url: https://libertyvictoria.org.au/events
+checked: 2026-12-25
+about: Victoria's civil liberties council, campaigning on rights and the rule of law.
+topic: civil-liberties
+
+id: nswccl
+name: NSW Council for Civil Liberties
+lean: unplaced
+lean_basis: A civil liberties group, not placed on left or right
+website: https://www.nswccl.org.au
+events_url: https://www.nswccl.org.au/events
+checked: 2026-12-25
+about: A New South Wales civil liberties group campaigning on rights and freedoms.
+topic: civil-liberties
+
+id: amnesty-australia
+name: Amnesty International Australia
+lean: unplaced
+lean_basis: A human rights charity, not placed on left or right
+website: https://www.amnesty.org.au
+events_url: https://www.amnesty.org.au/events
+checked: 2026-12-25
+about: The Australian section of the global human rights movement.
+topic: civil-liberties
+
+id: ssaa
+name: Sporting Shooters' Association of Australia
+lean: unplaced
+lean_basis: A single-issue membership body, not placed on left or right
+website: https://www.ssaa.org.au
+events_url: https://www.ssaa.org.au/events
+checked: 2026-12-25
+about: A national body for sport and recreational shooters, advocating on firearms law.
+topic: campaigning

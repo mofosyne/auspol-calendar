@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-25T12:48+11:00",
+  "generated": "2026-12-25T13:39+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -268,6 +268,46 @@
     {
       "name": "NSW Farmers",
       "url": "https://www.nswfarmers.org.au/events"
+    },
+    {
+      "name": "Lions Australia",
+      "url": "https://www.lions.org.au/events"
+    },
+    {
+      "name": "Executive Council of Australian Jewry",
+      "url": "https://www.ecaj.org.au/events"
+    },
+    {
+      "name": "Local Government NSW",
+      "url": "https://lgnsw.org.au/events"
+    },
+    {
+      "name": "Municipal Association of Victoria",
+      "url": "https://www.mav.asn.au/events"
+    },
+    {
+      "name": "Australian Conservation Foundation",
+      "url": "https://www.acf.org.au/events"
+    },
+    {
+      "name": "The Wilderness Society",
+      "url": "https://www.wilderness.org.au/events"
+    },
+    {
+      "name": "Liberty Victoria",
+      "url": "https://libertyvictoria.org.au/events"
+    },
+    {
+      "name": "NSW Council for Civil Liberties",
+      "url": "https://www.nswccl.org.au/events"
+    },
+    {
+      "name": "Amnesty International Australia",
+      "url": "https://www.amnesty.org.au/events"
+    },
+    {
+      "name": "Sporting Shooters' Association of Australia",
+      "url": "https://www.ssaa.org.au/events"
     }
   ]
 }
