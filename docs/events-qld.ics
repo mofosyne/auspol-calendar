@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-eve
  ning@auspol-calendar
-DTSTAMP:20261225T122018Z
+DTSTAMP:20261225T122058Z
 DTSTART:20270107T080000Z
 SUMMARY:2027 Activism Goal Setting Evening (Australian Greens)
 LOCATION:Aitkenvale
@@ -18,7 +18,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-
  in-the-park@auspol-calendar
-DTSTAMP:20261225T122018Z
+DTSTAMP:20261225T122058Z
 DTSTART:20270117T050000Z
 SUMMARY:Brisbane Federal Campaign: BBQ in the park! (Australian Greens)
 LOCATION:Alderley
@@ -31,7 +31,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261225T122018Z
+DTSTAMP:20261225T122058Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
