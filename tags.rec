@@ -75,3 +75,11 @@ pattern: \brent|renter|tenant|public.housing|housing
 tag: unions
 group: topic
 pattern: \bunion|workers|wage|delegate
+
+tag: business
+group: topic
+pattern: \bbusiness|industry|chamber|employer
+
+tag: farming
+group: topic
+pattern: \bfarm|agricultur|regional|rural

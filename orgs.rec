@@ -161,8 +161,8 @@ wikipedia: https://en.wikipedia.org/wiki/Renters_and_Housing_Union
 
 id: vthc
 name: Victorian Trades Hall Council
-lean: left
-lean_basis: The peak body of Victoria's union movement (the labour movement)
+lean: unplaced
+lean_basis: The peak body of Victoria's unions; represents members, not a party line
 website: https://www.weareunion.org.au
 events_url: https://events.weareunion.org.au/
 checked: 2026-12-22
@@ -256,3 +256,93 @@ checked: 2026-12-23
 about: A public policy think tank affiliated with the Liberal Party, running talks, book launches and dinners.
 topic: think-tank
 wikipedia: https://en.wikipedia.org/wiki/Menzies_Research_Centre
+
+id: bca
+name: Business Council of Australia
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.bca.com.au
+events_url: https://www.bca.com.au/events
+checked: 2026-12-25
+about: Peak body of the CEOs of Australia's largest businesses, lobbying on tax, industrial relations and energy policy.
+topic: business
+
+id: acci
+name: Australian Chamber of Commerce and Industry
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.acci.com.au
+events_url: https://www.acci.com.au/events/
+checked: 2026-12-25
+about: The national peak body for chambers of commerce and employer associations, representing businesses of all sizes.
+topic: business
+
+id: ai-group
+name: Australian Industry Group
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.aigroup.com.au
+events_url: https://www.aigroup.com.au/events/
+checked: 2026-12-25
+about: An employer association for manufacturers and other industries, running policy forums and member events.
+topic: business
+
+id: victorian-chamber
+name: Victorian Chamber of Commerce and Industry
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.victorianchamber.com.au
+events_url: https://www.victorianchamber.com.au/events
+checked: 2026-12-25
+about: Victoria's peak business body, running networking, policy and training events.
+topic: business
+
+id: master-builders
+name: Master Builders Australia
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.masterbuilders.com.au
+events_url: https://www.masterbuilders.com.au/events
+checked: 2026-12-25
+about: The national peak body for the building and construction industry, with state associations running events.
+topic: business
+
+id: minerals-council
+name: Minerals Council of Australia
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://minerals.org.au
+events_url: https://minerals.org.au/events/
+checked: 2026-12-25
+about: The national industry body for mining and minerals companies.
+topic: business
+
+id: property-council
+name: Property Council of Australia
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.propertycouncil.com.au
+events_url: https://www.propertycouncil.com.au/events
+checked: 2026-12-25
+about: The national industry body for property owners, developers and investors.
+topic: business
+
+id: vff
+name: Victorian Farmers Federation
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.vff.org.au
+events_url: https://www.vff.org.au/events/
+checked: 2026-12-25
+about: Victoria's peak farming body, advocating for farmers and running member and regional events.
+topic: farming
+
+id: nsw-farmers
+name: NSW Farmers
+lean: unplaced
+lean_basis: An industry body that represents its members, not a party line
+website: https://www.nswfarmers.org.au
+events_url: https://www.nswfarmers.org.au/events
+checked: 2026-12-25
+about: New South Wales' peak farming body, with branch and policy events across the state.
+topic: farming

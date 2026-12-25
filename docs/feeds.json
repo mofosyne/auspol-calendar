@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-24T22:50+11:00",
+  "generated": "2026-12-25T12:47+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -232,6 +232,42 @@
     {
       "name": "Menzies Research Centre",
       "url": "https://www.menziesrc.org/events"
+    },
+    {
+      "name": "Business Council of Australia",
+      "url": "https://www.bca.com.au/events"
+    },
+    {
+      "name": "Australian Chamber of Commerce and Industry",
+      "url": "https://www.acci.com.au/events/"
+    },
+    {
+      "name": "Australian Industry Group",
+      "url": "https://www.aigroup.com.au/events/"
+    },
+    {
+      "name": "Victorian Chamber of Commerce and Industry",
+      "url": "https://www.victorianchamber.com.au/events"
+    },
+    {
+      "name": "Master Builders Australia",
+      "url": "https://www.masterbuilders.com.au/events"
+    },
+    {
+      "name": "Minerals Council of Australia",
+      "url": "https://minerals.org.au/events/"
+    },
+    {
+      "name": "Property Council of Australia",
+      "url": "https://www.propertycouncil.com.au/events"
+    },
+    {
+      "name": "Victorian Farmers Federation",
+      "url": "https://www.vff.org.au/events/"
+    },
+    {
+      "name": "NSW Farmers",
+      "url": "https://www.nswfarmers.org.au/events"
     }
   ]
 }
