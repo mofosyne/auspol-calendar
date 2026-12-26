@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-citie
  s@auspol-calendar
-DTSTAMP:20261226T053653Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270116T230000Z
 SUMMARY:Sunday Brunch: Sweltering Cities (Australian Greens)
 LOCATION:Gungahlin
@@ -18,7 +18,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261226T053653Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -29,7 +29,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-www.davidpocock.com.au-mobile_office_1_february-2027-02-01@auspol-ca
  lendar
-DTSTAMP:20261226T053653Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270131T220000Z
 SUMMARY:Mobile Office 1 February 2027 (David Pocock)
 LOCATION:Nicholls
@@ -39,7 +39,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-ge
  ts-a-say-in-canberra@auspol-calendar
-DTSTAMP:20261225T192316Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270205T070000Z
 SUMMARY:Voting Rights Town Hall – Who Gets a Say in Canberra? (Australian
   Greens)
@@ -52,7 +52,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-3-2027-02-17@auspol-calendar
-DTSTAMP:20261225T192316Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270217T020000Z
 DTEND:20270217T030000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -66,7 +66,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-feb-evening-2027-02-18@auspol-calendar
-DTSTAMP:20261225T192316Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270218T070000Z
 DTEND:20270218T080000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -80,7 +80,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
  ting@auspol-calendar
-DTSTAMP:20261225T192316Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270221T040000Z
 SUMMARY:★ Queer Greens General Meeting (Australian Greens)
 PRIORITY:1
@@ -92,7 +92,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-www.davidpocock.com.au-mobile_office_2_mar_2027_20270201-2027-03-02@
  auspol-calendar
-DTSTAMP:20261226T053653Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270301T220000Z
 SUMMARY:★ Mobile Office 2 March 2027 (David Pocock)
 PRIORITY:1
@@ -105,7 +105,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-www.davidpocock.com.au-town_hall_2_march_2027-2027-03-02@auspol-cale
  ndar
-DTSTAMP:20261226T053653Z
+DTSTAMP:20261226T053655Z
 DTSTART:20270302T070000Z
 SUMMARY:★ Town Hall 2 March (David Pocock)
 PRIORITY:1
