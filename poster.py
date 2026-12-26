@@ -107,6 +107,7 @@ form#custom label { white-space: nowrap; }
 form#custom .groups { max-height: 14rem; overflow: auto; columns: 2 18rem; border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .6rem; }
 form#custom .groups label.out { text-decoration: line-through; color: var(--muted); }
 form#custom .groups label { display: block; white-space: normal; break-inside: avoid; }
+form#custom button.mini { padding: .05rem .5rem; margin-left: .3rem; font-size: .85rem; font-weight: 400; }
 form#custom button { font: inherit; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; justify-self: start; }
 details.note { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; color: var(--muted); }
 details.note summary { cursor: pointer; font-weight: 600; padding: .2rem 0; color: CanvasText; }
@@ -189,10 +190,14 @@ function buildCustom() {
     <fieldset><legend>Groups</legend>${Object.entries(data.kinds).map(([k, l]) => box("kind", k, l, !kinds || kinds.includes(k))).join("")}</fieldset>
     <fieldset><legend>Lean</legend>${Object.entries(LEANS).map(([k, l]) => box("lean", k, l, !leans || leans.includes(k))).join("")}</fieldset>
     ${tagRows}
-    <div><span class="lab">Groups to include (untick to leave one out)</span><div class="groups">${data.groups.map(g => `<label data-kind="${g[2]}" data-lean="${g[3]}"><input type="checkbox" name="grp" value="${esc(g[0])}" data-keep="${off.has(g[0]) ? 0 : 1}"${off.has(g[0]) ? "" : " checked"}> ${esc(g[1])}</label>`).join("")}</div></div>
+    <div><span class="lab">Groups to include <button type="button" class="mini" data-set="1">All</button> <button type="button" class="mini" data-set="0">None</button></span><div class="groups">${data.groups.map(g => `<label data-kind="${g[2]}" data-lean="${g[3]}"><input type="checkbox" name="grp" value="${esc(g[0])}" data-keep="${off.has(g[0]) ? 0 : 1}"${off.has(g[0]) ? "" : " checked"}> ${esc(g[1])}</label>`).join("")}</div></div>
     <button type="button" id="resetCustom">Reset</button>`;
   $("resetCustom").addEventListener("click", () => {
     for (const i of $("custom").elements) if (i.type === "checkbox") { i.checked = i.name !== "tag"; i.dataset.keep = "1"; }
+    syncGroups(); draw();
+  });
+  for (const b of document.querySelectorAll("#custom button.mini")) b.addEventListener("click", () => {
+    for (const i of document.querySelectorAll("#custom input[name=grp]")) i.dataset.keep = b.dataset.set;
     syncGroups(); draw();
   });
   syncGroups();
@@ -232,7 +237,7 @@ function filterNote(f) {
   if (f.off.size) {
     // Few groups ticked: name them. Otherwise say how many were left out.
     const names = ticked("grp").map(id => (data.groups.find(g => g[0] === id) || [id, id])[1]);
-    bits.push(names.length && names.length <= 3 ? "only " + names.join(", ") : `${f.off.size} group${f.off.size > 1 ? "s" : ""} left out`);
+    bits.push(!names.length ? "no groups ticked" : names.length <= 3 ? "only " + names.join(", ") : `${f.off.size} group${f.off.size > 1 ? "s" : ""} left out`);
   }
   return bits.join(" · ");
 }
