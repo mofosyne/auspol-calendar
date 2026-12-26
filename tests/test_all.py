@@ -775,6 +775,13 @@ class Site(unittest.TestCase):
         self.assertIn("@page { size: A4", html)
         self.assertIn("QR Code Generator for JavaScript", html)  # the library is built into the page
 
+    def test_poster_carries_what_the_customise_form_needs(self):
+        import poster
+        row = {**self.rows[0], "place": "Fitzroy", "state": "VIC"}
+        page = poster.poster_page([row], datetime(2026, 12, 26))
+        for need in ('id="custom"', '"tagGroups"', '"groups"', '"kd"', '"ln"', "saveUrl"):
+            self.assertIn(need, page)
+
     def test_hand_added_events_say_where_they_were_found(self):
         row = {**self.rows[0], "found_at": "https://www.example.org/events/"}
         item = site_builder.event_item(row)

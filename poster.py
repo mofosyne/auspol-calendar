@@ -53,7 +53,9 @@ def poster_events(rows):
             continue
         out.append({"t": r["title"], "s": r["start"], "e": r["end"], "p": r["place"], "v": r.get("venue", ""), "k": place_key(r["place"], r["state"]),
                     "w": who(r), "u": r["url"], "st": r["state"], "i": site_builder.importance(r),
-                    "lg": logo(r["party"]) or "", "lat": spot[0], "lon": spot[1]})
+                    "lg": logo(r["party"]) or "", "lat": spot[0], "lon": spot[1],
+                    "g": r["party"], "kd": site_builder.PARTIES[r["party"]]["kind"], "ln": r["lean"],
+                    "tg": [t for t in site_builder.tags_for(r) if t not in ("key", "groundwork")]})
     return out
 
 
@@ -63,7 +65,13 @@ def poster_page(rows, now):
     for e in events:
         seen.setdefault(e["k"], [e["p"] or e["k"], e["st"], e["lat"], e["lon"], 0])[4] += 1
     suburbs = sorted(seen.values(), key=lambda v: -v[4])
-    data = {"events": events, "suburbs": suburbs, "centres": CENTRES, "areas": AREAS, "site": SITE_URL, "name": SITE_NAME,
+    present = {t for e in events for t in e["tg"]}
+    groups = {}
+    for e in events:
+        groups[e["g"]] = [e["g"], site_builder.PARTIES[e["g"]]["name"], e["kd"], e["ln"]]
+    data = {"groups": sorted(groups.values(), key=lambda g: (g[2], g[1].lower())),
+            "tagGroups": [[label, [t for t in tags if t in present]] for label, tags in site_builder.TAG_GROUPS[1:3]],
+            "kinds": site_builder.KIND_LABELS, "events": events, "suburbs": suburbs, "centres": CENTRES, "areas": AREAS, "site": SITE_URL, "name": SITE_NAME,
             "generated": now.date().isoformat()}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     qr = (Path(__file__).parent / "vendor" / "qrcode.js").read_text(encoding="utf-8")
@@ -91,6 +99,14 @@ header p { margin: .25rem 0 1rem; color: var(--muted); }
 .controls select { font: inherit; color: CanvasText; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .4rem; background: Canvas; }
 .controls button { font: inherit; padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; font-weight: 600; }
 .controls button:hover { background: light-dark(#f0f0f0, #2a2a2a); }
+form#custom { display: grid; gap: .6rem; padding: .3rem 0 .5rem; }
+form#custom fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .1rem .9rem; align-items: baseline; }
+form#custom legend, form#custom .lab { font-weight: 600; color: CanvasText; padding: 0; margin: 0 .5rem .2rem 0; float: left; }
+form#custom .lab { display: block; float: none; }
+form#custom label { white-space: nowrap; }
+form#custom .groups { max-height: 14rem; overflow: auto; columns: 2 18rem; border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .6rem; }
+form#custom .groups label { display: block; white-space: normal; break-inside: avoid; }
+form#custom button { font: inherit; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; justify-self: start; }
 details.note { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; color: var(--muted); }
 details.note summary { cursor: pointer; font-weight: 600; padding: .2rem 0; color: CanvasText; }
 .sheet { width: 210mm; height: 297mm; margin: 0 auto 1rem; padding: 10mm; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 2px 10px #0003;
@@ -144,6 +160,9 @@ ol.list .n.x { background: #777; font-size: 9pt; }
   <label>Next <select id="weeks"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></label>
   <button id="print" type="button">Print or save as PDF</button>
 </div>
+<details class="note" id="customiseBox"><summary>Customise the poster</summary>
+<form id="custom"></form>
+</details>
 <details class="note"><summary>How this poster works</summary>
 <p>The ready-made areas are a capital city (within 25 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
 <main class="sheet" id="sheet" aria-live="polite"></main>
@@ -155,6 +174,43 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const MAXFIT = 24;  // the most we'd try to fit; the page takes as many as fit on one A4 sheet
 const qrCache = new Map();
+const LEANS = {left: "Left-leaning", right: "Right-leaning", unplaced: "Not placed left or right"};
+// The Customise form: which kinds of group, which lean, which topics and activities, and any single group to leave out.
+// Nothing ticked in a topic or activity row means "any". All choices are kept in the page address so a poster can be shared.
+function buildCustom() {
+  const box = (name, value, label, on) => `<label><input type="checkbox" name="${name}" value="${esc(value)}"${on ? " checked" : ""}> ${esc(label)}</label>`;
+  const q = new URLSearchParams(location.search), list = k => q.has(k) ? q.get(k).split(",").filter(Boolean) : null;
+  const kinds = list("kind"), leans = list("lean"), tags = new Set(list("tag") || []), off = new Set(list("off") || []);
+  const tagRows = data.tagGroups.filter(([, t]) => t.length).map(([label, t]) =>
+    `<fieldset><legend>${esc(label === "What you'd do" ? "Only events you'd go to as a" : "Only events about")}</legend>${t.map(x => box("tag", x, "#" + x, tags.has(x))).join("")}</fieldset>`).join("");
+  $("custom").innerHTML = `
+    <fieldset><legend>Groups</legend>${Object.entries(data.kinds).map(([k, l]) => box("kind", k, l, !kinds || kinds.includes(k))).join("")}</fieldset>
+    <fieldset><legend>Lean</legend>${Object.entries(LEANS).map(([k, l]) => box("lean", k, l, !leans || leans.includes(k))).join("")}</fieldset>
+    ${tagRows}
+    <div><span class="lab">Groups to include (untick to leave one out)</span><div class="groups">${data.groups.map(g => box("grp", g[0], g[1], !off.has(g[0]))).join("")}</div></div>
+    <button type="button" id="resetCustom">Reset</button>`;
+  $("resetCustom").addEventListener("click", () => { for (const i of $("custom").elements) if (i.type === "checkbox") i.checked = i.name !== "tag"; draw(); });
+}
+const ticked = name => [...document.querySelectorAll(`#custom input[name=${name}]:checked`)].map(i => i.value);
+const allOf = name => [...document.querySelectorAll(`#custom input[name=${name}]`)].map(i => i.value);
+function filters() {
+  return {kind: new Set(ticked("kind")), lean: new Set(ticked("lean")), tag: ticked("tag"), off: new Set(allOf("grp").filter(g => !ticked("grp").includes(g)))};
+}
+const passes = (f, e) => f.kind.has(e.kd) && f.lean.has(e.ln) && !f.off.has(e.g) && (!f.tag.length || f.tag.some(t => e.tg.includes(t)));
+function saveUrl(pick, weeks) {
+  const q = new URLSearchParams(), f = filters(), part = (k, all, now) => { if (now.length !== all.length) q.set(k, now.join(",")); };
+  q.set("area", pick); q.set("weeks", weeks); if (!$("radius").disabled) q.set("radius", $("radius").value);
+  part("kind", allOf("kind"), ticked("kind")); part("lean", allOf("lean"), ticked("lean"));
+  if (f.tag.length) q.set("tag", f.tag.join(","));
+  if (f.off.size) q.set("off", [...f.off].join(","));
+  history.replaceState(null, "", "?" + q);
+}
+// What the poster is about, in words, for its subtitle.
+function aboutFilters(f) {
+  if (f.tag.length) { const t = f.tag.map(x => x.replace("-", " ")).join(" and ") + " events"; return t[0].toUpperCase() + t.slice(1); }
+  if (f.kind.size === 1) return f.kind.has("party") ? "Political party events" : "Community and advocacy events";
+  return "Politics, community and advocacy events";
+}
 const MW = 720, MH = 322;  // the map's size in CSS pixels (190 x 85 mm at 96 dpi)
 const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -401,7 +457,8 @@ async function draw() {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const until = new Date(today); until.setDate(until.getDate() + weeks * 7);
   const inWindow = e => dayOf((e.e || e.s)) >= today && dayOf(e.s) < until;
-  const all = data.events.filter(inWindow).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+  const filt = filters();
+  const all = data.events.filter(inWindow).filter(e => passes(filt, e)).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
   // What the poster is about, and what can fill spare room: the other half of the state, under its own heading.
   let main, other = [], otherTitle = "", title, what;
   if (area) {
@@ -415,6 +472,7 @@ async function draw() {
     main = all.filter(e => km(place, e) <= radius);
     title = `What's on near ${place.name || place.label}`; what = `within ${radius} km`;
   }
+  saveUrl(pick, weeks);
   await Promise.all([loadOutlines([c ? c.state : area.state, ...main.map(e => e.st)]), loadRail()]);
   // Months only, so the poster doesn't say which day it was made.
   const fmt = d => d.toLocaleDateString("en-AU", {month: "long", year: "numeric"});
@@ -424,7 +482,7 @@ async function draw() {
   const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>
-    <p class="sub">Politics, community and advocacy events ${esc(what)}.<br><b>Covers ${weeks} weeks: ${span}</b> · times can change: scan a code to check first</p></div>
+    <p class="sub">${esc(aboutFilters(filt))} ${esc(what)}.<br><b>Covers ${weeks} weeks: ${span}</b> · times can change: scan a code to check first</p></div>
     <div class="mapbox">${map}</div>
     <div class="lists">
     ${shown.length ? `<ol class="list">${shown.map(e => li(e, false)).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
@@ -453,10 +511,16 @@ async function draw() {
   fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);
+$("custom").addEventListener("change", draw);
 $("print").addEventListener("click", () => window.print());
 window.addEventListener("resize", fitMap);
 window.addEventListener("beforeprint", fitMap);
-$("centre").value = "a0";
+buildCustom();
+{ const q = new URLSearchParams(location.search);
+  if ([...$("centre").options].some(o => o.value === q.get("area"))) $("centre").value = q.get("area"); else $("centre").value = "a0";
+  if (["2", "4", "8"].includes(q.get("weeks"))) $("weeks").value = q.get("weeks");
+  if (["5", "10", "25", "50"].includes(q.get("radius"))) $("radius").value = q.get("radius");
+  if (q.has("tag") || q.has("off") || q.has("kind") || q.has("lean")) $("customiseBox").open = true; }
 draw();
 </script>
 </body>
