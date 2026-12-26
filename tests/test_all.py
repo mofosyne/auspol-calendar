@@ -765,6 +765,16 @@ class Site(unittest.TestCase):
             self.assertIn(label, html)
         self.assertLess(html.index("What you&#x27;d do:"), html.index("What it&#x27;s about:"))
 
+    def test_poster_page_carries_events_with_places_and_online_ones(self):
+        import json, re, poster
+        rows = [{**self.rows[0], "place": "Fitzroy", "state": "VIC"}, {**self.rows[0], "uid": "x", "place": "", "state": "online"},
+                {**self.rows[0], "uid": "y", "place": "Nowhere", "state": "VIC"}]
+        html = poster.poster_page(rows, datetime.now())
+        data = json.loads(re.search(r'id="data">(.*?)</script>', html, re.S).group(1))
+        self.assertEqual(len(data["events"]), 2)  # the one with no known location is left out
+        self.assertEqual({e["st"] for e in data["events"]}, {"VIC", "online"})
+        self.assertIn("@page { size: A4", html)
+
     def test_hand_added_events_say_where_they_were_found(self):
         row = {**self.rows[0], "found_at": "https://www.example.org/events/"}
         item = site_builder.event_item(row)

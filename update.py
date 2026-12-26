@@ -12,6 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import recfile
+import poster
 import site_builder
 import tables
 from parties import DEFAULT_LEANS, LEANS, PARTIES
@@ -342,6 +343,7 @@ def publish(rows, status, watched, now):
     (docs / ".nojekyll").touch()
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)
+    (docs / "poster.html").write_text(poster.poster_page(rows, now), encoding="utf-8")
     (docs / "for-site-admins.html").write_text(site_builder.admin_page(now, status, watched, rows, browser_results()), encoding="utf-8")
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual, rows), encoding="utf-8")
     (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now, browser_results()), encoding="utf-8")

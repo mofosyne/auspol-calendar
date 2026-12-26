@@ -596,7 +596,7 @@ SEARCH_ORDER = ["Collecting events", "Read, nothing upcoming", "Not read yet", "
 
 
 # The top bar shared by the calendar, "How events are collected" and "For site admins".
-SITE_PAGES = [("calendar", "./", "Calendar"), ("sources", "sources.html", "How events are collected"),
+SITE_PAGES = [("calendar", "./", "Calendar"), ("poster", "poster.html", "Local poster"), ("sources", "sources.html", "How events are collected"),
               ("admins", "for-site-admins.html", "For site admins")]
 SITE_NAV_CSS = """nav.site { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; margin: 0 0 1rem;
   padding: .4rem 0; border-bottom: 1px solid var(--line, #ddd); font-size: .95rem; }
