@@ -455,6 +455,27 @@ function qrSvg(text) {
   return svg;
 }
 
+// One box for a run of the same meeting (same group, title, place and time of day on 2 or more dates).
+function whenSeries(list) {
+  const ds = list.map(e => dayOf(e.s)), t = list[0].s.length > 10 ? list[0].s.slice(11) : "";
+  let clock = "";
+  if (t) { const h = +t.slice(0, 2); clock = `${h % 12 || 12}${t.slice(3) === "00" ? "" : ":" + t.slice(3)}${h < 12 ? "am" : "pm"}`; }
+  const sameDay = ds.every(d => d.getDay() === ds[0].getDay());
+  const weekly = sameDay && ds.every((d, i) => i === 0 || Math.round((d - ds[i - 1]) / 864e5) === 7);
+  const dateText = (d, last) => `${sameDay ? "" : days[d.getDay()] + " "}${d.getDate()} ${months[d.getMonth()]}${last ? " " + d.getFullYear() : ""}`;
+  const shownDates = ds.slice(0, 5).map((d, i, a) => dateText(d, i === a.length - 1 && ds.length <= 5));  // the year, once, at the end
+  const lead = sameDay ? (weekly ? "Every " : "") + days[ds[0].getDay()] + (weekly ? "" : "s") + " " + clock : clock;
+  return `${lead.trim()}: ${shownDates.join(", ")}${ds.length > 5 ? ` and ${ds.length - 5} more` : ""}`;
+}
+function seriesOf(list) {
+  const groups = new Map();
+  for (const e of list) {
+    const key = [e.w, e.t, e.p || "", e.s.length > 10 ? e.s.slice(11) : ""].join("|");
+    (groups.get(key) || groups.set(key, []).get(key)).push(e);
+  }
+  return [...groups.values()].map(g => g.length > 1 ? {...g[0], series: g} : g[0]).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+}
+
 // When more events qualify than fit, every organisation gets one before any gets a second, and within
 // each round the more important events (key, then regular, then groundwork) and the earlier ones come first.
 // An organisation's repeats of one meeting title come after its other events. The page then shows them by date.
@@ -513,7 +534,7 @@ async function draw() {
   // Months only, so the poster doesn't say which day it was made.
   const fmt = d => d.toLocaleDateString("en-AU", {month: "long", year: "numeric"});
   const last = new Date(until); last.setDate(last.getDate() - 1);
-  const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
+  const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(e.series ? whenSeries(e.series) : when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
       <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const note = filterNote(filt);
   const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
@@ -528,14 +549,26 @@ async function draw() {
   // Take as many events as fit on the sheet: this area's first, then the other half's if there is room.
   // (The map has a fixed size, so the lists can be tried without it.)
   const sheet = $("sheet");
-  let shown = [], extras = [];
-  for (let k = Math.min(main.length + other.length, MAXFIT); k >= 1; k--) {
-    shown = choose(main, Math.min(k, main.length));
-    extras = k > shown.length ? choose(other, k - shown.length) : [];
-    shown.forEach((e, i) => e.n = i + 1);
-    sheet.classList.add("measuring");  // a margin at the bottom, so print differences don't tip it over
-    sheet.innerHTML = sheetHtml(shown, extras, "");
-    if (sheet.scrollHeight <= sheet.clientHeight) break;
+  const fitSheet = (mainList, otherList) => {
+    let shown = [], extras = [];
+    for (let k = Math.min(mainList.length + otherList.length, MAXFIT); k >= 1; k--) {
+      shown = choose(mainList, Math.min(k, mainList.length));
+      extras = k > shown.length ? choose(otherList, k - shown.length) : [];
+      shown.forEach((e, i) => e.n = i + 1);
+      sheet.classList.add("measuring");  // a margin at the bottom, so print differences don't tip it over
+      sheet.innerHTML = sheetHtml(shown, extras, "");
+      if (sheet.scrollHeight <= sheet.clientHeight) break;
+    }
+    return {shown, extras};
+  };
+  let {shown, extras} = fitSheet(main, other);
+  // Repeats of one meeting are combined into one box only when that lets more different events onto the sheet.
+  if (shown.length + extras.length < main.length + other.length) {
+    const kinds = list => new Set(list.map(e => [e.w, e.t, e.p || "", e.s.length > 10 ? e.s.slice(11) : ""].join("|"))).size;
+    const plainVariety = kinds(shown) + kinds(extras);
+    const combined = fitSheet(seriesOf(main), seriesOf(other));
+    if (combined.shown.length + combined.extras.length > plainVariety) ({shown, extras} = combined);
+    else { ({shown, extras} = fitSheet(main, other)); }
   }
   if (!main.length && !other.length) { shown = []; extras = []; }
   const states = [c ? c.state : area.state, ...shown.map(e => e.st)];
