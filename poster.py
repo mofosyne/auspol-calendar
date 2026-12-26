@@ -229,7 +229,11 @@ function filterNote(f) {
   const bits = [];
   if (f.tag.length) bits.push("only " + f.tag.map(t => "#" + t).join(", "));
   if (f.kind.size < Object.keys(data.kinds).length) bits.push("only " + [...f.kind].map(k => data.kinds[k].toLowerCase()).join(" and "));
-  if (f.off.size) bits.push(`${f.off.size} group${f.off.size > 1 ? "s" : ""} left out`);
+  if (f.off.size) {
+    // Few groups ticked: name them. Otherwise say how many were left out.
+    const names = ticked("grp").map(id => (data.groups.find(g => g[0] === id) || [id, id])[1]);
+    bits.push(names.length && names.length <= 3 ? "only " + names.join(", ") : `${f.off.size} group${f.off.size > 1 ? "s" : ""} left out`);
+  }
   return bits.join(" · ");
 }
 // What the poster is about, in words, for its subtitle.
