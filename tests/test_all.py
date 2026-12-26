@@ -884,5 +884,15 @@ class Recfiles(unittest.TestCase):
             self.assertIn("check the original link", page)
 
 
+    def test_poster_offers_a_metro_and_a_regional_area_for_each_big_state(self):
+        import poster
+        kinds = {(a["state"], a["kind"]) for a in poster.AREAS}
+        for st in ("VIC", "NSW", "QLD", "SA", "WA"):
+            self.assertIn((st, "metro"), kinds)
+            self.assertIn((st, "regional"), kinds)
+        page = poster.poster_page([], datetime(2026, 12, 26))
+        self.assertIn("A trip to the city", page)
+        self.assertIn("Regional activity", page)
+
 if __name__ == "__main__":
     unittest.main()
