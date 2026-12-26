@@ -54,7 +54,7 @@ def poster_events(rows):
         out.append({"t": r["title"], "s": r["start"], "e": r["end"], "p": r["place"], "v": r.get("venue", ""), "k": place_key(r["place"], r["state"]),
                     "w": who(r), "u": r["url"], "st": r["state"], "i": site_builder.importance(r),
                     "lg": logo(r["party"]) or "", "lat": spot[0], "lon": spot[1],
-                    "g": r["party"], "kd": site_builder.PARTIES[r["party"]]["kind"], "ln": r["lean"],
+                    "g": r["party"], "ev": site_builder.PARTIES[r["party"]].get("events_url") or site_builder.PARTIES[r["party"]].get("website") or "", "kd": site_builder.PARTIES[r["party"]]["kind"], "ln": r["lean"],
                     "tg": [t for t in site_builder.tags_for(r) if t not in ("key", "groundwork")]})
     return out
 
@@ -129,6 +129,8 @@ ol.list .n { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--
 ol.list .when { font-weight: 700; display: block; }
 ol.list b { font-weight: 700; }
 ol.list small { color: #444; display: flex; align-items: center; gap: 1.2mm; margin-top: .6mm; }
+ol.list li.first { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; break-after: avoid; }
+ol.list li.meta { border-top-style: dashed; border-top-left-radius: 0; border-top-right-radius: 0; background: #f6f5f1; break-before: avoid; }
 ol.list .tags { display: block; margin-top: .4mm; font-size: 7.5pt; color: var(--accent); }
 ol.list .id { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
 ol.list .id img { width: 7mm; height: 7mm; object-fit: contain; }
@@ -473,7 +475,7 @@ function seriesOf(list) {
     const key = [e.w, e.t, e.p || "", e.s.length > 10 ? e.s.slice(11) : ""].join("|");
     (groups.get(key) || groups.set(key, []).get(key)).push(e);
   }
-  return [...groups.values()].map(g => g.length > 1 ? {...g[0], series: g} : g[0]).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+  return [...groups.values()].map(g => g.length > 2 ? {...g[0], series: g} : g).flat().sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
 }
 
 // When more events qualify than fit, every organisation gets one before any gets a second, and within
@@ -534,7 +536,10 @@ async function draw() {
   // Months only, so the poster doesn't say which day it was made.
   const fmt = d => d.toLocaleDateString("en-AU", {month: "long", year: "numeric"});
   const last = new Date(until); last.setDate(last.getDate() - 1);
-  const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(e.series ? whenSeries(e.series) : when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
+  const meta = e => `<li class="meta"><span class="id"><span class="n x">+</span></span><span class="what"><span class="when">${esc(whenSeries(e.series.slice(1)))}</span> <b>More dates: ${esc(e.w)}</b>
+      <small><span>The full list is on their events page (${esc(hostOf(e.ev || e.u))}). Scan the code.</span></small></span><span class="qr">${qrSvg(e.ev || e.u)}</span></li>`;
+  const hostOf = u => { try { const x = new URL(u); return (x.host + x.pathname).replace(/^www\./, "").replace(/\/$/, ""); } catch { return u; } };
+  const li = (e, trip) => `<li${e.series ? ' class="first"' : ''}><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
       <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const note = filterNote(filt);
   const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
@@ -543,8 +548,8 @@ async function draw() {
     <p class="sub">${esc(aboutFilters(filt))} ${esc(what)}.<br><b>Covers ${weeks} weeks: ${span}</b> · times can change: scan a code to check first${note ? `<br><i class="filt">Filtered: ${esc(note)}</i>` : ""}</p></div>
     <div class="mapbox">${map}</div>
     <div class="lists">
-    ${shown.length ? `<ol class="list">${shown.map(e => li(e, false)).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
-    ${extras.length ? `<h2 class="extras">${esc(otherTitle)}</h2><ol class="list">${extras.map(e => li(e, true)).join("")}</ol>` : ""}
+    ${shown.length ? `<ol class="list">${shown.map(e => li(e, false) + (e.series ? meta(e) : "")).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
+    ${extras.length ? `<h2 class="extras">${esc(otherTitle)}</h2><ol class="list">${extras.map(e => li(e, true) + (e.series ? meta(e) : "")).join("")}</ol>` : ""}
     </div>`;
   // Take as many events as fit on the sheet: this area's first, then the other half's if there is room.
   // (The map has a fixed size, so the lists can be tried without it.)
@@ -567,7 +572,7 @@ async function draw() {
     const kinds = list => new Set(list.map(e => [e.w, e.t, e.p || "", e.s.length > 10 ? e.s.slice(11) : ""].join("|"))).size;
     const plainVariety = kinds(shown) + kinds(extras);
     const combined = fitSheet(seriesOf(main), seriesOf(other));
-    if (combined.shown.length + combined.extras.length > plainVariety) ({shown, extras} = combined);
+    if (kinds(combined.shown) + kinds(combined.extras) > plainVariety) ({shown, extras} = combined);
     else { ({shown, extras} = fitSheet(main, other)); }
   }
   if (!main.length && !other.length) { shown = []; extras = []; }
