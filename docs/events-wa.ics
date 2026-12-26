@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-06-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270106T100000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -18,7 +18,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-coffee-connect-greens-bull-cre
  ek@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270110T023000Z
 SUMMARY:Coffee Connect Greens Bull Creek (Australian Greens)
 LOCATION:Bull Creek
@@ -30,7 +30,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270112T090000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -42,7 +42,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-transgender-insurgency-campaig
  n-catch-up@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270116T093000Z
 SUMMARY:Transgender Insurgency Campaign Catch-Up (Australian Greens)
 LOCATION:Ellenbrook
@@ -55,7 +55,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -66,7 +66,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-ca
  tch-up@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270130T070000Z
 SUMMARY:WA Greens Drinks in the pub catch-up (Australian Greens)
 LOCATION:Chittering
@@ -79,7 +79,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford@auspo
  l-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270131T020000Z
 SUMMARY:Coffee with Tim Clifford (Australian Greens)
 LOCATION:Bayswater
@@ -91,7 +91,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-03-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270203T100000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -103,7 +103,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-3-2027-02-17@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270217T020000Z
 DTEND:20270217T030000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -117,7 +117,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-feb-evening-2027-02-18@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270218T070000Z
 DTEND:20270218T080000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -131,7 +131,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
  ting@auspol-calendar
-DTSTAMP:20261226T092632Z
+DTSTAMP:20261226T092909Z
 DTSTART:20270221T040000Z
 SUMMARY:★ Queer Greens General Meeting (Australian Greens)
 PRIORITY:1

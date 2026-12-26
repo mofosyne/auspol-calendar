@@ -57,6 +57,7 @@ ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
 .measuring .lists { padding-bottom: 4mm; }
 h2.extras { margin: 1mm 0 0; font-size: 10pt; border-top: 1px solid #ccc; padding-top: 2mm; }
 ol.list .n.x { background: #777; font-size: 9pt; }
+p.fine { margin: auto 0 0; flex: none; font-size: 7.5pt; color: #666; text-align: center; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
 @media print {
@@ -2665,7 +2666,8 @@ async function draw() {
     <div class="lists">
     ${shown.length ? `<ol class="list">${shown.map(e => li(e, false)).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
     ${extras.length ? `<h2 class="extras">${esc(otherTitle)}</h2><ol class="list">${extras.map(e => li(e, true)).join("")}</ol>` : ""}
-    </div>`;
+    </div>
+    <p class="fine">Times can change. Scan an event's code to check its own page before you go.</p>`;
   // Take as many events as fit on the sheet: this area's first, then the other half's if there is room.
   // (The map has a fixed size, so the lists can be tried without it.)
   const sheet = $("sheet");
