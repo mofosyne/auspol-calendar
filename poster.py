@@ -31,7 +31,7 @@ _METROS = [("VIC", "Victoria", "Melbourne", -37.8136, 144.9631), ("NSW", "New So
            ("WA", "Western Australia", "Perth", -31.9505, 115.8605)]
 AREAS = []
 for _st, _name, _city, _lat, _lon in _METROS:
-    _base = {"state": _st, "statename": _name, "lat": _lat, "lon": _lon, "radius": 40, "city": f"{_city} CBD"}
+    _base = {"state": _st, "statename": _name, "lat": _lat, "lon": _lon, "radius": 25, "city": f"{_city} CBD"}
     AREAS.append({**_base, "label": f"Greater {_city}", "kind": "metro"})
     AREAS.append({**_base, "label": f"Regional {_name}", "kind": "regional", "metro": f"Greater {_city}"})
 AREAS.append({"label": "Canberra and the ACT", "kind": "whole", "state": "ACT", "statename": "the ACT", "lat": -35.2809,
@@ -142,7 +142,7 @@ ol.list .n.x { background: #777; font-size: 9pt; }
   <button id="print" type="button">Print or save as PDF</button>
 </div>
 <details class="note"><summary>How this poster works</summary>
-<p>The ready-made areas are a capital city (within 40 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
+<p>The ready-made areas are a capital city (within 25 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
