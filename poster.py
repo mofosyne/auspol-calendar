@@ -63,7 +63,7 @@ def poster_page(rows, now):
             "generated": now.date().isoformat()}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     qr = (Path(__file__).parent / "vendor" / "qrcode.js").read_text(encoding="utf-8")
-    return TEMPLATE.replace("{{NAME}}", SITE_NAME).replace("{{DATA}}", blob).replace("{{QR}}", qr)
+    return TEMPLATE.replace("{{NAVCSS}}", site_builder.SITE_NAV_CSS).replace("{{NAV}}", site_builder.site_nav("poster")).replace("{{NAME}}", SITE_NAME).replace("{{DATA}}", blob).replace("{{QR}}", qr)
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -71,16 +71,25 @@ TEMPLATE = r"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Civic events poster - {{NAME}}</title>
+<title>Local poster | {{NAME}}</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
-:root { color-scheme: light; --ink: #1d1d1b; --accent: #b3261e; }
+/* The page around the poster follows the rest of the site; the A4 sheet is paper, so it stays white. */
+:root { color-scheme: light dark; --muted: light-dark(#595959, #a8a8a8); --line: light-dark(#ddd, #3c3c3c); --ink: #1d1d1b; --accent: #b3261e; }
 * { box-sizing: border-box; }
-body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: var(--ink); background: #eee; }
-.controls { max-width: 210mm; margin: 0 auto; padding: .75rem 1rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
-.controls label { display: flex; flex-direction: column; font-size: .8rem; gap: .2rem; }
-.controls select, .controls button { font: inherit; padding: .35rem .5rem; }
-.note { max-width: 210mm; margin: 0 auto .5rem; padding: 0 1rem; font-size: .85rem; color: #444; }
-.sheet { width: 210mm; height: 297mm; margin: 0 auto 1rem; padding: 10mm; background: #fff; box-shadow: 0 0 6px #0003;
+body { font: 1rem/1.45 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem; }
+{{NAVCSS}}
+header h1 { margin: 0; line-height: 1.2; display: flex; align-items: center; gap: .6rem; font-size: 2rem; }
+header h1 .logo { width: 2.2rem; height: 2.2rem; flex: none; }
+header p { margin: .25rem 0 1rem; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 0 0 1rem; }
+.controls label { display: flex; flex-direction: column; font-size: .85rem; gap: .2rem; color: var(--muted); }
+.controls select { font: inherit; color: CanvasText; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .4rem; background: Canvas; }
+.controls button { font: inherit; padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; font-weight: 600; }
+.controls button:hover { background: light-dark(#f0f0f0, #2a2a2a); }
+details.note { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; color: var(--muted); }
+details.note summary { cursor: pointer; font-weight: 600; padding: .2rem 0; color: CanvasText; }
+.sheet { width: 210mm; height: 297mm; margin: 0 auto 1rem; padding: 10mm; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 2px 10px #0003;
   display: flex; flex-direction: column; gap: 4mm; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .kicker { margin: 0; font-size: 9pt; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
 .sheet h1 { margin: 0; font-size: 25pt; line-height: 1.1; }
@@ -109,14 +118,19 @@ ol.list .n.x { background: #777; font-size: 9pt; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
 @media print {
-  body { background: #fff; }
-  .controls, .note { display: none; }
+  nav.site, header, .controls, details.note { display: none; }
+  body { max-width: none; padding: 0; }
   .sheet { margin: 0; box-shadow: none; }
 }
 @media (max-width: 800px) { .sheet { width: auto; height: auto; } .mapbox { width: 100%; height: 45vw; min-height: 180px; } ol.list { columns: 1; } }
 </style>
 </head>
 <body>
+{{NAV}}
+<header>
+<h1><img src="logo.svg" alt="" class="logo">Local poster</h1>
+<p>A one-page A4 poster of the politics, community and advocacy events near you, with a map and a QR code for each event. Print it or save it as a PDF.</p>
+</header>
 <div class="controls">
   <label>Centre <select id="centre"></select></label>
   <label>Distance <select id="radius">
@@ -124,9 +138,9 @@ ol.list .n.x { background: #777; font-size: 9pt; }
     <option value="25" selected>25 km (a trip across town)</option><option value="50">50 km (a longer trip)</option></select></label>
   <label>Next <select id="weeks"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></label>
   <button id="print" type="button">Print or save as PDF</button>
-  <a href="index.html">Back to the calendar</a>
 </div>
-<p class="note">The ready-made areas are a capital city (within 40 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p>
+<details class="note"><summary>How this poster works</summary>
+<p>The ready-made areas are a capital city (within 40 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
