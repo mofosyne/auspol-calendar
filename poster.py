@@ -121,8 +121,8 @@ details.note summary { cursor: pointer; font-weight: 600; padding: .2rem 0; colo
 .stage svg { position: absolute; left: 0; top: 0; }
 .credit { position: absolute; right: 0; bottom: 0; background: #fffc; font-size: 7pt; padding: 0 3px; color: #333; }
 .credit a { color: inherit; }
-ol.list { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 7mm; }
-ol.list li { display: grid; grid-template-columns: 7mm 1fr 16mm; gap: 2mm; align-items: start; font-size: 9.5pt; line-height: 1.2; margin: 0 0 2.6mm; break-inside: avoid; }
+ol.list { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 3mm; }
+ol.list li { display: grid; grid-template-columns: 7mm 1fr 16mm; gap: 2mm; align-items: start; font-size: 9.5pt; line-height: 1.2; margin: 0 0 2mm; padding: 1.6mm; border: .25mm solid #b9b6ad; border-radius: 1.5mm; break-inside: avoid; }
 ol.list .n { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 8.5pt;
   display: flex; align-items: center; justify-content: center; }
 ol.list .when { font-weight: 700; display: block; }
