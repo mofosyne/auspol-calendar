@@ -93,7 +93,7 @@ ol.list .n.x { background: #777; font-size: 9pt; }
   <label>Distance <select id="radius">
     <option value="5">5 km (walk or ride)</option><option value="10">10 km</option>
     <option value="25" selected>25 km (a trip across town)</option><option value="50">50 km (a longer trip)</option></select></label>
-  <label>Next <select id="weeks"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></label>
+  <label>Period <select id="weeks"><optgroup label="From today"><option value="2">Next 2 weeks</option><option value="4" selected>Next 4 weeks</option><option value="8">Next 8 weeks</option></optgroup><optgroup label="A calendar month" id="months"></optgroup></select></label>
   <button id="print" type="button">Print or save as PDF</button>
 </div>
 <details class="note" id="customiseBox"><summary>Customise the poster</summary>
@@ -2734,7 +2734,7 @@ const extentKm = pts => Math.max((Math.max(...pts.map(p => p.lat)) - Math.min(..
                                   (Math.max(...pts.map(p => p.lon)) - Math.min(...pts.map(p => p.lon))) * 90);
 
 async function draw() {
-  const pick = $("centre").value, weeks = +$("weeks").value;
+  const pick = $("centre").value, weeks = $("weeks").value;
   const area = pick[0] === "a" ? data.areas[+pick.slice(1)] : null;
   $("radius").disabled = !!area;
   const radius = area ? area.radius : +$("radius").value;
@@ -2742,8 +2742,11 @@ async function draw() {
   // The map's centre: the place, or the city for "Metro X"; none for the rest of a state.
   const c = area ? (area.kind === "regional" ? null : {label: area.city, name: area.city, state: area.state, lat: area.lat, lon: area.lon}) : place;
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const until = new Date(today); until.setDate(until.getDate() + weeks * 7);
-  const inWindow = e => dayOf((e.e || e.s)) >= today && dayOf(e.s) < until;
+  // "2", "4", "8": that many weeks from today. "m0", "m1", "m2": this month (the rest of it), next month, the month after.
+  const monthly = weeks[0] === "m", offset = monthly ? +weeks.slice(1) : 0;
+  const from = monthly && offset ? new Date(today.getFullYear(), today.getMonth() + offset, 1) : today;
+  const until = monthly ? new Date(today.getFullYear(), today.getMonth() + offset + 1, 1) : new Date(today.getTime() + (+weeks) * 7 * 864e5);
+  const inWindow = e => dayOf((e.e || e.s)) >= from && dayOf(e.s) < until;
   const filt = filters();
   const all = data.events.filter(inWindow).filter(e => passes(filt, e)).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
   // What the poster is about, and what can fill spare room: the other half of the state, under its own heading.
@@ -2770,13 +2773,14 @@ async function draw() {
   const li = (e, trip) => `<li${e.series ? ' class="first"' : ''}><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
       <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const note = filterNote(filt);
-  const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
+  const span = fmt(from) === fmt(last) ? fmt(from) : `${fmt(from)} to ${fmt(last)}`;
+  const covers = monthly ? (offset ? "" : "the rest of ") + span : `${weeks} weeks: ${span}`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>
-    <p class="sub">${esc(aboutFilters(filt))} ${esc(what)}.<br><b>Covers ${weeks} weeks: ${span}</b> · times can change: scan a code to check first${note ? `<br><i class="filt">Filtered: ${esc(note)}</i>` : ""}</p></div>
+    <p class="sub">${esc(aboutFilters(filt))} ${esc(what)}.<br><b>Covers ${covers}</b> · times can change: scan a code to check first${note ? `<br><i class="filt">Filtered: ${esc(note)}</i>` : ""}</p></div>
     <div class="mapbox">${map}</div>
     <div class="lists">
-    ${shown.length ? `<ol class="list">${shown.map(e => li(e, false) + (e.series ? meta(e) : "")).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
+    ${shown.length ? `<ol class="list">${shown.map(e => li(e, false) + (e.series ? meta(e) : "")).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try a longer period.</p>`}
     ${extras.length ? `<h2 class="extras">${esc(otherTitle)}</h2><ol class="list">${extras.map(e => li(e, true) + (e.series ? meta(e) : "")).join("")}</ol>` : ""}
     </div>`;
   // Take as many events as fit on the sheet: this area's first, then the other half's if there is room.
@@ -2821,10 +2825,12 @@ $("custom").addEventListener("change", e => {
 $("print").addEventListener("click", () => window.print());
 window.addEventListener("resize", fitMap);
 window.addEventListener("beforeprint", fitMap);
+{ const t = new Date(), name = k => new Date(t.getFullYear(), t.getMonth() + k, 1).toLocaleDateString("en-AU", {month: "long", year: "numeric"});
+  $("months").innerHTML = [`<option value="m0">Rest of this month (${name(0)})</option>`, `<option value="m1">${name(1)}</option>`, `<option value="m2">${name(2)}</option>`].join(""); }
 buildCustom();
 { const q = new URLSearchParams(location.search);
   if ([...$("centre").options].some(o => o.value === q.get("area"))) $("centre").value = q.get("area"); else $("centre").value = "a0";
-  if (["2", "4", "8"].includes(q.get("weeks"))) $("weeks").value = q.get("weeks");
+  if ([...$("weeks").options].some(o => o.value === q.get("weeks"))) $("weeks").value = q.get("weeks");
   if (["5", "10", "25", "50"].includes(q.get("radius"))) $("radius").value = q.get("radius");
   if (q.has("tag") || q.has("off") || q.has("kind") || q.has("lean")) $("customiseBox").open = true; }
 draw();
