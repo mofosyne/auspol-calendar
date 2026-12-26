@@ -245,9 +245,12 @@ function outlineMap(c, shown, radius, states) {
     const xs = pts.map(p => worldX(p.lon, t)), ys = pts.map(p => worldY(p.lat, t));
     if (!c) return Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad;
     const cx = worldX(c.lon, t), cy = worldY(c.lat, t);
-    return xs.every(x => Math.abs(x - cx) <= MW / 2 - pad) && ys.every(y => Math.abs(y - cy) <= MH / 2 - pad);
+    // Most dots must fit, not all: a far-out event shouldn't shrink the whole city. The rest sit on the edge.
+    const inside = pts.filter((p, i) => Math.abs(xs[i] - cx) <= MW / 2 - pad && Math.abs(ys[i] - cy) <= MH / 2 - pad).length;
+    return inside >= Math.ceil(0.8 * pts.length);
   };
-  for (let t = topZoom(c, shown); t >= 5; t -= 0.25) if (fits(t)) { z = t; break; }
+  for (let t = topZoom(c, shown); t >= (c ? 10 : 5); t -= 0.25) if (fits(t)) { z = t; break; }
+  if (c && z < 10) z = 10;
   const xs = pts.map(p => worldX(p.lon, z)), ys = pts.map(p => worldY(p.lat, z));
   const left = (c ? worldX(c.lon, z) : (Math.max(...xs) + Math.min(...xs)) / 2) - MW / 2, top = (c ? worldY(c.lat, z) : (Math.max(...ys) + Math.min(...ys)) / 2) - MH / 2;
   const P = (lon, lat) => [worldX(lon, z) - left, worldY(lat, z) - top];
@@ -273,6 +276,15 @@ function outlineMap(c, shown, radius, states) {
   const groups = new Map();
   shown.forEach(e => { (groups.get(e.k) || groups.set(e.k, []).get(e.k)).push(e); });
   const dots = [...groups.values()].map(list => ({list, pos: P(list[0].lon, list[0].lat), r: list.length > 1 ? 11 : 9}));
+  // Events beyond the frame sit on its edge as hollow dots, on the line towards where they are.
+  for (const d of dots) {
+    const [x, y] = d.pos, m = 14;
+    if (x < m || x > MW - m || y < m || y > MH - m) {
+      d.out = true;
+      const k = Math.min(1, ...[(MW / 2 - m) / Math.abs(x - MW / 2 || 1e-9), (MH / 2 - m) / Math.abs(y - MH / 2 || 1e-9)]);
+      d.pos = [MW / 2 + (x - MW / 2) * k, MH / 2 + (y - MH / 2) * k];
+    }
+  }
   for (let pass = 0; pass < 8; pass++)
     for (const a of dots) for (const b of dots) if (a !== b) {
       const dx = b.pos[0] - a.pos[0], dy = b.pos[1] - a.pos[1], d = Math.hypot(dx, dy) || 0.1, min = a.r + b.r;
@@ -306,9 +318,9 @@ function outlineMap(c, shown, radius, states) {
     labels += `<text x="${at[0]}" y="${at[1]}" font-size="${n.hot ? 10 : 9}" text-anchor="middle" fill="${n.hot ? "#7a1a14" : "#777"}" ${n.hot ? 'font-weight="700"' : ""} stroke="#fffc" stroke-width="2.5" paint-order="stroke">${esc(n.name)}</text>`;
   }
   let svg = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Map of events${c ? " near " + esc(c.label) : ""}">${areas}${tracks}${labels}`;
-  for (const {list, pos: [x, y], r} of dots) {
-    svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="#b3261e" stroke="#fff" stroke-width="2"/>`;
-    svg += `<text x="${x}" y="${y + 3.8}" font-size="${list.length > 1 ? 9 : 11}" fill="#fff" font-weight="700" text-anchor="middle">${list.length > 1 ? list[0].n + "+" : list[0].n}</text>`;
+  for (const {list, pos: [x, y], r, out} of dots) {
+    svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="${out ? "#fff" : "#b3261e"}" stroke="${out ? "#b3261e" : "#fff"}" stroke-width="2"/>`;
+    svg += `<text x="${x}" y="${y + 3.8}" font-size="${list.length > 1 ? 9 : 11}" fill="${out ? "#b3261e" : "#fff"}" font-weight="700" text-anchor="middle">${list.length > 1 ? list[0].n + "+" : list[0].n}</text>`;
   }
   if (c) svg += centreMark;
   svg += `</svg>`;
