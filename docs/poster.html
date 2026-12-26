@@ -30,7 +30,8 @@ ol.list .n { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--
 ol.list .when { font-weight: 700; display: block; }
 ol.list b { font-weight: 700; }
 ol.list small { color: #444; display: flex; align-items: center; gap: 1.2mm; margin-top: .6mm; }
-ol.list small img { width: 4.5mm; height: 4.5mm; object-fit: contain; flex: none; }
+ol.list .id { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
+ol.list .id img { width: 7mm; height: 7mm; object-fit: contain; }
 ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
 .lists { flex: none; display: flex; flex-direction: column; gap: 3mm; }
 .measuring .lists { padding-bottom: 4mm; }
@@ -2627,8 +2628,8 @@ async function draw() {
   await Promise.all([loadOutlines([c ? c.state : area.state, ...main.map(e => e.st)]), loadRail()]);
   const fmt = d => `${d.getDate()} ${months[d.getMonth()]}`;
   const last = new Date(until); last.setDate(last.getDate() - 1);
-  const li = (e, trip) => `<li><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
-      <small>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}<span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`;
+  const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
+      <small><span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>
     <p class="sub">Politics, community and advocacy events ${esc(what)}, ${fmt(today)} to ${fmt(last)}.</p></div>
