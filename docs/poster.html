@@ -63,9 +63,11 @@ ol.list .n.x { background: #777; font-size: 9pt; }
 @media print {
   nav.site, header, .controls, details.note { display: none; }
   body { max-width: none; padding: 0; }
-  .sheet { margin: 0; box-shadow: none; }
+  .sheet { margin: 0; box-shadow: none; height: 296mm; break-after: avoid; }
 }
-@media (max-width: 800px) { .sheet { width: auto; height: auto; } .mapbox { width: 100%; height: 45vw; min-height: 180px; } ol.list { columns: 1; } }
+@media screen and (max-width: 800px) { .sheet { width: auto; height: auto; } .mapbox { width: 100%; height: 45vw; min-height: 180px; } ol.list { columns: 1; }
+  /* the number of events is always worked out for a full A4 sheet, even on a narrow screen */
+  .sheet.measuring { width: 210mm; height: 297mm; } .measuring .mapbox { width: 190mm; height: 85mm; min-height: 0; } .measuring ol.list { columns: 2; } }
 </style>
 </head>
 <body>
