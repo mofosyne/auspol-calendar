@@ -273,25 +273,37 @@ function outlineMap(c, shown, radius, states) {
     }
   const taken = dots.map(({pos: [x, y], r}) => [x - r, y - r, x + r, y + r]);
   const free = b => b[0] >= 2 && b[2] <= MW - 2 && b[1] >= 2 && b[3] <= MH - 2 && !taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+  const [ox, oy] = c ? P(c.lon, c.lat) : [0, 0];
+  let centreMark = "";
+  if (c) {
+    centreMark = `<rect x="${ox - 6}" y="${oy - 6}" width="12" height="12" fill="#1d1d1b" stroke="#fff" stroke-width="2"/>`;
+    // The name goes on whichever side has room (right, left, below, above) without covering a dot.
+    const name = c.name || c.label, w = name.length * 6.3 + 6;
+    const spots = [[ox + 10, oy + 4, "start", ox + 10, ox + 10 + w], [ox - 10, oy + 4, "end", ox - 10 - w, ox - 10],
+                   [ox - w / 2, oy + 22, "start", ox - w / 2, ox + w / 2], [ox - w / 2, oy - 12, "start", ox - w / 2, ox + w / 2]];
+    const at = spots.find(([, y, , x0, x1]) => x0 > 2 && x1 < MW - 2 && free([x0, y - 11, x1, y + 3])) || spots[0];
+    taken.push([at[3], at[1] - 11, at[4], at[1] + 3], [ox - 7, oy - 7, ox + 7, oy + 7]);
+    centreMark += `<text x="${at[0]}" y="${at[1]}" text-anchor="${at[2]}" font-size="11" font-weight="700" fill="#1d1d1b" stroke="#fff" stroke-width="3" paint-order="stroke">${esc(name)}</text>`;
+  }
   let labels = "";
   // Suburbs with events are named first, then the biggest others, wherever a name fits without covering a dot or another name.
   for (const n of names.sort((a, b) => b.hot - a.hot || b.w * b.h - a.w * a.h).slice(0, 60)) {
     if (!n.hot && (n.w < 55 || n.h < 22)) continue;
     const w = n.name.length * 5.2 + 4, box = [n.x - w / 2, n.y - 14, n.x + w / 2, n.y + 14 - 8 + 8];
     const hotDot = dots.some(({list}) => list[0].p === n.name);
-    const at = n.hot ? [n.x, n.y + (hotDot ? 22 : 4)] : [n.x, n.y + 4];
-    const b = [at[0] - w / 2, at[1] - 9, at[0] + w / 2, at[1] + 3];
-    if (!free(b)) continue;
+    const tries = n.hot ? (hotDot ? [22, -14, 36, -26] : [4, 22, -14]) : [4];
+    let at, b;
+    for (const dy of tries) { at = [n.x, n.y + dy]; b = [at[0] - w / 2, at[1] - 9, at[0] + w / 2, at[1] + 3]; if (free(b)) break; b = null; }
+    if (!b) continue;
     taken.push(b);
     labels += `<text x="${at[0]}" y="${at[1]}" font-size="${n.hot ? 10 : 9}" text-anchor="middle" fill="${n.hot ? "#7a1a14" : "#777"}" ${n.hot ? 'font-weight="700"' : ""} stroke="#fffc" stroke-width="2.5" paint-order="stroke">${esc(n.name)}</text>`;
   }
-  const [ox, oy] = c ? P(c.lon, c.lat) : [0, 0];
   let svg = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Map of events${c ? " near " + esc(c.label) : ""}">${areas}${tracks}${labels}`;
   for (const {list, pos: [x, y], r} of dots) {
     svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="#b3261e" stroke="#fff" stroke-width="2"/>`;
     svg += `<text x="${x}" y="${y + 3.8}" font-size="${list.length > 1 ? 9 : 11}" fill="#fff" font-weight="700" text-anchor="middle">${list.length > 1 ? list[0].n + "+" : list[0].n}</text>`;
   }
-  if (c) svg += `<rect x="${ox - 5}" y="${oy - 5}" width="10" height="10" fill="#1d1d1b" stroke="#fff" stroke-width="2"/>`;
+  if (c) svg += centreMark;
   svg += `</svg>`;
   return `<div class="stage" id="stage" style="background:#dfe7ec">${svg}</div>
     <div class="credit">Suburb boundaries and rail lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>`;
