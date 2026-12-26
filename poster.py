@@ -397,13 +397,13 @@ async function draw() {
     title = `What's on near ${place.name || place.label}`; what = `within ${radius} km`;
   }
   await Promise.all([loadOutlines([c ? c.state : area.state, ...main.map(e => e.st)]), loadRail()]);
-  const fmt = d => `${d.getDate()} ${months[d.getMonth()]}`;
+  const fmt = d => d.toLocaleDateString("en-AU", {day: "numeric", month: "long", year: "numeric"});
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
       <small><span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>
-    <p class="sub">Politics, community and advocacy events ${esc(what)}, ${fmt(today)} to ${fmt(last)}.</p></div>
+    <p class="sub">Politics, community and advocacy events ${esc(what)}.<br><b>Covers ${fmt(today)} to ${fmt(last)} (${weeks} weeks)</b></p></div>
     <div class="mapbox">${map}</div>
     <div class="lists">
     ${shown.length ? `<ol class="list">${shown.map(e => li(e, false)).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
