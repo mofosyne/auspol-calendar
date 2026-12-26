@@ -125,7 +125,7 @@ ol.list .n.x { background: #777; font-size: 9pt; }
   <button id="print" type="button">Print or save as PDF</button>
   <a href="index.html">Back to the calendar</a>
 </div>
-<p class="note">The ready-made areas are a capital city (within 40 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under \"A trip to the city\" or \"Regional activity\". Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p>
+<p class="note">The ready-made areas are a capital city (within 40 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under \"A trip to the city\" or \"Regional activity\". Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -228,6 +228,12 @@ async function loadOutlines(states) {
     } catch { outlines[st] = null; }
   }));
 }
+// Passenger rail lines (docs/rail.json, from OpenStreetMap): drawn on the suburb maps when the file loads.
+let rail = null;
+async function loadRail() {
+  if (rail !== null) return;
+  try { const r = await fetch("rail.json"); rail = r.ok ? (await r.json()).lines : []; } catch { rail = []; }
+}
 function outlineMap(c, shown, radius, states) {
   const pts = pointsFor(c, shown), pad = 40;
   let z = 5;
@@ -239,6 +245,13 @@ function outlineMap(c, shown, radius, states) {
   const left = (Math.max(...xs) + Math.min(...xs)) / 2 - MW / 2, top = (Math.max(...ys) + Math.min(...ys)) / 2 - MH / 2;
   const P = (lon, lat) => [worldX(lon, z) - left, worldY(lat, z) - top];
   // A place named "Djilang / Geelong" matches the suburb called either part.
+  let tracks = "";
+  for (const line of rail || []) {
+    const pts = line.p.map(([lon, lat]) => P(lon, lat));
+    if (pts.every(([x, y]) => x < -20 || y < -20 || x > MW + 20 || y > MH + 20)) continue;
+    tracks += `<polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="3"/>`
+      + `<polyline points="${pts.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#666" stroke-width="1.3" stroke-dasharray="4 3"/>`;
+  }
   const wanted = new Set(shown.flatMap(e => { const [name, st] = e.k.split(", "); return [e.k, ...name.split(" / ").map(n => `${n.trim()}, ${st}`)]; }));
   let areas = "", names = [];
   for (const st of states) for (const s of (outlines[st] || {suburbs: []}).suburbs) {
@@ -273,7 +286,7 @@ function outlineMap(c, shown, radius, states) {
     labels += `<text x="${at[0]}" y="${at[1]}" font-size="${n.hot ? 10 : 9}" text-anchor="middle" fill="${n.hot ? "#7a1a14" : "#777"}" ${n.hot ? 'font-weight="700"' : ""} stroke="#fffc" stroke-width="2.5" paint-order="stroke">${esc(n.name)}</text>`;
   }
   const [ox, oy] = c ? P(c.lon, c.lat) : [0, 0];
-  let svg = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Map of events${c ? " near " + esc(c.label) : ""}">${areas}${labels}`;
+  let svg = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Map of events${c ? " near " + esc(c.label) : ""}">${areas}${tracks}${labels}`;
   for (const {list, pos: [x, y], r} of dots) {
     svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="#b3261e" stroke="#fff" stroke-width="2"/>`;
     svg += `<text x="${x}" y="${y + 3.8}" font-size="${list.length > 1 ? 9 : 11}" fill="#fff" font-weight="700" text-anchor="middle">${list.length > 1 ? list[0].n + "+" : list[0].n}</text>`;
@@ -281,7 +294,7 @@ function outlineMap(c, shown, radius, states) {
   if (c) svg += `<rect x="${ox - 5}" y="${oy - 5}" width="10" height="10" fill="#1d1d1b" stroke="#fff" stroke-width="2"/>`;
   svg += `</svg>`;
   return `<div class="stage" id="stage" style="background:#dfe7ec">${svg}</div>
-    <div class="credit">Suburb boundaries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>`;
+    <div class="credit">Suburb boundaries and rail lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>`;
 }
 function fitMap() {  // scale the 720 px stage to the box (1:1 on paper)
   const box = document.querySelector(".mapbox"), stage = $("stage");
@@ -351,7 +364,7 @@ async function draw() {
     main = all.filter(e => km(place, e) <= radius);
     title = `What's on near ${place.name || place.label}`; what = `within ${radius} km`;
   }
-  await loadOutlines([c ? c.state : area.state, ...main.map(e => e.st)]);
+  await Promise.all([loadOutlines([c ? c.state : area.state, ...main.map(e => e.st)]), loadRail()]);
   const fmt = d => `${d.getDate()} ${months[d.getMonth()]}`;
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const li = (e, trip) => `<li><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
