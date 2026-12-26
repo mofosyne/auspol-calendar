@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 .browser-profile/
 .suburbs-unzipped/
+.osm-cache/

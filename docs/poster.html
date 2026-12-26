@@ -24,7 +24,7 @@ body { margin: 0; font: 15px/1.4 system-ui, sans-serif; color: var(--ink); backg
 .credit { position: absolute; right: 0; bottom: 0; background: #fffc; font-size: 7pt; padding: 0 3px; color: #333; }
 .credit a { color: inherit; }
 ol.list { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 7mm; flex: 1; }
-ol.list li { display: grid; grid-template-columns: 7mm 1fr; gap: 2mm; font-size: 9.5pt; line-height: 1.2; margin: 0 0 2.6mm; break-inside: avoid; }
+ol.list li { display: grid; grid-template-columns: 7mm 1fr 17mm; gap: 2mm; align-items: start; font-size: 9.5pt; line-height: 1.2; margin: 0 0 2.6mm; break-inside: avoid; }
 ol.list .n { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 8.5pt;
   display: flex; align-items: center; justify-content: center; }
 ol.list .when { font-weight: 700; display: block; }
@@ -32,10 +32,8 @@ ol.list b { font-weight: 700; }
 ol.list small { color: #444; display: flex; align-items: center; gap: 1.2mm; margin-top: .6mm; }
 ol.list small img { width: 4.5mm; height: 4.5mm; object-fit: contain; flex: none; }
 .more { margin: 0; font-size: 9pt; color: #444; }
-.foot { border-top: 2px solid var(--ink); padding-top: 3mm; font-size: 8pt; color: #333; display: flex; gap: 5mm; align-items: center; flex: none; }
-.foot .qr { flex: none; text-align: center; font-size: 7pt; width: 27mm; }
-.foot .qr svg { width: 25mm; height: 25mm; display: block; margin: 0 auto 1mm; }
-.foot p { margin: 0 0 1mm; }
+ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
+.month { flex: none; text-align: right; font-size: 8pt; color: #666; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
 @media print {
@@ -56,7 +54,7 @@ ol.list small img { width: 4.5mm; height: 4.5mm; object-fit: contain; flex: none
   <button id="print" type="button">Print or save as PDF</button>
   <a href="index.html">Back to the calendar</a>
 </div>
-<p class="note">Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. The map loads a few tiles from OpenStreetMap; in the print dialog, turn on "background graphics" if the dots look pale.</p>
+<p class="note">Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map loads a few tiles from OpenStreetMap; in the print dialog, turn on "background graphics" if the dots look pale.</p>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>//---------------------------------------------------------------------
 //
@@ -2431,20 +2429,89 @@ function mapHtml(c, shown, radius) {
   return `<div class="stage" id="stage">${tiles}${svg}</div>
     <div class="credit">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>`;
 }
+// Suburb outlines (docs/suburbs/<state>.json, from OpenStreetMap): drawn when the files load, otherwise the tile map is used.
+const outlines = {};
+async function loadOutlines(states) {
+  await Promise.all([...new Set(states)].filter(st => st && !(st in outlines)).map(async st => {
+    try {
+      const r = await fetch(`suburbs/${st.toLowerCase()}.json`);
+      const j = r.ok ? await r.json() : null;
+      if (j) for (const s of j.suburbs) {
+        let a = 180, b = 90, c = -180, d = -90;
+        for (const poly of s.p) for (const [x, y] of poly[0]) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
+        s.b = [a, b, c, d];
+      }
+      outlines[st] = j;
+    } catch { outlines[st] = null; }
+  }));
+}
+function outlineMap(c, shown, radius, states) {
+  const pts = [c, ...shown], pad = 40;
+  let z = 7;
+  for (let t = 15; t >= 7; t -= 0.25) {
+    const xs = pts.map(p => worldX(p.lon, t)), ys = pts.map(p => worldY(p.lat, t));
+    if (Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad) { z = t; break; }
+  }
+  const xs = pts.map(p => worldX(p.lon, z)), ys = pts.map(p => worldY(p.lat, z));
+  const left = (Math.max(...xs) + Math.min(...xs)) / 2 - MW / 2, top = (Math.max(...ys) + Math.min(...ys)) / 2 - MH / 2;
+  const P = (lon, lat) => [worldX(lon, z) - left, worldY(lat, z) - top];
+  const wanted = new Set(shown.map(e => e.k));
+  let areas = "", names = [];
+  for (const st of states) for (const s of (outlines[st] || {suburbs: []}).suburbs) {
+    const [x0, y0] = P(s.b[0], s.b[3]), [x1, y1] = P(s.b[2], s.b[1]);
+    if (x1 < -20 || y1 < -20 || x0 > MW + 20 || y0 > MH + 20) continue;
+    const hot = wanted.has(s.k);
+    let d = "";
+    for (const poly of s.p) for (const ring of poly) d += "M" + ring.map(([lon, lat]) => P(lon, lat).map(v => v.toFixed(1)).join(",")).join("L") + "Z";
+    areas += `<path d="${d}" fill-rule="evenodd" fill="${hot ? "#f1d3cf" : "#f4f1ea"}" stroke="${hot ? "#b3261e" : "#b9b3a5"}" stroke-width="${hot ? 1.2 : 0.7}"/>`;
+    names.push({name: s.n, x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, hot});
+  }
+  const groups = new Map();
+  shown.forEach(e => { (groups.get(e.k) || groups.set(e.k, []).get(e.k)).push(e); });
+  const dots = [...groups.values()].map(list => ({list, pos: P(list[0].lon, list[0].lat), r: list.length > 1 ? 11 : 9}));
+  for (let pass = 0; pass < 8; pass++)
+    for (const a of dots) for (const b of dots) if (a !== b) {
+      const dx = b.pos[0] - a.pos[0], dy = b.pos[1] - a.pos[1], d = Math.hypot(dx, dy) || 0.1, min = a.r + b.r;
+      if (d < min) { const k = (min - d) / 2 / d; a.pos[0] -= dx * k; a.pos[1] -= dy * k; b.pos[0] += dx * k; b.pos[1] += dy * k; }
+    }
+  const taken = dots.map(({pos: [x, y], r}) => [x - r, y - r, x + r, y + r]);
+  const free = b => b[0] >= 2 && b[2] <= MW - 2 && b[1] >= 2 && b[3] <= MH - 2 && !taken.some(t => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
+  let labels = "";
+  // Suburbs with events are named first, then the biggest others, wherever a name fits without covering a dot or another name.
+  for (const n of names.sort((a, b) => b.hot - a.hot || b.w * b.h - a.w * a.h).slice(0, 60)) {
+    if (!n.hot && (n.w < 55 || n.h < 22)) continue;
+    const w = n.name.length * 5.2 + 4, box = [n.x - w / 2, n.y - 14, n.x + w / 2, n.y + 14 - 8 + 8];
+    const hotDot = dots.some(({list}) => list[0].p === n.name);
+    const at = n.hot ? [n.x, n.y + (hotDot ? 22 : 4)] : [n.x, n.y + 4];
+    const b = [at[0] - w / 2, at[1] - 9, at[0] + w / 2, at[1] + 3];
+    if (!free(b)) continue;
+    taken.push(b);
+    labels += `<text x="${at[0]}" y="${at[1]}" font-size="${n.hot ? 10 : 9}" text-anchor="middle" fill="${n.hot ? "#7a1a14" : "#777"}" ${n.hot ? 'font-weight="700"' : ""} stroke="#fffc" stroke-width="2.5" paint-order="stroke">${esc(n.name)}</text>`;
+  }
+  const [ox, oy] = P(c.lon, c.lat);
+  let svg = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Map of events near ${esc(c.label)}">${areas}${labels}`;
+  for (const {list, pos: [x, y], r} of dots) {
+    svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="#b3261e" stroke="#fff" stroke-width="2"/>`;
+    svg += `<text x="${x}" y="${y + 3.8}" font-size="${list.length > 1 ? 9 : 11}" fill="#fff" font-weight="700" text-anchor="middle">${list.length > 1 ? list[0].n + "+" : list[0].n}</text>`;
+  }
+  svg += `<rect x="${ox - 5}" y="${oy - 5}" width="10" height="10" fill="#1d1d1b" stroke="#fff" stroke-width="2"/></svg>`;
+  return `<div class="stage" id="stage" style="background:#dfe7ec">${svg}</div>
+    <div class="credit">Suburb boundaries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>`;
+}
 function fitMap() {  // scale the 720 px stage to the box (1:1 on paper)
   const box = document.querySelector(".mapbox"), stage = $("stage");
   if (box && stage) stage.style.transform = `scale(${box.clientWidth / MW})`;
 }
 
 function qrSvg(text) {
-  const qr = qrcode(0, "M"); qr.addData(text); qr.make();
+  const qr = qrcode(0, "L"); qr.addData(text); qr.make();  // low error correction: the smallest code for a long address
   const n = qr.getModuleCount(), q = 2;
   let path = "";
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) path += `M${k + q},${r + q}h1v1h-1z`;
-  return `<svg viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" role="img" aria-label="QR code for the calendar" shape-rendering="crispEdges"><path d="${path}" fill="#000"/></svg>`;
+  return `<svg viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" role="img" aria-label="QR code for this event's page" shape-rendering="crispEdges"><path d="${path}" fill="#000"/></svg>`;
 }
 
-function draw() {
+async function draw() {
   const c = unique[+$("centre").value], radius = +$("radius").value, weeks = +$("weeks").value;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const until = new Date(today); until.setDate(until.getDate() + weeks * 7);
@@ -2454,22 +2521,20 @@ function draw() {
   const shown = near.slice(0, MAX);
   shown.forEach((e, i) => e.n = i + 1);
   const more = near.length - shown.length;
+  const states = [c.state, ...shown.map(e => e.st)];
+  await loadOutlines(states);
+  const haveOutlines = states.every(st => outlines[st]);
   const fmt = d => `${d.getDate()} ${months[d.getMonth()]}`;
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const items = shown.map(e => `<li><span class="n">${e.n}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
-    <small>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}<span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span></li>`).join("");
-  const link = `${data.site}?state=${c.state}&view=list`;
+    <small>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}<span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`).join("");
   $("sheet").innerHTML = `
     <div><p class="kicker">Civic events · get involved</p><h1>What's on near ${esc(c.name || c.label)}</h1>
     <p class="sub">Politics, community and advocacy events within ${radius} km, ${fmt(today)} to ${fmt(last)}.</p></div>
-    <div class="mapbox">${mapHtml(c, shown, radius)}</div>
+    <div class="mapbox">${haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)]) : mapHtml(c, shown, radius)}</div>
     ${shown.length ? `<ol class="list">${items}</ol>` : `<p class="empty">No events found near here in this time. Try a bigger distance or more weeks.</p>`}
-    ${more > 0 ? `<p class="more">…and ${more} more in the calendar: scan the code below.</p>` : ""}
-    <div class="foot">
-      <div class="qr">${qrSvg(link)}Scan for the full calendar</div>
-      <div><p>Organisers can change or cancel an event, so check the group's own page before you go.</p>
-      <p>Collected by ${esc(data.name)}. Printed ${new Date().toLocaleDateString("en-AU")} from data collected ${esc(data.generated)}. Dots mark the suburb, not the venue. Map and suburb positions © OpenStreetMap contributors.</p></div>
-    </div>`;
+    ${more > 0 ? `<p class="more">…and ${more} more events in this area.</p>` : ""}
+    <div class="month">${new Date().toLocaleDateString("en-AU", {month: "long", year: "numeric"})}</div>`;
   fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);
