@@ -36,6 +36,7 @@ form#custom legend, form#custom .lab { font-weight: 600; color: CanvasText; padd
 form#custom .lab { display: block; float: none; }
 form#custom label { white-space: nowrap; }
 form#custom .groups { max-height: 14rem; overflow: auto; columns: 2 18rem; border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .6rem; }
+form#custom .groups label.out { text-decoration: line-through; color: var(--muted); }
 form#custom .groups label { display: block; white-space: normal; break-inside: avoid; }
 form#custom button { font: inherit; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; justify-self: start; }
 details.note { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; color: var(--muted); }
@@ -2415,14 +2416,31 @@ function buildCustom() {
     <fieldset><legend>Groups</legend>${Object.entries(data.kinds).map(([k, l]) => box("kind", k, l, !kinds || kinds.includes(k))).join("")}</fieldset>
     <fieldset><legend>Lean</legend>${Object.entries(LEANS).map(([k, l]) => box("lean", k, l, !leans || leans.includes(k))).join("")}</fieldset>
     ${tagRows}
-    <div><span class="lab">Groups to include (untick to leave one out)</span><div class="groups">${data.groups.map(g => box("grp", g[0], g[1], !off.has(g[0]))).join("")}</div></div>
+    <div><span class="lab">Groups to include (untick to leave one out)</span><div class="groups">${data.groups.map(g => `<label data-kind="${g[2]}" data-lean="${g[3]}"><input type="checkbox" name="grp" value="${esc(g[0])}" data-keep="${off.has(g[0]) ? 0 : 1}"${off.has(g[0]) ? "" : " checked"}> ${esc(g[1])}</label>`).join("")}</div></div>
     <button type="button" id="resetCustom">Reset</button>`;
-  $("resetCustom").addEventListener("click", () => { for (const i of $("custom").elements) if (i.type === "checkbox") i.checked = i.name !== "tag"; draw(); });
+  $("resetCustom").addEventListener("click", () => {
+    for (const i of $("custom").elements) if (i.type === "checkbox") { i.checked = i.name !== "tag"; i.dataset.keep = "1"; }
+    syncGroups(); draw();
+  });
+  syncGroups();
+}
+// A group whose kind or lean is unticked is crossed out and left unticked; ticking that kind or lean again restores
+// the person's own choice for the group.
+function syncGroups() {
+  const kinds = new Set(ticked("kind")), leans = new Set(ticked("lean"));
+  for (const label of document.querySelectorAll("#custom .groups label")) {
+    const box = label.querySelector("input"), out = !kinds.has(label.dataset.kind) || !leans.has(label.dataset.lean);
+    label.classList.toggle("out", out);
+    box.disabled = out;
+    box.checked = out ? false : box.dataset.keep === "1";
+  }
 }
 const ticked = name => [...document.querySelectorAll(`#custom input[name=${name}]:checked`)].map(i => i.value);
 const allOf = name => [...document.querySelectorAll(`#custom input[name=${name}]`)].map(i => i.value);
 function filters() {
-  return {kind: new Set(ticked("kind")), lean: new Set(ticked("lean")), tag: ticked("tag"), off: new Set(allOf("grp").filter(g => !ticked("grp").includes(g)))};
+  // Groups left out on purpose (not the ones crossed out because their kind or lean is unticked).
+  const off = [...document.querySelectorAll("#custom input[name=grp]")].filter(i => i.dataset.keep === "0").map(i => i.value);
+  return {kind: new Set(ticked("kind")), lean: new Set(ticked("lean")), tag: ticked("tag"), off: new Set(off)};
 }
 const passes = (f, e) => f.kind.has(e.kd) && f.lean.has(e.ln) && !f.off.has(e.g) && (!f.tag.length || f.tag.some(t => e.tg.includes(t)));
 function saveUrl(pick, weeks) {
@@ -2739,7 +2757,10 @@ async function draw() {
   fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);
-$("custom").addEventListener("change", draw);
+$("custom").addEventListener("change", e => {
+  if (e.target.name === "grp") e.target.dataset.keep = e.target.checked ? "1" : "0";
+  syncGroups(); draw();
+});
 $("print").addEventListener("click", () => window.print());
 window.addEventListener("resize", fitMap);
 window.addEventListener("beforeprint", fitMap);
