@@ -86,6 +86,7 @@ ol.list b { font-weight: 700; }
 ol.list small { color: #444; display: flex; align-items: center; gap: 1.2mm; margin-top: .6mm; }
 ol.list small img { width: 4.5mm; height: 4.5mm; object-fit: contain; flex: none; }
 ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
+.measuring ol.list { padding-bottom: 4mm; }
 .month { flex: none; text-align: right; font-size: 8pt; color: #666; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
@@ -107,7 +108,7 @@ ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
   <button id="print" type="button">Print or save as PDF</button>
   <a href="index.html">Back to the calendar</a>
 </div>
-<p class="note">Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map loads a few tiles from OpenStreetMap; in the print dialog, turn on "background graphics" if the dots look pale.</p>
+<p class="note">Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -115,7 +116,8 @@ ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
 const data = JSON.parse(document.getElementById("data").textContent);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const MAX = 14;  // what fits on one A4 page under the map
+const MAXFIT = 24;  // the most we'd try to fit; the page takes as many as fit on one A4 sheet
+const qrCache = new Map();
 const MW = 720, MH = 322;  // the map's size in CSS pixels (190 x 85 mm at 96 dpi)
 const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -260,11 +262,14 @@ function fitMap() {  // scale the 720 px stage to the box (1:1 on paper)
 }
 
 function qrSvg(text) {
+  if (qrCache.has(text)) return qrCache.get(text);
   const qr = qrcode(0, "L"); qr.addData(text); qr.make();  // low error correction: the smallest code for a long address
   const n = qr.getModuleCount(), q = 2;
   let path = "";
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) path += `M${k + q},${r + q}h1v1h-1z`;
-  return `<svg viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" role="img" aria-label="QR code for this event's page" shape-rendering="crispEdges"><path d="${path}" fill="#000"/></svg>`;
+  const svg = `<svg viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" role="img" aria-label="QR code for this event's page" shape-rendering="crispEdges"><path d="${path}" fill="#000"/></svg>`;
+  qrCache.set(text, svg);
+  return svg;
 }
 
 // When more events qualify than fit, every organisation gets one before any gets a second, and within
@@ -298,21 +303,36 @@ async function draw() {
   const inWindow = e => dayOf((e.e || e.s)) >= today && dayOf(e.s) < until;
   const all = data.events.filter(inWindow).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
   const near = all.filter(e => km(c, e) <= radius);
-  const shown = choose(near, MAX);
-  shown.forEach((e, i) => e.n = i + 1);
-  const states = [c.state, ...shown.map(e => e.st)];
-  await loadOutlines(states);
-  const haveOutlines = states.every(st => outlines[st]);
+  await loadOutlines([c.state, ...near.map(e => e.st)]);
   const fmt = d => `${d.getDate()} ${months[d.getMonth()]}`;
   const last = new Date(until); last.setDate(last.getDate() - 1);
-  const items = shown.map(e => `<li><span class="n">${e.n}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
-    <small>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}<span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`).join("");
-  $("sheet").innerHTML = `
+  const sheetHtml = (shown, map) => {
+    const items = shown.map(e => `<li><span class="n">${e.n}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
+      <small>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}<span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`).join("");
+    return `
     <div><p class="kicker">Civic events · get involved</p><h1>What's on near ${esc(c.name || c.label)}</h1>
     <p class="sub">Politics, community and advocacy events within ${radius} km, ${fmt(today)} to ${fmt(last)}.</p></div>
-    <div class="mapbox">${haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)]) : mapHtml(c, shown, radius)}</div>
+    <div class="mapbox">${map}</div>
     ${shown.length ? `<ol class="list">${items}</ol>` : `<p class="empty">No events found near here in this time. Try a bigger distance or more weeks.</p>`}
     <div class="month">${new Date().toLocaleDateString("en-AU", {month: "long", year: "numeric"})}</div>`;
+  };
+  // Take as many events as fit on the sheet (the map has a fixed size, so the list can be tried without it).
+  const sheet = $("sheet");
+  let shown = [];
+  for (let k = Math.min(near.length, MAXFIT); k >= 1; k--) {
+    shown = choose(near, k);
+    shown.forEach((e, i) => e.n = i + 1);
+    sheet.classList.add("measuring");  // a margin at the bottom of the list, so print differences don't tip it over
+    sheet.innerHTML = sheetHtml(shown, "");
+    const list = sheet.querySelector("ol.list");
+    // Too many entries spill into a third column (sideways) or push the sheet taller than A4.
+    if (sheet.scrollHeight <= sheet.clientHeight && list.scrollWidth <= list.clientWidth + 1) break;
+  }
+  if (!near.length) shown = [];
+  const states = [c.state, ...shown.map(e => e.st)];
+  const haveOutlines = states.every(st => outlines[st]);
+  sheet.classList.remove("measuring");
+  sheet.innerHTML = sheetHtml(shown, haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)]) : mapHtml(c, shown, radius));
   fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);
