@@ -1,6 +1,6 @@
 %rec: Manual
 %mandatory: party title start url found_at
-%allowed: party title start end place url state importance found_at
+%allowed: party title start end place venue url state importance found_at
 %type: state enum ACT NSW NT QLD SA TAS VIC WA online
 %type: importance enum key regular groundwork
 
@@ -14,7 +14,6 @@ state: WA
 importance: key
 found_at: https://www.cpac.network/event/cpac-wa-2027-6
 
-
 party: vthc
 title: Midsumma Pride March 2027: union contingent
 start: 2027-01-31
@@ -22,7 +21,6 @@ place: St Kilda
 url: https://events.weareunion.org.au/
 state: VIC
 found_at: https://events.weareunion.org.au/
-
 
 party: vthc
 title: Extreme Heat @ Work: Melbourne emergency town hall
@@ -33,7 +31,6 @@ state: VIC
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 
-
 party: vthc
 title: Extreme Heat @ Work: Greater Geelong emergency town hall
 start: 2027-02-25T18:00
@@ -43,7 +40,6 @@ state: VIC
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 
-
 party: vthc
 title: International Working Women's Day training
 start: 2027-03-05T09:00
@@ -51,7 +47,6 @@ place: Melbourne
 url: https://events.weareunion.org.au/
 state: VIC
 found_at: https://events.weareunion.org.au/
-
 
 party: australian-christians
 title: Australia Day family celebration and 2027 launch

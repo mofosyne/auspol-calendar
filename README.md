@@ -76,7 +76,7 @@ Logos are copied from political-dataset's `logos/`: the versions registered with
 ## Good to know
 
 - Greens volunteer shifts are merged into one entry. If only shifts are listed, the event shows as all day, because shift times aren't the event's times.
-- Only the title, time, suburb and link are copied. Street addresses are left out, because some events are at people's homes.
+- Only the title, time, suburb and link are copied, plus a venue name when it is a well-known public venue (`venues.rec`) or a group published it in its own public iCal feed. Street addresses are left out, because some events are at people's homes.
 - The page asks search engines not to index it. Remove the `robots` line in `template.html` to change that.
 - `status.rec` records when each reader last worked, which the page shows as "Events last collected".
 - The page carries a notice that it was made with AI and isn't affiliated with any party.

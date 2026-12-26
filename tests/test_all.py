@@ -781,6 +781,12 @@ class Site(unittest.TestCase):
         self.assertIn('Found at <a href="https://www.example.org/events/">example.org</a>', item)
         self.assertNotIn("Found at", site_builder.event_item({**row, "found_at": ""}))
 
+    def test_venue_shows_with_the_suburb_in_the_list_and_the_calendar_feed(self):
+        row = {**self.rows[0], "place": "Carlton", "venue": "Trades Hall", "state": "VIC"}
+        self.assertEqual(site_builder.where(row), "Trades Hall, Carlton")
+        self.assertEqual(site_builder.where({**row, "venue": ""}), "Carlton")
+        self.assertIn("Trades Hall, Carlton", site_builder.event_item(row))
+
     def test_kind_filter_marks_events_and_groups(self):
         html = site_builder.page(self.rows, self.status, {}, NOW)
         self.assertIn('name="kind" value="party" checked', html)
@@ -893,6 +899,15 @@ class Recfiles(unittest.TestCase):
         page = poster.poster_page([], datetime(2026, 12, 26))
         self.assertIn("A trip to the city", page)
         self.assertIn("Regional activity", page)
+
+    def test_venues_keep_only_public_names_never_street_addresses_or_homes(self):
+        import venues
+        self.assertEqual(venues.known_venue("Level 2, Northcote Town Hall, 189 High St"), "Northcote Town Hall")
+        self.assertEqual(venues.known_venue("Trades Hall, Carlton"), "Trades Hall")
+        self.assertEqual(venues.known_venue("Sam's house, Fitzroy"), "")
+        self.assertEqual(venues.public_venue("Collingwood Library, Hoddle St, Collingwood VIC 3066", "Collingwood"), "Collingwood Library")
+        for private in ("54 Victoria St, Carlton VIC 3053", "Sam's place, Fitzroy VIC", "https://zoom.us/j/123", "Our home, 3 Smith St"):
+            self.assertEqual(venues.public_venue(private, "Carlton"), "", private)
 
 if __name__ == "__main__":
     unittest.main()

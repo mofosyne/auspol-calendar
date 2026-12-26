@@ -51,7 +51,7 @@ def poster_events(rows):
         spot = places.get(place_key(r["place"], r["state"]))
         if not spot:
             continue
-        out.append({"t": r["title"], "s": r["start"], "e": r["end"], "p": r["place"], "k": place_key(r["place"], r["state"]),
+        out.append({"t": r["title"], "s": r["start"], "e": r["end"], "p": r["place"], "v": r.get("venue", ""), "k": place_key(r["place"], r["state"]),
                     "w": who(r), "u": r["url"], "st": r["state"], "i": site_builder.importance(r),
                     "lg": logo(r["party"]) or "", "lat": spot[0], "lon": spot[1]})
     return out
@@ -420,7 +420,7 @@ async function draw() {
   const fmt = d => d.toLocaleDateString("en-AU", {month: "long", year: "numeric"});
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
-      <small><span>${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`;
+      <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>

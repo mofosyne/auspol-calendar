@@ -46,19 +46,19 @@ source: pfirst
 last_ok: 2026-12-26
 
 source: ajp-vic
-last_ok: 2026-12-24
+last_ok: 2026-12-26
 
 source: ajp-nsw
-last_ok: 2026-12-24
+last_ok: 2026-12-26
 
 source: lcp
-last_ok: 2026-12-24
+last_ok: 2026-12-26
 
 source: family-first
-last_ok: 2026-12-24
+last_ok: 2026-12-26
 
 source: pocock
-last_ok: 2026-12-24
+last_ok: 2026-12-26
 
 source: rahu-ical
 last_ok: 2026-12-26

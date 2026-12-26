@@ -1,0 +1,23 @@
+%rec: Venue
+%mandatory: pattern
+%allowed: name pattern
+
+name: Trades Hall
+pattern: \bTrades Hall\b
+
+name: State Library Victoria
+pattern: \bState Library (?:of )?(?:Victoria|Vic)\b
+
+name: Federation Square
+pattern: \bFederation Sq(?:uare|\.)?
+
+name: Parliament House
+pattern: \bParliament House\b
+
+pattern: \b(?:[A-Z][\w']+ ){1,3}Town Hall\b
+
+pattern: \b(?:[A-Z][\w']+ ){1,3}(?:Library|Neighbourhood House|Community Centre|Community Hall|Learning Centre)\b
+
+pattern: \b(?:[A-Z][\w']+ ){1,3}(?:Council Chambers|Civic Centre|Civic Hall)\b
+
+pattern: \b(?:The )?(?:Wheeler Centre|Brisbane Powerhouse|Customs House)\b

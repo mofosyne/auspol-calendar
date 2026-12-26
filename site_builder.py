@@ -186,7 +186,7 @@ def feed(rows, now, label=""):
         if importance(r) == "key":
             lines.append("PRIORITY:1")
         if r["place"]:
-            lines.append(f"LOCATION:{ics_text(r['place'])}")
+            lines.append(f"LOCATION:{ics_text(where(r))}")
         if tags_for(r):
             lines.append("CATEGORIES:" + ",".join(tags_for(r)))
         said = f"\\nFound at {r['found_at']}" if r.get("found_at") else ""
@@ -447,7 +447,7 @@ def day_list(day, events):
 
 
 def event_item(r):
-    meta = " · ".join(filter(None, [times(r), r["place"]]))
+    meta = " · ".join(filter(None, [times(r), where(r)]))
     last = (r["end"] or r["start"])[:10]
     tags = tags_for(r)
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
@@ -472,6 +472,11 @@ def found(r):
 def badge(r, kind="badge"):
     image = logo(r.get("party", ""))
     return f'<img src="{image}" alt="" class="{kind}">' if image else ""
+
+
+def where(r):
+    """'Trades Hall, Carlton': the venue (only ever a well-known one, see venues.py) and the suburb."""
+    return ", ".join(filter(None, [r.get("venue", ""), r["place"]]))
 
 
 def times(r):

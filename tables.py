@@ -10,11 +10,11 @@ _PARTY = ["id", "name", "lean", "registered", "lean_basis", "website", "events_u
 
 # file name: (record type, fields in order, key, mandatory fields, {field: allowed words})
 TABLES = {
-    "events.rec": ("Event", ["uid", "source", "party", "lean", "title", "start", "end", "place", "state", "url",
+    "events.rec": ("Event", ["uid", "source", "party", "lean", "title", "start", "end", "place", "venue", "state", "url",
                              "importance", "found_at", "first_seen", "last_seen"], "uid",
                    ["uid", "source", "party", "title", "start", "url"],
                    {"state": [*STATES, "online"], "importance": LEVELS, "lean": LEANS}),
-    "manual.rec": ("Manual", ["party", "title", "start", "end", "place", "url", "state", "importance", "found_at"], "",
+    "manual.rec": ("Manual", ["party", "title", "start", "end", "place", "venue", "url", "state", "importance", "found_at"], "",
                    ["party", "title", "start", "url", "found_at"], {"state": [*STATES, "online"], "importance": LEVELS}),
     "parties.rec": ("Party", [*_PARTY, "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS}),
     "orgs.rec": ("Org", [*_PARTY, "topic", "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS}),
@@ -28,6 +28,7 @@ TABLES = {
     "watched.rec": ("Watched", ["party", "status"], "party", ["party", "status"], {}),
     "browser.rec": ("Browser", ["party", "result", "date"], "party", ["party", "result"],
                     {"result": ["works", "blocked", "error"]}),
+    "venues.rec": ("Venue", ["name", "pattern"], "", ["pattern"], {}),  # a name (or blank: use the text matched) and a regex
     "localities.rec": ("Locality", ["place", "lat", "lon"], "place", ["place"], {}),
     "suburb_states.rec": ("SuburbState", ["place", "state"], "place", ["place"], {"state": STATES}),  # no state: not sure
 }

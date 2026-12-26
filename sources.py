@@ -16,6 +16,8 @@ from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
 
+import venues
+
 CLOCK = r"\d{1,2}:\d{2} ?[apAP][mM]"
 
 # Sites that turn plain requests away. `python update.py --browser` reads them through a real
@@ -131,8 +133,9 @@ def suburb(value):
     return value.title() if value.isupper() else value
 
 
-def event(uid, title, start, url, end="", place="", state=""):
-    return dict(uid=uid, title=title, start=start, end=end, place=place, state=state, url=url)
+def event(uid, title, start, url, end="", place="", state="", venue=""):
+    """`venue` is only ever a well-known public venue or a name from a group's own public feed: see venues.py."""
+    return dict(uid=uid, title=title, start=start, end=end, place=place, venue=venue, state=state, url=url)
 
 
 # ---------- Australian Greens (one events listing per state) ----------
@@ -428,7 +431,7 @@ def humanitix_event(node, host_url, prefix="humanitix"):
     title = " ".join(html.unescape(str(node.get("name") or "")).split())
     if not title or not ld_time(node.get("startDate"), "") or "Cancelled" in status or "Postponed" in status:
         return None
-    place, state = "", ""
+    place, state, venue = "", "", ""
     places = node.get("location")
     for loc in places if isinstance(places, list) else [places]:
         if not isinstance(loc, dict):
@@ -436,6 +439,7 @@ def humanitix_event(node, host_url, prefix="humanitix"):
         if "VirtualLocation" in str(loc.get("@type")):
             place, state = place or "Online", state or "online"
             continue
+        venue = venue or venues.known_venue(str(loc.get("name") or ""))
         address = loc.get("address")
         if isinstance(address, dict):
             state = state_of(str(address.get("addressRegion") or "")) or state
@@ -444,7 +448,7 @@ def humanitix_event(node, host_url, prefix="humanitix"):
     start = ld_time(node.get("startDate"), state)
     end = ld_time(node.get("endDate"), state)
     return event(f"{prefix}-{slug(urlparse(url).path) or slug(title)}-{start[:10]}", title, start, url,
-                 end=end if end > start else "", place=place, state=state)
+                 end=end if end > start else "", place=place, state=state, venue=venue)
 
 
 def ld_time(value, state):
@@ -508,10 +512,11 @@ def peoplefirst(get, today):
             continue
         where = next((p for p in parts[2:] if re.search(STATE_CODE, p)), "")
         place, state = address_place([where.split("·")[0].strip()])
+        venue = venues.known_venue(where)
         url = urljoin(PEOPLE_FIRST, node["href"])
         uid = f"pf-{urlparse(url).path.strip('/').split('/')[-1]}-{day}"
         events[uid] = event(uid, parts[1], stamp(day, when[0] if when else None), url,
-                            place=place, state=state or ("online" if re.search(r"online", where, re.I) else ""))
+                            place=place, venue=venue, state=state or ("online" if re.search(r"online", where, re.I) else ""))
     return list(events.values())
 
 
@@ -603,10 +608,12 @@ def ical(feed_url, page_url, allow, state=""):
             place, here = address_place([where]) if where and not where.startswith("http") else ("", "")
             here = here or ("online" if where.startswith("http") else "") or state_of(where) or state
             start, end = ical_time(item["DTSTART"].dt, here), ical_time(item["DTEND"].dt, here) if "DTEND" in item else ""
+            # The group published this location in its own public feed, so its venue name is kept (never the street address).
+            venue = "" if here == "online" else venues.known_venue(where) or venues.public_venue(where, place)
             url = str(item.get("URL") or page_url)
             events[f"ical-{slug(title)}-{start}"] = event(
                 f"ical-{slug(title)}-{start}", title, start, url, end=end if end > start else "",
-                place="Online" if here == "online" else place, state=here)
+                place="Online" if here == "online" else place, venue=venue, state=here)
         return list(events.values())
     fetch.may_be_empty = True  # a diary with nothing public on it is normal
     return fetch

@@ -163,6 +163,10 @@ place: keysborough, vic
 lat: -38.0054
 lon: 145.1674
 
+place: lennox head, nsw
+lat: -28.791
+lon: 153.5878
+
 place: little river, vic
 lat: -37.8875
 lon: 144.4718
@@ -262,6 +266,10 @@ lon: 150.2848
 place: ringwood, vic
 lat: -37.8159
 lon: 145.2291
+
+place: roseberry, nsw
+lat: -28.4817
+lon: 152.9178
 
 place: spotswood, vic
 lat: -37.8307

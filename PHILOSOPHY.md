@@ -32,7 +32,7 @@ The test for any event is: **would a member of the public want to know about it,
 
 ## 2. Keep as little as possible
 
-Only the **title, time, suburb, state and link** are kept. No street addresses, contacts or meeting links (Zoom, Teams, Jitsi). Some events are at people's homes, and a link to join a call is an invitation to the people it was sent to. Where a source offers more, the reader drops it. The event's own link takes people to the group, who can decide what to share.
+Only the **title, time, suburb, state and link** are kept. No street addresses, contacts or meeting links (Zoom, Teams, Jitsi). Some events are at people's homes, and a link to join a call is an invitation to the people it was sent to. Where a source offers more, the reader drops it. The event's own link takes people to the group, who can decide what to share. The one addition is a venue *name*: a well-known public venue (a town hall, a library, Trades Hall: the list is `venues.rec`), or the venue name from a location a group put in its own public iCal feed, cut down to the name with no street address, unit or postcode. Anything that reads as a home or a meeting link is dropped.
 
 ## 3. Two kinds of access: human and ours
 
