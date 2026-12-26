@@ -173,12 +173,15 @@ function mapHtml(c, shown, radius) {
   // Zoom in as far as keeps the centre and every dot inside the map, with a margin for the dots and labels.
   const pts = pointsFor(c, shown), pad = 36;
   let z = 5;
-  for (let t = topZoom(c, shown); t >= 5; t--) {
+  const fits = t => {
     const xs = pts.map(p => worldX(p.lon, t)), ys = pts.map(p => worldY(p.lat, t));
-    if (Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad) { z = t; break; }
-  }
+    if (!c) return Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad;
+    const mx = worldX(c.lon, t), my = worldY(c.lat, t);
+    return xs.every(x => Math.abs(x - mx) <= MW / 2 - pad) && ys.every(y => Math.abs(y - my) <= MH / 2 - pad);
+  };
+  for (let t = topZoom(c, shown); t >= 5; t--) if (fits(t)) { z = t; break; }
   const xs = pts.map(p => worldX(p.lon, z)), ys = pts.map(p => worldY(p.lat, z));
-  const cx = (Math.max(...xs) + Math.min(...xs)) / 2, cy = (Math.max(...ys) + Math.min(...ys)) / 2;
+  const cx = c ? worldX(c.lon, z) : (Math.max(...xs) + Math.min(...xs)) / 2, cy = c ? worldY(c.lat, z) : (Math.max(...ys) + Math.min(...ys)) / 2;
   const left = cx - MW / 2, top = cy - MH / 2;
   let tiles = "";
   for (let ty = Math.floor(top / 256); ty <= Math.floor((top + MH) / 256); ty++)
@@ -237,12 +240,16 @@ async function loadRail() {
 function outlineMap(c, shown, radius, states) {
   const pts = pointsFor(c, shown), pad = 40;
   let z = 5;
-  for (let t = topZoom(c, shown); t >= 5; t -= 0.25) {
+  // With a centre (a city), the map is centred on it and zoomed out until every dot fits; otherwise it frames the dots.
+  const fits = t => {
     const xs = pts.map(p => worldX(p.lon, t)), ys = pts.map(p => worldY(p.lat, t));
-    if (Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad) { z = t; break; }
-  }
+    if (!c) return Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad;
+    const cx = worldX(c.lon, t), cy = worldY(c.lat, t);
+    return xs.every(x => Math.abs(x - cx) <= MW / 2 - pad) && ys.every(y => Math.abs(y - cy) <= MH / 2 - pad);
+  };
+  for (let t = topZoom(c, shown); t >= 5; t -= 0.25) if (fits(t)) { z = t; break; }
   const xs = pts.map(p => worldX(p.lon, z)), ys = pts.map(p => worldY(p.lat, z));
-  const left = (Math.max(...xs) + Math.min(...xs)) / 2 - MW / 2, top = (Math.max(...ys) + Math.min(...ys)) / 2 - MH / 2;
+  const left = (c ? worldX(c.lon, z) : (Math.max(...xs) + Math.min(...xs)) / 2) - MW / 2, top = (c ? worldY(c.lat, z) : (Math.max(...ys) + Math.min(...ys)) / 2) - MH / 2;
   const P = (lon, lat) => [worldX(lon, z) - left, worldY(lat, z) - top];
   // A place named "Djilang / Geelong" matches the suburb called either part.
   let tracks = "";
