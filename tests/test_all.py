@@ -779,7 +779,7 @@ class Site(unittest.TestCase):
         import poster
         row = {**self.rows[0], "place": "Fitzroy", "state": "VIC"}
         page = poster.poster_page([row], datetime(2026, 12, 26))
-        for need in ('id="custom"', '"tagGroups"', '"groups"', '"kd"', '"ln"', "saveUrl"):
+        for need in ('id="custom"', '"tagGroups"', '"groups"', '"kd"', '"ln"', "saveUrl", "filterNote"):
             self.assertIn(need, page)
 
     def test_hand_added_events_say_where_they_were_found(self):

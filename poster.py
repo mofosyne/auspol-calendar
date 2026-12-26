@@ -224,6 +224,15 @@ function saveUrl(pick, weeks) {
   if (f.off.size) q.set("off", [...f.off].join(","));
   history.replaceState(null, "", "?" + q);
 }
+// A line for the printed poster saying what was left out, only when something was.
+function filterNote(f) {
+  const bits = [];
+  if (f.tag.length) bits.push("only " + f.tag.map(t => "#" + t).join(", "));
+  if (f.kind.size < Object.keys(data.kinds).length) bits.push("only " + [...f.kind].map(k => data.kinds[k].toLowerCase()).join(" and "));
+  if (f.lean.size < Object.keys(LEANS).length) bits.push("without " + Object.keys(LEANS).filter(l => !f.lean.has(l)).map(l => l === "unplaced" ? "groups not placed left or right" : l + "-leaning groups").join(" or "));
+  if (f.off.size) bits.push(`${f.off.size} group${f.off.size > 1 ? "s" : ""} left out`);
+  return bits.join(" · ");
+}
 // What the poster is about, in words, for its subtitle.
 function aboutFilters(f) {
   if (f.tag.length) { const t = f.tag.map(x => x.replace("-", " ")).join(" and ") + " events"; return t[0].toUpperCase() + t.slice(1); }
@@ -498,10 +507,11 @@ async function draw() {
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
       <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr">${qrSvg(e.u)}</span></li>`;
+  const note = filterNote(filt);
   const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>
-    <p class="sub">${esc(aboutFilters(filt))} ${esc(what)}.<br><b>Covers ${weeks} weeks: ${span}</b> · times can change: scan a code to check first</p></div>
+    <p class="sub">${esc(aboutFilters(filt))} ${esc(what)}.<br><b>Covers ${weeks} weeks: ${span}</b> · times can change: scan a code to check first${note ? `<br><i class="filt">Filtered: ${esc(note)}</i>` : ""}</p></div>
     <div class="mapbox">${map}</div>
     <div class="lists">
     ${shown.length ? `<ol class="list">${shown.map(e => li(e, false)).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
