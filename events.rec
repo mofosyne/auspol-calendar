@@ -764,6 +764,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26505&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: greens-civicrm/event/register-2027-01-16-boothby-coffee-catch-up-pasadena
+source: greens
+party: greens
+lean: left
+title: Boothby Coffee Catch Up Pasadena
+start: 2027-01-16T09:45
+place: Pasadena
+state: SA
+url: https://contact-sa.greens.org.au/civicrm/event/register?id=26538&reset=1
+first_seen: 2026-12-27
+last_seen: 2026-12-27
+
 uid: greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-region-greens-summer-catch-up
 source: greens
 party: greens
@@ -1180,7 +1192,7 @@ state: WA
 url: https://www.australianchristians.org.au/events/
 found_at: https://www.australianchristians.org.au/events/
 first_seen: 2026-12-24
-last_seen: 2026-12-26
+last_seen: 2026-12-27
 
 uid: vicsoc-4157
 source: vicsoc
@@ -1253,7 +1265,7 @@ state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
-last_seen: 2026-12-26
+last_seen: 2026-12-27
 
 uid: nb-nsw.animaljusticeparty.org-ajp_stall_wickham_park_markets-2027-01-31
 source: ajp-nsw
@@ -1411,7 +1423,7 @@ url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
-last_seen: 2026-12-26
+last_seen: 2026-12-27
 
 uid: greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-gets-a-say-in-canberra
 source: greens
@@ -1454,17 +1466,6 @@ source: greens
 party: greens
 lean: left
 title: Local meetings: Eastern Vic
-start: 2027-02-06T12:00
-state: VIC
-url: https://www.victoriangreens.org/local-meetings
-first_seen: 2026-12-21
-last_seen: 2026-12-24
-
-uid: greens-local-meetings-2027-02-06-north-eastern-metro
-source: greens
-party: greens
-lean: left
-title: Local meetings: North-Eastern Metro
 start: 2027-02-06T12:00
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
@@ -1590,7 +1591,7 @@ url: https://www.cpac.network/event/cpac-wa-2027-6
 importance: key
 found_at: https://www.cpac.network/event/cpac-wa-2027-6
 first_seen: 2026-12-24
-last_seen: 2026-12-26
+last_seen: 2026-12-27
 
 uid: greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival
 source: greens
@@ -1610,7 +1611,8 @@ party: greens
 lean: left
 title: Queer Greens General Meeting
 start: 2027-02-21T15:00
-state: VIC
+place: Online
+state: online
 url: https://www.victoriangreens.org/queer-greens-general-meeting
 first_seen: 2026-12-20
 last_seen: 2026-12-24
@@ -1678,7 +1680,7 @@ url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
-last_seen: 2026-12-26
+last_seen: 2026-12-27
 
 uid: nb-www.davidpocock.com.au-mobile_office_2_mar_2027_20270201-2027-03-02
 source: pocock
@@ -1715,7 +1717,7 @@ state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
-last_seen: 2026-12-26
+last_seen: 2026-12-27
 
 uid: greenleft-2027-03-march-march-forests
 source: greenleft
