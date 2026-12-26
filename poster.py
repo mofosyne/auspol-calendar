@@ -128,6 +128,7 @@ ol.list .n { width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--
 ol.list .when { font-weight: 700; display: block; }
 ol.list b { font-weight: 700; }
 ol.list small { color: #444; display: flex; align-items: center; gap: 1.2mm; margin-top: .6mm; }
+ol.list .tags { display: block; margin-top: .4mm; font-size: 7.5pt; color: var(--accent); }
 ol.list .id { display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
 ol.list .id img { width: 7mm; height: 7mm; object-fit: contain; }
 ol.list .qr svg { width: 16mm; height: 16mm; display: block; }
@@ -496,7 +497,7 @@ async function draw() {
   const fmt = d => d.toLocaleDateString("en-AU", {month: "long", year: "numeric"});
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const li = (e, trip) => `<li><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
-      <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small></span><span class="qr">${qrSvg(e.u)}</span></li>`;
+      <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr">${qrSvg(e.u)}</span></li>`;
   const span = fmt(today) === fmt(last) ? fmt(today) : `${fmt(today)} to ${fmt(last)}`;
   const sheetHtml = (shown, extras, map) => `
     <div><p class="kicker">Civic events · get involved</p><h1>${esc(title)}</h1>
