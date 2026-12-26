@@ -85,7 +85,6 @@ ol.list .when { font-weight: 700; display: block; }
 ol.list b { font-weight: 700; }
 ol.list small { color: #444; display: flex; align-items: center; gap: 1.2mm; margin-top: .6mm; }
 ol.list small img { width: 4.5mm; height: 4.5mm; object-fit: contain; flex: none; }
-.more { margin: 0; font-size: 9pt; color: #444; }
 ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
 .month { flex: none; text-align: right; font-size: 8pt; color: #666; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
@@ -138,7 +137,7 @@ function when(e) {
   const d = dayOf(e.s), t = e.s.length > 10 ? e.s.slice(11) : "";
   let clock = "";
   if (t) { const h = +t.slice(0, 2); clock = ` ${h % 12 || 12}${t.slice(3) === "00" ? "" : ":" + t.slice(3)}${h < 12 ? "am" : "pm"}`; }
-  return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]}${clock}`;
+  return `${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}${clock}`;
 }
 
 // Web Mercator: world pixel position at zoom z (tiles are 256 px).
@@ -268,6 +267,30 @@ function qrSvg(text) {
   return `<svg viewBox="0 0 ${n + 2 * q} ${n + 2 * q}" role="img" aria-label="QR code for this event's page" shape-rendering="crispEdges"><path d="${path}" fill="#000"/></svg>`;
 }
 
+// When more events qualify than fit, every organisation gets one before any gets a second, and within
+// each round the more important events (key, then regular, then groundwork) and the earlier ones come first.
+// An organisation's repeats of one meeting title come after its other events. The page then shows them by date.
+const RANK = {key: 0, regular: 1, groundwork: 2};
+const byImportance = (a, b) => (RANK[a.i] ?? 1) - (RANK[b.i] ?? 1) || a.s.localeCompare(b.s);
+function choose(list, max) {
+  if (list.length <= max) return list;
+  const orgs = new Map();
+  for (const e of list) { if (!orgs.has(e.w)) orgs.set(e.w, []); orgs.get(e.w).push(e); }
+  for (const [org, events] of orgs) {
+    events.sort(byImportance);
+    const seen = new Set(), first = [], repeats = [];
+    for (const e of events) { (seen.has(e.t) ? repeats : first).push(e); seen.add(e.t); }
+    orgs.set(org, [...first, ...repeats]);
+  }
+  const picked = [];
+  for (let round = 0; picked.length < max; round++) {
+    const layer = [...orgs.values()].map(events => events[round]).filter(Boolean).sort(byImportance);
+    if (!layer.length) break;
+    picked.push(...layer.slice(0, max - picked.length));
+  }
+  return picked.sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+}
+
 async function draw() {
   const c = unique[+$("centre").value], radius = +$("radius").value, weeks = +$("weeks").value;
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -275,9 +298,8 @@ async function draw() {
   const inWindow = e => dayOf((e.e || e.s)) >= today && dayOf(e.s) < until;
   const all = data.events.filter(inWindow).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
   const near = all.filter(e => km(c, e) <= radius);
-  const shown = near.slice(0, MAX);
+  const shown = choose(near, MAX);
   shown.forEach((e, i) => e.n = i + 1);
-  const more = near.length - shown.length;
   const states = [c.state, ...shown.map(e => e.st)];
   await loadOutlines(states);
   const haveOutlines = states.every(st => outlines[st]);
@@ -290,7 +312,6 @@ async function draw() {
     <p class="sub">Politics, community and advocacy events within ${radius} km, ${fmt(today)} to ${fmt(last)}.</p></div>
     <div class="mapbox">${haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)]) : mapHtml(c, shown, radius)}</div>
     ${shown.length ? `<ol class="list">${items}</ol>` : `<p class="empty">No events found near here in this time. Try a bigger distance or more weeks.</p>`}
-    ${more > 0 ? `<p class="more">…and ${more} more events in this area.</p>` : ""}
     <div class="month">${new Date().toLocaleDateString("en-AU", {month: "long", year: "numeric"})}</div>`;
   fitMap();
 }
