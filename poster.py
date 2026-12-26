@@ -26,14 +26,18 @@ CENTRES = [
 
 # Ready-made posters: each big state's capital area (a circle round the CBD) and the rest of the state. The
 # poster for one fills any spare room from the other, headed "Regional activity" or "A trip to the city".
-_METROS = [("VIC", "Victoria", "Melbourne", -37.8136, 144.9631), ("NSW", "New South Wales", "Sydney", -33.8688, 151.2093),
-           ("QLD", "Queensland", "Brisbane", -27.4698, 153.0251), ("SA", "South Australia", "Adelaide", -34.9285, 138.6007),
-           ("WA", "Western Australia", "Perth", -31.9505, 115.8605)]
+# The last pair is a reference suburb the metro map must always show (Sunshine for Melbourne): the map keeps that
+# scale every time, so posters look alike from month to month, and events farther out sit on the map's edge.
+_METROS = [("VIC", "Victoria", "Melbourne", -37.8136, 144.9631, (-37.7886, 144.8325)),
+           ("NSW", "New South Wales", "Sydney", -33.8688, 151.2093, (-33.8150, 151.0011)),
+           ("QLD", "Queensland", "Brisbane", -27.4698, 153.0251, (-27.4989, 152.9731)),
+           ("SA", "South Australia", "Adelaide", -34.9285, 138.6007, (-34.7625, 138.6419)),
+           ("WA", "Western Australia", "Perth", -31.9505, 115.8605, (-31.8895, 116.0100))]
 AREAS = []
-for _st, _name, _city, _lat, _lon in _METROS:
+for _st, _name, _city, _lat, _lon, _ref in _METROS:
     _base = {"state": _st, "statename": _name, "lat": _lat, "lon": _lon, "radius": 25, "city": f"{_city} CBD"}
-    AREAS.append({**_base, "label": f"Greater {_city}", "kind": "metro"})
-    AREAS.append({**_base, "label": f"Regional {_name}", "kind": "regional", "metro": f"Greater {_city}"})
+    AREAS.append({**_base, "label": f"Metro {_city}", "kind": "metro", "ref": list(_ref)})
+    AREAS.append({**_base, "label": f"Regional {_name}", "kind": "regional", "metro": f"Metro {_city}"})
 AREAS.append({"label": "Canberra and the ACT", "kind": "whole", "state": "ACT", "statename": "the ACT", "lat": -35.2809,
               "lon": 149.1300, "radius": 30, "city": "Canberra"})
 
@@ -114,7 +118,6 @@ ol.list .qr svg { width: 17mm; height: 17mm; display: block; }
 .measuring .lists { padding-bottom: 4mm; }
 h2.extras { margin: 1mm 0 0; font-size: 10pt; border-top: 1px solid #ccc; padding-top: 2mm; }
 ol.list .n.x { background: #777; font-size: 9pt; }
-.month { margin-top: auto; flex: none; text-align: right; font-size: 8pt; color: #666; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
 @media print {
@@ -184,7 +187,7 @@ const worldY = (lat, z) => { const s = Math.sin(lat * Math.PI / 180); return (0.
 // The points a map must show: the centre if there is one, else the events (or Australia's middle if there are none).
 let fallbackPoint = {lat: -28, lon: 134};  // set to the state's capital for a state poster with nothing of its own
 const pointsFor = (c, shown) => c ? [c, ...shown] : shown.length ? shown : [fallbackPoint];
-const topZoom = (c, shown) => c ? 15 : shown.length > 1 ? 12 : 8;  // a lone dot, or none, shows the state, not a street
+const topZoom = (c, shown) => c ? 13 : shown.length > 1 ? 12 : 8;  // never closer than a few suburbs across  // a lone dot, or none, shows the state, not a street
 
 function mapHtml(c, shown, radius) {
   // Zoom in as far as keeps the centre and every dot inside the map, with a margin for the dots and labels.
@@ -254,20 +257,20 @@ async function loadRail() {
   if (rail !== null) return;
   try { const r = await fetch("rail.json"); rail = r.ok ? (await r.json()).lines : []; } catch { rail = []; }
 }
-function outlineMap(c, shown, radius, states) {
-  const pts = pointsFor(c, shown), pad = 40;
+function outlineMap(c, shown, radius, states, ref) {
+  // With a centre (a city) the map is centred on it. It zooms in as far as keeps every dot in view, but never
+  // closer than a city's reference suburb needs (Sunshine for Melbourne), so city posters look alike each time.
+  const pad = 40, all = pointsFor(c, shown), refPts = ref ? [c, {lat: ref[0], lon: ref[1]}] : [];
   let z = 5;
-  // With a centre (a city), the map is centred on it and zoomed out until every dot fits; otherwise it frames the dots.
-  const fits = t => {
+  const fits = (t, pts) => {
     const xs = pts.map(p => worldX(p.lon, t)), ys = pts.map(p => worldY(p.lat, t));
     if (!c) return Math.max(...xs) - Math.min(...xs) <= MW - 2 * pad && Math.max(...ys) - Math.min(...ys) <= MH - 2 * pad;
     const cx = worldX(c.lon, t), cy = worldY(c.lat, t);
-    // Most dots must fit, not all: a far-out event shouldn't shrink the whole city. The rest sit on the edge.
-    const inside = pts.filter((p, i) => Math.abs(xs[i] - cx) <= MW / 2 - pad && Math.abs(ys[i] - cy) <= MH / 2 - pad).length;
-    return inside >= Math.ceil(0.8 * pts.length);
+    return pts.every((p, i) => Math.abs(xs[i] - cx) <= MW / 2 - pad && Math.abs(ys[i] - cy) <= MH / 2 - pad);
   };
-  for (let t = topZoom(c, shown); t >= (c ? 10 : 5); t -= 0.25) if (fits(t)) { z = t; break; }
-  if (c && z < 10) z = 10;
+  const zoomFor = pts => { for (let t = topZoom(c, shown); t >= (c ? 9 : 5); t -= 0.25) if (fits(t, pts)) return t; return c ? 9 : 5; };
+  z = Math.min(zoomFor(all), ref ? zoomFor(refPts) : 99);
+  const pts = all;
   const xs = pts.map(p => worldX(p.lon, z)), ys = pts.map(p => worldY(p.lat, z));
   const left = (c ? worldX(c.lon, z) : (Math.max(...xs) + Math.min(...xs)) / 2) - MW / 2, top = (c ? worldY(c.lat, z) : (Math.max(...ys) + Math.min(...ys)) / 2) - MH / 2;
   const P = (lon, lat) => [worldX(lon, z) - left, worldY(lat, z) - top];
@@ -393,7 +396,7 @@ async function draw() {
   $("radius").disabled = !!area;
   const radius = area ? area.radius : +$("radius").value;
   const place = area ? null : unique[+pick.slice(1)];
-  // The map's centre: the place, or the city for "Greater X"; none for the rest of a state.
+  // The map's centre: the place, or the city for "Metro X"; none for the rest of a state.
   const c = area ? (area.kind === "regional" ? null : {label: area.city, name: area.city, state: area.state, lat: area.lat, lon: area.lon}) : place;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const until = new Date(today); until.setDate(until.getDate() + weeks * 7);
@@ -426,8 +429,7 @@ async function draw() {
     <div class="lists">
     ${shown.length ? `<ol class="list">${shown.map(e => li(e, false)).join("")}</ol>` : `<p class="empty">No events found in this area in this time. Try more weeks.</p>`}
     ${extras.length ? `<h2 class="extras">${esc(otherTitle)}</h2><ol class="list">${extras.map(e => li(e, true)).join("")}</ol>` : ""}
-    </div>
-    <div class="month">${new Date().toLocaleDateString("en-AU", {month: "long", year: "numeric"})}</div>`;
+    </div>`;
   // Take as many events as fit on the sheet: this area's first, then the other half's if there is room.
   // (The map has a fixed size, so the lists can be tried without it.)
   const sheet = $("sheet");
@@ -447,7 +449,7 @@ async function draw() {
   const wide = extentKm(pointsFor(c, shown)) > 90 || (!c && shown.length < 2);
   const haveOutlines = !wide && states.every(st => outlines[st]);
   sheet.classList.remove("measuring");
-  sheet.innerHTML = sheetHtml(shown, extras, haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)]) : mapHtml(c, shown, radius));
+  sheet.innerHTML = sheetHtml(shown, extras, haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)], area && area.ref) : mapHtml(c, shown, radius));
   fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);
