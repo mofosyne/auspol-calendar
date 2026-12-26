@@ -285,7 +285,7 @@ function show(view) {
 }
 for (const tab of tabs) tab.addEventListener("click", () => { show(tab.dataset.view); if (tab.dataset.view === "map") drawMap(); });
 let firstView = "month";
-try { firstView = localStorage.getItem("view") || "month"; } catch {}
+try { firstView = new URLSearchParams(location.search).get("view") || localStorage.getItem("view") || "month"; } catch {}
 show(tabs.some(tab => tab.dataset.view === firstView) ? firstView : "month");
 
 // Map view: one pin per event that passes the filters and falls in the chosen
@@ -536,8 +536,9 @@ const stateBoxes = [...document.querySelectorAll('input[name="state"]')];
 try {
   const saved = JSON.parse(localStorage.getItem("leans") || "[]");
   for (const box of leanBoxes) box.checked = saved.includes(box.value);
-  const state = localStorage.getItem("state");
-  for (const box of stateBoxes) if (state) box.checked = box.value === state;
+  // A link can choose the state and view (the poster's QR code does): ?state=VIC&view=list
+  const state = new URLSearchParams(location.search).get("state") || localStorage.getItem("state");
+  if (stateBoxes.some(box => box.value === state)) for (const box of stateBoxes) box.checked = box.value === state;
 } catch {}
 
 function refresh() {

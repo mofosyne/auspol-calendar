@@ -200,7 +200,7 @@ td[data-obs-end]:not([data-end-off]) { box-shadow: inset -3px 0 0 light-dark(#d4
 <p class="notice"><strong>Made with AI, run by one person.</strong> The scripts that collect these events were written with Claude, an AI model, and may misread a page. Not affiliated with any party. Check the event's own page before you go.</p>
 <header>
 <h1><img src="logo.svg" alt="" class="logo">Political events, Australia</h1>
-<p>December 2026 to November 2027. Events last collected 26 December 2026. Page built 26 December 2026, 4:37pm, Melbourne time.</p>
+<p>December 2026 to November 2027. Events last collected 26 December 2026. Page built 26 December 2026, 4:46pm, Melbourne time.</p>
 </header>
 <div class="subscribe">
 <a id="subscribe" href="events.ics">Subscribe (.ics)</a> <span id="feedname"></span>
@@ -333,7 +333,7 @@ function show(view) {
 }
 for (const tab of tabs) tab.addEventListener("click", () => { show(tab.dataset.view); if (tab.dataset.view === "map") drawMap(); });
 let firstView = "month";
-try { firstView = localStorage.getItem("view") || "month"; } catch {}
+try { firstView = new URLSearchParams(location.search).get("view") || localStorage.getItem("view") || "month"; } catch {}
 show(tabs.some(tab => tab.dataset.view === firstView) ? firstView : "month");
 
 // Map view: one pin per event that passes the filters and falls in the chosen
@@ -584,8 +584,9 @@ const stateBoxes = [...document.querySelectorAll('input[name="state"]')];
 try {
   const saved = JSON.parse(localStorage.getItem("leans") || "[]");
   for (const box of leanBoxes) box.checked = saved.includes(box.value);
-  const state = localStorage.getItem("state");
-  for (const box of stateBoxes) if (state) box.checked = box.value === state;
+  // A link can choose the state and view (the poster's QR code does): ?state=VIC&view=list
+  const state = new URLSearchParams(location.search).get("state") || localStorage.getItem("state");
+  if (stateBoxes.some(box => box.value === state)) for (const box of stateBoxes) box.checked = box.value === state;
 } catch {}
 
 function refresh() {
