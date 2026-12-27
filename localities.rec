@@ -23,9 +23,21 @@ place: alexandria, nsw
 lat: -33.9092
 lon: 151.1921
 
+place: ashburton, vic
+lat: -37.862
+lon: 145.0814
+
+place: aspendale, vic
+lat: -38.0272
+lon: 145.1021
+
 place: auburn, nsw
 lat: -33.8546
 lon: 151.0256
+
+place: balaclava, vic
+lat: -37.8695
+lon: 144.9935
 
 place: ballarat east, vic
 lat: -37.5646
@@ -39,6 +51,10 @@ place: bayswater, wa
 lat: -31.909
 lon: 115.9039
 
+place: belgrave, vic
+lat: -37.909
+lon: 145.3553
+
 place: bendigo, vic
 lat: -36.759
 lon: 144.2827
@@ -46,6 +62,10 @@ lon: 144.2827
 place: bondi, nsw
 lat: -33.8931
 lon: 151.2633
+
+place: box hill, vic
+lat: -37.8215
+lon: 145.1261
 
 place: bridgewater, sa
 lat: -35.0094
@@ -58,6 +78,10 @@ lon: 144.9613
 place: bull creek, wa
 lat: -32.0471
 lon: 115.8541
+
+place: camberwell, vic
+lat: -37.8385
+lon: 145.0741
 
 place: camperdown, nsw
 lat: -33.8896
@@ -83,6 +107,10 @@ place: chittering, wa
 lat: -31.3602
 lon: 116.0674
 
+place: coburg north, vic
+lat: -37.7273
+lon: 144.9679
+
 place: coburg, vic
 lat: -37.745
 lon: 144.9643
@@ -99,6 +127,10 @@ place: dandenong, vic
 lat: -37.9901
 lon: 145.2098
 
+place: daylesford, vic
+lat: -37.3415
+lon: 144.1466
+
 place: djilang / geelong, vic
 lat: -38.1493
 lon: 144.3598
@@ -106,6 +138,10 @@ lon: 144.3598
 place: doncaster, vic
 lat: -37.7848
 lon: 145.1238
+
+place: dromana, vic
+lat: -38.3418
+lon: 144.9656
 
 place: east brisbane, qld
 lat: -27.4831
@@ -139,9 +175,17 @@ place: glebe, nsw
 lat: -33.8778
 lon: 151.1862
 
+place: glen waverley, vic
+lat: -37.8797
+lon: 145.1629
+
 place: glenunga, sa
 lat: -34.9506
 lon: 138.6392
+
+place: graceville, qld
+lat: -27.5215
+lon: 152.9815
 
 place: gungahlin, act
 lat: -35.1789
@@ -150,6 +194,18 @@ lon: 149.1237
 place: hamilton hill, wa
 lat: -32.0845
 lon: 115.7795
+
+place: hampton, vic
+lat: -37.9381
+lon: 145.0015
+
+place: highett, vic
+lat: -37.9484
+lon: 145.0419
+
+place: hobart, tas
+lat: -42.8825
+lon: 147.3281
 
 place: hotham heights, vic
 lat: -37.0238
@@ -162,6 +218,10 @@ lon: 144.9306
 place: keysborough, vic
 lat: -38.0054
 lon: 145.1674
+
+place: kitty miller bay, vic
+lat: -38.5114
+lon: 145.1704
 
 place: lennox head, nsw
 lat: -28.791
@@ -187,6 +247,10 @@ place: mordialloc, vic
 lat: -38.0059
 lon: 145.0873
 
+place: mornington, vic
+lat: -38.2202
+lon: 145.0411
+
 place: mount barker, sa
 lat: -35.0641
 lon: 138.8586
@@ -195,9 +259,17 @@ place: mount larcom, qld
 lat: -23.7606
 lon: 151.0243
 
+place: mount martha, vic
+lat: -38.2755
+lon: 145.0308
+
 place: mt buller, vic
 lat: -37.2695
 lon: 146.4009
+
+place: mt eliza, vic
+lat: -38.1838
+lon: 145.0893
 
 place: naarm / melbourne, vic
 lat: -37.8142
@@ -247,9 +319,17 @@ place: payneham, sa
 lat: -34.8989
 lon: 138.6422
 
+place: peron, wa
+lat: -32.2785
+lon: 115.7036
+
 place: perth, wa
 lat: -31.9559
 lon: 115.8606
+
+place: port melbourne, vic
+lat: -37.8334
+lon: 144.9219
 
 place: prahran, vic
 lat: -37.85
@@ -263,6 +343,10 @@ place: reservoir, vic
 lat: -37.7168
 lon: 145.007
 
+place: ricketts point, vic
+lat: -37.9947
+lon: 145.0306
+
 place: ridgelands, qld
 lat: -23.2489
 lon: 150.2848
@@ -274,6 +358,30 @@ lon: 145.2291
 place: roseberry, nsw
 lat: -28.4817
 lon: 152.9178
+
+place: rosebud, vic
+lat: -38.371
+lon: 144.9095
+
+place: rye, vic
+lat: -38.3822
+lon: 144.8099
+
+place: san remo, vic
+lat: -38.5215
+lon: 145.3694
+
+place: sandringham, vic
+lat: -37.9503
+lon: 145.0044
+
+place: seaford, vic
+lat: -38.104
+lon: 145.1282
+
+place: south melbourne, vic
+lat: -37.8334
+lon: 144.9571
 
 place: spotswood, vic
 lat: -37.8307
@@ -302,6 +410,10 @@ lon: 151.0493
 place: sydney, nsw
 lat: -33.8698
 lon: 151.2083
+
+place: tarntanyangga / adelaide, sa
+lat: -34.9282
+lon: 138.5999
 
 place: tawonga, vic
 lat: -36.6738

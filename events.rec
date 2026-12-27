@@ -318,6 +318,103 @@ url: https://www.fusionparty.org.au/events/melbourne-nye-lunch/
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: beach-3198-seaford-at-long-island-new-years-clean-2027-01-02
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Seaford
+start: 2027-01-02
+place: Seaford
+state: VIC
+url: https://www.beachpatrol.com.au/event/3198-seaford-at-long-island-new-years-clean/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3207-port-melbourne-at-930-1030-meet-at-centenary-bridge-pylon-to-clean-the-beach-between-station-pier-pm-yacht-club-2027-01-02
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Port Melbourne
+start: 2027-01-02
+place: Port Melbourne
+state: VIC
+url: https://www.beachpatrol.com.au/event/3207-port-melbourne-at-930-1030-meet-at-centenary-bridge-pylon-to-clean-the-beach-between-station-pier-pm-yacht-club/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3941-rye-at-rye-yacht-club-2027-01-02
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Rye
+start: 2027-01-02
+place: Rye
+state: VIC
+url: https://www.beachpatrol.com.au/event/3941-rye-at-rye-yacht-club/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3198-seaford-at-long-island-11am-2027-01-02
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Seaford
+start: 2027-01-02T11:00
+place: Seaford
+state: VIC
+url: https://www.beachpatrol.com.au/event/3198-seaford-at-long-island-11am/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3185-balaclava-ripponlea-at-balaclava-meet-in-carlisle-st-near-the-station-9-15-2027-01-03
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Street clean-up: Balaclava / Ripponlea
+start: 2027-01-03
+place: Balaclava
+state: VIC
+url: https://www.beachpatrol.com.au/event/3185-balaclava-ripponlea-at-balaclava-meet-in-carlisle-st-near-the-station-9-15/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3931-mornington-at-fishermans-beach-2027-01-03
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Mornington
+start: 2027-01-03
+place: Mornington
+state: VIC
+url: https://www.beachpatrol.com.au/event/3931-mornington-at-fishermans-beach/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3930-mt-eliza-at-moondah-beach-2027-01-03
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Mt Eliza
+start: 2027-01-03T09:30
+place: Mt Eliza
+state: VIC
+url: https://www.beachpatrol.com.au/event/3930-mt-eliza-at-moondah-beach/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: greenleft-2027-01-protest-hands-cuba-venezuela
+source: greenleft
+party: socialist-alliance
+lean: left
+title: Protest: Hands off Cuba & Venezuela
+start: 2027-01-03T13:00
+end: 2027-01-03T15:00
+place: Melbourne
+state: VIC
+url: https://www.greenleft.org.au/2027-01/event/protest-hands-cuba-venezuela
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: vicsoc-4043
 source: vicsoc
 party: victorian-socialists
@@ -437,6 +534,18 @@ state: VIC
 url: https://www.greenleft.org.au/2027-01/event/21st-socialist-alliance-national-conference
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: beach-3182-st-kilda-at-st-kilda-pier-rr-2027-01-09
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: St Kilda
+start: 2027-01-09
+place: St Kilda
+state: VIC
+url: https://www.beachpatrol.com.au/event/3182-st-kilda-at-st-kilda-pier-rr/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greens-civicrm/event/register-2027-01-09-greens-doorknocking-for-heathcote-campaign-stanwell-park
 source: greens
@@ -727,6 +836,18 @@ url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: beach-3205-south-melbourne-at-kerferd-road-pier-2-2027-01-16
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: South Melbourne
+start: 2027-01-16
+place: South Melbourne
+state: VIC
+url: https://www.beachpatrol.com.au/event/3205-south-melbourne-at-kerferd-road-pier-2/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greenleft-2027-01-dump-santos-rally-january-2027
 source: greenleft
 party: socialist-alliance
@@ -764,6 +885,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26505&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: beach-3207-port-melbourne-at-port-melbourne-town-hall-930-1030-am-2027-01-16
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Street clean-up: Port Melbourne
+start: 2027-01-16T09:30
+place: Port Melbourne
+state: VIC
+url: https://www.beachpatrol.com.au/event/3207-port-melbourne-at-port-melbourne-town-hall-930-1030-am/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greens-civicrm/event/register-2027-01-16-boothby-coffee-catch-up-pasadena
 source: greens
 party: greens
@@ -775,6 +908,18 @@ state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26538&reset=1
 first_seen: 2026-12-27
 last_seen: 2026-12-27
+
+uid: beach-3190-highett-at-highett-shops-highett-rd-10am-2027-01-16
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Street clean-up: Highett
+start: 2027-01-16T10:00
+place: Highett
+state: VIC
+url: https://www.beachpatrol.com.au/event/3190-highett-at-highett-shops-highett-rd-10am/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-region-greens-summer-catch-up
 source: greens
@@ -895,6 +1040,18 @@ url: https://contact-wa.greens.org.au/civicrm/event/register?id=26502&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: beach-3936-dromana-at-safety-beach-2027-01-17
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Dromana
+start: 2027-01-17
+place: Dromana
+state: VIC
+url: https://www.beachpatrol.com.au/event/3936-dromana-at-safety-beach/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greenleft-2027-01-rising-tide-non-violent-direct-action-training-muloobinba
 source: greenleft
 party: socialist-alliance
@@ -930,17 +1087,6 @@ url: https://contact-act.greens.org.au/civicrm/event/register?id=26192&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
-uid: greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-and-barbecue
-source: greens
-party: greens
-lean: left
-title: Yarra River Cleanup and Barbecue
-start: 2027-01-17T11:00
-state: VIC
-url: https://www.victoriangreens.org/yarra-river-cleanup-and-barbecue
-first_seen: 2026-12-26
-last_seen: 2026-12-26
-
 uid: greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-in-the-park
 source: greens
 party: greens
@@ -952,6 +1098,31 @@ state: QLD
 url: https://contact-qld.greens.org.au/civicrm/event/register?id=26508&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: vnpa-the-great-seagrass-seed-hunt-2027-01-18
+source: vnpa
+party: vnpa
+lean: unplaced
+title: The Great Seagrass Seed Hunt
+start: 2027-01-18T12:00
+state: VIC
+url: https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Great_Seagrass_Seed_Hunt_-_18_Jan_12-1pm2319420923
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: rac-weekly-organising-meeting-2027-01-18
+source: rac
+party: rac-vic
+lean: unplaced
+title: Weekly organising meeting
+start: 2027-01-18T18:30
+end: 2027-01-18T20:00
+place: Carlton
+venue: Kathleen Syme Library
+state: VIC
+url: https://rac-vic.org/events/weekly-organising-meeting/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greenleft-2027-01-protecting-protest-all-community-forum
 source: greenleft
@@ -976,6 +1147,17 @@ state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26501&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: vnpa-the-great-seagrass-seed-hunt-2027-01-19
+source: vnpa
+party: vnpa
+lean: unplaced
+title: The Great Seagrass Seed Hunt
+start: 2027-01-19T13:00
+state: VIC
+url: https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Great_Seagrass_Seed_Hunt_-_19_Jan_1-2pm2237877956
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: vicsoc-4087
 source: vicsoc
@@ -1058,6 +1240,18 @@ state: VIC
 url: https://www.facebook.com/events/1441929717180438/1601272101246198
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: vnpa-san-remo-summer-sea-slug-census-2027-01-22
+source: vnpa
+party: vnpa
+lean: unplaced
+title: San Remo Summer Sea Slug Census
+start: 2027-01-22T17:00
+place: San Remo
+state: VIC
+url: https://vnpaevents.powerappsportals.com/Events?readableEventId=San_Remo_Summer_Sea_Slug_Census_5pm_Fri_22_Jan2015353194
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: foe-snow_gum_surveys_january_2027
 source: foe
@@ -1144,6 +1338,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26454&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: vnpa-san-remo-summer-sea-slug-census-2027-01-23
+source: vnpa
+party: vnpa
+lean: unplaced
+title: San Remo Summer Sea Slug Census
+start: 2027-01-23T18:00
+place: San Remo
+state: VIC
+url: https://vnpaevents.powerappsportals.com/Events?readableEventId=San_Remo_Summer_Sea_Slug_Census_6pm_Sat_23_Jan2498202038
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: foe-snow_gum_survey_derricks_hut
 source: foe
 party: foe-melbourne
@@ -1155,6 +1361,32 @@ state: VIC
 url: https://www.melbournefoe.org.au/snow_gum_survey_derricks_hut
 first_seen: 2026-12-24
 last_seen: 2026-12-24
+
+uid: whitehorse-2027-01-25
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-01-25
+place: Box Hill
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: rac-weekly-organising-meeting-2027-01-25
+source: rac
+party: rac-vic
+lean: unplaced
+title: Weekly organising meeting
+start: 2027-01-25T18:30
+end: 2027-01-25T20:00
+place: Carlton
+venue: Kathleen Syme Library
+state: VIC
+url: https://rac-vic.org/events/weekly-organising-meeting/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greenleft-2027-01-invasion-day-2027-gadigal-country-sydney-rally
 source: greenleft
@@ -1168,17 +1400,29 @@ url: https://www.greenleft.org.au/2027-01/event/invasion-day-2027-gadigal-countr
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
-uid: greenleft-2027-01-survival-day-sa-2027
-source: greenleft
-party: socialist-alliance
-lean: left
-title: Survival Day SA 2027
-start: 2027-01-26
-place: Adelaide
-state: SA
-url: https://www.greenleft.org.au/2027-01/event/survival-day-sa-2027
-first_seen: 2026-12-21
-last_seen: 2026-12-24
+uid: antar-benarrawa-survival-day-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Benarrawa Survival Day
+start: 2027-01-26T07:15
+place: Graceville
+state: QLD
+url: https://www.benarrawa.org.au/annual-events
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: antar-wulgulora-morning-ceremony-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: WulgulOra Morning Ceremony
+start: 2027-01-26T07:30
+end: 2027-01-26T08:30
+state: NSW
+url: https://www.australiaday.com.au/whats-on/wugulora-morning-ceremony/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: manual-2027-01-26-6
 source: manual
@@ -1192,7 +1436,7 @@ state: WA
 url: https://www.australianchristians.org.au/events/
 found_at: https://www.australianchristians.org.au/events/
 first_seen: 2026-12-24
-last_seen: 2026-12-27
+last_seen: 2026-12-28
 
 uid: vicsoc-4157
 source: vicsoc
@@ -1205,6 +1449,82 @@ state: VIC
 url: https://www.victoriansocialists.org.au/events/4157
 first_seen: 2026-12-23
 last_seen: 2026-12-24
+
+uid: antar-day-of-mourning-ceremony-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Day of Mourning Ceremony
+start: 2027-01-26T09:00
+end: 2027-01-26T11:00
+place: Brunswick
+state: VIC
+url: https://events.humanitix.com/26-january-2027-day-of-mourning-ceremony
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: antar-naarm-invasion-day-protest-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Naarm Invasion Day Protest
+start: 2027-01-26T10:00
+end: 2027-01-26T14:00
+place: Melbourne
+venue: Parliament House
+state: VIC
+url: https://www.onlymelbourne.com.au/invasion-day-rally
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: antar-survival-day-sa-2027-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Survival Day SA 2027
+start: 2027-01-26T10:30
+end: 2027-01-26T16:30
+place: Tarntanyangga / Adelaide
+state: SA
+url: https://www.facebook.com/events/1200631325573734/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: antar-invasion-day-2027-nipaluna-hobart-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Invasion Day 2027 – Nipaluna/Hobart
+start: 2027-01-26T11:00
+place: Hobart
+state: TAS
+url: https://www.facebook.com/events/1584743813339665
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: antar-invastion-day-march-at-limililnaturi-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Invastion Day March at Limililnaturi
+start: 2027-01-26T11:30
+state: TAS
+url: https://www.facebook.com/events/1677106477404105
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: antar-our-survival-day-2027-2027-01-26
+source: antar
+party: antar
+lean: unplaced
+title: Our Survival Day 2027
+start: 2027-01-26T12:00
+end: 2027-01-26T17:00
+place: Mount Martha
+state: VIC
+url: https://www.eventbrite.com.au/e/our-survival-day-2027-tickets-2003442924719
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greens-civicrm/event/register-2027-01-27-green-square-station-flyering-for-heffron-campaign
 source: greens
@@ -1230,6 +1550,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26453&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: vnpa-great-victorian-fish-count-at-kitty-miller-2027-01-30
+source: vnpa
+party: vnpa
+lean: unplaced
+title: Great Victorian Fish Count at Kitty Miller
+start: 2027-01-30T10:00
+place: Kitty Miller Bay
+state: VIC
+url: https://vnpaevents.powerappsportals.com/Events?readableEventId=Kitty_Miller_GVFC_Sat_30_Jan_10am1076803808
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-workshop
 source: greens
 party: greens
@@ -1254,6 +1586,42 @@ url: https://contact-wa.greens.org.au/civicrm/event/register?id=26507&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: greens-civicrm/event/register-2027-01-30-film-screening-the-plastic-country
+source: greens
+party: greens
+lean: left
+title: Film Screening: The Plastic Country
+start: 2027-01-30T19:10
+place: Peron
+state: WA
+url: https://contact-wa.greens.org.au/civicrm/event/register?id=26539&reset=1
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3188-hampton-at-woolworths-car-park-hampton-wa-2027-01-31
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Street clean-up: Hampton
+start: 2027-01-31
+place: Hampton
+state: VIC
+url: https://www.beachpatrol.com.au/event/3188-hampton-at-woolworths-car-park-hampton-wa/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3191-sandringham-at-sandringham-rotunda-0900-2027-01-31
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Sandringham
+start: 2027-01-31
+place: Sandringham
+state: VIC
+url: https://www.beachpatrol.com.au/event/3191-sandringham-at-sandringham-rotunda-0900/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: manual-2027-01-31-2
 source: manual
 party: vthc
@@ -1265,7 +1633,7 @@ state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
-last_seen: 2026-12-27
+last_seen: 2026-12-28
 
 uid: nb-nsw.animaljusticeparty.org-ajp_stall_wickham_park_markets-2027-01-31
 source: ajp-nsw
@@ -1341,6 +1709,29 @@ url: https://www.victoriangreens.org/you-yangs-campaign-launch
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: whitehorse-2027-02-01
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-02-01
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-1-a-poll-2027-02-01T08:00
+source: capad
+party: capad
+lean: unplaced
+title: 2027 - What are we asking our federal MPs to achieve this year? 1. A poll.
+start: 2027-02-01T08:00
+end: 2027-02-28T17:00
+state: ACT
+url: https://canberra-alliance.org.au/event/2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-1-a-poll/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: nb-www.davidpocock.com.au-mobile_office_1_february-2027-02-01
 source: pocock
 party: david-pocock
@@ -1374,6 +1765,44 @@ start: 2027-02-01T18:00
 url: https://peoplesparty.org.au/events/south-brisbane-people-first-policy-discussion-3
 first_seen: 2026-12-22
 last_seen: 2026-12-24
+
+uid: boroondara-urban-planning-delegated-committee-meeting-1-february-2027
+source: boroondara
+party: boroondara-council
+lean: unplaced
+title: Urban Planning Delegated Committee Meeting
+start: 2027-02-01T18:30
+place: Camberwell
+state: VIC
+url: https://www.boroondara.vic.gov.au/events/urban-planning-delegated-committee-meeting-1-february-2027
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: rac-weekly-organising-meeting-2027-02-01
+source: rac
+party: rac-vic
+lean: unplaced
+title: Weekly organising meeting
+start: 2027-02-01T18:30
+end: 2027-02-01T20:00
+place: Carlton
+venue: Kathleen Syme Library
+state: VIC
+url: https://rac-vic.org/events/weekly-organising-meeting/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from-tasmania-s-grasslands-2027-02-02
+source: vnpa
+party: vnpa
+lean: unplaced
+title: Grassy Talk 44 - Where the wild grazers and diggers are: lessons from Tasmania’s grasslands
+start: 2027-02-02T18:30
+place: Online
+state: online
+url: https://vnpaevents.powerappsportals.com/Events?readableEventId=Grassy_Talk_-_Bunurong_Balit_Biik_Strong_Country_Teams_Grassland_Management_Journey2890116771
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greens-civicrm/event/register-2027-02-03-intro-to-the-greens
 source: greens
@@ -1423,7 +1852,7 @@ url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
-last_seen: 2026-12-27
+last_seen: 2026-12-28
 
 uid: greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-gets-a-say-in-canberra
 source: greens
@@ -1449,17 +1878,41 @@ url: https://www.greenleft.org.au/2027-02/event/people-planet-profit-socialist-a
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
-uid: greens-civicrm/event/register-2027-02-06-roseberry-greens-flyering-for-heffron-campaign
+uid: beach-3150-glen-waverley-at-capital-reserve-gw-mlee-2027-02-06
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Street clean-up: Glen Waverley
+start: 2027-02-06T10:00
+place: Glen Waverley
+state: VIC
+url: https://www.beachpatrol.com.au/event/3150-glen-waverley-at-capital-reserve-gw-mlee/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3193-ricketts-point-at-beaumaris-life-saving-club-ricketts-point-10am-2027-02-06
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Ricketts Point
+start: 2027-02-06T10:00
+place: Ricketts Point
+state: VIC
+url: https://www.beachpatrol.com.au/event/3193-ricketts-point-at-beaumaris-life-saving-club-ricketts-point-10am/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: greens-civicrm/event/register-2027-02-06-rosebery-greens-flyering-for-heffron-campaign
 source: greens
 party: greens
 lean: left
-title: Roseberry: Greens Flyering for Heffron Campaign
+title: Rosebery: Greens Flyering for Heffron Campaign
 start: 2027-02-06T10:00
 place: Roseberry
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26510&reset=1
-first_seen: 2026-12-26
-last_seen: 2026-12-26
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greens-local-meetings-2027-02-06-eastern-vic
 source: greens
@@ -1471,6 +1924,17 @@ state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: greens-local-meetings-2027-02-06-north-eastern-metro
+source: greens
+party: greens
+lean: left
+title: Local meetings: North-Eastern Metro
+start: 2027-02-06T12:00
+state: VIC
+url: https://www.victoriangreens.org/local-meetings
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greens-local-meetings-2027-02-06-northern-vic
 source: greens
@@ -1532,6 +1996,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26446&reset=1
 first_seen: 2026-12-26
 last_seen: 2026-12-26
 
+uid: beach-3147-ashburton-at-solway-bridge-ashburton-2027-02-07
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Street clean-up: Ashburton
+start: 2027-02-07
+place: Ashburton
+state: VIC
+url: https://www.beachpatrol.com.au/event/3147-ashburton-at-solway-bridge-ashburton/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greenleft-2027-02-rising-tide-non-violent-direct-action-training-muloobinba
 source: greenleft
 party: socialist-alliance
@@ -1555,6 +2031,81 @@ state: VIC
 url: https://www.victoriangreens.org/pride-street-party
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: beach-3195-aspendale-at-gnotuk-ave-at-9am-2027-02-07
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Aspendale
+start: 2027-02-07T09:00
+place: Aspendale
+state: VIC
+url: https://www.beachpatrol.com.au/event/3195-aspendale-at-gnotuk-ave-at-9am/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: merri-coburg-merri-creek-litter-crew-2027-02-07
+source: merri
+party: merri-creek
+lean: unplaced
+title: Coburg North Merri Creek Litter Crew
+start: 2027-02-07T10:00
+end: 2027-02-07T12:00
+place: Coburg North
+state: VIC
+url: https://mcmc.org.au/news-events/events/coburg-merri-creek-litter-crew/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: boroondara-services-delegated-committee-meeting-8-february-2027
+source: boroondara
+party: boroondara-council
+lean: unplaced
+title: Services Delegated Committee Meeting
+start: 2027-02-08T18:30
+place: Camberwell
+state: VIC
+url: https://www.boroondara.vic.gov.au/events/services-delegated-committee-meeting-8-february-2027
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: rac-weekly-organising-meeting-2027-02-08
+source: rac
+party: rac-vic
+lean: unplaced
+title: Weekly organising meeting
+start: 2027-02-08T18:30
+end: 2027-02-08T20:00
+place: Carlton
+venue: Kathleen Syme Library
+state: VIC
+url: https://rac-vic.org/events/weekly-organising-meeting/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: beach-3939-rosebud-mccrae-at-roawbud-pier-gtks-2027-02-14
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Rosebud-McCrae
+start: 2027-02-14
+place: Rosebud
+state: VIC
+url: https://www.beachpatrol.com.au/event/3939-rosebud-mccrae-at-roawbud-pier-gtks/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: boroondara-urban-planning-delegated-committee-meeting-15-february-2027
+source: boroondara
+party: boroondara-council
+lean: unplaced
+title: Urban Planning Delegated Committee Meeting
+start: 2027-02-15T18:30
+place: Camberwell
+state: VIC
+url: https://www.boroondara.vic.gov.au/events/urban-planning-delegated-committee-meeting-15-february-2027
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: pwda-event-webinar-supporting-people-with-disability-in-their-digital-healthcare-3-2027-02-17
 source: pwda
@@ -1591,7 +2142,7 @@ url: https://www.cpac.network/event/cpac-wa-2027-6
 importance: key
 found_at: https://www.cpac.network/event/cpac-wa-2027-6
 first_seen: 2026-12-24
-last_seen: 2026-12-27
+last_seen: 2026-12-28
 
 uid: greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival
 source: greens
@@ -1605,17 +2156,41 @@ url: https://www.victoriangreens.org/geelong-rainbow-festival
 first_seen: 2026-12-20
 last_seen: 2026-12-24
 
+uid: antar-belgrave-survival-day-2027-2027-02-20
+source: antar
+party: antar
+lean: unplaced
+title: Belgrave Survival Day 2027
+start: 2027-02-20T14:00
+end: 2027-02-20T19:00
+place: Belgrave
+state: VIC
+url: https://www.facebook.com/belgravesurvivalday
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-meeting
 source: greens
 party: greens
 lean: left
 title: Queer Greens General Meeting
 start: 2027-02-21T15:00
-place: Online
-state: online
+state: VIC
 url: https://www.victoriangreens.org/queer-greens-general-meeting
 first_seen: 2026-12-20
 last_seen: 2026-12-24
+
+uid: boroondara-council-meeting-22-february-2027
+source: boroondara
+party: boroondara-council
+lean: unplaced
+title: Council Meeting
+start: 2027-02-22T18:30
+place: Camberwell
+state: VIC
+url: https://www.boroondara.vic.gov.au/events/council-meeting-22-february-2027
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greenleft-2027-02-student-strike-climate-gadigal-country-sydney
 source: greenleft
@@ -1641,6 +2216,18 @@ state: NSW
 url: https://pwd.org.au/event/pwda-building-access-workshop-wollongong/
 first_seen: 2026-12-26
 last_seen: 2026-12-26
+
+uid: merri-fomc-wednesday-volunteers-2-2027-02-24
+source: merri
+party: merri-creek
+lean: unplaced
+title: FoMC Wednesday Volunteers
+start: 2027-02-24T09:50
+end: 2027-02-24T12:00
+state: VIC
+url: https://mcmc.org.au/news-events/events/fomc-wednesday-volunteers-2/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: pwda-event-pwda-healthy-relationships-workshop-wollongong-2027-02-24
 source: pwda
@@ -1680,7 +2267,18 @@ url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
-last_seen: 2026-12-27
+last_seen: 2026-12-28
+
+uid: merri-hillcroft-park-sketching-and-weeding-raiselysite-com-2027-02-28
+source: merri
+party: merri-creek
+lean: unplaced
+title: Kick Off 2027 at Hillcroft Park: Sketching, Weeding & Morning Tea
+start: 2027-02-28
+state: VIC
+url: https://hillcroft-park-sketching-and-weeding.raiselysite.com/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: nb-www.davidpocock.com.au-mobile_office_2_mar_2027_20270201-2027-03-02
 source: pocock
@@ -1717,7 +2315,19 @@ state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
-last_seen: 2026-12-27
+last_seen: 2026-12-28
+
+uid: ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-community-assembly-2027-03-06T14:00
+source: capad
+party: capad
+lean: unplaced
+title: 2027 - What are we asking our federal MPs to achieve this year? - Community Assembly
+start: 2027-03-06T14:00
+end: 2027-03-06T15:30
+state: ACT
+url: https://canberra-alliance.org.au/event/2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-community-assembly/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: greenleft-2027-03-march-march-forests
 source: greenleft
@@ -1730,6 +2340,42 @@ state: NSW
 url: https://www.greenleft.org.au/2027-03/event/march-march-forests
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: merri-north-coburg-merri-creek-litter-crew-2-2027-03-07
+source: merri
+party: merri-creek
+lean: unplaced
+title: Coburg North Merri Creek Litter Crew
+start: 2027-03-07T10:00
+end: 2027-03-07T12:00
+place: Coburg North
+state: VIC
+url: https://mcmc.org.au/news-events/events/north-coburg-merri-creek-litter-crew-2/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: greens-chillout-2027-03-07-greens-at-chillout-carnival
+source: greens
+party: greens
+lean: left
+title: Greens at ChillOut Carnival
+start: 2027-03-07T12:00
+place: Daylesford
+state: VIC
+url: https://www.victoriangreens.org/chillout
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: merri-ngarri-djarrang-reservoir-community-litter-clean-up-raiselysite-com-2027-03-14
+source: merri
+party: merri-creek
+lean: unplaced
+title: ngarri-djarrang (Central Creek Reservoir) Community Litter Clean-up
+start: 2027-03-14
+state: VIC
+url: https://ngarri-djarrang-reservoir-community-litter-clean-up.raiselysite.com/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: foe-climate_adaptation_fair_2027
 source: foe
@@ -1755,6 +2401,65 @@ url: https://peoplesparty.org.au/events/people-first-event-chris-reynolds-and-de
 first_seen: 2026-12-22
 last_seen: 2026-12-24
 
+uid: whitehorse-2027-03-22
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-03-22
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: merri-fomc-wednesday-volunteers-2027-03-24
+source: merri
+party: merri-creek
+lean: unplaced
+title: FoMC Wednesday Volunteers
+start: 2027-03-24T09:50
+end: 2027-03-24T12:00
+state: VIC
+url: https://mcmc.org.au/news-events/events/fomc-wednesday-volunteers/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: merri-coburg-merri-creek-litter-crew-3-2027-04-04
+source: merri
+party: merri-creek
+lean: unplaced
+title: Coburg North Merri Creek Litter Crew
+start: 2027-04-04T10:00
+end: 2027-04-04T12:00
+place: Coburg North
+state: VIC
+url: https://mcmc.org.au/news-events/events/coburg-merri-creek-litter-crew-3/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-04-19
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-04-19
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: merri-fomc-wednesday-volunteers-3-2027-04-28
+source: merri
+party: merri-creek
+lean: unplaced
+title: FoMC Wednesday Volunteers
+start: 2027-04-28T09:50
+end: 2027-04-28T12:00
+state: VIC
+url: https://mcmc.org.au/news-events/events/fomc-wednesday-volunteers-3/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: ical-may-day-2027-05-01
 source: rahu-ical
 party: rahu
@@ -1766,6 +2471,17 @@ state: VIC
 url: https://www.rahu.org.au/events
 first_seen: 2026-12-23
 last_seen: 2026-12-24
+
+uid: whitehorse-2027-05-10
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-05-10
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: pf-ridgelands-show-2027-2027-05-29
 source: pfirst
@@ -1779,6 +2495,17 @@ url: https://peoplesparty.org.au/events/ridgelands-show-2027
 first_seen: 2026-12-22
 last_seen: 2026-12-24
 
+uid: whitehorse-2027-06-07
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-06-07
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: pf-mt-larcom-show-2027-2027-06-19
 source: pfirst
 party: gerard-rennick-people-first
@@ -1791,6 +2518,29 @@ url: https://peoplesparty.org.au/events/mt-larcom-show-2027
 first_seen: 2026-12-22
 last_seen: 2026-12-24
 
+uid: ical-festival-of-act-democracy-2027-2027-06-19T13:30
+source: capad
+party: capad
+lean: unplaced
+title: Festival of ACT Democracy 2027
+start: 2027-06-19T13:30
+end: 2027-06-21T19:30
+state: ACT
+url: https://canberra-alliance.org.au/event/festival-of-act-democracy-2027/
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-06-21
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-06-21
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: pf-christmas-in-july-2027-07-17
 source: pfirst
 party: gerard-rennick-people-first
@@ -1800,3 +2550,91 @@ start: 2027-07-17T11:30
 url: https://peoplesparty.org.au/events/christmas-in-july
 first_seen: 2026-12-22
 last_seen: 2026-12-24
+
+uid: whitehorse-2027-07-19
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-07-19
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-08-09
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-08-09
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-09-13
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-09-13
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-10-04
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-10-04
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-10-25
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-10-25
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-11-10
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting (mayoral election)
+start: 2027-11-10
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-11-22
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-11-22
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: whitehorse-2027-12-13
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-12-13
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2026-12-28
+last_seen: 2026-12-28
