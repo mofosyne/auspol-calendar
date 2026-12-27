@@ -659,6 +659,51 @@ def foe(get, today, repeats=4):
     return kept
 
 
+# ---------- Folio Collective (a Wild Apricot site) ----------
+# The listing has the date, time and location in labelled parts, so event pages aren't opened.
+# There is an RSS feed too, but it had no items when this was written (nothing was on), so whether
+# it carries event dates is unknown. Past events are listed further down and aren't collected.
+FOLIO = "https://www.folio.org.au/events"
+FOLIO_CLOCKS = re.compile(rf"({CLOCK})(?: ?[–-] ?({CLOCK}))?")
+
+
+def folio(get, today):
+    upcoming = get(FOLIO).select_one("#idUpcomingEventsContainer")
+    if not upcoming:
+        raise ValueError("no upcoming events section: the page's layout changed")
+    past = upcoming.select_one("#idPastEventsContainer")
+    if past:
+        past.extract()
+    events = []
+    for card in upcoming.select("li[id^=idUpcomingEvent_]"):
+        link = card.select_one("a.eventDetailsLink[href]")
+        day = parse_date(text(card.select_one(".eventInfoStartDate .eventInfoBoxValue")))
+        clocks = card.select_one(".eventInfoStartTime .eventInfoBoxValue")
+        clocks = FOLIO_CLOCKS.search(text(clocks)) if clocks else None
+        start = stamp(day, clocks[1] if clocks else None)
+        end = stamp(day, clocks[2]) if clocks and clocks[2] else ""
+        where = card.select_one(".eventInfoLocation .eventInfoBoxValue")
+        where = text(where) if where else ""
+        if re.search(r"\b(virtual|online|zoom)\b", where, re.I):
+            place, state = "Online", "online"
+        else:
+            place, state = address_place([where])
+            last = where.rpartition(",")[2].strip()  # "..., 122 George St, East Melbourne"
+            if not state and "," in where and state_of(last) and not re.search(r"\d", last):
+                place, state = last, state_of(last)
+            state = state or state_of(where) or "VIC"  # a Melbourne group
+        number = card["id"].rpartition("_")[2]
+        events.append(event(f"folio-{number}", text(link), start, urljoin(FOLIO, link["href"]),
+                            end=end if end > start else "", place=suburb(place), state=state,
+                            venue=venues.known_venue(where)))
+    if not events and "No events available" not in text(upcoming):
+        raise ValueError("no events found, but the page doesn't say it is empty: its layout changed")
+    return events
+
+
+folio.may_be_empty = True  # nothing announced between conversations is normal
+
+
 # key: (name shown on the page, party or group id in parties.rec/orgs.rec, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
@@ -682,6 +727,7 @@ SOURCES = {
              humanitix("https://pwd.org.au/events", "pwda")),
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
     "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
+    "folio": ("Folio Collective", "folio-collective", folio),
     "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
     "ajp-vic": ("Animal Justice Party Victoria", "animal-justice", nationbuilder("https://vic.animaljusticeparty.org/events", "VIC")),
     "ajp-nsw": ("Animal Justice Party NSW", "animal-justice-nsw", nationbuilder("https://nsw.animaljusticeparty.org/events", "NSW")),
@@ -703,7 +749,7 @@ HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout",
+          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout", "folio": "page layout",
           "ajp-vic": "page layout", "ajp-nsw": "page layout", "lcp": "page layout", "family-first": "page layout", "pocock": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
@@ -739,6 +785,8 @@ METHODS = {
     "tai": ("https://events.humanitix.com/host/theaustraliainstitute", HUMANITIX_HOW),
     "pfirst": (f"{PEOPLE_FIRST}/events", "Reads the events list: a heading per date, then each event's kind, title, time and "
                "place. Branch meetings are collected but hidden by hide.txt."),
+    "folio": (FOLIO, "Reads the upcoming events list (title, date, time, suburb); street addresses are dropped. One request a day; "
+                     "event pages aren't opened. The page says so when nothing is on."),
     "foe": (FOE, "Reads the events list, which the site draws with JavaScript, so it needs a real browser window "
                  "(python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps "
                  "only its next four dates."),

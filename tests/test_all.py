@@ -56,6 +56,23 @@ class Sources(unittest.TestCase):
         self.assertNotIn("Smith St", str(events))
         self.assertEqual(len({e["uid"] for e in events}), len(events))
 
+    def test_folio(self):
+        debt, online, library = sources.folio(fixtures.get, TODAY)  # the past event isn't collected
+        self.assertEqual((debt["uid"], debt["start"], debt["end"]), ("folio-11", "2027-02-25T18:00", "2027-02-25T20:30"))
+        self.assertEqual((debt["place"], debt["state"], debt["url"]), ("Richmond", "VIC", "https://www.folio.org.au/event-11"))
+        self.assertEqual((online["place"], online["state"]), ("Online", "online"))
+        self.assertEqual((library["start"], library["place"], library["state"], library["venue"]),
+                         ("2027-04-01", "East Melbourne", "VIC", "East Melbourne Library"))
+        self.assertNotIn("Albert St", str(debt))
+
+    def test_folio_tells_an_empty_list_from_a_changed_page(self):
+        def page(markup):
+            return lambda url: fixtures.BeautifulSoup(markup, "html.parser")
+        self.assertEqual(sources.folio(page(fixtures.folio_page(empty=True)), TODAY), [])
+        for changed in (fixtures.folio_page(), "<p>New design</p>"):
+            with self.assertRaises(ValueError):
+                sources.folio(page(changed), TODAY)
+
     def test_people_first(self):
         events = by_title(sources.peoplefirst(fixtures.get, TODAY))
         self.assertEqual(len(events), 3)

@@ -55,6 +55,7 @@ Events come from these readers in `sources.py`:
 | Victorian Socialists | victorian-socialists | victoriansocialists.org.au/events |
 | Fusion | fusion | fusionparty.org.au/events |
 | Green Left (Socialist Alliance and other left groups) | socialist-alliance | greenleft.org.au/events |
+| Folio Collective | folio-collective | folio.org.au/events |
 | RAHU public calendar (iCal feed; only titles that look public) | rahu | the Google Calendar on rahu.org.au/events |
 | Animal Justice Party (Victoria, NSW), Legalise Cannabis Party, Family First, David Pocock | animal-justice, animal-justice-nsw, legalise-cannabis, family-first, david-pocock | their NationBuilder `/events` pages (one reader, two page designs) |
 

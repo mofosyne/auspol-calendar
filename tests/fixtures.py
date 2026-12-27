@@ -288,3 +288,23 @@ PAGES["https://nsw.animaljusticeparty.org/events"] = nb_page(
 PAGES["https://vic.animaljusticeparty.org/events"] = nb_page("<h1>Upcoming Events</h1><p>Campaign events, volunteer days.</p>")
 PAGES["https://www.familyfirstparty.org.au/events"] = nb_page("<p>Check out our upcoming events on the map and calendar below. No events yet.</p>",
                                                               body="page-type-calendar page-pages-show-calendar-wide")
+
+
+def folio_page(*cards, empty=False):
+    """Wild Apricot's events page: cards for upcoming events, then a table of past ones inside the same section."""
+    items = "".join(
+        f'<li class="boxesListItem" id="idUpcomingEvent_{n}"><h4><a class="eventDetailsLink" href="https://www.folio.org.au/event-{n}">{escape(t)}</a></h4>'
+        f'<ul class="boxInfo"><li class="eventInfoStartDate"><label>When</label><div class="eventInfoBoxValue"><strong>{d}</strong></div></li>'
+        + (f'<li class="eventInfoStartTime"><div class="eventInfoBoxValue"><span><div>\n\t{c}\n</div></span></div></li>' if c else "")
+        + f'<li class="eventInfoLocation"><label>Location</label><div class="eventInfoBoxValue"><span>{escape(w)}</span></div></li></ul></li>'
+        for n, t, d, c, w in cards)
+    return ('<div id="idUpcomingEventsContainer"><h3>Upcoming events</h3>' + ("<p>No events available.</p>" if empty else f"<ul>{items}</ul>")
+            + '<div id="idPastEventsContainer"><h3>Past events</h3><table><tr id="idPastEvent_1"><td>12 Dec 2026</td>'
+              '<td><a class="pastEventLink" href="https://www.folio.org.au/event-1">End of Year Soirée</a></td></tr></table></div></div>')
+
+
+PAGES[sources.FOLIO] = folio_page(
+    (11, "How might we pay down our debt?", "25 Feb 2027", "6:00 PM - 8:30 PM", "Sanders Place, 11-15 Albert St, Richmond VIC 3121"),
+    (12, "Reimagining democracy", "03 Mar 2027", "9:00 PM - 10:00 PM", "Virtual"),
+    (13, "Unpacking the referendum", "1 Apr 2027", "", "East Melbourne Library, 122 George St, East Melbourne"),
+)
