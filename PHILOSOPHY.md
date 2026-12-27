@@ -26,12 +26,14 @@ Every party and group already publishes its own events, so a calendar of one par
 
 Civic life is more than parties and rallies. The calendar should make it easy to find a mix of four things:
 
-| Bucket | What it means | Rough rhythm |
-|---|---|---|
-| **Tend** | Looking after a place and its people: clean-ups, planting, working bees, mutual aid | Monthly, near home |
-| **Learn** | Talks, forums, workshops | Every month or two, sometimes from people you disagree with |
-| **Decide** | Voting, council meetings, consultations, citizens' assemblies | Every vote, plus a few local decisions a year |
-| **Push** | Rallies, campaigning, doorknocking | When something matters enough to you |
+| Bucket | Share of civic attention | What it means | Rough rhythm |
+|---|---|---|---|
+| **Tend** | 40% | Looking after a place and its people: clean-ups, planting, working bees, mutual aid | Monthly, near home |
+| **Learn** | 25% | Talks, forums, workshops | Every month or two, sometimes from people you disagree with |
+| **Decide** | 20% | Voting, council meetings, consultations, citizens' assemblies | Every vote, plus a few local decisions a year |
+| **Push** | 15% | Rallies, campaigning, doorknocking | When something matters enough to you |
+
+The shares are of whatever time someone gives to civic life, not of their life, averaged over a year. **They are this project's own judgement, not a researched figure.** An election year will rightly look different.
 
 - **Tend is the base.** It needs no agreement on politics, so people work beside those they'd otherwise only argue with.
 - **Learn should lead somewhere.** Attention that never turns into action is closer to being a spectator.
@@ -46,7 +48,7 @@ Civic life is more than parties and rallies. The calendar should make it easy to
 - When choosing the next source, favour the thinnest bucket. A rough count by title on 27 December 2026 found 125 upcoming events: about 4 to tend, 11 to learn and almost none to decide. Most of the rest were campaigning, party meetings and socials.
 - Tend and Decide sources don't need to be political groups. Section 1's test still applies: would the public want to know, and could they attend?
 
-**Not built yet.** The page still filters by the tags in `tags.rec`, where doorknocking counts as `volunteer`. The plan is four bucket filters, then a first source for each thin bucket: Merri Creek Management Committee for Tend, and council meetings (City of Melbourne and Brisbane are listed but have no reader) for Decide.
+**Not built yet.** The page still filters by the tags in `tags.rec`, where doorknocking counts as `volunteer`. The plan is four bucket filters, then a first source for each thin bucket: Merri Creek Management Committee for Tend, and council meetings (City of Melbourne and Brisbane are listed but have no reader) for Decide. How events would be sorted is in the [README](README.md#civic-buckets-planned).
 
 ## 1. Publish what the public would want to know
 

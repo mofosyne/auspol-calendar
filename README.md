@@ -69,6 +69,20 @@ Each party card also shows a short summary of the party's published policies and
 
 Logos are copied from political-dataset's `logos/`: the versions registered with the Victorian or Australian Electoral Commission. A few federal-only parties use the logo from their own website instead, and some have none yet. Logos of advocacy groups and think tanks come from the group's own website, or Wikimedia where that site blocks automated visits. Each belongs to its party or group and is used only to identify it.
 
+## Civic buckets (planned)
+
+Not built yet: this is the sorting rule for the four buckets in [PHILOSOPHY.md](PHILOSOPHY.md#what-a-healthy-civic-mix-looks-like). Each event would go in one bucket, by what a person would do there. The first match wins:
+
+| Order | Bucket | Events that go in it |
+|---|---|---|
+| 1 | **Decide** | Council meetings, parliamentary hearings, consultations, citizens' and community assemblies, election days |
+| 2 | **Push** | Tagged `rally` or `campaign`, plus doorknocking, flyering, phone banks, stalls, poster runs and banner making (mostly tagged `volunteer` or `groundwork` today) |
+| 3 | **Tend** | Clean-ups, planting, weeding, wildlife surveys, repair cafes, mutual aid, and working bees that aren't for a campaign |
+| 4 | **Learn** | Tagged `talk`, `training` or `conference` |
+| 5 | *Party life* (not a bucket) | Tagged `meeting` or `social` |
+
+Anything left over stays unsorted and visible, so a missed pattern shows up instead of hiding an event. The percentages in PHILOSOPHY.md are a guide for choosing sources; they wouldn't hide, limit or reorder events.
+
 ## Change what shows
 
 - **Add an event:** add a record to `manual.rec` (copy one that is there). `party` is an id from `parties.rec` or `orgs.rec`. Use `2027-01-20T18:30`, or `2027-01-20` for all day. `found_at` is required: the page where you found the event (it is shown as "Found at" on the page and in the calendar feeds, so a reader can check it). `end` and `place` can be left out. The header at the top of the file lists the allowed fields, and a typo in a field name or state stops the build with the record's number.
