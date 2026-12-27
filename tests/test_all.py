@@ -73,6 +73,22 @@ class Sources(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sources.folio(page(changed), TODAY)
 
+    def test_crossroads(self):
+        spin, pub, webinar = sources.crossroads(fixtures.get, TODAY)  # the past event isn't collected
+        self.assertEqual((spin["start"], spin["end"]), ("2027-03-30T17:45", "2027-03-30T21:00"))
+        self.assertEqual((spin["place"], spin["state"], spin["venue"]), ("St Kilda", "VIC", "St Kilda Town Hall"))
+        self.assertEqual(spin["url"], "https://www.crossroadsconversation.com.au/events/spin-cycle")
+        self.assertEqual((pub["end"], pub["place"], pub["state"]), ("2027-04-11T18:00", "Fremantle", "WA"))
+        self.assertEqual((webinar["place"], webinar["state"]), ("", ""))
+        self.assertNotIn("Carlisle", str(spin))
+        with self.assertRaises(ValueError):
+            sources.crossroads(lambda url: fixtures.BeautifulSoup("<p>New design</p>", "html.parser"), TODAY)
+
+    def test_capad(self):
+        (festival,) = sources.SOURCES["capad"][2](fixtures.get, TODAY)
+        self.assertEqual((festival["start"], festival["end"], festival["state"]), ("2027-06-19T13:30", "2027-06-21T19:30", "ACT"))
+        self.assertEqual(festival["url"], "https://canberra-alliance.org.au/event/festival/")
+
     def test_people_first(self):
         events = by_title(sources.peoplefirst(fixtures.get, TODAY))
         self.assertEqual(len(events), 3)

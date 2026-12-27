@@ -11,7 +11,7 @@ import json
 import os
 import re
 from datetime import date, datetime, timedelta
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
@@ -704,6 +704,47 @@ def folio(get, today):
 folio.may_be_empty = True  # nothing announced between conversations is normal
 
 
+# ---------- Conversation at the Crossroads (a Squarespace site) ----------
+# The site's robots.txt asks crawlers not to use Squarespace's ?format=json or ?format=ical
+# versions, so this reads the ordinary page. The address is in each event's "Google Calendar" link.
+CROSSROADS = "https://www.crossroadsconversation.com.au/events"
+
+
+def crossroads(get, today):
+    articles = get(CROSSROADS).select("article.eventlist-event")
+    if not articles:  # past events stay listed, so there is always something
+        raise ValueError("no events, not even past ones: the page's layout changed")
+    events = []
+    for article in articles:
+        if "eventlist-event--past" in article["class"]:
+            continue
+        link = article.select_one("a.eventlist-title-link[href]")
+        days = [date.fromisoformat(t["datetime"]) for t in article.select("time.event-date[datetime]")]
+        clocks = [c[0] for c in (re.search(CLOCK, text(t)) for t in article.select(".eventlist-meta time")) if c]
+        start = stamp(days[0], clocks[0] if clocks else None)
+        end = stamp(days[-1], clocks[1]) if len(clocks) > 1 else ""
+        export = article.select_one("a.eventlist-meta-export-google[href]")
+        where = parse_qs(urlparse(export["href"]).query).get("location", [""])[0] if export else ""
+        parts = [part.strip() for part in where.split(",")]  # street, suburb, state, postcode, country
+        place = state = ""
+        for before, part in zip(parts, parts[1:]):
+            state = part if part in STATES else next((c for c, name in STATES.items() if name == part), "")
+            if state:
+                place = suburb(before)
+                break
+        venue = article.select_one(".eventlist-meta-address")
+        path = urlparse(link["href"]).path
+        events.append(event(f"crossroads-{path.strip('/').split('/')[-1]}", text(link), start, urljoin(CROSSROADS, path),
+                            end=end if end > start else "", place=place, state=state,
+                            venue=venues.known_venue(text(venue)) if venue else ""))
+    return events
+
+
+crossroads.may_be_empty = True  # nothing announced between talks is normal
+
+CAPAD_FEED = "https://canberra-alliance.org.au/events/?ical=1"  # the "subscribe" feed of its public events page
+
+
 # key: (name shown on the page, party or group id in parties.rec/orgs.rec, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
@@ -728,6 +769,9 @@ SOURCES = {
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
     "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
     "folio": ("Folio Collective", "folio-collective", folio),
+    "crossroads": ("Conversation at the Crossroads", "conversation-at-the-crossroads", crossroads),
+    "capad": ("Canberra Alliance for Participatory Democracy (public calendar)", "capad",
+              ical(CAPAD_FEED, "https://canberra-alliance.org.au/events/", "", state="ACT")),  # all public: every title kept
     "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
     "ajp-vic": ("Animal Justice Party Victoria", "animal-justice", nationbuilder("https://vic.animaljusticeparty.org/events", "VIC")),
     "ajp-nsw": ("Animal Justice Party NSW", "animal-justice-nsw", nationbuilder("https://nsw.animaljusticeparty.org/events", "NSW")),
@@ -742,14 +786,14 @@ SOURCES = {
 
 # The page a person opens, where that isn't what the reader fetches (the "human access" link).
 # Every other source's human page is the page it reads ("our access").
-HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
+HUMAN_PAGE = {"capad": "https://canberra-alliance.org.au/events/", "rahu-ical": "https://www.rahu.org.au/events"}
 
 # How each source prefers to be read, shown on the "How events are collected" page. A source's
 # way in is the lightest one that works: a feed made for machines, then structured data in
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout", "folio": "page layout",
+          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout", "folio": "page layout", "crossroads": "page layout", "capad": "iCal feed",
           "ajp-vic": "page layout", "ajp-nsw": "page layout", "lcp": "page layout", "family-first": "page layout", "pocock": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
@@ -787,6 +831,9 @@ METHODS = {
                "place. Branch meetings are collected but hidden by hide.txt."),
     "folio": (FOLIO, "Reads the upcoming events list (title, date, time, suburb); street addresses are dropped. One request a day; "
                      "event pages aren't opened. The page says so when nothing is on."),
+    "crossroads": (CROSSROADS, "Reads the events list (title, date, time, suburb); street addresses are dropped. One request a day; "
+                               "event pages aren't opened."),
+    "capad": (CAPAD_FEED, "Reads the iCal feed of its public events page (title, dates, suburb if given). One request a day."),
     "foe": (FOE, "Reads the events list, which the site draws with JavaScript, so it needs a real browser window "
                  "(python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps "
                  "only its next four dates."),

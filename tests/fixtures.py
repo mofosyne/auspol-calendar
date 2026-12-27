@@ -1,6 +1,7 @@
 import json
 """Pages rebuilt from what each site showed on 18 December 2026. NOT the sites' real HTML."""
 from html import escape
+from urllib.parse import urlencode
 
 from bs4 import BeautifulSoup
 
@@ -308,3 +309,23 @@ PAGES[sources.FOLIO] = folio_page(
     (12, "Reimagining democracy", "03 Mar 2027", "9:00 PM - 10:00 PM", "Virtual"),
     (13, "Unpacking the referendum", "1 Apr 2027", "", "East Melbourne Library, 122 George St, East Melbourne"),
 )
+
+
+def crossroads_event(slug, title, day, start, end, venue="", address="", past=False, last=""):
+    return (f'<article class="eventlist-event eventlist-event--{"past" if past else "upcoming"}"><h1><a class="eventlist-title-link" href="/events/{slug}">{escape(title)}</a></h1>'
+            f'<ul class="eventlist-meta"><li><time class="event-date" datetime="{day}">x</time></li><li><time datetime="{day}">{start}</time></li>'
+            + (f'<li><time class="event-date" datetime="{last}">x</time></li>' if last else "") + f'<li><time datetime="{last or day}">{end}</time></li>'
+            f'<li class="eventlist-meta-address">{escape(venue)} <a href="#">(map)</a></li>'
+            f'<li><a class="eventlist-meta-export-google" href="http://www.google.com/calendar/event?{urlencode({"action": "TEMPLATE", "location": address})}">Google Calendar</a></li></ul></article>')
+
+
+PAGES[sources.CROSSROADS] = "".join([
+    crossroads_event("spin-cycle", "Ending the Spin Cycle", "2027-03-30", "5:45 pm", "9:00 pm", "St Kilda Town Hall", "99A Carlisle Street, St Kilda, Victoria, 3182, Australia"),
+    crossroads_event("pub", "Big ideas at the pub", "2027-04-10", "4:00 pm", "6:00 pm", "Sail and Anchor", "64 South Terrace, Fremantle, WA, 6160, Australia", last="2027-04-11"),
+    crossroads_event("webinar", "A talk with no location", "2027-04-20", "6:00 pm", "7:00 pm"),
+    crossroads_event("old", "Already happened", "2026-11-30", "5:45 pm", "9:00 pm", past=True),
+])
+PAGES[sources.CAPAD_FEED] = "\r\n".join([
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:x",
+    "BEGIN:VEVENT", "UID:1", "DTSTART;TZID=Australia/Sydney:20270619T133000", "DTEND;TZID=Australia/Sydney:20270621T193000",
+    "SUMMARY:Festival of ACT Democracy 2027", "URL:https://canberra-alliance.org.au/event/festival/", "END:VEVENT", "END:VCALENDAR", ""])

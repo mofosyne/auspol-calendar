@@ -56,6 +56,26 @@ checked: 2026-12-27
 about: A Melbourne forum hosting small public conversations, led by guest experts, on democracy, elections and other issues of common concern.
 topic: democracy
 
+id: conversation-at-the-crossroads
+name: Conversation at the Crossroads
+lean: unplaced
+lean_basis: A public conversation forum, not placed on left or right
+website: https://www.crossroadsconversation.com.au
+events_url: https://www.crossroadsconversation.com.au/events
+checked: 2026-12-27
+about: A Melbourne group running public talks and an annual oration on democracy, peace and human rights, with some events in other states.
+topic: democracy
+
+id: capad
+name: Canberra Alliance for Participatory Democracy
+lean: unplaced
+lean_basis: A community group for citizen participation, not placed on left or right
+website: https://canberra-alliance.org.au
+events_url: https://canberra-alliance.org.au/events/
+checked: 2026-12-27
+about: A Canberra community group working to increase public participation in government decisions, with community assemblies, polls and a democracy festival.
+topic: democracy
+
 id: accountability-round-table
 name: Accountability Round Table
 lean: unplaced
