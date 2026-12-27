@@ -1,6 +1,7 @@
 import json
 """Pages rebuilt from what each site showed on 18 December 2026. NOT the sites' real HTML."""
 from html import escape
+from urllib.parse import urlencode
 
 from bs4 import BeautifulSoup
 
@@ -288,3 +289,61 @@ PAGES["https://nsw.animaljusticeparty.org/events"] = nb_page(
 PAGES["https://vic.animaljusticeparty.org/events"] = nb_page("<h1>Upcoming Events</h1><p>Campaign events, volunteer days.</p>")
 PAGES["https://www.familyfirstparty.org.au/events"] = nb_page("<p>Check out our upcoming events on the map and calendar below. No events yet.</p>",
                                                               body="page-type-calendar page-pages-show-calendar-wide")
+
+
+def folio_page(*cards, empty=False):
+    """Wild Apricot's events page: cards for upcoming events, then a table of past ones inside the same section."""
+    items = "".join(
+        f'<li class="boxesListItem" id="idUpcomingEvent_{n}"><h4><a class="eventDetailsLink" href="https://www.folio.org.au/event-{n}">{escape(t)}</a></h4>'
+        f'<ul class="boxInfo"><li class="eventInfoStartDate"><label>When</label><div class="eventInfoBoxValue"><strong>{d}</strong></div></li>'
+        + (f'<li class="eventInfoStartTime"><div class="eventInfoBoxValue"><span><div>\n\t{c}\n</div></span></div></li>' if c else "")
+        + f'<li class="eventInfoLocation"><label>Location</label><div class="eventInfoBoxValue"><span>{escape(w)}</span></div></li></ul></li>'
+        for n, t, d, c, w in cards)
+    return ('<div id="idUpcomingEventsContainer"><h3>Upcoming events</h3>' + ("<p>No events available.</p>" if empty else f"<ul>{items}</ul>")
+            + '<div id="idPastEventsContainer"><h3>Past events</h3><table><tr id="idPastEvent_1"><td>12 Dec 2026</td>'
+              '<td><a class="pastEventLink" href="https://www.folio.org.au/event-1">End of Year Soirée</a></td></tr></table></div></div>')
+
+
+PAGES[sources.FOLIO] = folio_page(
+    (11, "How might we pay down our debt?", "25 Feb 2027", "6:00 PM - 8:30 PM", "Sanders Place, 11-15 Albert St, Richmond VIC 3121"),
+    (12, "Reimagining democracy", "03 Mar 2027", "9:00 PM - 10:00 PM", "Virtual"),
+    (13, "Unpacking the referendum", "1 Apr 2027", "", "East Melbourne Library, 122 George St, East Melbourne"),
+)
+
+
+def crossroads_event(slug, title, day, start, end, venue="", address="", past=False, last=""):
+    return (f'<article class="eventlist-event eventlist-event--{"past" if past else "upcoming"}"><h1><a class="eventlist-title-link" href="/events/{slug}">{escape(title)}</a></h1>'
+            f'<ul class="eventlist-meta"><li><time class="event-date" datetime="{day}">x</time></li><li><time datetime="{day}">{start}</time></li>'
+            + (f'<li><time class="event-date" datetime="{last}">x</time></li>' if last else "") + f'<li><time datetime="{last or day}">{end}</time></li>'
+            f'<li class="eventlist-meta-address">{escape(venue)} <a href="#">(map)</a></li>'
+            f'<li><a class="eventlist-meta-export-google" href="http://www.google.com/calendar/event?{urlencode({"action": "TEMPLATE", "location": address})}">Google Calendar</a></li></ul></article>')
+
+
+PAGES[sources.CROSSROADS] = "".join([
+    crossroads_event("spin-cycle", "Ending the Spin Cycle", "2027-03-30", "5:45 pm", "9:00 pm", "St Kilda Town Hall", "99A Carlisle Street, St Kilda, Victoria, 3182, Australia"),
+    crossroads_event("pub", "Big ideas at the pub", "2027-04-10", "4:00 pm", "6:00 pm", "Sail and Anchor", "64 South Terrace, Fremantle, WA, 6160, Australia", last="2027-04-11"),
+    crossroads_event("webinar", "A talk with no location", "2027-04-20", "6:00 pm", "7:00 pm"),
+    crossroads_event("old", "Already happened", "2026-11-30", "5:45 pm", "9:00 pm", past=True),
+])
+PAGES[sources.CAPAD_FEED] = "\r\n".join([
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:x",
+    "BEGIN:VEVENT", "UID:1", "DTSTART;TZID=Australia/Sydney:20270619T133000", "DTEND;TZID=Australia/Sydney:20270621T193000",
+    "SUMMARY:Festival of ACT Democracy 2027", "URL:https://canberra-alliance.org.au/event/festival/", "END:VEVENT", "END:VCALENDAR", ""])
+
+
+def merri_card(tag, title, url):
+    return (f'<article class="mcmc-card"><p class="mcmc-card__tag">{tag}</p><h3><a class="mcmc-card__link" href="{url}">{escape(title)}</a></h3></article>')
+
+
+def merri_event(day, clocks, where):
+    return f'<ul class="mcmc-article__details"><li><time datetime="{day}">x</time></li><li>{clocks}</li><li>{where}</li></ul><p>Meeting point: 1 Mathieson St</p>'
+
+
+PAGES[sources.MERRI] = (merri_card("7 February", "\ufeffLitter Crew", sources.MERRI + "litter-crew/")
+                        + merri_card("28 February", "Sketching and Weeding", "https://hillcroft.example.com/")
+                        + merri_card("28 April", "Wednesday Volunteers", sources.MERRI + "volunteers/"))
+PAGES[sources.MERRI + "litter-crew/"] = merri_event("2027-02-07", "10:00 am – 12:00 pm", "Parker Reserve, Coburg North")
+PAGES[sources.MERRI + "volunteers/"] = merri_event("2027-04-28", "9:50 am – 12:00 pm", "Darebin, Hume, Yarra")
+PAGES[sources.BOROONDARA] = (
+    '<div class="event-listing__content"><div class="card__title"><h2><a href="/events/council-meeting-22-february-2027">Council Meeting - 22 February 2027</a></h2></div>'
+    '<div class="svg-calendar">Event Occurrence: Mon 22 February 2027, 6:30 pm</div><div class="svg-location">Location: Council Chamber</div></div>')

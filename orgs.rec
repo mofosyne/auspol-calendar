@@ -1,8 +1,9 @@
 %rec: Org
 %key: id
 %mandatory: id name lean
-%allowed: id name lean registered lean_basis website events_url empty_text checked about policies_url topic wikipedia
+%allowed: id name lean registered lean_basis website events_url empty_text checked about policies_url topic bucket wikipedia
 %type: lean enum left right unplaced
+%type: bucket enum tend learn decide push social
 
 id: digital-rights-watch
 name: Digital Rights Watch
@@ -45,6 +46,39 @@ events_url: https://events.humanitix.com/host/designing-open-democracy
 checked: 2026-12-21
 about: A Melbourne forum exploring how technology, engineering and social-systems design can improve democracy. Run by the maintainer of this calendar.
 topic: democracy
+
+id: folio-collective
+name: Folio Collective
+lean: unplaced
+lean_basis: A non-partisan conversation forum
+website: https://www.folio.org.au
+events_url: https://www.folio.org.au/events
+checked: 2026-12-27
+about: A Melbourne forum hosting small public conversations, led by guest experts, on democracy, elections and other issues of common concern.
+topic: democracy
+bucket: learn
+
+id: conversation-at-the-crossroads
+name: Conversation at the Crossroads
+lean: unplaced
+lean_basis: A public conversation forum, not placed on left or right
+website: https://www.crossroadsconversation.com.au
+events_url: https://www.crossroadsconversation.com.au/events
+checked: 2026-12-27
+about: A Melbourne group running public talks and an annual oration on democracy, peace and human rights, with some events in other states.
+topic: democracy
+bucket: learn
+
+id: capad
+name: Canberra Alliance for Participatory Democracy
+lean: unplaced
+lean_basis: A community group for citizen participation, not placed on left or right
+website: https://canberra-alliance.org.au
+events_url: https://canberra-alliance.org.au/events/
+checked: 2026-12-27
+about: A Canberra community group working to increase public participation in government decisions, with community assemblies, polls and a democracy festival.
+topic: democracy
+bucket: decide
 
 id: accountability-round-table
 name: Accountability Round Table
@@ -616,3 +650,25 @@ events_url: https://www.cleanup.org.au/get-involved
 checked: 2026-12-25
 about: A community-driven environmental charity running local clean-up days.
 topic: community
+
+id: merri-creek
+name: Merri Creek Management Committee
+lean: unplaced
+lean_basis: A community environment group, not placed on left or right
+website: https://mcmc.org.au
+events_url: https://mcmc.org.au/news-events/events/
+checked: 2026-12-27
+about: Looks after Merri Creek in Melbourne's north, with volunteer litter clean-ups, planting and weeding days.
+topic: community
+bucket: tend
+
+id: boroondara-council
+name: City of Boroondara council meetings
+lean: unplaced
+lean_basis: A local council, not a political group
+website: https://www.boroondara.vic.gov.au
+events_url: https://www.boroondara.vic.gov.au/your-council/councillors-and-meetings/council-and-committee-meetings
+checked: 2026-12-27
+about: Council and committee meetings of a council in Melbourne's inner east, held in Camberwell.
+topic: local-government
+bucket: decide

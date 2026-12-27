@@ -144,6 +144,29 @@ def tags_for(r):
     return ([level] if level != "regular" else []) + found
 
 
+# Civic buckets, by what a person would do there (EDITORIAL.md). The first row of buckets.rec whose
+# pattern matches the title decides (case ignored); then the group's own usual bucket (orgs.rec);
+# otherwise "unsorted", which stays on the page so a missing pattern gets noticed.
+BUCKETS = [(row["bucket"], re.compile(row["pattern"], re.I)) for row in recfile.read(Path(__file__).parent / "buckets.rec")]
+BUCKET_LABELS = {"tend": ("Tend", "clean-ups, planting"), "learn": ("Learn", "talks, workshops"),
+                 "decide": ("Decide", "council meetings, assemblies"), "push": ("Push", "rallies, campaigning"),
+                 "social": ("Meetings and socials", ""), "unsorted": ("Unsorted", "")}
+
+
+def bucket(r):
+    for name, pattern in BUCKETS:
+        if pattern.search(r["title"]):
+            return name
+    return PARTIES[r["party"]]["bucket"] or "unsorted"
+
+
+def bucket_filter():
+    return "".join(
+        f'<label><input type="checkbox" name="bucket" value="{name}" checked> {label}'
+        + (f' <span class="none">({hint})</span>' if hint else "") + "</label>"
+        for name, (label, hint) in BUCKET_LABELS.items())
+
+
 KIND_LABELS = {"party": "Parties", "org": "Advocacy and community groups"}
 
 
@@ -244,6 +267,7 @@ def page(rows, status, watched, now):
         "{{WARNING}}": warning,
         "{{FILTERS}}": filters(shown),
         "{{TAGS}}": tag_filter(shown),
+        "{{BUCKETS}}": bucket_filter(),
         "{{KINDS}}": "".join(
             f'<label><input type="checkbox" name="kind" value="{kind}" checked> {label}</label>'
             for kind, label in KIND_LABELS.items()),
@@ -426,7 +450,7 @@ def chip(r):
     last = (r["end"] or r["start"])[:10]
     label = f'{when}{r["title"]} ({who(r)})'
     return (
-        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-kind="{PARTIES[r["party"]]["kind"]}" data-lean="{r["lean"]}" data-tags="{tags}" '
+        f'<li data-uid="{escape(r["uid"])}" data-party="{r["party"]}" data-kind="{PARTIES[r["party"]]["kind"]}" data-lean="{r["lean"]}" data-bucket="{bucket(r)}" data-tags="{tags}" '
         f'data-color="{r["party"]}" data-last="{last}" data-state="{r["state"]}" data-importance="{importance(r)}">'
         f'<a href="{escape(r["url"])}" title="{escape(label)}">{badge(r)}{star(r)}{escape(when + r["title"])}</a></li>'
     )
@@ -452,7 +476,7 @@ def event_item(r):
     tags = tags_for(r)
     chips = "".join(f'<span class="tag">#{t}</span>' for t in tags)
     return (
-        f'<li data-uid="{escape(r["uid"])}" data-importance="{importance(r)}" data-party="{r["party"]}" data-kind="{PARTIES[r["party"]]["kind"]}" data-lean="{r["lean"]}" data-tags="{" ".join(tags)}" '
+        f'<li data-uid="{escape(r["uid"])}" data-importance="{importance(r)}" data-party="{r["party"]}" data-kind="{PARTIES[r["party"]]["kind"]}" data-lean="{r["lean"]}" data-bucket="{bucket(r)}" data-tags="{" ".join(tags)}" '
         f'data-color="{r["party"]}" data-start="{r["start"][:10]}" data-last="{last}" '
         f'data-place="{escape(place_key(r["place"], r["state"]))}" data-state="{r["state"]}">'
         f'{badge(r, "ilogo")}<a href="{escape(r["url"])}">{star(r)}{escape(r["title"])}</a>'

@@ -5,6 +5,7 @@ import recfile
 STATES = ["ACT", "NSW", "NT", "QLD", "SA", "TAS", "VIC", "WA"]
 LEANS = ["left", "right", "unplaced"]
 LEVELS = ["key", "regular", "groundwork"]
+BUCKETS = ["tend", "learn", "decide", "push", "social"]  # see EDITORIAL.md
 _PARTY = ["id", "name", "lean", "registered", "lean_basis", "website", "events_url", "empty_text",
           "checked", "about", "policies_url"]
 
@@ -17,9 +18,10 @@ TABLES = {
     "manual.rec": ("Manual", ["party", "title", "start", "end", "place", "venue", "url", "state", "importance", "found_at"], "",
                    ["party", "title", "start", "url", "found_at"], {"state": [*STATES, "online"], "importance": LEVELS}),
     "parties.rec": ("Party", [*_PARTY, "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS}),
-    "orgs.rec": ("Org", [*_PARTY, "topic", "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS}),
+    "orgs.rec": ("Org", [*_PARTY, "topic", "bucket", "wikipedia"], "id", ["id", "name", "lean"], {"lean": LEANS, "bucket": BUCKETS}),
     "tags.rec": ("Tag", ["tag", "group", "pattern"], "tag", ["tag", "group", "pattern"],
                 {"group": ["activity", "topic", "kind"]}),
+    "buckets.rec": ("Bucket", ["bucket", "pattern"], "", ["bucket", "pattern"], {"bucket": BUCKETS}),
     "importance.rec": ("Importance", ["level", "pattern"], "", ["level", "pattern"], {"level": LEVELS}),
     "dates.rec": ("Date", ["start", "end", "kind", "state", "label", "source", "about", "more"], "",
                   ["start", "kind", "label", "source"],

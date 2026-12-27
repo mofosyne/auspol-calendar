@@ -18,6 +18,7 @@ on:
       - parties.rec
       - orgs.rec
       - tags.rec
+      - buckets.rec
       - hide.txt
       - manual.rec
       - recfile.py

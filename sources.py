@@ -11,7 +11,7 @@ import json
 import os
 import re
 from datetime import date, datetime, timedelta
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 from bs4 import BeautifulSoup
@@ -659,6 +659,155 @@ def foe(get, today, repeats=4):
     return kept
 
 
+# ---------- Folio Collective (a Wild Apricot site) ----------
+# The listing has the date, time and location in labelled parts, so event pages aren't opened.
+# There is an RSS feed too, but it had no items when this was written (nothing was on), so whether
+# it carries event dates is unknown. Past events are listed further down and aren't collected.
+FOLIO = "https://www.folio.org.au/events"
+FOLIO_CLOCKS = re.compile(rf"({CLOCK})(?: ?[–-] ?({CLOCK}))?")
+
+
+def folio(get, today):
+    upcoming = get(FOLIO).select_one("#idUpcomingEventsContainer")
+    if not upcoming:
+        raise ValueError("no upcoming events section: the page's layout changed")
+    past = upcoming.select_one("#idPastEventsContainer")
+    if past:
+        past.extract()
+    events = []
+    for card in upcoming.select("li[id^=idUpcomingEvent_]"):
+        link = card.select_one("a.eventDetailsLink[href]")
+        day = parse_date(text(card.select_one(".eventInfoStartDate .eventInfoBoxValue")))
+        clocks = card.select_one(".eventInfoStartTime .eventInfoBoxValue")
+        clocks = FOLIO_CLOCKS.search(text(clocks)) if clocks else None
+        start = stamp(day, clocks[1] if clocks else None)
+        end = stamp(day, clocks[2]) if clocks and clocks[2] else ""
+        where = card.select_one(".eventInfoLocation .eventInfoBoxValue")
+        where = text(where) if where else ""
+        if re.search(r"\b(virtual|online|zoom)\b", where, re.I):
+            place, state = "Online", "online"
+        else:
+            place, state = address_place([where])
+            last = where.rpartition(",")[2].strip()  # "..., 122 George St, East Melbourne"
+            if not state and "," in where and state_of(last) and not re.search(r"\d", last):
+                place, state = last, state_of(last)
+            state = state or state_of(where) or "VIC"  # a Melbourne group
+        number = card["id"].rpartition("_")[2]
+        events.append(event(f"folio-{number}", text(link), start, urljoin(FOLIO, link["href"]),
+                            end=end if end > start else "", place=suburb(place), state=state,
+                            venue=venues.known_venue(where)))
+    if not events and "No events available" not in text(upcoming):
+        raise ValueError("no events found, but the page doesn't say it is empty: its layout changed")
+    return events
+
+
+folio.may_be_empty = True  # nothing announced between conversations is normal
+
+
+# ---------- Conversation at the Crossroads (a Squarespace site) ----------
+# The site's robots.txt asks crawlers not to use Squarespace's ?format=json or ?format=ical
+# versions, so this reads the ordinary page. The address is in each event's "Google Calendar" link.
+CROSSROADS = "https://www.crossroadsconversation.com.au/events"
+
+
+def crossroads(get, today):
+    articles = get(CROSSROADS).select("article.eventlist-event")
+    if not articles:  # past events stay listed, so there is always something
+        raise ValueError("no events, not even past ones: the page's layout changed")
+    events = []
+    for article in articles:
+        if "eventlist-event--past" in article["class"]:
+            continue
+        link = article.select_one("a.eventlist-title-link[href]")
+        days = [date.fromisoformat(t["datetime"]) for t in article.select("time.event-date[datetime]")]
+        clocks = [c[0] for c in (re.search(CLOCK, text(t)) for t in article.select(".eventlist-meta time")) if c]
+        start = stamp(days[0], clocks[0] if clocks else None)
+        end = stamp(days[-1], clocks[1]) if len(clocks) > 1 else ""
+        export = article.select_one("a.eventlist-meta-export-google[href]")
+        where = parse_qs(urlparse(export["href"]).query).get("location", [""])[0] if export else ""
+        parts = [part.strip() for part in where.split(",")]  # street, suburb, state, postcode, country
+        place = state = ""
+        for before, part in zip(parts, parts[1:]):
+            state = part if part in STATES else next((c for c, name in STATES.items() if name == part), "")
+            if state:
+                place = suburb(before)
+                break
+        venue = article.select_one(".eventlist-meta-address")
+        path = urlparse(link["href"]).path
+        events.append(event(f"crossroads-{path.strip('/').split('/')[-1]}", text(link), start, urljoin(CROSSROADS, path),
+                            end=end if end > start else "", place=place, state=state,
+                            venue=venues.known_venue(text(venue)) if venue else ""))
+    return events
+
+
+crossroads.may_be_empty = True  # nothing announced between talks is normal
+
+# ---------- Merri Creek Management Committee ----------
+# The list gives a day and month; the event's own page adds the year, time and suburb, so it is
+# opened when it is on the same site. robots.txt rules out the list's filters and the feeds.
+MERRI = "https://mcmc.org.au/news-events/events/"
+
+
+def merri_creek(get, today):
+    page = get(MERRI)
+    events = []
+    for card in page.select("article.mcmc-card"):
+        link, tag = card.select_one("a.mcmc-card__link[href]"), card.select_one(".mcmc-card__tag")
+        listed = re.fullmatch(r"\d{1,2} [A-Z][a-z]+", text(tag)) if tag else None
+        if not link or not listed:
+            continue
+        url = urljoin(MERRI, link["href"])
+        day = parse_date(f"{listed[0]} {today.year}")
+        if (today - day).days > 60:  # no year on the card: in December, "7 February" is next year's
+            day = parse_date(f"{listed[0]} {today.year + 1}")
+        clocks, place = [], ""
+        if urlparse(url).hostname == urlparse(MERRI).hostname:
+            details = get(url).select_one(".mcmc-article__details")
+            if details:
+                lines = [text(li) for li in details.select("li")]
+                when = details.select_one("time[datetime]")
+                day = date.fromisoformat(when["datetime"][:10]) if when else day
+                clocks = re.findall(CLOCK, " ".join(lines))
+                last = lines[-1].rpartition(",")[2].strip()  # "Parker Reserve, Coburg North"
+                # Exactly one comma: a regular event lists every council area it might be in.
+                place = last if lines[-1].count(",") == 1 and not re.search(r"\d", last) else ""
+        start = stamp(day, clocks[0] if clocks else None)
+        end = stamp(day, clocks[1]) if len(clocks) > 1 else ""
+        events.append(event(f"merri-{urlparse(url).path.strip('/').split('/')[-1] or slug(urlparse(url).hostname)}-{day}",
+                            text(link).replace("\ufeff", "").strip(), start, url,
+                            end=end if end > start else "", place=place, state="VIC"))
+    if not events and not re.search(r"\b(?:0|no) (?:results|events)\b", text(page), re.I):
+        raise ValueError("no events found, but the page doesn't say it is empty: its layout changed")
+    return events
+
+
+merri_creek.may_be_empty = True
+
+# ---------- City of Boroondara council meetings ----------
+BOROONDARA = "https://www.boroondara.vic.gov.au/your-council/councillors-and-meetings/council-and-committee-meetings"
+BOROONDARA_WHEN = re.compile(rf"(\d{{1,2}} [A-Z][a-z]+ \d{{4}})(?:, ({CLOCK}))?")
+
+
+def boroondara(get, today):
+    events = []
+    for card in get(BOROONDARA).select(".event-listing__content"):
+        link, when = card.select_one(".card__title a[href]"), card.select_one(".svg-calendar")
+        when = BOROONDARA_WHEN.search(text(when)) if when else None
+        if not link or not when:
+            continue
+        where = card.select_one(".svg-location")
+        url = urljoin(BOROONDARA, link["href"])
+        events.append(event(
+            f"boroondara-{urlparse(url).path.strip('/').split('/')[-1]}",
+            re.sub(r"\s*[-–] \d{1,2} [A-Z][a-z]+ \d{4}$", "", text(link)),  # the date is shown anyway
+            stamp(parse_date(when[1]), when[2]), url, state="VIC",
+            place="Camberwell" if where and "Council Chamber" in text(where) else ""))  # 8 Inglesby Road
+    return events
+
+
+CAPAD_FEED = "https://canberra-alliance.org.au/events/?ical=1"  # the "subscribe" feed of its public events page
+
+
 # key: (name shown on the page, party or group id in parties.rec/orgs.rec, reader)
 # Parties and groups with an events_url but no reader here are watched instead.
 SOURCES = {
@@ -682,6 +831,12 @@ SOURCES = {
              humanitix("https://pwd.org.au/events", "pwda")),
     "xr": ("Extinction Rebellion Australia", "xr-victoria", xr),
     "foe": ("Friends of the Earth Melbourne", "foe-melbourne", foe),
+    "folio": ("Folio Collective", "folio-collective", folio),
+    "crossroads": ("Conversation at the Crossroads", "conversation-at-the-crossroads", crossroads),
+    "capad": ("Canberra Alliance for Participatory Democracy (public calendar)", "capad",
+              ical(CAPAD_FEED, "https://canberra-alliance.org.au/events/", "", state="ACT")),  # all public: every title kept
+    "merri": ("Merri Creek Management Committee", "merri-creek", merri_creek),
+    "boroondara": ("City of Boroondara council meetings", "boroondara-council", boroondara),
     "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
     "ajp-vic": ("Animal Justice Party Victoria", "animal-justice", nationbuilder("https://vic.animaljusticeparty.org/events", "VIC")),
     "ajp-nsw": ("Animal Justice Party NSW", "animal-justice-nsw", nationbuilder("https://nsw.animaljusticeparty.org/events", "NSW")),
@@ -696,14 +851,14 @@ SOURCES = {
 
 # The page a person opens, where that isn't what the reader fetches (the "human access" link).
 # Every other source's human page is the page it reads ("our access").
-HUMAN_PAGE = {"rahu-ical": "https://www.rahu.org.au/events"}
+HUMAN_PAGE = {"capad": "https://canberra-alliance.org.au/events/", "rahu-ical": "https://www.rahu.org.au/events"}
 
 # How each source prefers to be read, shown on the "How events are collected" page. A source's
 # way in is the lightest one that works: a feed made for machines, then structured data in
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout",
+          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout", "folio": "page layout", "crossroads": "page layout", "capad": "iCal feed", "merri": "page layout", "boroondara": "page layout",
           "ajp-vic": "page layout", "ajp-nsw": "page layout", "lcp": "page layout", "family-first": "page layout", "pocock": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
@@ -739,6 +894,14 @@ METHODS = {
     "tai": ("https://events.humanitix.com/host/theaustraliainstitute", HUMANITIX_HOW),
     "pfirst": (f"{PEOPLE_FIRST}/events", "Reads the events list: a heading per date, then each event's kind, title, time and "
                "place. Branch meetings are collected but hidden by hide.txt."),
+    "folio": (FOLIO, "Reads the upcoming events list (title, date, time, suburb); street addresses are dropped. One request a day; "
+                     "event pages aren't opened. The page says so when nothing is on."),
+    "crossroads": (CROSSROADS, "Reads the events list (title, date, time, suburb); street addresses are dropped. One request a day; "
+                               "event pages aren't opened."),
+    "capad": (CAPAD_FEED, "Reads the iCal feed of its public events page (title, dates, suburb if given). One request a day."),
+    "merri": (MERRI, "Reads the events list, then each event's page on the same site for its time and suburb."),
+    "boroondara": (BOROONDARA, "Reads the next council and committee meetings from the list on the council's meetings page "
+                               "(title, date, time). One request a day."),
     "foe": (FOE, "Reads the events list, which the site draws with JavaScript, so it needs a real browser window "
                  "(python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps "
                  "only its next four dates."),
