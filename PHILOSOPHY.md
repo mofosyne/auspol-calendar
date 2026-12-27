@@ -10,7 +10,7 @@ Each layer answers one question and hands its answer down. What people find when
 flowchart TD
     P["<b>Philosophy</b><br/>What do we value?<br/>PHILOSOPHY.md"]
     E["<b>Editorial rules</b><br/>What gets listed, and where does it go?<br/>EDITORIAL.md"]
-    D["<b>Choices as data</b><br/>Which groups, tags and hidden titles?<br/>orgs.rec, parties.rec, tags.rec, hide.txt"]
+    D["<b>Choices as data</b><br/>Which groups, tags and hidden titles?<br/>orgs.rec, parties.rec, buckets.rec, tags.rec, hide.txt"]
     C["<b>Code</b><br/>How is it collected and built?<br/>sources.py, update.py, site_builder.py"]
     F["<b>The calendar</b><br/>What can I go to?<br/>web page, feeds, poster"]
     S(["Parties' and groups' own event pages"])
@@ -24,9 +24,9 @@ flowchart TD
     F -.->|does it help people take part?| P
 ```
 
-One example, top to bottom: we value tending a place (philosophy), so a creek clean-up counts as Tend and thin buckets get new sources first (editorial). A group that runs clean-ups is then added to `orgs.rec` (data), a reader collects its events (code), and someone finds one near them (the calendar). The Tend bucket is still planned.
+One example, top to bottom: we value tending a place (philosophy), so a creek clean-up counts as Tend and thin buckets get new sources first (editorial). A group that runs clean-ups is then added to `orgs.rec` (data), a reader collects its events (code), and someone finds one near them (the calendar).
 
-When something looks wrong on the calendar, fix it in the highest layer that is wrong. A missed event may need only a pattern in `tags.rec`. An event that was sorted as the rules say, but feels wrong, needs a better rule.
+When something looks wrong on the calendar, fix it in the highest layer that is wrong. A missed event may need only a pattern in `buckets.rec`. An event that was sorted as the rules say, but feels wrong, needs a better rule.
 
 ## Who it's for
 
@@ -74,7 +74,7 @@ The shares are of whatever time someone gives to civic life, not of their life, 
 - When choosing the next source, favour the thinnest bucket.
 - Tend and Decide sources don't need to be political groups. Section 1's test still applies: would the public want to know, and could they attend?
 
-How events get sorted into the buckets is in [EDITORIAL.md](EDITORIAL.md#civic-buckets-planned).
+How events get sorted into the buckets is in [EDITORIAL.md](EDITORIAL.md#civic-buckets).
 
 ## 1. Publish what the public would want to know
 

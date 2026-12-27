@@ -2,24 +2,29 @@
 
 The working rules that turn [PHILOSOPHY.md](PHILOSOPHY.md) (what we value) into decisions: which bucket an event goes in, and which source to add next. The [README](README.md) covers how to use and run the calendar, and how the code does it.
 
-## Civic buckets (planned)
+## Civic buckets
 
-Not built yet: this is the sorting rule for the four buckets in [PHILOSOPHY.md](PHILOSOPHY.md#what-a-healthy-civic-mix-looks-like). Each event would go in one bucket, by what a person would do there. The first match wins:
+Each event goes in one of the four buckets in [PHILOSOPHY.md](PHILOSOPHY.md#what-a-healthy-civic-mix-looks-like), by what a person would do there, not by who runs it:
 
-| Order | Bucket | Events that go in it |
-|---|---|---|
-| 1 | **Decide** | Council meetings, parliamentary hearings, consultations, citizens' and community assemblies, election days |
-| 2 | **Push** | Tagged `rally` or `campaign`, plus doorknocking, flyering, phone banks, stalls, poster runs and banner making (mostly tagged `volunteer` or `groundwork` today) |
-| 3 | **Tend** | Clean-ups, planting, weeding, wildlife surveys, repair cafes, mutual aid, and working bees that aren't for a campaign |
-| 4 | **Learn** | Tagged `talk`, `training` or `conference` |
-| 5 | *Party life* (not a bucket) | Tagged `meeting` or `social` |
+| Bucket | Events that go in it |
+|---|---|
+| **Tend** | Clean-ups, planting, weeding, wildlife surveys, repair cafes, mutual aid, and working bees that aren't for a campaign |
+| **Learn** | Talks, forums, workshops, training, conferences, town halls |
+| **Decide** | Council meetings, public hearings, consultations, citizens' and community assemblies |
+| **Push** | Rallies and campaigning, including doorknocking, flyering, phone banks, stalls, poster runs and banner making |
+| *Meetings and socials* (kept apart) | Party and branch meetings, catch-ups, picnics, fundraisers |
 
-Anything left over stays unsorted and visible, so a missed pattern shows up instead of hiding an event. The percentages in PHILOSOPHY.md are a guide for choosing sources; they wouldn't hide, limit or reorder events.
+How an event is sorted:
 
-**Today:** the page filters by the tags in `tags.rec`, where doorknocking counts as `volunteer`. A rough count by title on 27 December 2026 found 125 upcoming events: about 4 to tend, 11 to learn and almost none to decide. Most of the rest were campaigning, party meetings and socials.
+1. **Its title.** The first pattern in `buckets.rec` that matches decides, so the order of that file matters: "Campaign Working Bee" is Push, "Yarra River Cleanup and Barbecue" is Tend.
+2. **Its group.** If no pattern matches, the group's usual bucket is used (the `bucket` field in `orgs.rec`), for groups that only do one kind of thing.
+3. **Unsorted.** Anything left stays on the page, so a missing pattern shows up instead of hiding an event.
 
-**Planned, in order:**
+All buckets are on by default, and the "To do" boxes on the page switch each one off. The percentages in PHILOSOPHY.md guide which sources to add. They don't hide, limit or reorder events. The buckets don't change the feeds or the poster.
 
-1. Sort each event into a bucket with the rule above, and add the four filters to the page.
-2. A first Tend source: Merri Creek Management Committee (mcmc.org.au/events), which lists dated litter, planting and weeding events.
-3. A first Decide source: council meetings. City of Melbourne and Brisbane are listed in `orgs.rec` but have no reader.
+## Which source to add next
+
+Favour the thinnest bucket. Counted on 27 December 2026, with the first sources for Tend and Decide included: Push 52, meetings and socials 38, Learn 24, Tend 12, Decide 7, unsorted 7.
+
+- **Tend** started with Merri Creek Management Committee. Landcare Victoria's page loads its events separately, so it needs more work.
+- **Decide** started with City of Boroondara, which lists its meetings as events. City of Melbourne, Yarra, Port Phillip, Maribyrnong and Geelong answered with a bot check or a block, so they aren't read. Brisbane publishes its dates in a PDF. Moonee Valley and Darebin list dates as plain text and could be next.

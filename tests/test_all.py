@@ -89,6 +89,39 @@ class Sources(unittest.TestCase):
         self.assertEqual((festival["start"], festival["end"], festival["state"]), ("2027-06-19T13:30", "2027-06-21T19:30", "ACT"))
         self.assertEqual(festival["url"], "https://canberra-alliance.org.au/event/festival/")
 
+    def test_merri_creek(self):
+        crew, sketching, volunteers = sources.merri_creek(fixtures.get, TODAY)
+        self.assertEqual((crew["title"], crew["start"], crew["end"]), ("Litter Crew", "2027-02-07T10:00", "2027-02-07T12:00"))
+        self.assertEqual((crew["place"], crew["uid"]), ("Coburg North", "merri-litter-crew-2027-02-07"))
+        # On another site: that page isn't opened, so the day comes from the card, in the next year.
+        self.assertEqual((sketching["start"], sketching["url"]), ("2027-02-28", "https://hillcroft.example.com/"))
+        self.assertEqual(volunteers["place"], "")
+        self.assertNotIn("Mathieson", str([crew, volunteers]))
+
+        def page(markup):
+            return lambda url: fixtures.BeautifulSoup(markup, "html.parser")
+        self.assertEqual(sources.merri_creek(page("<p>0 results</p>"), TODAY), [])
+        with self.assertRaises(ValueError):
+            sources.merri_creek(page("<p>New design</p>"), TODAY)
+
+    def test_boroondara(self):
+        (meeting,) = sources.boroondara(fixtures.get, TODAY)
+        self.assertEqual((meeting["title"], meeting["start"], meeting["place"]), ("Council Meeting", "2027-02-22T18:30", "Camberwell"))
+        self.assertEqual(meeting["url"], "https://www.boroondara.vic.gov.au/events/council-meeting-22-february-2027")
+
+    def test_buckets(self):
+        def bucket(title, party="greens"):
+            return site_builder.bucket({"title": title, "party": party})
+        for title, expected in {
+            "Greens Doorknocking for Heathcote": "push", "Campaign Working Bee": "push", "Invasion Day Banner Painting Workshop": "push",
+            "Yarra River Cleanup and Barbecue": "tend", "Snow Gum surveys": "tend", "Community Assembly": "decide",
+            "Urban Planning Delegated Committee Meeting": "decide", "Protecting Protest for All Community Forum": "learn",
+            "Town Hall 2 March": "learn", "Midsumma Pride March": "push", "Local meetings: Western Metro": "social",
+            "Something else": "unsorted"}.items():
+            self.assertEqual(bucket(title), expected, title)
+        self.assertEqual(bucket("Ending the Spin Cycle", "conversation-at-the-crossroads"), "learn")  # the group's usual bucket
+        self.assertEqual(bucket("Litter Crew BBQ", "folio-collective"), "tend")  # the title comes first
+
     def test_people_first(self):
         events = by_title(sources.peoplefirst(fixtures.get, TODAY))
         self.assertEqual(len(events), 3)

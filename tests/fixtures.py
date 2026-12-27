@@ -329,3 +329,21 @@ PAGES[sources.CAPAD_FEED] = "\r\n".join([
     "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:x",
     "BEGIN:VEVENT", "UID:1", "DTSTART;TZID=Australia/Sydney:20270619T133000", "DTEND;TZID=Australia/Sydney:20270621T193000",
     "SUMMARY:Festival of ACT Democracy 2027", "URL:https://canberra-alliance.org.au/event/festival/", "END:VEVENT", "END:VCALENDAR", ""])
+
+
+def merri_card(tag, title, url):
+    return (f'<article class="mcmc-card"><p class="mcmc-card__tag">{tag}</p><h3><a class="mcmc-card__link" href="{url}">{escape(title)}</a></h3></article>')
+
+
+def merri_event(day, clocks, where):
+    return f'<ul class="mcmc-article__details"><li><time datetime="{day}">x</time></li><li>{clocks}</li><li>{where}</li></ul><p>Meeting point: 1 Mathieson St</p>'
+
+
+PAGES[sources.MERRI] = (merri_card("7 February", "\ufeffLitter Crew", sources.MERRI + "litter-crew/")
+                        + merri_card("28 February", "Sketching and Weeding", "https://hillcroft.example.com/")
+                        + merri_card("28 April", "Wednesday Volunteers", sources.MERRI + "volunteers/"))
+PAGES[sources.MERRI + "litter-crew/"] = merri_event("2027-02-07", "10:00 am – 12:00 pm", "Parker Reserve, Coburg North")
+PAGES[sources.MERRI + "volunteers/"] = merri_event("2027-04-28", "9:50 am – 12:00 pm", "Darebin, Hume, Yarra")
+PAGES[sources.BOROONDARA] = (
+    '<div class="event-listing__content"><div class="card__title"><h2><a href="/events/council-meeting-22-february-2027">Council Meeting - 22 February 2027</a></h2></div>'
+    '<div class="svg-calendar">Event Occurrence: Mon 22 February 2027, 6:30 pm</div><div class="svg-location">Location: Council Chamber</div></div>')
