@@ -48,7 +48,7 @@ The shares are of whatever time someone gives to civic life, not of their life, 
 - When choosing the next source, favour the thinnest bucket.
 - Tend and Decide sources don't need to be political groups. Section 1's test still applies: would the public want to know, and could they attend?
 
-How events get sorted into the buckets is in [ARCH.md](ARCH.md#civic-buckets-planned).
+How events get sorted into the buckets is in [EDITORIAL.md](EDITORIAL.md#civic-buckets-planned).
 
 ## 1. Publish what the public would want to know
 

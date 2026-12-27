@@ -4,7 +4,7 @@ Keep track of interesting events from all parties and political organisations/ad
 
 A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated daily by a GitHub Actions workflow (the pages that are only watched for changes, weekly). Pushing a change to the page's code or data rebuilds the page from the events already collected, without contacting any site (`python update.py --build-only`).
 
-The rules behind its choices (what gets listed, what is kept, how sources are read) are in [PHILOSOPHY.md](PHILOSOPHY.md). How parts of it are designed, including what is planned, is in [ARCH.md](ARCH.md).
+The rules behind its choices (what gets listed, what is kept, how sources are read) are in [PHILOSOPHY.md](PHILOSOPHY.md). The working rules that follow from it, such as how events would be sorted into civic buckets, are in [EDITORIAL.md](EDITORIAL.md).
 
 ## Update it
 

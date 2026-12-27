@@ -1,6 +1,6 @@
-# Architecture
+# Editorial rules
 
-How the calendar is designed, and what is planned. [PHILOSOPHY.md](PHILOSOPHY.md) says why; the [README](README.md) says how to use and run it, and for now still describes the sources, data files and page as they work today.
+The working rules that turn [PHILOSOPHY.md](PHILOSOPHY.md) (what we value) into decisions: which bucket an event goes in, and which source to add next. The [README](README.md) covers how to use and run the calendar, and how the code does it.
 
 ## Civic buckets (planned)
 
@@ -18,7 +18,7 @@ Anything left over stays unsorted and visible, so a missed pattern shows up inst
 
 **Today:** the page filters by the tags in `tags.rec`, where doorknocking counts as `volunteer`. A rough count by title on 27 December 2026 found 125 upcoming events: about 4 to tend, 11 to learn and almost none to decide. Most of the rest were campaigning, party meetings and socials.
 
-**To build:**
+**Planned, in order:**
 
 1. Sort each event into a bucket with the rule above, and add the four filters to the page.
 2. A first Tend source: Merri Creek Management Committee (mcmc.org.au/events), which lists dated litter, planting and weeding events.
