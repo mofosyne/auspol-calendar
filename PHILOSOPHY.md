@@ -22,6 +22,32 @@ Every party and group already publishes its own events, so a calendar of one par
 - **Small and unfamiliar groups count.** The pages hardest to find and read (the ones that refuse bots, publish only a feed, or are linked from nowhere) are where a combined calendar helps most, which is why so much of this project is about access.
 - **Where a source can't be read, say so.** A party we can't collect from is listed as "check by hand", never silently left out, so a gap on the calendar isn't mistaken for a quiet party.
 
+## What a healthy civic mix looks like
+
+Civic life is more than parties and rallies. The calendar should make it easy to find a mix of four things:
+
+| Bucket | What it means | Rough rhythm |
+|---|---|---|
+| **Tend** | Looking after a place and its people: clean-ups, planting, working bees, mutual aid | Monthly, near home |
+| **Learn** | Talks, forums, workshops | Every month or two, sometimes from people you disagree with |
+| **Decide** | Voting, council meetings, consultations, citizens' assemblies | Every vote, plus a few local decisions a year |
+| **Push** | Rallies, campaigning, doorknocking | When something matters enough to you |
+
+- **Tend is the base.** It needs no agreement on politics, so people work beside those they'd otherwise only argue with.
+- **Learn should lead somewhere.** Attention that never turns into action is closer to being a spectator.
+- **Decide is the most neglected.** A council meeting has few people in the room, so each one counts for more.
+- **Push works best in bursts.** Kept up constantly, it burns people out.
+
+**It's a guide, never a score.** This is an opinion about balance, not a measure of anyone. People's time, health and caring duties differ, so the page doesn't count, rank or nag.
+
+**What follows for the calendar:**
+
+- Sort events by what a person would *do*, not by who runs them. Doorknocking is Push even when volunteers do it. Party meetings and socials are kept apart, since they mostly serve people already involved.
+- When choosing the next source, favour the thinnest bucket. A rough count by title on 27 December 2026 found 125 upcoming events: about 4 to tend, 11 to learn and almost none to decide. Most of the rest were campaigning, party meetings and socials.
+- Tend and Decide sources don't need to be political groups. Section 1's test still applies: would the public want to know, and could they attend?
+
+**Not built yet.** The page still filters by the tags in `tags.rec`, where doorknocking counts as `volunteer`. The plan is four bucket filters, then a first source for each thin bucket: Merri Creek Management Committee for Tend, and council meetings (City of Melbourne and Brisbane are listed but have no reader) for Decide.
+
 ## 1. Publish what the public would want to know
 
 The test for any event is: **would a member of the public want to know about it, and could they attend?** Rallies, forums, launches, conferences and AGMs pass. Internal logistics don't: committee meetings, casework check-ins, anything described as for members.
