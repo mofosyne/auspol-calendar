@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-27T23:43+11:00",
+  "generated": "2026-12-28T00:38+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -132,6 +132,27 @@
     {
       "name": "City of Boroondara council meetings",
       "url": "https://www.boroondara.vic.gov.au/your-council/councillors-and-meetings/council-and-committee-meetings"
+    },
+    {
+      "name": "Beach Patrol and Love Our Street",
+      "url": "https://www.beachpatrol.com.au/events/",
+      "feed": "https://www.beachpatrol.com.au/events/?ical=1"
+    },
+    {
+      "name": "Victorian National Parks Association",
+      "url": "https://www.vnpa.org.au/events/"
+    },
+    {
+      "name": "ANTAR",
+      "url": "https://antar.org.au/issues/survival-day/events-listing/"
+    },
+    {
+      "name": "City of Whitehorse council meetings",
+      "url": "https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates"
+    },
+    {
+      "name": "Refugee Action Collective Victoria",
+      "url": "https://rac-vic.org/events/"
     },
     {
       "name": "Gerard Rennick People First",
