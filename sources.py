@@ -805,6 +805,178 @@ def boroondara(get, today):
     return events
 
 
+# ---------- Beach Patrol and Love Our Street ----------
+# A public iCal feed of volunteer clean-ups. Titles are "<postcode> <suburb> at <meeting spot and
+# time>", with all-day dates. Only the suburb and time are kept; the event's page has the spot.
+BEACH_FEED = "https://www.beachpatrol.com.au/events/?ical=1"
+BEACH_TITLE = re.compile(r"(\d{4})\s+(.+?)\s+at\s+(.*)")
+BEACH_STATES = {"2": "NSW", "3": "VIC", "4": "QLD", "5": "SA", "6": "WA", "7": "TAS"}
+
+
+def loose_clock(value):
+    """'11:00am' from '11am', '9.30am–10.30am' or '9:30-10:30 am' (the start of a range), else None.
+    A time without am or pm is left out rather than guessed."""
+    number = r"(\d{1,2})(?:[:.](\d{2}))?"
+    found = re.search(rf"\b{number}\s*([ap]m)?\s*(?:[-–]\s*{number}\s*([ap]m))?", value, re.I)
+    while found and not (found[3] or found[6]):
+        found = re.compile(rf"\b{number}\s*([ap]m)?\s*(?:[-–]\s*{number}\s*([ap]m))?", re.I).search(value, found.end())
+    if not found or not 1 <= int(found[1]) <= 12:
+        return None
+    return f"{int(found[1])}:{found[2] or '00'}{(found[3] or found[6]).lower()}"
+
+
+def beach_patrol(get, today):
+    import icalendar
+    events = {}
+    for item in icalendar.Calendar.from_ical(get(BEACH_FEED, raw=True)).walk("VEVENT"):
+        found = BEACH_TITLE.match(re.sub(r"\s{2,}", " / ", str(item.get("SUMMARY") or "").strip()))  # "Balaclava  Ripponlea"
+        if not found or str(item.get("STATUS") or "") == "CANCELLED":
+            continue
+        day = item["DTSTART"].dt
+        day = day.date() if isinstance(day, datetime) else day
+        street = "Love Our Street" in str(item["CATEGORIES"].to_ical() if "CATEGORIES" in item else "")
+        name = found[2].strip(" /")
+        place, url = re.split(r" / |-", name)[0], str(item.get("URL") or "https://www.beachpatrol.com.au/events/")
+        key = f"beach-{urlparse(url).path.strip('/').split('/')[-1]}-{day}"
+        events[key] = event(key, f"{'Street' if street else 'Beach'} clean-up: {name}", stamp(day, loose_clock(found[3])), url,
+                            place=place, state=BEACH_STATES.get(found[1][0], ""))
+    if not events:  # clean-ups run all year round
+        raise ValueError("no clean-ups in the feed: its titles or address changed")
+    return list(events.values())
+
+
+# ---------- Victorian National Parks Association ----------
+# The activities calendar mixes bushwalks with citizen science. Only what helps look after a place,
+# or a talk about it, is kept. Sessions of one activity on one day become one event.
+VNPA = "https://www.vnpa.org.au/events/"
+VNPA_KEEP = re.compile(r"\bhunt\b|census|\bcount\b|survey|plant|weed|working bee|clean.?up|citizen science|\btalk\b|forum|rally", re.I)
+VNPA_SESSION = re.compile(r"[\s-]*(?:\d{1,4}[ap]m\s+)?(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\s+)?\d{1,2} "
+                          r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\b.*$")
+
+
+def vnpa(get, today):
+    cards = get(VNPA).select(".ms_lay1_card")
+    if not cards:
+        raise ValueError("no activities listed: the page's layout changed")
+    events = {}
+    for card in cards:
+        whole, link = text(card), card.select_one("a[href]")
+        when = re.search(r"(\d{2})/(\d{2})/(\d{4}), (\d{2}:\d{2} [AP]M)", whole)
+        title = VNPA_SESSION.sub("", text(card.select_one("h4")))
+        if not when or not VNPA_KEEP.search(title):
+            continue
+        day = date(int(when[3]), int(when[2]), int(when[1]))
+        where = next((text(p).lstrip("📍 ") for p in card.select("p") if "📍" in text(p)), "")
+        place, state = address_place([where])
+        if not place and re.fullmatch(r"[A-Z][a-z]+(?: [A-Z][a-z]+){0,2}", where):
+            place = where
+        online = "🎯 Online" in whole
+        key = f"vnpa-{slug(title)}-{day}"
+        found = event(key, title, stamp(day, when[4]), link["href"] if link else VNPA,
+                      place="Online" if online else suburb(place), state="online" if online else state or "VIC")
+        if key not in events or found["start"] < events[key]["start"]:
+            events[key] = found
+    return list(events.values())
+
+
+vnpa.may_be_empty = True  # it may list only walks
+
+# ---------- ANTAR's list of 26 January events ----------
+# One page, edited each year: some entries still carry last year's date, so an entry counts only if
+# its year is this season's and its weekday (when given) is right.
+ANTAR = "https://antar.org.au/issues/survival-day/events-listing/"
+ANTAR_WHEN = re.compile(r"When\s*:\s*(?:([A-Z][a-z]+day),?\s+)?(\d{1,2} [A-Z][a-z]+),? (\d{4})(?:, ([^W]*))?")
+
+
+def antar(get, today):
+    page = get(ANTAR)
+    events, state, title_before, seen = {}, "", None, 0
+    names = {**{c: c for c in STATES}, **{n.upper(): c for c, n in STATES.items()}}
+    for node in page.select("h1, h2, h3, h4, h5, p"):
+        words = text(node)
+        if words.upper() in names:
+            state = names[words.upper()]
+            continue
+        when = ANTAR_WHEN.search(words)
+        if not when:
+            title_before = node if words else title_before
+            continue
+        seen += 1
+        title = words[:when.start()].strip() or (text(title_before) if title_before else "")
+        source = node if words[:when.start()].strip() else title_before
+        day = parse_date(f"{when[2]} {when[3]}")
+        if not title or len(title) > 120 or day < today or (when[1] and when[1] != f"{day:%A}"):
+            continue
+        link = source.select_one("a[href^=http]")
+        # "10.30 AM – 4:30 PM", "5 :00 – 8:00 PM", but "7:15 AM for a 7:30 AM start" has no end.
+        times = re.sub(r"\s*([:.])\s*(?=\d)", r"\1", when[4] or "")
+        clocks = [loose_clock(half) for half in (times, re.split(r"[–-]", times, maxsplit=1)[1] if re.search(r"[–-]", times) else "")]
+        where = re.search(r"Where\s*:\s*(.*?)(?:\s*What\s*:|\s*Cost\s*:|$)", words)
+        where = where[1] if where else ""
+        place, here = address_place([where])
+        place = place or next((city for city in CITIES if re.search(rf"\b{city}\b", where)), "")
+        start = stamp(day, clocks[0] if clocks else None)
+        end = stamp(day, clocks[1]) if clocks[0] and clocks[1] else ""
+        key = f"antar-{slug(title)}-{day}"
+        events[key] = event(key, title, start, link["href"] if link else ANTAR, end=end if end > start else "",
+                            place=suburb(place), state=here or state, venue=venues.known_venue(where))
+    if not seen:
+        raise ValueError("no dated entries: the page's layout changed")
+    return list(events.values())
+
+
+antar.may_be_empty = True  # nothing new is listed after January
+
+# ---------- City of Whitehorse council meetings ----------
+WHITEHORSE = "https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates"
+
+
+def whitehorse(get, today):
+    events = []
+    for cell in get(WHITEHORSE).select("td"):
+        words = text(cell)
+        found = re.search(r"\b(\d{1,2} [A-Z][a-z]+ \d{4})\b", words)
+        if not found or parse_date(found[1]) < today:
+            continue
+        day = parse_date(found[1])
+        events.append(event(f"whitehorse-{day}", "Council meeting" + (" (mayoral election)" if "Mayoral" in words else ""),
+                            stamp(day), WHITEHORSE, place="Box Hill" if "Box Hill" in words else "", state="VIC"))
+    return events
+
+
+# ---------- Refugee Action Collective Victoria ----------
+RAC = "https://rac-vic.org/events/"
+
+
+def rac(get, today):
+    page = get(RAC)
+    if not page.select_one(".event-list"):
+        raise ValueError("no events list: the page's layout changed")
+    events, month = [], ""
+    for node in page.select(".event-list__month, a.event-list__event"):
+        if "event-list__month" in node["class"]:
+            month = text(node)  # "January 2027"
+            continue
+        first = parse_date(f"{text(node.select_one('.event-list__day'))} {month}")
+        title, parts = text(node.select_one(".event-list__title")), [text(p) for p in node.select(".event-list__where-part")]
+        clocks = re.findall(CLOCK, " ".join(parts))
+        also = node.select_one(".event-list__also")  # "Also 25 Jan, 1 Feb"
+        days = [first]
+        for listed in re.findall(r"\d{1,2} [A-Z][a-z]{2}", text(also) if also else ""):
+            day = parse_date(f"{listed} {first.year}")
+            days.append(day if day >= first else parse_date(f"{listed} {first.year + 1}"))
+        for day in days:
+            start = stamp(day, clocks[0] if clocks else None)
+            end = stamp(day, clocks[1]) if len(clocks) > 1 else ""
+            events.append(event(f"rac-{urlparse(node['href']).path.strip('/').split('/')[-1]}-{day}", title, start,
+                                urljoin(RAC, node["href"]), end=end if end > start else "",
+                                place="Carlton" if "Kathleen Syme" in " ".join(parts) else "", state="VIC",
+                                venue=venues.known_venue(*parts)))
+    return events
+
+
+rac.may_be_empty = True
+
 CAPAD_FEED = "https://canberra-alliance.org.au/events/?ical=1"  # the "subscribe" feed of its public events page
 
 
@@ -837,6 +1009,11 @@ SOURCES = {
               ical(CAPAD_FEED, "https://canberra-alliance.org.au/events/", "", state="ACT")),  # all public: every title kept
     "merri": ("Merri Creek Management Committee", "merri-creek", merri_creek),
     "boroondara": ("City of Boroondara council meetings", "boroondara-council", boroondara),
+    "beach": ("Beach Patrol and Love Our Street", "beach-patrol", beach_patrol),
+    "vnpa": ("Victorian National Parks Association", "vnpa", vnpa),
+    "antar": ("ANTAR (26 January events)", "antar", antar),
+    "whitehorse": ("City of Whitehorse council meetings", "whitehorse-council", whitehorse),
+    "rac": ("Refugee Action Collective Victoria", "rac-vic", rac),
     "pfirst": ("Gerard Rennick People First", "gerard-rennick-people-first", peoplefirst),
     "ajp-vic": ("Animal Justice Party Victoria", "animal-justice", nationbuilder("https://vic.animaljusticeparty.org/events", "VIC")),
     "ajp-nsw": ("Animal Justice Party NSW", "animal-justice-nsw", nationbuilder("https://nsw.animaljusticeparty.org/events", "NSW")),
@@ -851,14 +1028,14 @@ SOURCES = {
 
 # The page a person opens, where that isn't what the reader fetches (the "human access" link).
 # Every other source's human page is the page it reads ("our access").
-HUMAN_PAGE = {"capad": "https://canberra-alliance.org.au/events/", "rahu-ical": "https://www.rahu.org.au/events"}
+HUMAN_PAGE = {"beach": "https://www.beachpatrol.com.au/events/", "capad": "https://canberra-alliance.org.au/events/", "rahu-ical": "https://www.rahu.org.au/events"}
 
 # How each source prefers to be read, shown on the "How events are collected" page. A source's
 # way in is the lightest one that works: a feed made for machines, then structured data in
 # the page, then the page's layout, and a real browser window only for sites that refuse the rest.
 ACCESS = {"greens": "page layout", "vicsoc": "page layout", "fusion": "page layout", "greenleft": "page layout",
           "drw": "schema.org data", "cip": "schema.org data", "dod": "schema.org data", "rahu": "schema.org data",
-          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout", "folio": "page layout", "crossroads": "page layout", "capad": "iCal feed", "merri": "page layout", "boroondara": "page layout",
+          "democrats": "schema.org data", "tai": "schema.org data", "pwda": "schema.org data", "xr": "page layout", "rahu-ical": "iCal feed", "foe": "page layout (browser)", "pfirst": "page layout", "folio": "page layout", "crossroads": "page layout", "capad": "iCal feed", "merri": "page layout", "beach": "iCal feed", "vnpa": "page layout", "antar": "page layout", "whitehorse": "page layout", "rac": "page layout", "boroondara": "page layout",
           "ajp-vic": "page layout", "ajp-nsw": "page layout", "lcp": "page layout", "family-first": "page layout", "pocock": "page layout"}
 
 # How each source is read, for the "How events are collected" page (docs/sources.html).
@@ -902,6 +1079,11 @@ METHODS = {
     "merri": (MERRI, "Reads the events list, then each event's page on the same site for its time and suburb."),
     "boroondara": (BOROONDARA, "Reads the next council and committee meetings from the list on the council's meetings page "
                                "(title, date, time). One request a day."),
+    "beach": (BEACH_FEED, "Reads the public iCal feed of volunteer beach and street clean-ups (date, suburb, and time if given). One request a day."),
+    "vnpa": (VNPA, "Reads the activities calendar and keeps citizen science, planting and talks, not bushwalks. Sessions on one day are merged."),
+    "antar": (ANTAR, "Reads ANTAR's list of Invasion Day, Survival Day and Day of Mourning events. Entries still dated last year are skipped."),
+    "whitehorse": (WHITEHORSE, "Reads the council's table of meeting dates (no times are given, so meetings are all-day)."),
+    "rac": (RAC, "Reads the events list, including the further dates of a repeating event."),
     "foe": (FOE, "Reads the events list, which the site draws with JavaScript, so it needs a real browser window "
                  "(python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps "
                  "only its next four dates."),

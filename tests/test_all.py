@@ -122,6 +122,47 @@ class Sources(unittest.TestCase):
         self.assertEqual(bucket("Ending the Spin Cycle", "conversation-at-the-crossroads"), "learn")  # the group's usual bucket
         self.assertEqual(bucket("Litter Crew BBQ", "folio-collective"), "tend")  # the title comes first
 
+    def test_beach_patrol(self):
+        port, mornington, balaclava = sources.beach_patrol(fixtures.get, TODAY)
+        self.assertEqual((port["title"], port["start"], port["place"], port["state"]), ("Street clean-up: Port Melbourne", "2027-01-16T09:30", "Port Melbourne", "VIC"))
+        self.assertEqual((mornington["title"], mornington["start"]), ("Beach clean-up: Mornington", "2027-01-16"))  # no am or pm: not guessed
+        self.assertEqual((balaclava["title"], balaclava["place"]), ("Street clean-up: Balaclava / Ripponlea", "Balaclava"))
+        self.assertNotIn("Carlisle", str(balaclava))
+
+    def test_loose_clock(self):
+        for value, expected in {"11am": "11:00am", "9.30am–10.30am": "9:30am", "9:30-10:30 am": "9:30am", "GT&KS": None,
+                                "10:00am, Kerrie Road": "10:00am", "Rotunda 0900": None}.items():
+            self.assertEqual(sources.loose_clock(value), expected, value)
+
+    def test_vnpa(self):
+        events = by_title(sources.vnpa(fixtures.get, TODAY))  # the bushwalk isn't kept
+        self.assertEqual(set(events), {"San Remo Sea Slug Census", "Seagrass Seed Hunt", "Grassy Talk 44"})
+        self.assertEqual((events["San Remo Sea Slug Census"]["start"], events["San Remo Sea Slug Census"]["place"]), ("2027-01-22T17:00", "San Remo"))
+        self.assertEqual(events["Seagrass Seed Hunt"]["place"], "")
+        self.assertEqual(events["Grassy Talk 44"]["state"], "online")
+
+    def test_antar(self):
+        events = by_title(sources.antar(fixtures.get, TODAY))  # last year's date and a wrong weekday are skipped
+        self.assertEqual(set(events), {"Survival Day SA", "Solidarity Day"})
+        sa, qld = events["Survival Day SA"], events["Solidarity Day"]
+        self.assertEqual((sa["start"], sa["end"], sa["place"], sa["state"]), ("2027-01-26T10:30", "2027-01-26T16:30", "Adelaide", "SA"))
+        self.assertEqual((qld["start"], qld["end"], qld["place"], qld["state"]), ("2027-01-26T07:15", "", "Graceville", "QLD"))
+
+    def test_whitehorse_and_rac(self):
+        january, mayor = sources.whitehorse(fixtures.get, TODAY)
+        self.assertEqual((january["start"], january["place"]), ("2027-01-25", "Box Hill"))
+        self.assertEqual(mayor["title"], "Council meeting (mayoral election)")
+        self.assertEqual([(e["start"], e["end"], e["place"]) for e in sources.rac(fixtures.get, TODAY)],
+                         [("2026-12-28T18:30", "2026-12-28T20:00", "Carlton"), ("2027-01-04T18:30", "2027-01-04T20:00", "Carlton")])
+
+    def test_drop_repeats(self):
+        def row(source, title, start, state="SA"):
+            return {"source": source, "title": title, "start": start, "state": state}
+        a, b = row("greenleft", "Survival Day SA 2027", "2027-01-26"), row("antar", "Survival Day SA 2027!", "2027-01-26T10:30")
+        same_source = [row("greens", "Flyering", "2027-01-26T08:00"), row("greens", "Flyering", "2027-01-26T17:00")]
+        self.assertEqual(update.drop_repeats([a, b, *same_source]), [b, *same_source])
+        self.assertEqual(update.drop_repeats([a, row("antar", a["title"], a["start"], "NSW")])[0], a)
+
     def test_people_first(self):
         events = by_title(sources.peoplefirst(fixtures.get, TODAY))
         self.assertEqual(len(events), 3)

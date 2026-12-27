@@ -209,6 +209,22 @@ def collect(get, today, previous, sources, status=()):
     return list(rows.values()), problems, status
 
 
+def drop_repeats(rows):
+    """Two groups often list the same event. Rows with the same title, day and state from different
+    sources become one: the one with a start time, else the first."""
+    kept = {}
+    for r in rows:
+        key = (" ".join(re.findall(r"\w+", r["title"].lower())), r["start"][:10], r["state"])
+        same = kept.setdefault(key, [r])
+        if same[0] is r:
+            continue
+        if any(o["source"] == r["source"] for o in same):
+            same.append(r)
+        elif len(same) == 1 and len(r["start"]) > len(same[0]["start"]):
+            same[0] = r
+    return [r for same in kept.values() for r in same]
+
+
 BLOCKED = "blocked by a bot check"
 
 
@@ -316,7 +332,7 @@ def main():
     fill_states(kept, ROOT / "suburb_states.rec", nominatim_state)
     manual = manual_rows(ROOT / "manual.rec", read_events(ROOT / "events.rec"), now.date().isoformat())
     locate(kept + manual, ROOT / "localities.rec", nominatim)
-    publish(kept + manual, status, watched, now)
+    publish(drop_repeats(kept + manual), status, watched, now)
     print("\nOther official pages (add their events to manual.rec):")
     for pid, state in watched.items():
         mark = "" if state == "no events listed" else "  <-- look"

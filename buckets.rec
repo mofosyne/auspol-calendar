@@ -10,13 +10,13 @@ bucket: learn
 pattern: \bforum\b|\btraining\b
 
 bucket: push
-pattern: \brally\b|protest|(?<!\d )\bmarch\b|picket|contingent|speak.?out|blockade|\bstrike|\bvigil\b|campaign|\blaunch|by-election|pre-?selection|re-elect|door.?knock|\bflyer|\bleaflet|phone.?bank|letterbox|canvass|\bstall\b|poster.run|\bbanner|sign.(?:with|making)|(?:invasion|survival|may) day
+pattern: \brally\b|protest|(?<!\d )\bmarch\b|picket|contingent|speak.?out|blockade|\bstrike|\bvigil\b|campaign|\blaunch|by-election|pre-?selection|re-elect|door.?knock|\bflyer|\bleaflet|phone.?bank|letterbox|canvass|\bstall\b|poster.run|\bbanner|sign.(?:with|making)|(?:invasion|may) day
 
 bucket: tend
-pattern: clean.?up|\blitter\b|\bplanting|\bweeding|working.bee|\bsurveys?\b|repair.caf|mutual aid|community garden|\blandcare\b|\btree day\b
+pattern: clean.?up|\blitter\b|\bplanting|\bweeding|working.bee|\bsurveys?\b|seed hunt|\bcensus\b|fish count|bird count|repair.caf|mutual aid|community garden|\blandcare\b|\btree day\b
 
 bucket: learn
-pattern: \btalk|lecture|\boration\b|\bpanel\b|webinar|workshop|\bschool\b|education|conference|seminar|summit|what.is|\bintro to\b|lessons|policy discussion|town hall|q ?& ?a|debrief|conversation|speakers|screening
+pattern: \btalk|lecture|\boration\b|\bpanel\b|survival day|day of mourning|webinar|workshop|\bschool\b|education|conference|seminar|summit|what.is|\bintro to\b|lessons|policy discussion|town hall|q ?& ?a|debrief|conversation|speakers|screening
 
 bucket: social
 pattern: meeting|\bbranch\b|caucus|\bagm\b|catch.?up|\bparty\b|picnic|\bsocial\b|celebrat|\bbbq\b|barbecue|\bbrunch\b|\blunch\b|drinks|\bpint|dinner|\bgala\b|lanterns|\bcoffee\b|trivia|fundraiser|\bchat\b|meet.?up|festival|carnival|volunteer welcome|christmas

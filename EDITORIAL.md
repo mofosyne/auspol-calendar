@@ -24,7 +24,10 @@ All buckets are on by default, and the "To do" boxes on the page switch each one
 
 ## Which source to add next
 
-Favour the thinnest bucket. Counted on 27 December 2026, with the first sources for Tend and Decide included: Push 52, meetings and socials 38, Learn 24, Tend 12, Decide 7, unsorted 7.
+Favour the thinnest bucket, and the next month or two over the far future.
 
-- **Tend** started with Merri Creek Management Committee. Landcare Victoria's page loads its events separately, so it needs more work.
-- **Decide** started with City of Boroondara, which lists its meetings as events. City of Melbourne, Yarra, Port Phillip, Maribyrnong and Geelong answered with a bot check or a block, so they aren't read. Brisbane publishes its dates in a PDF. Moonee Valley and Darebin list dates as plain text and could be next.
+- **Tend** has Merri Creek Management Committee, Beach Patrol and Love Our Street, and the Victorian National Parks Association. Landcare Victoria's page loads its events separately, so it needs more work. Port Phillip EcoCentre's robots.txt asks automated visitors to stay out, so it isn't read.
+- **Decide** has the councils of Boroondara and Whitehorse. City of Melbourne, Yarra, Port Phillip, Maribyrnong and Geelong answered with a bot check or a block, so they aren't read. Brisbane publishes its dates in a PDF. Moonee Valley and Darebin list dates as plain text and could be next.
+- **Learn** is thin in January. Bookshop talks (Readings) are mostly book launches, so only some would belong here.
+
+When two groups list the same event (same title, day and state), it is shown once.

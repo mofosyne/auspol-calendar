@@ -672,3 +672,58 @@ checked: 2026-12-27
 about: Council and committee meetings of a council in Melbourne's inner east, held in Camberwell.
 topic: local-government
 bucket: decide
+
+id: beach-patrol
+name: Beach Patrol and Love Our Street
+lean: unplaced
+lean_basis: A volunteer clean-up network, not a political group
+website: https://www.beachpatrol.com.au
+events_url: https://www.beachpatrol.com.au/events/
+checked: 2026-12-28
+about: Volunteer groups that clean up beaches and streets for an hour at a time, mostly around Port Phillip Bay.
+topic: community
+bucket: tend
+
+id: vnpa
+name: Victorian National Parks Association
+lean: unplaced
+lean_basis: A conservation group, not placed on left or right
+website: https://vnpa.org.au
+events_url: https://www.vnpa.org.au/events/
+checked: 2026-12-28
+about: A conservation group campaigning for Victoria's parks and marine areas, with citizen science activities anyone can join.
+topic: climate
+bucket: tend
+
+id: antar
+name: ANTAR
+lean: unplaced
+lean_basis: A non-partisan First Nations justice advocacy group
+website: https://antar.org.au
+events_url: https://antar.org.au/issues/survival-day/events-listing/
+checked: 2026-12-28
+about: A national advocacy group for First Nations justice and rights. Keeps a list of 26 January events run by many groups.
+topic: campaigning
+bucket: learn
+
+id: whitehorse-council
+name: City of Whitehorse council meetings
+lean: unplaced
+lean_basis: A local council, not a political group
+website: https://www.whitehorse.vic.gov.au
+events_url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+checked: 2026-12-28
+about: Meetings of a council in Melbourne's east.
+topic: local-government
+bucket: decide
+
+id: rac-vic
+name: Refugee Action Collective Victoria
+lean: unplaced
+lean_basis: A single-issue campaign group, not placed on left or right
+website: https://rac-vic.org
+events_url: https://rac-vic.org/events/
+checked: 2026-12-28
+about: A Melbourne group campaigning for refugee rights, with open weekly organising meetings.
+topic: campaigning
+bucket: push

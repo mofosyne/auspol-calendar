@@ -60,6 +60,11 @@ Events come from these readers in `sources.py`:
 | Canberra Alliance for Participatory Democracy (iCal feed) | capad | canberra-alliance.org.au/events |
 | Merri Creek Management Committee | merri-creek | mcmc.org.au/news-events/events, then each event's page |
 | City of Boroondara council meetings | boroondara-council | boroondara.vic.gov.au council and committee meetings |
+| Beach Patrol and Love Our Street (iCal feed) | beach-patrol | beachpatrol.com.au/events |
+| Victorian National Parks Association (citizen science and talks, not walks) | vnpa | vnpa.org.au/events |
+| ANTAR's list of 26 January events | antar | antar.org.au/issues/survival-day/events-listing |
+| City of Whitehorse council meetings | whitehorse-council | whitehorse.vic.gov.au council meeting dates |
+| Refugee Action Collective Victoria | rac-vic | rac-vic.org/events |
 | RAHU public calendar (iCal feed; only titles that look public) | rahu | the Google Calendar on rahu.org.au/events |
 | Animal Justice Party (Victoria, NSW), Legalise Cannabis Party, Family First, David Pocock | animal-justice, animal-justice-nsw, legalise-cannabis, family-first, david-pocock | their NationBuilder `/events` pages (one reader, two page designs) |
 

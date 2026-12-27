@@ -347,3 +347,34 @@ PAGES[sources.MERRI + "volunteers/"] = merri_event("2027-04-28", "9:50 am – 12
 PAGES[sources.BOROONDARA] = (
     '<div class="event-listing__content"><div class="card__title"><h2><a href="/events/council-meeting-22-february-2027">Council Meeting - 22 February 2027</a></h2></div>'
     '<div class="svg-calendar">Event Occurrence: Mon 22 February 2027, 6:30 pm</div><div class="svg-location">Location: Council Chamber</div></div>')
+
+
+PAGES[sources.BEACH_FEED] = "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:x", *(line for n, (title, kind) in enumerate([
+    ("3207 Port Melbourne at Town Hall 9:30-10:30 am", "Love Our Street cleans"), ("3931 Mornington at Fishermans Beach 9:15 for a 9:30 start", "BeachPatrol cleans"),
+    ("3185 Balaclava  Ripponlea at Carlisle St\\, 9am", "Love Our Street cleans")]) for line in (
+    "BEGIN:VEVENT", f"UID:{n}", "DTSTART;VALUE=DATE:20270116", "DTEND;VALUE=DATE:20270117", f"SUMMARY:{title}", f"CATEGORIES:{kind}",
+    f"URL:https://www.beachpatrol.com.au/event/clean-{n}/", "END:VEVENT")), "END:VCALENDAR", ""])
+
+
+def vnpa_card(title, when, where, how="In Person"):
+    return (f'<div class="ms_lay1_card"><h4>{escape(title)}</h4><p>📅 {when}</p><p>📍 {escape(where)}</p><p>🎯 {how}</p>'
+            f'<a href="https://vnpa.example.com/{len(title)}">Register</a></div>')
+
+
+PAGES[sources.VNPA] = "".join([
+    vnpa_card("Explore Woodlands Historic Park", "18/01/2027, 09:30 AM", "Somerton Rd, Greenvale VIC 3059"),
+    vnpa_card("San Remo Sea Slug Census 630pm Fri 22 Jan", "22/01/2027, 06:30 PM", "San Remo"),
+    vnpa_card("San Remo Sea Slug Census 5pm Fri 22 Jan", "22/01/2027, 05:00 PM", "San Remo"),
+    vnpa_card("Seagrass Seed Hunt - 18 Jan 12-1pm", "18/01/2027, 12:00 PM", "Beach Reserve - carpark south of the jetty"),
+    vnpa_card("Grassy Talk 44", "02/02/2027, 06:30 PM", "", "Online")])
+PAGES[sources.ANTAR] = (
+    "<h2>SA</h2><p><strong>Survival Day SA</strong> When: 26 January 2027, 10.30 AM – 4:30 PM Where: Victoria Square, Grote St, Adelaide SA 5000 What: March</p>"
+    "<h2>QLD</h2><p><strong>Solidarity Day</strong> When : 26 January 2027, 7:15 AM for a 7:30 AM start Where : Park, end of Example Ave, Graceville, QLD What : x</p>"
+    "<p>Last year's festival When : 26 January 2026, 10:00 AM – 7:00 PM Where : Park What : x</p>"
+    "<p>Wrong weekday When : Saturday, 24 January 2027, 5 :00 – 8:00 PM Where : Park What : x</p>")
+PAGES[sources.WHITEHORSE] = ("<table><tr><td>Monday</td><td>7 December 2026</td></tr><tr><td>Monday</td><td><p>25 January 2027</p><p>(At Box Hill Town Hall Chamber)</p></td></tr>"
+                             "<tr><td>Wednesday</td><td>10 November 2027 (Mayoral Election)</td></tr></table>")
+PAGES[sources.RAC] = (
+    '<div class="event-list"><h2 class="event-list__month">December 2026</h2><a class="event-list__event" href="https://rac-vic.org/events/weekly-meeting/">'
+    '<span class="event-list__day">28</span><span class="event-list__title">Weekly meeting</span><span class="event-list__where-part">6:30 pm – 8:00 pm</span>'
+    '<span class="event-list__where-part">Kathleen Syme Library</span><span class="event-list__also">Also 4 Jan</span></a></div>')
