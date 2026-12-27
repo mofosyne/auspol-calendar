@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T00:44+11:00",
+  "generated": "2026-12-28T06:22+11:00",
   "sources": [
     {
       "id": "greens",
@@ -965,7 +965,7 @@
       "method": "Page text 'NO UPCOMING EVENTS' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "could not be checked",
+      "status": "no events listed",
       "accessibility": "Open: page loads",
       "score": "yellow",
       "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
