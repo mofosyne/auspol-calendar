@@ -2,6 +2,32 @@
 
 Why this project makes the choices it does. The README says how things work; this says what to decide when a new case isn't covered. When a rule here and a convenient shortcut disagree, the rule wins.
 
+## From philosophy to the calendar
+
+Each layer answers one question and hands its answer down. What people find when they use the calendar comes back up.
+
+```mermaid
+flowchart TD
+    P["<b>Philosophy</b><br/>What do we value?<br/>PHILOSOPHY.md"]
+    E["<b>Editorial rules</b><br/>What gets listed, and where does it go?<br/>EDITORIAL.md"]
+    D["<b>Choices as data</b><br/>Which groups, tags and hidden titles?<br/>orgs.rec, parties.rec, tags.rec, hide.txt"]
+    C["<b>Code</b><br/>How is it collected and built?<br/>sources.py, update.py, site_builder.py"]
+    F["<b>The calendar</b><br/>What can I go to?<br/>web page, feeds, poster"]
+    S(["Parties' and groups' own event pages"])
+
+    P -->|values become rules| E
+    E -->|rules become lists and patterns| D
+    D -->|the code reads them| C
+    S -->|events collected| C
+    C -->|builds| F
+    F -.->|gaps and surprises| E
+    F -.->|does it help people take part?| P
+```
+
+One example, top to bottom: we value tending a place (philosophy), so a creek clean-up counts as Tend and thin buckets get new sources first (editorial). A group that runs clean-ups is then added to `orgs.rec` (data), a reader collects its events (code), and someone finds one near them (the calendar). The Tend bucket is still planned.
+
+When something looks wrong on the calendar, fix it in the highest layer that is wrong. A missed event may need only a pattern in `tags.rec`. An event that was sorted as the rules say, but feels wrong, needs a better rule.
+
 ## Who it's for
 
 The aim is a general public resource: a place anyone can use to see what political events are on near them. For now the scope is deliberately personal, built around the maintainer's own interests and Victoria first, because it's easier to test in real life when one person depends on it. Features and sources get proven by actually using them before they're offered to everyone.
