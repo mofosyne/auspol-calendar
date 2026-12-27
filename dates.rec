@@ -219,6 +219,19 @@ kind: sitting
 label: Federal Parliament sits
 source: https://www.pmc.gov.au/resources/parliamentary-sittings
 
+start: 2027-02-02
+end: 2027-02-04
+kind: sitting
+state: VIC
+label: Victorian Parliament sits (Legislative Assembly)
+source: https://www.parliament.vic.gov.au/parliamentary-activity/
+
+start: 2027-02-05
+kind: election
+state: VIC
+label: Knox City Council, Baird Ward by-election (postal voting closes 6 pm)
+source: https://www.vec.vic.gov.au/voting/current-elections/knox-city-council-baird-ward-by-election
+
 start: 2027-05-11
 kind: election
 label: Federal Budget
