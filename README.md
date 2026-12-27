@@ -4,7 +4,7 @@ Keep track of interesting events from all parties and political organisations/ad
 
 A year calendar of political events across Australia, filterable by state (Victoria by default), with `.ics` feeds to subscribe to. Updated daily by a GitHub Actions workflow (the pages that are only watched for changes, weekly). Pushing a change to the page's code or data rebuilds the page from the events already collected, without contacting any site (`python update.py --build-only`).
 
-The rules behind its choices (what gets listed, what is kept, how sources are read) are in [PHILOSOPHY.md](PHILOSOPHY.md).
+The rules behind its choices (what gets listed, what is kept, how sources are read) are in [PHILOSOPHY.md](PHILOSOPHY.md). How parts of it are designed, including what is planned, is in [ARCH.md](ARCH.md).
 
 ## Update it
 
@@ -68,20 +68,6 @@ Any other party with an `events_url` is **watched**: if `empty_text` is set, the
 Each party card also shows a short summary of the party's published policies and a policies link, copied from political-dataset (`analysis/party_overview.yaml`, machine-written there, and `entities/entities.yaml`).
 
 Logos are copied from political-dataset's `logos/`: the versions registered with the Victorian or Australian Electoral Commission. A few federal-only parties use the logo from their own website instead, and some have none yet. Logos of advocacy groups and think tanks come from the group's own website, or Wikimedia where that site blocks automated visits. Each belongs to its party or group and is used only to identify it.
-
-## Civic buckets (planned)
-
-Not built yet: this is the sorting rule for the four buckets in [PHILOSOPHY.md](PHILOSOPHY.md#what-a-healthy-civic-mix-looks-like). Each event would go in one bucket, by what a person would do there. The first match wins:
-
-| Order | Bucket | Events that go in it |
-|---|---|---|
-| 1 | **Decide** | Council meetings, parliamentary hearings, consultations, citizens' and community assemblies, election days |
-| 2 | **Push** | Tagged `rally` or `campaign`, plus doorknocking, flyering, phone banks, stalls, poster runs and banner making (mostly tagged `volunteer` or `groundwork` today) |
-| 3 | **Tend** | Clean-ups, planting, weeding, wildlife surveys, repair cafes, mutual aid, and working bees that aren't for a campaign |
-| 4 | **Learn** | Tagged `talk`, `training` or `conference` |
-| 5 | *Party life* (not a bucket) | Tagged `meeting` or `social` |
-
-Anything left over stays unsorted and visible, so a missed pattern shows up instead of hiding an event. The percentages in PHILOSOPHY.md are a guide for choosing sources; they wouldn't hide, limit or reorder events.
 
 ## Change what shows
 

@@ -45,10 +45,10 @@ The shares are of whatever time someone gives to civic life, not of their life, 
 **What follows for the calendar:**
 
 - Sort events by what a person would *do*, not by who runs them. Doorknocking is Push even when volunteers do it. Party meetings and socials are kept apart, since they mostly serve people already involved.
-- When choosing the next source, favour the thinnest bucket. A rough count by title on 27 December 2026 found 125 upcoming events: about 4 to tend, 11 to learn and almost none to decide. Most of the rest were campaigning, party meetings and socials.
+- When choosing the next source, favour the thinnest bucket.
 - Tend and Decide sources don't need to be political groups. Section 1's test still applies: would the public want to know, and could they attend?
 
-**Not built yet.** The page still filters by the tags in `tags.rec`, where doorknocking counts as `volunteer`. The plan is four bucket filters, then a first source for each thin bucket: Merri Creek Management Committee for Tend, and council meetings (City of Melbourne and Brisbane are listed but have no reader) for Decide. How events would be sorted is in the [README](README.md#civic-buckets-planned).
+How events get sorted into the buckets is in [ARCH.md](ARCH.md#civic-buckets-planned).
 
 ## 1. Publish what the public would want to know
 
