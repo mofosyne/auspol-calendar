@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-27T06:22+11:00",
+  "generated": "2026-12-27T23:43+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -111,6 +111,27 @@
     {
       "name": "Friends of the Earth Melbourne",
       "url": "https://www.melbournefoe.org.au/events"
+    },
+    {
+      "name": "Folio Collective",
+      "url": "https://www.folio.org.au/events"
+    },
+    {
+      "name": "Conversation at the Crossroads",
+      "url": "https://www.crossroadsconversation.com.au/events"
+    },
+    {
+      "name": "Canberra Alliance for Participatory Democracy",
+      "url": "https://canberra-alliance.org.au/events/",
+      "feed": "https://canberra-alliance.org.au/events/?ical=1"
+    },
+    {
+      "name": "Merri Creek Management Committee",
+      "url": "https://mcmc.org.au/news-events/events/"
+    },
+    {
+      "name": "City of Boroondara council meetings",
+      "url": "https://www.boroondara.vic.gov.au/your-council/councillors-and-meetings/council-and-committee-meetings"
     },
     {
       "name": "Gerard Rennick People First",
