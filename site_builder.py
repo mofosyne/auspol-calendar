@@ -246,6 +246,12 @@ def fold(line):
 
 # ---------- page ----------
 
+def coverage(rows, today):
+    """How many of the groups we follow have something coming up, for the note above the calendar."""
+    active = {r["party"] for r in rows if (r["end"] or r["start"])[:10] >= today} & set(PARTIES)
+    return f"{len(active)} of the {len(PARTIES)} parties and groups we follow have upcoming events listed."
+
+
 def page(rows, status, watched, now):
     first = now.date().replace(day=1)
     months = [add_months(first, i) for i in range(12)]
@@ -265,6 +271,7 @@ def page(rows, status, watched, now):
     for key, value in {
         "{{RANGE}}": f"{months[0]:%B %Y} to {months[-1]:%B %Y}",
         "{{WARNING}}": warning,
+        "{{COVERAGE}}": coverage(rows, now.date().isoformat()),
         "{{FILTERS}}": filters(shown),
         "{{TAGS}}": tag_filter(shown),
         "{{BUCKETS}}": bucket_filter(),

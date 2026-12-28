@@ -889,6 +889,12 @@ class Site(unittest.TestCase):
         for need in ('id="custom"', '"tagGroups"', '"groups"', '"kd"', '"ln"', "saveUrl", "filterNote", "seriesOf"):
             self.assertIn(need, page)
 
+    def test_coverage_note_counts_groups_with_upcoming_events(self):
+        from parties import PARTIES
+        rows = [{"party": "greens", "start": "2027-01-10T18:00", "end": ""}, {"party": "greens", "start": "2027-01-11", "end": ""},
+                {"party": "fusion", "start": "2026-12-01", "end": ""}, {"party": "labor", "start": "2026-12-20", "end": "2026-12-29"}]
+        self.assertTrue(site_builder.coverage(rows, "2026-12-28").startswith(f"2 of the {len(PARTIES)} "))
+
     def test_groups_page_lists_each_group_with_its_next_events_and_a_feed(self):
         import groups
         from parties import PARTIES
