@@ -7,7 +7,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:boroondara-urban-planning-delegated-committee-meeting-1-february-2027@a
  uspol-calendar
-DTSTAMP:20261228T041421Z
+DTSTAMP:20261228T041446Z
 DTSTART:20270201T073000Z
 SUMMARY:Urban Planning Delegated Committee Meeting (City of Boroondara coun
  cil meetings)
@@ -21,7 +21,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:boroondara-services-delegated-committee-meeting-8-february-2027@auspol-
  calendar
-DTSTAMP:20261228T041421Z
+DTSTAMP:20261228T041446Z
 DTSTART:20270208T073000Z
 SUMMARY:Services Delegated Committee Meeting (City of Boroondara council me
  etings)
@@ -35,7 +35,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:boroondara-urban-planning-delegated-committee-meeting-15-february-2027@
  auspol-calendar
-DTSTAMP:20261228T041421Z
+DTSTAMP:20261228T041446Z
 DTSTART:20270215T073000Z
 SUMMARY:Urban Planning Delegated Committee Meeting (City of Boroondara coun
  cil meetings)
@@ -48,7 +48,7 @@ URL:https://www.boroondara.vic.gov.au/events/urban-planning-delegated-commi
 END:VEVENT
 BEGIN:VEVENT
 UID:boroondara-council-meeting-22-february-2027@auspol-calendar
-DTSTAMP:20261228T041421Z
+DTSTAMP:20261228T041446Z
 DTSTART:20270222T073000Z
 SUMMARY:Council Meeting (City of Boroondara council meetings)
 LOCATION:Camberwell
