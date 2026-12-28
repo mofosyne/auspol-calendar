@@ -2,7 +2,7 @@
 <opml version="2.0">
 <head>
 <title>Political events, Australia</title>
-<dateModified>Mon, 28 Dec 2026 09:10:01 +1100</dateModified>
+<dateModified>Mon, 28 Dec 2026 14:37:21 +1100</dateModified>
 </head>
 <body>
 <outline text="Our feeds">
@@ -108,6 +108,8 @@
 <outline type="link" text="Parliament of Australia committee hearings" url="https://www.aph.gov.au/Parliamentary_Business/Committees/Upcoming_hearings"/>
 <outline type="link" text="Landcare Victoria" url="https://landcarevic.org.au/events"/>
 <outline type="link" text="Clean Up Australia" url="https://www.cleanup.org.au/get-involved"/>
+<outline type="link" text="Readings" url="https://www.readings.com.au/events"/>
+<outline type="link" text="Melbourne School of Continental Philosophy" url="https://mscp.org.au/events"/>
 </outline>
 </body>
 </opml>

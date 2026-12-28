@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T09:10+11:00",
+ "generated": "2026-12-28T14:37+11:00",
  "events": [
   {
    "state": "VIC",
@@ -748,6 +748,23 @@
    "found_at": "",
    "first_seen": "2026-12-21",
    "last_seen": "2026-12-24"
+  },
+  {
+   "party": "mscp",
+   "title": "Philosophy course begins: Phenomenology and the Power of Protest (five Fridays, paid)",
+   "start": "2027-01-08T18:30",
+   "end": "",
+   "place": "Brunswick",
+   "venue": "",
+   "url": "https://mscp.org.au/courses/summer-school-2027",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://mscp.org.au/courses/summer-school-2027",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-08-12",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "VIC",
@@ -2178,6 +2195,23 @@
    "last_seen": "2026-12-24"
   },
   {
+   "party": "readings",
+   "title": "Book launch: Decolonizing Solidarity, with Clare Land, Gary Foley and Robbie Thorpe",
+   "start": "2027-01-29T18:00",
+   "end": "",
+   "place": "Carlton",
+   "venue": "",
+   "url": "https://www.readings.com.au/events/clare-land-decolonizing-solidarity",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://www.readings.com.au/events/clare-land-decolonizing-solidarity",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-29-7",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "NSW",
    "uid": "greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-the-south-coast",
    "source": "greens",
@@ -2535,6 +2569,23 @@
    "last_seen": "2026-12-28"
   },
   {
+   "party": "readings",
+   "title": "Book launch: Confronting Australia's Childcare Crisis, by Andrew Scott",
+   "start": "2027-02-02T18:00",
+   "end": "",
+   "place": "Carlton",
+   "venue": "",
+   "url": "https://www.readings.com.au/events/book-launch-professor-andrew-scott",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://www.readings.com.au/events/book-launch-professor-andrew-scott",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-02-02-8",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "online",
    "uid": "vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from-tasmania-s-grasslands-2027-02-02",
    "source": "vnpa",
@@ -2567,6 +2618,23 @@
    "found_at": "",
    "first_seen": "2026-12-23",
    "last_seen": "2026-12-24"
+  },
+  {
+   "party": "readings",
+   "title": "Book launch: Migrants Ate My Real Estate and Other Myths, by Adam Khaze with Ben Law",
+   "start": "2027-02-03T18:00",
+   "end": "",
+   "place": "Carlton",
+   "venue": "",
+   "url": "https://www.readings.com.au/events/adam-khaze-with-ben-law",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://www.readings.com.au/events/adam-khaze-with-ben-law",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-02-03-9",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "NSW",
@@ -3164,6 +3232,23 @@
    "last_seen": "2026-12-26"
   },
   {
+   "party": "readings",
+   "title": "Author talk: Jennifer Robinson on Australia and West Papua",
+   "start": "2027-02-24T18:15",
+   "end": "",
+   "place": "Carlton",
+   "venue": "",
+   "url": "https://www.readings.com.au/events/jennifer-robinson-in-conversation---1",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://www.readings.com.au/events/jennifer-robinson-in-conversation---1",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-02-24-10",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "NSW",
    "uid": "greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027",
    "source": "greenleft",
@@ -3366,6 +3451,23 @@
    "found_at": "",
    "first_seen": "2026-12-24",
    "last_seen": "2026-12-24"
+  },
+  {
+   "party": "readings",
+   "title": "Author talk: Christos Tsiolkas on multicultural Australia",
+   "start": "2027-03-15T18:00",
+   "end": "",
+   "place": "Carlton",
+   "venue": "",
+   "url": "https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-australia",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-australia",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-03-15-11",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "QLD",

@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-28T09:10+11:00",
+  "generated": "2026-12-28T14:37+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -418,6 +418,14 @@
     {
       "name": "Clean Up Australia",
       "url": "https://www.cleanup.org.au/get-involved"
+    },
+    {
+      "name": "Readings",
+      "url": "https://www.readings.com.au/events"
+    },
+    {
+      "name": "Melbourne School of Continental Philosophy",
+      "url": "https://mscp.org.au/events"
     }
   ]
 }

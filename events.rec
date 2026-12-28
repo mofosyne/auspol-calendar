@@ -535,6 +535,17 @@ url: https://www.greenleft.org.au/2027-01/event/21st-socialist-alliance-national
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: manual-2027-01-08-12
+source: manual
+party: mscp
+lean: unplaced
+title: Philosophy course begins: Phenomenology and the Power of Protest (five Fridays, paid)
+start: 2027-01-08T18:30
+place: Brunswick
+state: VIC
+url: https://mscp.org.au/courses/summer-school-2027
+found_at: https://mscp.org.au/courses/summer-school-2027
+
 uid: beach-3182-st-kilda-at-st-kilda-pier-rr-2027-01-09
 source: beach
 party: beach-patrol
@@ -1549,6 +1560,17 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26511&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: manual-2027-01-29-7
+source: manual
+party: readings
+lean: unplaced
+title: Book launch: Decolonizing Solidarity, with Clare Land, Gary Foley and Robbie Thorpe
+start: 2027-01-29T18:00
+place: Carlton
+state: VIC
+url: https://www.readings.com.au/events/clare-land-decolonizing-solidarity
+found_at: https://www.readings.com.au/events/clare-land-decolonizing-solidarity
+
 uid: greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-the-south-coast
 source: greens
 party: greens
@@ -1803,6 +1825,17 @@ url: https://rac-vic.org/events/weekly-organising-meeting/
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
+uid: manual-2027-02-02-8
+source: manual
+party: readings
+lean: unplaced
+title: Book launch: Confronting Australia's Childcare Crisis, by Andrew Scott
+start: 2027-02-02T18:00
+place: Carlton
+state: VIC
+url: https://www.readings.com.au/events/book-launch-professor-andrew-scott
+found_at: https://www.readings.com.au/events/book-launch-professor-andrew-scott
+
 uid: vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from-tasmania-s-grasslands-2027-02-02
 source: vnpa
 party: vnpa
@@ -1826,6 +1859,17 @@ state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26449&reset=1
 first_seen: 2026-12-23
 last_seen: 2026-12-24
+
+uid: manual-2027-02-03-9
+source: manual
+party: readings
+lean: unplaced
+title: Book launch: Migrants Ate My Real Estate and Other Myths, by Adam Khaze with Ben Law
+start: 2027-02-03T18:00
+place: Carlton
+state: VIC
+url: https://www.readings.com.au/events/adam-khaze-with-ben-law
+found_at: https://www.readings.com.au/events/adam-khaze-with-ben-law
 
 uid: greens-civicrm/event/register-2027-02-04-fancy-fundraiser
 source: greens
@@ -2254,6 +2298,17 @@ url: https://pwd.org.au/event/pwda-healthy-relationships-workshop-wollongong/
 first_seen: 2026-12-26
 last_seen: 2026-12-26
 
+uid: manual-2027-02-24-10
+source: manual
+party: readings
+lean: unplaced
+title: Author talk: Jennifer Robinson on Australia and West Papua
+start: 2027-02-24T18:15
+place: Carlton
+state: VIC
+url: https://www.readings.com.au/events/jennifer-robinson-in-conversation---1
+found_at: https://www.readings.com.au/events/jennifer-robinson-in-conversation---1
+
 uid: greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027
 source: greenleft
 party: socialist-alliance
@@ -2399,6 +2454,17 @@ state: VIC
 url: https://www.melbournefoe.org.au/climate_adaptation_fair_2027
 first_seen: 2026-12-24
 last_seen: 2026-12-24
+
+uid: manual-2027-03-15-11
+source: manual
+party: readings
+lean: unplaced
+title: Author talk: Christos Tsiolkas on multicultural Australia
+start: 2027-03-15T18:00
+place: Carlton
+state: VIC
+url: https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-australia
+found_at: https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-australia
 
 uid: pf-people-first-event-chris-reynolds-and-deb-yule-as-speakers-2027-03-20
 source: pfirst
