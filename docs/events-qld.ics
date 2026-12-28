@@ -4,9 +4,40 @@ PRODID:-//auspol-calendar//EN
 X-WR-CALNAME:Australian political events (Queensland)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
+UID:manual-2027-01-02-14@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270102T000000Z
+SUMMARY:Toowoomba Wall of Tears Artwork Exhibition (Amnesty International A
+ ustralia)
+LOCATION:Toowoomba
+CATEGORIES:civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/amnesty-international-cairns-gi
+ muy-group/toowoomba_wall_of_tears_artwork_exhibition\nFound at https://act
+ ivism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wa
+ ll_of_tears_artwork_exhibition
+URL:https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-grou
+ p/toowoomba_wall_of_tears_artwork_exhibition
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-01-05-15@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270105T010000Z
+SUMMARY:Sunshine Coast: Wall of Tears Artwork Exhibition (Amnesty Internati
+ onal Australia)
+LOCATION:Nambour
+CATEGORIES:civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/amnesty-international-cairns-gi
+ muy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for
+ _details\nFound at https://activism.amnesty.org.au/amnesty-international-c
+ airns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_po
+ ster_for_details
+URL:https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-grou
+ p/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details
+END:VEVENT
+BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-eve
  ning@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270107T080000Z
 SUMMARY:2027 Activism Goal Setting Evening (Australian Greens)
 LOCATION:Aitkenvale
@@ -16,9 +47,24 @@ URL:https://contact-qld.greens.org.au/civicrm/event/register?id=26515&reset
  =1
 END:VEVENT
 BEGIN:VEVENT
+UID:manual-2027-01-16-16@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270116T000000Z
+SUMMARY:Amnesty International Carseldine Markets Stall (Amnesty Internation
+ al Australia)
+LOCATION:Carseldine
+CATEGORIES:groundwork,volunteer,civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/magandjin-brisbane-climate-acti
+ on-group/amnesty_international_carseldine_markets_stall\nFound at https://
+ activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_in
+ ternational_carseldine_markets_stall
+URL:https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group
+ /amnesty_international_carseldine_markets_stall
+END:VEVENT
+BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-
  in-the-park@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270117T050000Z
 SUMMARY:Brisbane Federal Campaign: BBQ in the park! (Australian Greens)
 LOCATION:Alderley
@@ -31,7 +77,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -41,7 +87,7 @@ URL:https://www.victoriangreens.org/blak-greens-january-meeting
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-benarrawa-survival-day-2027-01-26@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270125T211500Z
 SUMMARY:Benarrawa Survival Day (ANTAR (26 January events))
 LOCATION:Graceville
@@ -52,7 +98,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from
  -tasmania-s-grasslands-2027-02-02@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270202T073000Z
 SUMMARY:Grassy Talk 44 - Where the wild grazers and diggers are: lessons fr
  om Tasmania’s grasslands (Victorian National Parks Association)
@@ -68,7 +114,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-3-2027-02-17@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270217T020000Z
 DTEND:20270217T030000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -82,7 +128,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-feb-evening-2027-02-18@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270218T070000Z
 DTEND:20270218T080000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -96,7 +142,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
  ting@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270221T040000Z
 SUMMARY:★ Queer Greens General Meeting (Australian Greens)
 PRIORITY:1

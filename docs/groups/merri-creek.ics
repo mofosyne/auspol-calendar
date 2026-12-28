@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (Merri Creek Management Committee)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:merri-coburg-merri-creek-litter-crew-2027-02-07@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270206T230000Z
 DTEND:20270207T010000Z
 SUMMARY:Coburg North Merri Creek Litter Crew (Merri Creek Management Commit
@@ -18,7 +18,7 @@ URL:https://mcmc.org.au/news-events/events/coburg-merri-creek-litter-crew/
 END:VEVENT
 BEGIN:VEVENT
 UID:merri-fomc-wednesday-volunteers-2-2027-02-24@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270223T225000Z
 DTEND:20270224T010000Z
 SUMMARY:FoMC Wednesday Volunteers (Merri Creek Management Committee)
@@ -30,7 +30,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:merri-hillcroft-park-sketching-and-weeding-raiselysite-com-2027-02-28@a
  uspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Kick Off 2027 at Hillcroft Park: Sketching\, Weeding & Morning Tea 
@@ -41,7 +41,7 @@ URL:https://hillcroft-park-sketching-and-weeding.raiselysite.com/
 END:VEVENT
 BEGIN:VEVENT
 UID:merri-north-coburg-merri-creek-litter-crew-2-2027-03-07@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270306T230000Z
 DTEND:20270307T010000Z
 SUMMARY:Coburg North Merri Creek Litter Crew (Merri Creek Management Commit
@@ -56,7 +56,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:merri-ngarri-djarrang-reservoir-community-litter-clean-up-raiselysite-c
  om-2027-03-14@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:ngarri-djarrang (Central Creek Reservoir) Community Litter Clean-up
@@ -69,7 +69,7 @@ URL:https://ngarri-djarrang-reservoir-community-litter-clean-up.raiselysite
 END:VEVENT
 BEGIN:VEVENT
 UID:merri-fomc-wednesday-volunteers-2027-03-24@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270323T225000Z
 DTEND:20270324T010000Z
 SUMMARY:FoMC Wednesday Volunteers (Merri Creek Management Committee)
@@ -80,7 +80,7 @@ URL:https://mcmc.org.au/news-events/events/fomc-wednesday-volunteers/
 END:VEVENT
 BEGIN:VEVENT
 UID:merri-coburg-merri-creek-litter-crew-3-2027-04-04@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270404T000000Z
 DTEND:20270404T020000Z
 SUMMARY:Coburg North Merri Creek Litter Crew (Merri Creek Management Commit
@@ -94,7 +94,7 @@ URL:https://mcmc.org.au/news-events/events/coburg-merri-creek-litter-crew-3
 END:VEVENT
 BEGIN:VEVENT
 UID:merri-fomc-wednesday-volunteers-3-2027-04-28@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270427T235000Z
 DTEND:20270428T020000Z
 SUMMARY:FoMC Wednesday Volunteers (Merri Creek Management Committee)

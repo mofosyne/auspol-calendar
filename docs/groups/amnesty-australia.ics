@@ -1,0 +1,82 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Amnesty International Australia)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:manual-2027-01-02-14@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270102T000000Z
+SUMMARY:Toowoomba Wall of Tears Artwork Exhibition (Amnesty International A
+ ustralia)
+LOCATION:Toowoomba
+CATEGORIES:civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/amnesty-international-cairns-gi
+ muy-group/toowoomba_wall_of_tears_artwork_exhibition\nFound at https://act
+ ivism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wa
+ ll_of_tears_artwork_exhibition
+URL:https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-grou
+ p/toowoomba_wall_of_tears_artwork_exhibition
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-01-05-15@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270105T010000Z
+SUMMARY:Sunshine Coast: Wall of Tears Artwork Exhibition (Amnesty Internati
+ onal Australia)
+LOCATION:Nambour
+CATEGORIES:civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/amnesty-international-cairns-gi
+ muy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for
+ _details\nFound at https://activism.amnesty.org.au/amnesty-international-c
+ airns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_po
+ ster_for_details
+URL:https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-grou
+ p/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-01-16-16@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270116T000000Z
+SUMMARY:Amnesty International Carseldine Markets Stall (Amnesty Internation
+ al Australia)
+LOCATION:Carseldine
+CATEGORIES:groundwork,volunteer,civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/magandjin-brisbane-climate-acti
+ on-group/amnesty_international_carseldine_markets_stall\nFound at https://
+ activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_in
+ ternational_carseldine_markets_stall
+URL:https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group
+ /amnesty_international_carseldine_markets_stall
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-01-17-17@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270117T000000Z
+SUMMARY:Amnesty International Midsumma Festival Stall (Amnesty Internationa
+ l Australia)
+LOCATION:Melbourne
+CATEGORIES:groundwork,volunteer,pride,civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/activism-leadership-committee-v
+ ic-8683/amnesty_international_midsumma_festival_stall\nFound at https://ac
+ tivism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_inter
+ national_midsumma_festival_stall
+URL:https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/
+ amnesty_international_midsumma_festival_stall
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-01-26-18@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270125T230000Z
+SUMMARY:Amnesty Contingent to Naarm (Melbourne) Invasion/Survival Day 2027 
+ (Amnesty International Australia)
+LOCATION:Melbourne
+CATEGORIES:rally,civil-liberties
+DESCRIPTION:https://activism.amnesty.org.au/amnesty-movement/amnesty_contin
+ gent_to_naarm_melbourne_invasion_survival_day_2027\nFound at https://activ
+ ism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_
+ invasion_survival_day_2027
+URL:https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_
+ naarm_melbourne_invasion_survival_day_2027
+END:VEVENT
+END:VCALENDAR

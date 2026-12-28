@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2026-12-28T22:51+11:00",
+  "generated": "2026-12-28T22:57+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -289,7 +289,7 @@
     },
     {
       "name": "Australian Industry Group",
-      "url": "https://www.aigroup.com.au/events/"
+      "url": "https://www.australianindustrygroup.com.au/training-and-events/event-calendar/"
     },
     {
       "name": "Victorian Chamber of Commerce and Industry",
@@ -301,11 +301,11 @@
     },
     {
       "name": "Minerals Council of Australia",
-      "url": "https://minerals.org.au/events/"
+      "url": "https://minerals.org.au/about/events/"
     },
     {
       "name": "Property Council of Australia",
-      "url": "https://www.propertycouncil.com.au/events"
+      "url": "https://www.propertycouncil.com.au/events-schedule"
     },
     {
       "name": "Victorian Farmers Federation",
@@ -317,7 +317,7 @@
     },
     {
       "name": "Lions Australia",
-      "url": "https://www.lions.org.au/events"
+      "url": "https://lionsclubs.org.au/events/"
     },
     {
       "name": "Executive Council of Australian Jewry",
@@ -325,7 +325,7 @@
     },
     {
       "name": "Local Government NSW",
-      "url": "https://lgnsw.org.au/events"
+      "url": "https://lgnsw.org.au/Public/Events/Events.aspx"
     },
     {
       "name": "Municipal Association of Victoria",
@@ -333,11 +333,11 @@
     },
     {
       "name": "Australian Conservation Foundation",
-      "url": "https://www.acf.org.au/events"
+      "url": "https://community.acf.org.au/events"
     },
     {
       "name": "The Wilderness Society",
-      "url": "https://www.wilderness.org.au/events"
+      "url": "https://wilderness.nationbuilder.com/"
     },
     {
       "name": "Liberty Victoria",
@@ -349,11 +349,11 @@
     },
     {
       "name": "Amnesty International Australia",
-      "url": "https://www.amnesty.org.au/events"
+      "url": "https://activism.amnesty.org.au/events"
     },
     {
       "name": "Sporting Shooters' Association of Australia",
-      "url": "https://www.ssaa.org.au/events"
+      "url": "https://www.ssaa.org.au/disciplines/events/"
     },
     {
       "name": "Equality Australia",
@@ -381,7 +381,7 @@
     },
     {
       "name": "Media, Entertainment and Arts Alliance",
-      "url": "https://www.meaa.org/events"
+      "url": "https://www.meaa.org/Public/NEWS_EVENTS/Events_and_Training/Public/Contents/NEWS_EVENT/events_and_training.aspx"
     },
     {
       "name": "Australians for War Powers Reform",

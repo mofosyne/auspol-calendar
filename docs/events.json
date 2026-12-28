@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T22:51+11:00",
+ "generated": "2026-12-28T22:57+11:00",
  "events": [
   {
    "state": "VIC",
@@ -495,6 +495,23 @@
    "last_seen": "2026-12-28"
   },
   {
+   "party": "amnesty-australia",
+   "title": "Toowoomba Wall of Tears Artwork Exhibition",
+   "start": "2027-01-02T10:00",
+   "end": "",
+   "place": "Toowoomba",
+   "venue": "",
+   "url": "https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wall_of_tears_artwork_exhibition",
+   "state": "QLD",
+   "importance": "",
+   "found_at": "https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wall_of_tears_artwork_exhibition",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-02-14",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "VIC",
    "uid": "beach-3198-seaford-at-long-island-11am-2027-01-02",
    "source": "beach",
@@ -595,6 +612,23 @@
    "found_at": "",
    "first_seen": "2026-12-21",
    "last_seen": "2026-12-24"
+  },
+  {
+   "party": "amnesty-australia",
+   "title": "Sunshine Coast: Wall of Tears Artwork Exhibition",
+   "start": "2027-01-05T11:00",
+   "end": "",
+   "place": "Nambour",
+   "venue": "",
+   "url": "https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details",
+   "state": "QLD",
+   "importance": "",
+   "found_at": "https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-05-15",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "NSW",
@@ -1328,6 +1362,23 @@
    "last_seen": "2026-12-28"
   },
   {
+   "party": "amnesty-australia",
+   "title": "Amnesty International Carseldine Markets Stall",
+   "start": "2027-01-16T10:00",
+   "end": "",
+   "place": "Carseldine",
+   "venue": "",
+   "url": "https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_international_carseldine_markets_stall",
+   "state": "QLD",
+   "importance": "",
+   "found_at": "https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_international_carseldine_markets_stall",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-16-16",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "VIC",
    "uid": "greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-region-greens-summer-catch-up",
    "source": "greens",
@@ -1581,6 +1632,23 @@
    "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
+  },
+  {
+   "party": "amnesty-australia",
+   "title": "Amnesty International Midsumma Festival Stall",
+   "start": "2027-01-17T11:00",
+   "end": "",
+   "place": "Melbourne",
+   "venue": "",
+   "url": "https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_international_midsumma_festival_stall",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_international_midsumma_festival_stall",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-17-17",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "QLD",
@@ -2111,6 +2179,23 @@
   },
   {
    "party": "australian-christians",
+   "title": "AC South Metro Branches: Australia Day Family Celebration",
+   "start": "2027-01-26T08:30",
+   "end": "",
+   "place": "Manning",
+   "venue": "",
+   "url": "https://www.australianchristians.org.au/events/",
+   "state": "WA",
+   "importance": "",
+   "found_at": "https://www.australianchristians.org.au/events/",
+   "source": "manual",
+   "lean": "right",
+   "uid": "manual-2027-01-26-22",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
+   "party": "australian-christians",
    "title": "Australia Day family celebration and 2027 launch",
    "start": "2027-01-26T08:30",
    "end": "2027-01-26T11:30",
@@ -2176,6 +2261,23 @@
    "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
+  },
+  {
+   "party": "amnesty-australia",
+   "title": "Amnesty Contingent to Naarm (Melbourne) Invasion/Survival Day 2027",
+   "start": "2027-01-26T10:00",
+   "end": "",
+   "place": "Melbourne",
+   "venue": "",
+   "url": "https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-26-18",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "SA",
@@ -2448,6 +2550,23 @@
    "found_at": "",
    "first_seen": "2026-12-21",
    "last_seen": "2026-12-24"
+  },
+  {
+   "party": "vthc",
+   "title": "Midsumma Pride March 2027: Union Contingent",
+   "start": "2027-01-31T09:30",
+   "end": "",
+   "place": "Melbourne",
+   "venue": "",
+   "url": "https://events.weareunion.org.au/",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://events.weareunion.org.au/",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-31-19",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "WA",
@@ -2737,6 +2856,23 @@
    "found_at": "",
    "first_seen": "2026-12-26",
    "last_seen": "2026-12-26"
+  },
+  {
+   "party": "vthc",
+   "title": "Extreme Heat @ Work: Melbourne Emergency Town Hall",
+   "start": "2027-02-04T18:00",
+   "end": "",
+   "place": "Melbourne",
+   "venue": "",
+   "url": "https://events.weareunion.org.au/",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://events.weareunion.org.au/",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-02-04-20",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "party": "vthc",
@@ -3147,6 +3283,23 @@
    "last_seen": "2026-12-28"
   },
   {
+   "party": "cpac-australia",
+   "title": "CPAC WA 2027",
+   "start": "2027-02-20T08:45",
+   "end": "",
+   "place": "Perth",
+   "venue": "",
+   "url": "https://www.cpac.network/event",
+   "state": "WA",
+   "importance": "",
+   "found_at": "https://www.cpac.network/event",
+   "source": "manual",
+   "lean": "right",
+   "uid": "manual-2027-02-20-23",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "VIC",
    "uid": "greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival",
    "source": "greens",
@@ -3315,6 +3468,23 @@
    "found_at": "",
    "first_seen": "2026-12-21",
    "last_seen": "2026-12-24"
+  },
+  {
+   "party": "vthc",
+   "title": "Extreme Heat @ Work: Greater Geelong Emergency Town Hall",
+   "start": "2027-02-25T18:00",
+   "end": "",
+   "place": "Geelong",
+   "venue": "",
+   "url": "https://events.weareunion.org.au/",
+   "state": "VIC",
+   "importance": "",
+   "found_at": "https://events.weareunion.org.au/",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-02-25-21",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "party": "vthc",

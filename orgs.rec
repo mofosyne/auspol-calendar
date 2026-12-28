@@ -316,7 +316,7 @@ name: Australian Industry Group
 lean: unplaced
 lean_basis: An industry body that represents its members, not a party line
 website: https://www.aigroup.com.au
-events_url: https://www.aigroup.com.au/events/
+events_url: https://www.australianindustrygroup.com.au/training-and-events/event-calendar/
 checked: 2026-12-25
 about: An employer association for manufacturers and other industries, running policy forums and member events.
 topic: business
@@ -346,7 +346,7 @@ name: Minerals Council of Australia
 lean: unplaced
 lean_basis: An industry body that represents its members, not a party line
 website: https://minerals.org.au
-events_url: https://minerals.org.au/events/
+events_url: https://minerals.org.au/about/events/
 checked: 2026-12-25
 about: The national industry body for mining and minerals companies.
 topic: business
@@ -356,7 +356,7 @@ name: Property Council of Australia
 lean: unplaced
 lean_basis: An industry body that represents its members, not a party line
 website: https://www.propertycouncil.com.au
-events_url: https://www.propertycouncil.com.au/events
+events_url: https://www.propertycouncil.com.au/events-schedule
 checked: 2026-12-25
 about: The national industry body for property owners, developers and investors.
 topic: business
@@ -377,6 +377,7 @@ lean: unplaced
 lean_basis: An industry body that represents its members, not a party line
 website: https://www.nswfarmers.org.au
 events_url: https://www.nswfarmers.org.au/events
+empty_text: There are no records.
 checked: 2026-12-25
 about: New South Wales' peak farming body, with branch and policy events across the state.
 topic: farming
@@ -386,7 +387,7 @@ name: Lions Australia
 lean: unplaced
 lean_basis: A community service club, not a political group
 website: https://www.lions.org.au
-events_url: https://www.lions.org.au/events
+events_url: https://lionsclubs.org.au/events/
 checked: 2026-12-25
 about: A community service club network running local fundraising and community events.
 topic: community
@@ -406,7 +407,7 @@ name: Local Government NSW
 lean: unplaced
 lean_basis: A body representing councils, not a party line
 website: https://lgnsw.org.au
-events_url: https://lgnsw.org.au/events
+events_url: https://lgnsw.org.au/Public/Events/Events.aspx
 checked: 2026-12-25
 about: The peak body for NSW councils, running conferences and training for councillors.
 topic: local-government
@@ -426,7 +427,7 @@ name: Australian Conservation Foundation
 lean: unplaced
 lean_basis: A single-issue environmental charity, not placed on left or right
 website: https://www.acf.org.au
-events_url: https://www.acf.org.au/events
+events_url: https://community.acf.org.au/events
 checked: 2026-12-25
 about: A national environmental advocacy charity campaigning on climate, nature and pollution.
 topic: climate
@@ -436,7 +437,7 @@ name: The Wilderness Society
 lean: unplaced
 lean_basis: A single-issue environmental group, not placed on left or right
 website: https://www.wilderness.org.au
-events_url: https://www.wilderness.org.au/events
+events_url: https://wilderness.nationbuilder.com/
 checked: 2026-12-25
 about: An environmental campaign group working to protect forests, rivers and wild places.
 topic: climate
@@ -457,6 +458,7 @@ lean: unplaced
 lean_basis: A civil liberties group, not placed on left or right
 website: https://www.nswccl.org.au
 events_url: https://www.nswccl.org.au/events
+empty_text: No nswccl events yet.
 checked: 2026-12-25
 about: A New South Wales civil liberties group campaigning on rights and freedoms.
 topic: civil-liberties
@@ -466,7 +468,7 @@ name: Amnesty International Australia
 lean: unplaced
 lean_basis: A human rights charity, not placed on left or right
 website: https://www.amnesty.org.au
-events_url: https://www.amnesty.org.au/events
+events_url: https://activism.amnesty.org.au/events
 checked: 2026-12-25
 about: The Australian section of the global human rights movement.
 topic: civil-liberties
@@ -476,7 +478,7 @@ name: Sporting Shooters' Association of Australia
 lean: unplaced
 lean_basis: A single-issue membership body, not placed on left or right
 website: https://www.ssaa.org.au
-events_url: https://www.ssaa.org.au/events
+events_url: https://www.ssaa.org.au/disciplines/events/
 checked: 2026-12-25
 about: A national body for sport and recreational shooters, advocating on firearms law.
 topic: campaigning
@@ -497,6 +499,7 @@ lean: unplaced
 lean_basis: Describes itself as non-partisan
 website: https://www.wel.org.au
 events_url: https://www.wel.org.au/events
+empty_text: No events yet.
 checked: 2026-12-25
 about: A non-partisan feminist group lobbying for women's rights in public life since 1972.
 topic: campaigning
@@ -527,6 +530,7 @@ lean: unplaced
 lean_basis: An anti-corruption body, not placed on left or right
 website: https://transparency.org.au
 events_url: https://transparency.org.au/events
+empty_text: There are currently no upcoming events.
 checked: 2026-12-25
 about: The Australian chapter of the global anti-corruption movement.
 topic: democracy
@@ -556,7 +560,7 @@ name: Media, Entertainment and Arts Alliance
 lean: unplaced
 lean_basis: A union representing its members, not a party line
 website: https://www.meaa.org
-events_url: https://www.meaa.org/events
+events_url: https://www.meaa.org/Public/NEWS_EVENTS/Events_and_Training/Public/Contents/NEWS_EVENT/events_and_training.aspx
 checked: 2026-12-25
 about: The union and professional association for journalists, performers and other media workers.
 topic: unions

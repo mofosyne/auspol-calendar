@@ -354,6 +354,17 @@ url: https://www.beachpatrol.com.au/event/3941-rye-at-rye-yacht-club/
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
+uid: manual-2027-01-02-14
+source: manual
+party: amnesty-australia
+lean: unplaced
+title: Toowoomba Wall of Tears Artwork Exhibition
+start: 2027-01-02T10:00
+place: Toowoomba
+state: QLD
+url: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wall_of_tears_artwork_exhibition
+found_at: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wall_of_tears_artwork_exhibition
+
 uid: beach-3198-seaford-at-long-island-11am-2027-01-02
 source: beach
 party: beach-patrol
@@ -426,6 +437,17 @@ state: VIC
 url: https://www.victoriansocialists.org.au/events/4043
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: manual-2027-01-05-15
+source: manual
+party: amnesty-australia
+lean: unplaced
+title: Sunshine Coast: Wall of Tears Artwork Exhibition
+start: 2027-01-05T11:00
+place: Nambour
+state: QLD
+url: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details
+found_at: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details
 
 uid: greens-civicrm/event/register-2027-01-05-greens-phonebank-pub-trivia
 source: greens
@@ -944,6 +966,17 @@ url: https://www.beachpatrol.com.au/event/3190-highett-at-highett-shops-highett-
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
+uid: manual-2027-01-16-16
+source: manual
+party: amnesty-australia
+lean: unplaced
+title: Amnesty International Carseldine Markets Stall
+start: 2027-01-16T10:00
+place: Carseldine
+state: QLD
+url: https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_international_carseldine_markets_stall
+found_at: https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_international_carseldine_markets_stall
+
 uid: greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-region-greens-summer-catch-up
 source: greens
 party: greens
@@ -1120,6 +1153,17 @@ state: VIC
 url: https://www.victoriangreens.org/yarra-river-cleanup-and-barbecue
 first_seen: 2026-12-28
 last_seen: 2026-12-28
+
+uid: manual-2027-01-17-17
+source: manual
+party: amnesty-australia
+lean: unplaced
+title: Amnesty International Midsumma Festival Stall
+start: 2027-01-17T11:00
+place: Melbourne
+state: VIC
+url: https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_international_midsumma_festival_stall
+found_at: https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_international_midsumma_festival_stall
 
 uid: greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-in-the-park
 source: greens
@@ -1494,6 +1538,17 @@ url: https://www.australiaday.com.au/whats-on/wugulora-morning-ceremony/
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
+uid: manual-2027-01-26-22
+source: manual
+party: australian-christians
+lean: right
+title: AC South Metro Branches: Australia Day Family Celebration
+start: 2027-01-26T08:30
+place: Manning
+state: WA
+url: https://www.australianchristians.org.au/events/
+found_at: https://www.australianchristians.org.au/events/
+
 uid: manual-2027-01-26-6
 source: manual
 party: australian-christians
@@ -1546,6 +1601,17 @@ state: VIC
 url: https://www.onlymelbourne.com.au/invasion-day-rally
 first_seen: 2026-12-28
 last_seen: 2026-12-28
+
+uid: manual-2027-01-26-18
+source: manual
+party: amnesty-australia
+lean: unplaced
+title: Amnesty Contingent to Naarm (Melbourne) Invasion/Survival Day 2027
+start: 2027-01-26T10:00
+place: Melbourne
+state: VIC
+url: https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027
+found_at: https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027
 
 uid: antar-survival-day-sa-2027-2027-01-26
 source: antar
@@ -1742,6 +1808,17 @@ state: VIC
 url: https://www.victoriangreens.org/midsumma-march
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: manual-2027-01-31-19
+source: manual
+party: vthc
+lean: unplaced
+title: Midsumma Pride March 2027: Union Contingent
+start: 2027-01-31T09:30
+place: Melbourne
+state: VIC
+url: https://events.weareunion.org.au/
+found_at: https://events.weareunion.org.au/
 
 uid: greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford
 source: greens
@@ -1948,6 +2025,17 @@ state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26530&reset=1
 first_seen: 2026-12-26
 last_seen: 2026-12-26
+
+uid: manual-2027-02-04-20
+source: manual
+party: vthc
+lean: unplaced
+title: Extreme Heat @ Work: Melbourne Emergency Town Hall
+start: 2027-02-04T18:00
+place: Melbourne
+state: VIC
+url: https://events.weareunion.org.au/
+found_at: https://events.weareunion.org.au/
 
 uid: manual-2027-02-04-3
 source: manual
@@ -2242,6 +2330,17 @@ found_at: https://www.cpac.network/event/cpac-wa-2027-6
 first_seen: 2026-12-24
 last_seen: 2026-12-28
 
+uid: manual-2027-02-20-23
+source: manual
+party: cpac-australia
+lean: right
+title: CPAC WA 2027
+start: 2027-02-20T08:45
+place: Perth
+state: WA
+url: https://www.cpac.network/event
+found_at: https://www.cpac.network/event
+
 uid: greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival
 source: greens
 party: greens
@@ -2366,6 +2465,17 @@ state: NSW
 url: https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-largest-coal-port-2027
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: manual-2027-02-25-21
+source: manual
+party: vthc
+lean: unplaced
+title: Extreme Heat @ Work: Greater Geelong Emergency Town Hall
+start: 2027-02-25T18:00
+place: Geelong
+state: VIC
+url: https://events.weareunion.org.au/
+found_at: https://events.weareunion.org.au/
 
 uid: manual-2027-02-25-4
 source: manual

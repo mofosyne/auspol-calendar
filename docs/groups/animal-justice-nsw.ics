@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:nb-nsw.animaljusticeparty.org-campaign_launch_dianne_becker-2027-01-10@
  auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270110T030000Z
 DTEND:20270110T060000Z
 SUMMARY:★ AJP Heathcote Campaign Launch: Dianne Becker (Animal Justice Pa
@@ -21,7 +21,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-nsw.animaljusticeparty.org-parkrun_with_francesco_corda-2027-01-16@a
  uspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270115T203000Z
 DTEND:20270115T223000Z
 SUMMARY:Animal Justice Party NSW — parkrun with Francesco Corda (Animal J
@@ -34,7 +34,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-nsw.animaljusticeparty.org-ajp_stall_wickham_park_markets-2027-01-31
  @auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270130T210000Z
 DTEND:20270131T020000Z
 SUMMARY:Animal Justice Party Stall at Wickham Park Markets (Animal Justice 

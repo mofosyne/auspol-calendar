@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (CPAC Australia)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:manual-2027-02-20-1@auspol-calendar
-DTSTAMP:20261228T115116Z
+DTSTAMP:20261228T115701Z
 DTSTART:20270220T004500Z
 DTEND:20270220T150000Z
 SUMMARY:★ CPAC WA 2027 conference and gala dinner (CPAC Australia)
@@ -15,5 +15,16 @@ CATEGORIES:key,social,conference,campaigning
 DESCRIPTION:https://www.cpac.network/event/cpac-wa-2027-6\nFound at https:/
  /www.cpac.network/event/cpac-wa-2027-6
 URL:https://www.cpac.network/event/cpac-wa-2027-6
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-02-20-23@auspol-calendar
+DTSTAMP:20261228T115701Z
+DTSTART:20270220T004500Z
+SUMMARY:CPAC WA 2027 (CPAC Australia)
+LOCATION:Perth
+CATEGORIES:campaigning
+DESCRIPTION:https://www.cpac.network/event\nFound at https://www.cpac.netwo
+ rk/event
+URL:https://www.cpac.network/event
 END:VEVENT
 END:VCALENDAR
