@@ -186,6 +186,7 @@ function buildCustom() {
   const box = (name, value, label, on) => `<label><input type="checkbox" name="${name}" value="${esc(value)}"${on ? " checked" : ""}> ${esc(label)}</label>`;
   const q = new URLSearchParams(location.search), list = k => q.has(k) ? q.get(k).split(",").filter(Boolean) : null;
   const kinds = list("kind"), leans = list("lean"), tags = new Set(list("tag") || []), off = new Set(list("off") || []);
+  if (q.get("only")) for (const g of data.groups) if (g[0] !== q.get("only")) off.add(g[0]);  // ?only=<id>: just that one group
   const tagRows = data.tagGroups.filter(([, t]) => t.length).map(([label, t]) =>
     `<fieldset><legend>${esc(label === "What you'd do" ? "Only events you'd go to as a" : "Only events about")}</legend>${t.map(x => box("tag", x, "#" + x, tags.has(x))).join("")}</fieldset>`).join("");
   $("custom").innerHTML = `
@@ -602,6 +603,11 @@ window.addEventListener("beforeprint", fitMap);
 buildCustom();
 { const q = new URLSearchParams(location.search);
   if ([...$("centre").options].some(o => o.value === q.get("area"))) $("centre").value = q.get("area"); else $("centre").value = "a0";
+  if (q.get("only") && !q.has("area")) {  // a single group: open on the area where most of its events are
+    const mine = data.events.filter(e => e.g === q.get("only") && e.lat != null), score = a => mine.filter(e => a.kind === "regional" ? e.st === a.state && km(a, e) > a.radius : e.st === a.state && km(a, e) <= a.radius).length;
+    let best = 0; data.areas.forEach((a, i) => { if (score(a) > score(data.areas[best])) best = i; });
+    $("centre").value = "a" + best; if (!q.has("weeks")) $("weeks").value = "8";
+  }
   if ([...$("weeks").options].some(o => o.value === q.get("weeks"))) $("weeks").value = q.get("weeks");
   if (["5", "10", "25", "50"].includes(q.get("radius"))) $("radius").value = q.get("radius");
   if (q.has("tag") || q.has("off") || q.has("kind") || q.has("lean")) $("customiseBox").open = true; }

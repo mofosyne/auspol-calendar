@@ -46,6 +46,7 @@ def card(pid, events):
     links = []
     if events:
         links.append(f'<a href="groups/{escape(pid)}.ics">Calendar feed for this group</a>')
+        links.append(f'<a href="poster.html?only={escape(pid)}">Poster for this group</a>')
     if p.get("events_url"):
         links.append(f'<a href="{escape(p["events_url"])}">Their events page</a>')
     elif p.get("website"):
