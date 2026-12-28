@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (Victorian Trades Hall Council)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:manual-2027-01-31-2@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Midsumma Pride March 2027: union contingent (Victorian Trades Hall 
@@ -18,7 +18,7 @@ URL:https://events.weareunion.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-01-31-19@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270130T223000Z
 SUMMARY:Midsumma Pride March 2027: Union Contingent (Victorian Trades Hall 
  Council)
@@ -30,7 +30,7 @@ URL:https://events.weareunion.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-02-04-20@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270204T070000Z
 SUMMARY:Extreme Heat @ Work: Melbourne Emergency Town Hall (Victorian Trade
  s Hall Council)
@@ -42,7 +42,7 @@ URL:https://events.weareunion.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-02-04-3@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270204T070000Z
 SUMMARY:★ Extreme Heat @ Work: Melbourne emergency town hall (Victorian T
  rades Hall Council)
@@ -56,7 +56,7 @@ URL:https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-02-25-21@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270225T070000Z
 SUMMARY:Extreme Heat @ Work: Greater Geelong Emergency Town Hall (Victorian
   Trades Hall Council)
@@ -68,7 +68,7 @@ URL:https://events.weareunion.org.au/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-02-25-4@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270225T070000Z
 SUMMARY:★ Extreme Heat @ Work: Greater Geelong emergency town hall (Victo
  rian Trades Hall Council)
@@ -82,7 +82,7 @@ URL:https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-03-05-5@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270304T220000Z
 SUMMARY:International Working Women's Day training (Victorian Trades Hall C
  ouncil)

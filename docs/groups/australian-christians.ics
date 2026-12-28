@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (Australian Christians)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:manual-2027-01-26-22@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270126T003000Z
 SUMMARY:AC South Metro Branches: Australia Day Family Celebration (Australi
  an Christians)
@@ -17,7 +17,7 @@ URL:https://www.australianchristians.org.au/events/
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-01-26-6@auspol-calendar
-DTSTAMP:20261228T115701Z
+DTSTAMP:20261228T115718Z
 DTSTART:20270126T003000Z
 DTEND:20270126T033000Z
 SUMMARY:★ Australia Day family celebration and 2027 launch (Australian Ch
