@@ -19,7 +19,7 @@ party: libertarian
 status: no events listed
 
 party: citizens-party
-status: no events listed
+status: could not be checked
 
 party: australian-christians
 status: check by hand
@@ -115,34 +115,34 @@ party: mav
 status: blocked by a bot check
 
 party: acf
-status: blocked by a bot check
+status: check by hand
 
 party: wilderness-society
-status: blocked by a bot check
+status: check by hand
 
 party: liberty-victoria
 status: check by hand
 
 party: nswccl
-status: blocked by a bot check
+status: check by hand
 
 party: amnesty-australia
 status: check by hand
 
 party: ssaa
-status: check by hand
+status: blocked by a bot check
 
 party: equality-australia
 status: check by hand
 
 party: wel-australia
-status: blocked by a bot check
+status: check by hand
 
 party: acoss
 status: blocked by a bot check
 
 party: transparency-international-australia
-status: blocked by a bot check
+status: check by hand
 
 party: centre-for-public-integrity
 status: check by hand

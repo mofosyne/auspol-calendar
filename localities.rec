@@ -223,6 +223,10 @@ place: kitty miller bay, vic
 lat: -38.5114
 lon: 145.1704
 
+place: kosciuszko national park, nsw
+lat: -36.0567
+lon: 148.3734
+
 place: lennox head, nsw
 lat: -28.791
 lon: 153.5878
@@ -270,6 +274,10 @@ lon: 146.4009
 place: mt eliza, vic
 lat: -38.1838
 lon: 145.0893
+
+place: munyang, nsw
+lat: -36.3318
+lon: 148.4179
 
 place: naarm / melbourne, vic
 lat: -37.8142

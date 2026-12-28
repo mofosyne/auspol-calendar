@@ -6,28 +6,56 @@
 
 party: citizens-party
 result: blocked
-date: 2026-12-24
+date: 2026-12-28
 
 party: electronic-frontiers-australia
-result: works
-date: 2026-12-24
+result: blocked
+date: 2026-12-28
 
 party: accountability-round-table
 result: blocked
-date: 2026-12-24
+date: 2026-12-28
 
 party: council-watch
 result: works
-date: 2026-12-24
+date: 2026-12-28
 
 party: democracy-in-colour
 result: works
-date: 2026-12-24
+date: 2026-12-28
 
 party: foe-melbourne
 result: works
-date: 2026-12-24
+date: 2026-12-28
 
 party: reform-australia
 result: blocked
 date: 2026-12-23
+
+party: property-council
+result: works
+date: 2026-12-28
+
+party: mav
+result: works
+date: 2026-12-28
+
+party: ssaa
+result: works
+date: 2026-12-28
+
+party: acoss
+result: blocked
+date: 2026-12-28
+
+party: openaustralia
+result: works
+date: 2026-12-28
+
+party: city-of-melbourne
+result: works
+date: 2026-12-28
+
+party: aph-committees
+result: works
+date: 2026-12-28

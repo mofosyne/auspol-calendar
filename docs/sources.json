@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T14:37+11:00",
+  "generated": "2026-12-28T15:12+11:00",
   "sources": [
     {
       "id": "greens",
@@ -241,7 +241,7 @@
       "needs_browser": true,
       "local_only": false,
       "method": "Reads the events list, which the site draws with JavaScript, so it needs a real browser window (python update.py --browser; the weekly GitHub run skips it). A meeting listed weekly for years keeps only its next four dates.",
-      "last_ok": "2026-12-24",
+      "last_ok": "2026-12-28",
       "error": "",
       "accessibility": "Needs a browser window",
       "score": "yellow",
@@ -299,10 +299,10 @@
       "local_only": false,
       "method": "Reads the iCal feed of its public events page (title, dates, suburb if given). One request a day.",
       "last_ok": "2026-12-28",
-      "error": "HTTPSConnectionPool(host='canberra-alliance.org.au', port=443): Max retries exceeded with url: /events/?ical=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='canberra-alliance.org.au', port=443) at 0x7feea92e2210>, 'Connection to canberra-alliance.org.au timed out. (connect timeout=30)'))",
-      "accessibility": "Couldn't read it",
-      "score": "red",
-      "score_why": "Last read failed.",
+      "error": "",
+      "accessibility": "Open: iCal feed",
+      "score": "green",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -394,10 +394,10 @@
       "local_only": false,
       "method": "Reads ANTAR's list of Invasion Day, Survival Day and Day of Mourning events. Entries still dated last year are skipped.",
       "last_ok": "2026-12-28",
-      "error": "HTTPSConnectionPool(host='antar.org.au', port=443): Read timed out. (read timeout=30)",
-      "accessibility": "Couldn't read it",
-      "score": "red",
-      "score_why": "Last read failed.",
+      "error": "",
+      "accessibility": "Open: page layout",
+      "score": "green",
+      "score_why": "Read every day.",
       "real_browser": "not tried"
     },
     {
@@ -469,7 +469,7 @@
       "needs_browser": false,
       "local_only": true,
       "method": "Reads the NationBuilder events list (title, date, time, suburb); street addresses are dropped. The site refuses GitHub's servers but not the maintainer's computer, so the weekly GitHub run skips it and keeps the old events; `python update.py` run locally reads it. An empty calendar shows no list.",
-      "last_ok": "2026-12-26",
+      "last_ok": "2026-12-28",
       "error": "",
       "accessibility": "Needs a local run",
       "score": "yellow",
@@ -488,7 +488,7 @@
       "needs_browser": false,
       "local_only": true,
       "method": "Reads the NationBuilder events list (title, date, time, suburb); street addresses are dropped. The site refuses GitHub's servers but not the maintainer's computer, so the weekly GitHub run skips it and keeps the old events; `python update.py` run locally reads it. An empty calendar shows no list.",
-      "last_ok": "2026-12-26",
+      "last_ok": "2026-12-28",
       "error": "",
       "accessibility": "Needs a local run",
       "score": "yellow",
@@ -507,7 +507,7 @@
       "needs_browser": false,
       "local_only": true,
       "method": "Reads the NationBuilder events list (title, date, time, suburb); street addresses are dropped. The site refuses GitHub's servers but not the maintainer's computer, so the weekly GitHub run skips it and keeps the old events; `python update.py` run locally reads it. An empty calendar shows no list.",
-      "last_ok": "2026-12-26",
+      "last_ok": "2026-12-28",
       "error": "",
       "accessibility": "Needs a local run",
       "score": "yellow",
@@ -526,7 +526,7 @@
       "needs_browser": false,
       "local_only": true,
       "method": "Reads the NationBuilder events list (title, date, time, suburb); street addresses are dropped. The site refuses GitHub's servers but not the maintainer's computer, so the weekly GitHub run skips it and keeps the old events; `python update.py` run locally reads it. An empty calendar shows no list.",
-      "last_ok": "2026-12-26",
+      "last_ok": "2026-12-28",
       "error": "",
       "accessibility": "Needs a local run",
       "score": "yellow",
@@ -545,7 +545,7 @@
       "needs_browser": false,
       "local_only": true,
       "method": "Reads the NationBuilder events list (title, date, time, suburb); street addresses are dropped. The site refuses GitHub's servers but not the maintainer's computer, so the weekly GitHub run skips it and keeps the old events; `python update.py` run locally reads it. An empty calendar shows no list.",
-      "last_ok": "2026-12-26",
+      "last_ok": "2026-12-28",
       "error": "",
       "accessibility": "Needs a local run",
       "score": "yellow",
@@ -685,7 +685,7 @@
       "method": "Page text 'No events scheduled at this time' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "no events listed",
+      "status": "could not be checked",
       "accessibility": "Blocks bots",
       "score": "red",
       "score_why": "Refuses plain requests. Still blocked in a real browser window.",
@@ -846,10 +846,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Needs a browser window",
-      "score": "yellow",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
-      "real_browser": "works"
+      "accessibility": "Blocks bots",
+      "score": "red",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. Still blocked in a real browser window.",
+      "real_browser": "blocked"
     },
     {
       "id": "accountability-round-table",
@@ -1186,10 +1186,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
-      "real_browser": "not tried"
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "vff",
@@ -1306,10 +1306,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
-      "real_browser": "not tried"
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "acf",
@@ -1325,10 +1325,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
       "real_browser": "not tried"
     },
     {
@@ -1345,10 +1345,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
       "real_browser": "not tried"
     },
     {
@@ -1385,10 +1385,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
       "real_browser": "not tried"
     },
     {
@@ -1425,11 +1425,11 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "check by hand",
-      "accessibility": "Couldn't read it",
-      "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript.",
-      "real_browser": "not tried"
+      "status": "blocked by a bot check",
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "equality-australia",
@@ -1465,10 +1465,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
       "real_browser": "not tried"
     },
     {
@@ -1488,8 +1488,8 @@
       "status": "blocked by a bot check",
       "accessibility": "Blocks bots",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
-      "real_browser": "not tried"
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. Still blocked in a real browser window.",
+      "real_browser": "blocked"
     },
     {
       "id": "transparency-international-australia",
@@ -1505,10 +1505,10 @@
       "method": "",
       "last_ok": "",
       "error": "",
-      "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
+      "status": "check by hand",
+      "accessibility": "Couldn't read it",
       "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
+      "score_why": "Blocks bots, or draws the list with JavaScript.",
       "real_browser": "not tried"
     },
     {
@@ -1546,10 +1546,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
-      "real_browser": "not tried"
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "meaa",
@@ -1626,10 +1626,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
-      "real_browser": "not tried"
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "brisbane-city-council",
@@ -1706,10 +1706,10 @@
       "last_ok": "",
       "error": "",
       "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand.",
-      "real_browser": "not tried"
+      "accessibility": "Needs a browser window",
+      "score": "yellow",
+      "score_why": "A bot check or block that we never try to get around. Check it by hand. A real browser window gets in.",
+      "real_browser": "works"
     },
     {
       "id": "landcare-victoria",

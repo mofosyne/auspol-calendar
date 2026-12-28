@@ -837,6 +837,16 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: manual-2027-01-14-13
+source: manual
+party: foe-melbourne
+lean: left
+title: Together for Treaty: Campaign Update & Convos Training
+start: 2027-01-14T18:00
+state: VIC
+url: https://www.melbournefoe.org.au/next_4_years
+found_at: https://www.melbournefoe.org.au/next_4_years
+
 uid: greens-local-meetings-2027-01-15-western-metro
 source: greens
 party: greens
@@ -1100,6 +1110,17 @@ url: https://contact-act.greens.org.au/civicrm/event/register?id=26192&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-and-barbecue
+source: greens
+party: greens
+lean: left
+title: Yarra River Cleanup and Barbecue
+start: 2027-01-17T11:00
+state: VIC
+url: https://www.victoriangreens.org/yarra-river-cleanup-and-barbecue
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-in-the-park
 source: greens
 party: greens
@@ -1196,6 +1217,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26504&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
+uid: foe-sustainable_cities_collective_oct423_20270120
+source: foe
+party: foe-melbourne
+lean: left
+title: Join us for a Sustainable Cities collective meeting!
+start: 2027-01-20T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20270120
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
 uid: greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeting
 source: greens
 party: greens
@@ -1253,6 +1286,18 @@ state: VIC
 url: https://www.facebook.com/events/1441929717180438/1601272101246198
 first_seen: 2026-12-21
 last_seen: 2026-12-24
+
+uid: foe-snow_gum_survey_gungarton
+source: foe
+party: foe-melbourne
+lean: left
+title: snow gum survey Gungartun
+start: 2027-01-22T08:00
+place: Munyang
+state: NSW
+url: https://www.melbournefoe.org.au/snow_gum_survey_gungarton
+first_seen: 2026-12-28
+last_seen: 2026-12-28
 
 uid: vnpa-san-remo-summer-sea-slug-census-2027-01-22
 source: vnpa
@@ -1360,6 +1405,18 @@ start: 2027-01-23T18:00
 place: San Remo
 state: VIC
 url: https://vnpaevents.powerappsportals.com/Events?readableEventId=San_Remo_Summer_Sea_Slug_Census_6pm_Sat_23_Jan2498202038
+first_seen: 2026-12-28
+last_seen: 2026-12-28
+
+uid: foe-snow_gum_survey_long_plain
+source: foe
+party: foe-melbourne
+lean: left
+title: Snow Gum survey at Long Plain, northern Snowy Mountains
+start: 2027-01-24T09:00
+place: Kosciuszko National Park
+state: NSW
+url: https://www.melbournefoe.org.au/snow_gum_survey_long_plain
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
@@ -1977,12 +2034,13 @@ url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
-uid: greens-local-meetings-2027-02-06-north-eastern-metro
+uid: greens-local-meetings-2027-02-06-northern-vic
 source: greens
 party: greens
 lean: left
-title: Local meetings: North-Eastern Metro
+title: Local meetings: Northern Vic
 start: 2027-02-06T12:00
+place: Bendigo
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-28
