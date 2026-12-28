@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20261228T041312Z
+DTSTAMP:20261228T041337Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -17,7 +17,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from
  -tasmania-s-grasslands-2027-02-02@auspol-calendar
-DTSTAMP:20261228T041312Z
+DTSTAMP:20261228T041337Z
 DTSTART:20270202T073000Z
 SUMMARY:Grassy Talk 44 - Where the wild grazers and diggers are: lessons fr
  om Tasmania’s grasslands (Victorian National Parks Association)
@@ -33,7 +33,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-3-2027-02-17@auspol-calendar
-DTSTAMP:20261228T041312Z
+DTSTAMP:20261228T041337Z
 DTSTART:20270217T020000Z
 DTEND:20270217T030000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -47,7 +47,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-feb-evening-2027-02-18@auspol-calendar
-DTSTAMP:20261228T041312Z
+DTSTAMP:20261228T041337Z
 DTSTART:20270218T070000Z
 DTEND:20270218T080000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -61,7 +61,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
  ting@auspol-calendar
-DTSTAMP:20261228T041312Z
+DTSTAMP:20261228T041337Z
 DTSTART:20270221T040000Z
 SUMMARY:★ Queer Greens General Meeting (Australian Greens)
 PRIORITY:1
