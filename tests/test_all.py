@@ -889,6 +889,19 @@ class Site(unittest.TestCase):
         for need in ('id="custom"', '"tagGroups"', '"groups"', '"kd"', '"ln"', "saveUrl", "filterNote", "seriesOf"):
             self.assertIn(need, page)
 
+    def test_groups_page_lists_each_group_with_its_next_events_and_a_feed(self):
+        import groups
+        from parties import PARTIES
+        row = {**self.rows[0], "start": "2027-01-10T18:00", "end": "", "place": "Fitzroy", "state": "VIC"}
+        page = groups.groups_page([row], datetime(2026, 12, 28, 9, 0))
+        self.assertIn(f'id="{row["party"]}"', page)
+        self.assertIn(f'groups/{row["party"]}.ics', page)
+        self.assertEqual(page.count("<article "), len(PARTIES))  # every group, including those with nothing listed
+        self.assertIn("Nothing listed right now", page)
+        self.assertEqual([p for p, _ in groups.group_feeds([row], datetime(2026, 12, 28, 9, 0))], [row["party"]])
+        for leaning in ("data-lean", "Left-leaning", "Right-leaning"):
+            self.assertNotIn(leaning, page)  # groups are listed alike: no lean shown or filtered
+
     def test_hand_added_events_say_where_they_were_found(self):
         row = {**self.rows[0], "found_at": "https://www.example.org/events/"}
         item = site_builder.event_item(row)

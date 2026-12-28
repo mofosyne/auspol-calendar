@@ -1,0 +1,101 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Victorian Socialists)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:vicsoc-4043@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270104T060000Z
+SUMMARY:Poster Run - Werribee (Victorian Socialists)
+LOCATION:Werribee
+CATEGORIES:groundwork,volunteer
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4043
+URL:https://www.victoriansocialists.org.au/events/4043
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4148@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270109T010000Z
+SUMMARY:Socialists on the Tools January Organising Meeting (Victorian Socia
+ lists)
+LOCATION:Brunswick
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4148
+URL:https://www.victoriansocialists.org.au/events/4148
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4105@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270111T073000Z
+SUMMARY:Socialists In Healthcare Organising Meeting (Victorian Socialists)
+LOCATION:Brunswick
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4105
+URL:https://www.victoriansocialists.org.au/events/4105
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4029@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270112T070000Z
+SUMMARY:What is Socialism ? Werribee/Tarneit (Victorian Socialists)
+LOCATION:Werribee
+CATEGORIES:talk
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4029
+URL:https://www.victoriansocialists.org.au/events/4029
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4153@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270112T073000Z
+SUMMARY:★ VS Merri-bek Council By-Election: Candidate Pre-Selection (Vict
+ orian Socialists)
+PRIORITY:1
+LOCATION:Brunswick
+CATEGORIES:key,campaign,local-government
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4153
+URL:https://www.victoriansocialists.org.au/events/4153
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4115@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T033000Z
+SUMMARY:CPSU Socialists talk about Socialism (Victorian Socialists)
+LOCATION:Carlton
+CATEGORIES:talk
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4115
+URL:https://www.victoriansocialists.org.au/events/4115
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4087@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270119T070000Z
+SUMMARY:Socialist Fightback: Class Struggle Education and Training (Victori
+ an Socialists)
+LOCATION:Brunswick
+CATEGORIES:training
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4087
+URL:https://www.victoriansocialists.org.au/events/4087
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4158@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270122T230000Z
+SUMMARY:Invasion Day – Dandenong Banner & Sign Making (Victorian Socialis
+ ts)
+LOCATION:Dandenong
+CATEGORIES:volunteer,treaty
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4158
+URL:https://www.victoriansocialists.org.au/events/4158
+END:VEVENT
+BEGIN:VEVENT
+UID:vicsoc-4157@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270125T213000Z
+SUMMARY:Invasion Day - Dandenong Contingent (Victorian Socialists)
+LOCATION:Dandenong
+CATEGORIES:rally,treaty
+DESCRIPTION:https://www.victoriansocialists.org.au/events/4157
+URL:https://www.victoriansocialists.org.au/events/4157
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Renters and Housing Union)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:ical-may-day-2027-05-01@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270503
+SUMMARY:May Day 🚩🏴 (Renters and Housing Union (public calendar))
+CATEGORIES:housing
+DESCRIPTION:https://www.rahu.org.au/events
+URL:https://www.rahu.org.au/events
+END:VEVENT
+END:VCALENDAR

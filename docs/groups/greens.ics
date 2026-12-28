@@ -1,0 +1,860 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Australian Greens Victoria)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-05-greens-phonebank-pub-trivia@au
+ spol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270105T060000Z
+SUMMARY:Greens Phonebank & Pub Trivia (Australian Greens)
+LOCATION:Camperdown
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 35&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26535&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-06-newtown-station-flyering-green
+ s-for-newtown-campaign@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270106T054500Z
+SUMMARY:Newtown Station Flyering: Greens for Newtown Campaign (Australian G
+ reens)
+CATEGORIES:groundwork,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 84&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26484&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-06-intro-to-the-greens@auspol-cal
+ endar
+DTSTAMP:20261228T041344Z
+DTSTART:20270106T100000Z
+SUMMARY:Intro To The Greens (Australian Greens)
+LOCATION:Perth
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2645
+ 0&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26450&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-eve
+ ning@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270107T080000Z
+SUMMARY:2027 Activism Goal Setting Evening (Australian Greens)
+LOCATION:Aitkenvale
+DESCRIPTION:https://contact-qld.greens.org.au/civicrm/event/register?id=265
+ 15&reset=1
+URL:https://contact-qld.greens.org.au/civicrm/event/register?id=26515&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-07-sturt-election-campaign-commit
+ tee-meeting-stecc@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270107T073000Z
+SUMMARY:Sturt Election Campaign Committee Meeting (StECC) (Australian Green
+ s)
+LOCATION:Payneham
+CATEGORIES:meeting,campaign
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2652
+ 8&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26528&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-09-greens-doorknocking-for-heathc
+ ote-campaign-stanwell-park@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270108T220000Z
+SUMMARY:Greens Doorknocking for Heathcote Campaign - Stanwell Park (Austral
+ ian Greens)
+LOCATION:Stanwell Park
+CATEGORIES:groundwork,volunteer,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 15&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26415&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-you-yangs-campaign-hike-at-the-you-yangs-2027-01-09-you-yangs-ca
+ mpaign-hike-at-the-you-yangs@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270108T220000Z
+SUMMARY:You Yangs Campaign Hike at the You Yangs (Australian Greens)
+LOCATION:Little River
+CATEGORIES:campaign
+DESCRIPTION:https://www.victoriangreens.org/you-yangs-campaign-hike-at-the-
+ you-yangs
+URL:https://www.victoriangreens.org/you-yangs-campaign-hike-at-the-you-yang
+ s
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-09-greens-flyering-stall-for-aubu
+ rn-campaign-auburn-shopping-village@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270108T230000Z
+SUMMARY:Greens Flyering Stall for Auburn Campaign - Auburn Shopping Village
+  (Australian Greens)
+LOCATION:Auburn
+CATEGORIES:groundwork,volunteer,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=263
+ 56&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26356&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-09-local-government-elections-doo
+ rknock-aldgate-bridgewater@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270108T233000Z
+SUMMARY:Local Government Elections Doorknock - Aldgate & Bridgewater (Austr
+ alian Greens)
+LOCATION:Bridgewater
+CATEGORIES:groundwork,volunteer,local-government
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2651
+ 6&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26516&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-thank-you-supporters-party-ballaarat-and-district-greens-2027-01
+ -09-thank-you-supporters-party-ballaarat-and-district-greens@auspol-calend
+ ar
+DTSTAMP:20261228T041344Z
+DTSTART:20270109T073000Z
+SUMMARY:Thank You Supporters Party\, Ballaarat and District Greens (Austral
+ ian Greens)
+LOCATION:Ballarat East
+CATEGORIES:social
+DESCRIPTION:https://www.victoriangreens.org/thank-you-supporters-party-ball
+ aarat-and-district-greens
+URL:https://www.victoriangreens.org/thank-you-supporters-party-ballaarat-an
+ d-district-greens
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-10-local-government-election-door
+ knock-glenunga@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270109T233000Z
+SUMMARY:Local Government Election Doorknock - Glenunga (Australian Greens)
+LOCATION:Glenunga
+CATEGORIES:groundwork,volunteer,local-government
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2652
+ 7&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26527&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-10-local-government-elections-doo
+ rknock-mount-barker@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270109T233000Z
+SUMMARY:Local Government Elections Doorknock - Mount Barker (Australian Gre
+ ens)
+LOCATION:Mount Barker
+CATEGORIES:groundwork,volunteer,local-government
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2651
+ 7&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26517&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-10-coffee-connect-greens-bull-cre
+ ek@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270110T023000Z
+SUMMARY:Coffee Connect Greens Bull Creek (Australian Greens)
+LOCATION:Bull Creek
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2648
+ 8&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26488&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-11-greens-flyering-at-parramatta-
+ train-station@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270110T203000Z
+SUMMARY:Greens Flyering at Parramatta Train Station (Australian Greens)
+LOCATION:Parramatta
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 99&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26499&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-12-greens-flyering-at-warriewood-
+ b-line@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270111T203000Z
+SUMMARY:Greens Flyering at Warriewood B-Line (Australian Greens)
+LOCATION:Warriewood
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 87&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26487&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-12-intro-to-the-greens@auspol-cal
+ endar
+DTSTAMP:20261228T041344Z
+DTSTART:20270112T090000Z
+SUMMARY:Intro To The Greens (Australian Greens)
+LOCATION:Perth
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2644
+ 8&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26448&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-12-campaign-working-bee@auspol-ca
+ lendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270112T070000Z
+SUMMARY:Campaign Working Bee (Australian Greens)
+LOCATION:Adelaide
+CATEGORIES:volunteer,campaign
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2647
+ 8&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26478&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-13-greens-flyering-at-canterbury-
+ train-station@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270112T203000Z
+SUMMARY:Greens Flyering at Canterbury Train Station (Australian Greens)
+LOCATION:Canterbury
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 98&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26498&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-13-how-to-build-a-movement-lesson
+ s-from-the-uk-greens-wave@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270113T070000Z
+SUMMARY:How to build a movement. Lessons from the UK Greens Wave (Australia
+ n Greens)
+LOCATION:Glebe
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 80&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26480&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-14-greens-flyering-at-crows-nest-
+ metro@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270113T203000Z
+SUMMARY:Greens Flyering at Crows Nest Metro (Australian Greens)
+LOCATION:Crows Nest
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 00&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26500&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-14-waterloo-metro-greens-flyering
+ -for-newtown-and-heffron@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270114T054500Z
+SUMMARY:Waterloo Metro: Greens Flyering for Newtown and Heffron (Australian
+  Greens)
+LOCATION:Waterloo
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 13&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-01-15-western-metro@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270115T063000Z
+SUMMARY:Local meetings: Western Metro (Australian Greens)
+LOCATION:Footscray
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-16-greens-doorknocking-for-heathc
+ ote-campaign-thirroul@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270115T220000Z
+SUMMARY:Greens Doorknocking for Heathcote Campaign - Thirroul (Australian G
+ reens)
+LOCATION:Thirroul
+CATEGORIES:groundwork,volunteer,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 05&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26505&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-16-boothby-coffee-catch-up-pasade
+ na@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270115T231500Z
+SUMMARY:Boothby Coffee Catch Up Pasadena (Australian Greens)
+LOCATION:Pasadena
+CATEGORIES:meeting
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2653
+ 8&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26538&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-r
+ egion-greens-summer-catch-up@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T000000Z
+SUMMARY:South West Region Greens Summer Catch Up (Australian Greens)
+LOCATION:Torquay
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/south-west-region-greens-summer
+ -catch-up
+URL:https://www.victoriangreens.org/south-west-region-greens-summer-catch-u
+ p
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-01-16-northern-metro-darebin-whittlesea@ausp
+ ol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T010000Z
+SUMMARY:Local meetings: Northern Metro (Darebin & Whittlesea) (Australian G
+ reens)
+LOCATION:Thornbury
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-01-16-northern-metro-inner-city-yarra-melbou
+ rne@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T010000Z
+SUMMARY:Local meetings: Northern Metro (Inner City - Yarra & Melbourne) (Au
+ stralian Greens)
+LOCATION:Fitzroy
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-01-16-northern-metro-merri-bek-hume@auspol-c
+ alendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T010000Z
+SUMMARY:Local meetings: Northern Metro (Merri Bek & Hume) (Australian Green
+ s)
+LOCATION:Brunswick
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-01-16-northern-metro-outer@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T010000Z
+SUMMARY:Local meetings: Northern Metro (Outer) (Australian Greens)
+LOCATION:Doncaster
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-01-16-south-eastern-metro@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T010000Z
+SUMMARY:Local meetings: South-Eastern Metro (Australian Greens)
+LOCATION:Frankston
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-16-erskineville-doorknock-re-elec
+ t-jenny-leong-for-newtown@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T030000Z
+SUMMARY:ERSKINEVILLE DOORKNOCK: RE-ELECT JENNY LEONG FOR NEWTOWN (Australia
+ n Greens)
+CATEGORIES:groundwork,volunteer
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 85&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-16-transgender-insurgency-campaig
+ n-catch-up@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T093000Z
+SUMMARY:Transgender Insurgency Campaign Catch-Up (Australian Greens)
+LOCATION:Ellenbrook
+CATEGORIES:meeting,campaign
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2650
+ 2&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26502&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-midsumma-carnival-2027-01-17@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Midsumma carnival (Australian Greens)
+CATEGORIES:pride
+DESCRIPTION:https://www.victoriangreens.org/midsumma-carnival
+URL:https://www.victoriangreens.org/midsumma-carnival
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-citie
+ s@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270116T230000Z
+SUMMARY:Sunday Brunch: Sweltering Cities (Australian Greens)
+LOCATION:Gungahlin
+DESCRIPTION:https://contact-act.greens.org.au/civicrm/event/register?id=261
+ 92&reset=1
+URL:https://contact-act.greens.org.au/civicrm/event/register?id=26192&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-
+ and-barbecue@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270117T000000Z
+SUMMARY:Yarra River Cleanup and Barbecue (Australian Greens)
+CATEGORIES:social,volunteer
+DESCRIPTION:https://www.victoriangreens.org/yarra-river-cleanup-and-barbecu
+ e
+URL:https://www.victoriangreens.org/yarra-river-cleanup-and-barbecue
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-
+ in-the-park@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270117T050000Z
+SUMMARY:Brisbane Federal Campaign: BBQ in the park! (Australian Greens)
+LOCATION:Alderley
+CATEGORIES:social,campaign
+DESCRIPTION:https://contact-qld.greens.org.au/civicrm/event/register?id=265
+ 08&reset=1
+URL:https://contact-qld.greens.org.au/civicrm/event/register?id=26508&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-19-greens-flyering-at-wolli-creek
+ -train-station@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270118T203000Z
+SUMMARY:Greens Flyering at Wolli Creek Train Station (Australian Greens)
+LOCATION:Wolli Creek
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 01&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26501&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-20-greens-flyering-at-chatswood-t
+ rain-station@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270119T203000Z
+SUMMARY:Greens Flyering at Chatswood Train Station (Australian Greens)
+LOCATION:Chatswood
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 04&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26504&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
+ ng@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270120T080000Z
+SUMMARY:Blak Greens January Meeting (Australian Greens)
+LOCATION:Online
+CATEGORIES:meeting,treaty
+DESCRIPTION:https://www.victoriangreens.org/blak-greens-january-meeting
+URL:https://www.victoriangreens.org/blak-greens-january-meeting
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-stat
+ e-election-2027@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270120T083000Z
+SUMMARY:New Volunteer Welcome: NSW State Election 2027 (Australian Greens)
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=263
+ 57&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26357&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-21-greens-flyering-at-manly-wharf
+ @auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270120T203000Z
+SUMMARY:Greens Flyering at Manly Wharf (Australian Greens)
+LOCATION:Manly
+CATEGORIES:groundwork
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 09&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26509&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-21-sturt-election-campaign-commit
+ tee-meeting-stecc@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270121T073000Z
+SUMMARY:Sturt Election Campaign Committee Meeting (StECC) (Australian Green
+ s)
+LOCATION:Payneham
+CATEGORIES:meeting,campaign
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2652
+ 9&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26529&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-23-zetland-greens-flyering-for-he
+ ffron-campaign@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270122T230000Z
+SUMMARY:Zetland: Greens Flyering for Heffron Campaign (Australian Greens)
+LOCATION:Zetland
+CATEGORIES:groundwork,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 12&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26512&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-invasion-day-banner-painting-workshop-2027-01-23-invasion-day-ba
+ nner-painting-workshop@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270122T230000Z
+SUMMARY:Invasion Day Banner Painting Workshop (Australian Greens)
+LOCATION:Albion
+CATEGORIES:volunteer,training,treaty
+DESCRIPTION:https://www.victoriangreens.org/invasion-day-banner-painting-wo
+ rkshop
+URL:https://www.victoriangreens.org/invasion-day-banner-painting-workshop
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-23-summer-hill-greens-campaign-la
+ unch@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270123T040000Z
+SUMMARY:★ Summer Hill Greens Campaign Launch (Australian Greens)
+PRIORITY:1
+LOCATION:Marrickville
+CATEGORIES:key,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 54&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26454&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-27-green-square-station-flyering-
+ for-heffron-campaign@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270127T060000Z
+SUMMARY:Green Square Station: Flyering for Heffron Campaign (Australian Gre
+ ens)
+LOCATION:Alexandria
+CATEGORIES:groundwork,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 11&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26511&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-
+ the-south-coast@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270129T073000Z
+SUMMARY:Let's bring the Green Wave to the South Coast! (Australian Greens)
+LOCATION:Nowra
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 53&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26453&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-
+ workshop@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270130T003000Z
+SUMMARY:Turning Priorities into Power Workshop (Australian Greens)
+LOCATION:Adelaide
+CATEGORIES:training
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2635
+ 5&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26355&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-ca
+ tch-up@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270130T070000Z
+SUMMARY:WA Greens Drinks in the pub catch-up (Australian Greens)
+LOCATION:Chittering
+CATEGORIES:meeting,social
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2650
+ 7&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26507&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-30-film-screening-the-plastic-cou
+ ntry@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270130T111000Z
+SUMMARY:Film Screening: The Plastic Country (Australian Greens)
+LOCATION:Peron
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2653
+ 9&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26539&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-midsumma-march-2027-01-31-midsumma-pride-march@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270130T223000Z
+SUMMARY:★ Midsumma Pride March (Australian Greens)
+PRIORITY:1
+LOCATION:St Kilda
+CATEGORIES:key,rally,pride
+DESCRIPTION:https://www.victoriangreens.org/midsumma-march
+URL:https://www.victoriangreens.org/midsumma-march
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford@auspo
+ l-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270131T020000Z
+SUMMARY:Coffee with Tim Clifford (Australian Greens)
+LOCATION:Bayswater
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2650
+ 6&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26506&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-01-31-queer-greens-pride-march@auspo
+ l-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270130T230000Z
+SUMMARY:★ Queer Greens Pride march (Australian Greens)
+PRIORITY:1
+LOCATION:St Kilda
+CATEGORIES:key,rally,pride
+DESCRIPTION:https://contact-vic.greens.org.au/civicrm/event/register?id=261
+ 84&reset=1
+URL:https://contact-vic.greens.org.au/civicrm/event/register?id=26184&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-you-yangs-campaign-launch-2027-01-31-you-yangs-campaign-launch@a
+ uspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270131T010000Z
+SUMMARY:★ You Yangs Campaign Launch (Australian Greens)
+PRIORITY:1
+LOCATION:Norlane
+CATEGORIES:key,campaign
+DESCRIPTION:https://www.victoriangreens.org/you-yangs-campaign-launch
+URL:https://www.victoriangreens.org/you-yangs-campaign-launch
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-02-03-intro-to-the-greens@auspol-cal
+ endar
+DTSTAMP:20261228T041344Z
+DTSTART:20270203T100000Z
+SUMMARY:Intro To The Greens (Australian Greens)
+LOCATION:Perth
+DESCRIPTION:https://contact-wa.greens.org.au/civicrm/event/register?id=2644
+ 9&reset=1
+URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26449&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-02-04-fancy-fundraiser@auspol-calend
+ ar
+DTSTAMP:20261228T041344Z
+DTSTART:20270204T063000Z
+SUMMARY:Fancy Fundraiser (Australian Greens)
+LOCATION:Newcastle
+CATEGORIES:community
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 70&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26470&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-02-04-sturt-election-campaign-commit
+ tee-meeting-stecc@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270204T073000Z
+SUMMARY:Sturt Election Campaign Committee Meeting (StECC) (Australian Green
+ s)
+LOCATION:Payneham
+CATEGORIES:meeting,campaign
+DESCRIPTION:https://contact-sa.greens.org.au/civicrm/event/register?id=2653
+ 0&reset=1
+URL:https://contact-sa.greens.org.au/civicrm/event/register?id=26530&reset=
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-ge
+ ts-a-say-in-canberra@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270205T070000Z
+SUMMARY:Voting Rights Town Hall – Who Gets a Say in Canberra? (Australian
+  Greens)
+LOCATION:Gungahlin
+DESCRIPTION:https://contact-act.greens.org.au/civicrm/event/register?id=265
+ 25&reset=1
+URL:https://contact-act.greens.org.au/civicrm/event/register?id=26525&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-02-06-rosebery-greens-flyering-for-h
+ effron-campaign@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270205T230000Z
+SUMMARY:Rosebery: Greens Flyering for Heffron Campaign (Australian Greens)
+LOCATION:Roseberry
+CATEGORIES:groundwork,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=265
+ 10&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26510&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-02-06-eastern-vic@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T010000Z
+SUMMARY:Local meetings: Eastern Vic (Australian Greens)
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-02-06-northern-vic@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T010000Z
+SUMMARY:Local meetings: Northern Vic (Australian Greens)
+LOCATION:Bendigo
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-02-06-southern-metro@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T010000Z
+SUMMARY:Local meetings: Southern Metro (Australian Greens)
+LOCATION:Prahran
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-local-meetings-2027-02-06-western-vic@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T010000Z
+SUMMARY:Local meetings: Western Vic (Australian Greens)
+LOCATION:Ballarat
+CATEGORIES:meeting
+DESCRIPTION:https://www.victoriangreens.org/local-meetings
+URL:https://www.victoriangreens.org/local-meetings
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-branch-social-event-grazeland-spotswood-2027-02-06-branch-social
+ -event-grazeland-spotswood@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T040000Z
+SUMMARY:Branch Social Event: Grazeland Spotswood (Australian Greens)
+LOCATION:Spotswood
+CATEGORIES:meeting,social
+DESCRIPTION:https://www.victoriangreens.org/branch-social-event-grazeland-s
+ potswood
+URL:https://www.victoriangreens.org/branch-social-event-grazeland-spotswood
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-civicrm/event/register-2027-02-06-mandy4ballina-campaign-launch@
+ auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T060000Z
+SUMMARY:★ Mandy4Ballina Campaign Launch (Australian Greens)
+PRIORITY:1
+LOCATION:Lennox Head
+CATEGORIES:key,campaign
+DESCRIPTION:https://contact-nsw.greens.org.au/civicrm/event/register?id=264
+ 46&reset=1
+URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26446&reset
+ =1
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-pride-street-party-2027-02-07@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Pride street party (Australian Greens)
+LOCATION:Fitzroy
+CATEGORIES:social,pride
+DESCRIPTION:https://www.victoriangreens.org/pride-street-party
+URL:https://www.victoriangreens.org/pride-street-party
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbo
+ w-festival@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270219T230000Z
+SUMMARY:Greens at the Geelong Rainbow Festival (Australian Greens)
+LOCATION:Geelong
+DESCRIPTION:https://www.victoriangreens.org/geelong-rainbow-festival
+URL:https://www.victoriangreens.org/geelong-rainbow-festival
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
+ ting@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270221T040000Z
+SUMMARY:★ Queer Greens General Meeting (Australian Greens)
+PRIORITY:1
+LOCATION:Online
+CATEGORIES:key,meeting,pride
+DESCRIPTION:https://www.victoriangreens.org/queer-greens-general-meeting
+URL:https://www.victoriangreens.org/queer-greens-general-meeting
+END:VEVENT
+BEGIN:VEVENT
+UID:greens-chillout-2027-03-07-greens-at-chillout-carnival@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270307T010000Z
+SUMMARY:Greens at ChillOut Carnival (Australian Greens)
+LOCATION:Daylesford
+DESCRIPTION:https://www.victoriangreens.org/chillout
+URL:https://www.victoriangreens.org/chillout
+END:VEVENT
+END:VCALENDAR

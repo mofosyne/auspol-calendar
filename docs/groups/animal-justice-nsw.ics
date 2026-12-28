@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Animal Justice Party - NSW)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:nb-nsw.animaljusticeparty.org-campaign_launch_dianne_becker-2027-01-10@
+ auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270110T030000Z
+DTEND:20270110T060000Z
+SUMMARY:★ AJP Heathcote Campaign Launch: Dianne Becker (Animal Justice Pa
+ rty NSW)
+PRIORITY:1
+LOCATION:Sutherland
+CATEGORIES:key,campaign
+DESCRIPTION:https://nsw.animaljusticeparty.org/campaign_launch_dianne_becke
+ r
+URL:https://nsw.animaljusticeparty.org/campaign_launch_dianne_becker
+END:VEVENT
+BEGIN:VEVENT
+UID:nb-nsw.animaljusticeparty.org-parkrun_with_francesco_corda-2027-01-16@a
+ uspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270115T203000Z
+DTEND:20270115T223000Z
+SUMMARY:Animal Justice Party NSW — parkrun with Francesco Corda (Animal J
+ ustice Party NSW)
+LOCATION:Canterbury
+CATEGORIES:social
+DESCRIPTION:https://nsw.animaljusticeparty.org/parkrun_with_francesco_corda
+URL:https://nsw.animaljusticeparty.org/parkrun_with_francesco_corda
+END:VEVENT
+BEGIN:VEVENT
+UID:nb-nsw.animaljusticeparty.org-ajp_stall_wickham_park_markets-2027-01-31
+ @auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270130T210000Z
+DTEND:20270131T020000Z
+SUMMARY:Animal Justice Party Stall at Wickham Park Markets (Animal Justice 
+ Party NSW)
+LOCATION:Wickham
+CATEGORIES:groundwork,social,volunteer
+DESCRIPTION:https://nsw.animaljusticeparty.org/ajp_stall_wickham_park_marke
+ ts
+URL:https://nsw.animaljusticeparty.org/ajp_stall_wickham_park_markets
+END:VEVENT
+END:VCALENDAR

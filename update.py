@@ -12,6 +12,7 @@ import requests
 from bs4 import BeautifulSoup
 
 import recfile
+import groups
 import poster
 import site_builder
 import tables
@@ -360,6 +361,12 @@ def publish(rows, status, watched, now):
     (docs / "index.html").write_text(site_builder.page(rows, status, watched, now), encoding="utf-8")
     manual = sum(r["source"] == "manual" for r in rows)
     (docs / "poster.html").write_text(poster.poster_page(rows, now), encoding="utf-8")
+    (docs / "groups.html").write_text(groups.groups_page(rows, now), encoding="utf-8")
+    (docs / "groups").mkdir(exist_ok=True)
+    for old in (docs / "groups").glob("*.ics"):  # a group with no upcoming events has no feed any more
+        old.unlink()
+    for pid, data in groups.group_feeds(rows, now):
+        (docs / "groups" / f"{pid}.ics").write_bytes(data)
     (docs / "for-site-admins.html").write_text(site_builder.admin_page(now, status, watched, rows, browser_results()), encoding="utf-8")
     (docs / "sources.html").write_text(site_builder.sources_page(status, watched, now, manual, rows), encoding="utf-8")
     (docs / "sources.json").write_text(site_builder.sources_data(status, watched, now, browser_results()), encoding="utf-8")

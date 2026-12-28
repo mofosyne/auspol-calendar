@@ -1,0 +1,257 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Beach Patrol and Love Our Street)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:beach-3198-seaford-at-long-island-new-years-clean-2027-01-02@auspol-cal
+ endar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Beach clean-up: Seaford (Beach Patrol and Love Our Street)
+LOCATION:Seaford
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3198-seaford-at-long-islan
+ d-new-years-clean/
+URL:https://www.beachpatrol.com.au/event/3198-seaford-at-long-island-new-ye
+ ars-clean/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3207-port-melbourne-at-930-1030-meet-at-centenary-bridge-pylon-to
+ -clean-the-beach-between-station-pier-pm-yacht-club-2027-01-02@auspol-cale
+ ndar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Beach clean-up: Port Melbourne (Beach Patrol and Love Our Street)
+LOCATION:Port Melbourne
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3207-port-melbourne-at-930
+ -1030-meet-at-centenary-bridge-pylon-to-clean-the-beach-between-station-pi
+ er-pm-yacht-club/
+URL:https://www.beachpatrol.com.au/event/3207-port-melbourne-at-930-1030-me
+ et-at-centenary-bridge-pylon-to-clean-the-beach-between-station-pier-pm-ya
+ cht-club/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3941-rye-at-rye-yacht-club-2027-01-02@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Beach clean-up: Rye (Beach Patrol and Love Our Street)
+LOCATION:Rye
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3941-rye-at-rye-yacht-club
+ /
+URL:https://www.beachpatrol.com.au/event/3941-rye-at-rye-yacht-club/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3198-seaford-at-long-island-11am-2027-01-02@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270102T000000Z
+SUMMARY:Beach clean-up: Seaford (Beach Patrol and Love Our Street)
+LOCATION:Seaford
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3198-seaford-at-long-islan
+ d-11am/
+URL:https://www.beachpatrol.com.au/event/3198-seaford-at-long-island-11am/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3185-balaclava-ripponlea-at-balaclava-meet-in-carlisle-st-near-th
+ e-station-9-15-2027-01-03@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Street clean-up: Balaclava / Ripponlea (Beach Patrol and Love Our S
+ treet)
+LOCATION:Balaclava
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3185-balaclava-ripponlea-a
+ t-balaclava-meet-in-carlisle-st-near-the-station-9-15/
+URL:https://www.beachpatrol.com.au/event/3185-balaclava-ripponlea-at-balacl
+ ava-meet-in-carlisle-st-near-the-station-9-15/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3931-mornington-at-fishermans-beach-2027-01-03@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Beach clean-up: Mornington (Beach Patrol and Love Our Street)
+LOCATION:Mornington
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3931-mornington-at-fisherm
+ ans-beach/
+URL:https://www.beachpatrol.com.au/event/3931-mornington-at-fishermans-beac
+ h/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3930-mt-eliza-at-moondah-beach-2027-01-03@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270102T223000Z
+SUMMARY:Beach clean-up: Mt Eliza (Beach Patrol and Love Our Street)
+LOCATION:Mt Eliza
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3930-mt-eliza-at-moondah-b
+ each/
+URL:https://www.beachpatrol.com.au/event/3930-mt-eliza-at-moondah-beach/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3182-st-kilda-at-st-kilda-pier-rr-2027-01-09@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Beach clean-up: St Kilda (Beach Patrol and Love Our Street)
+LOCATION:St Kilda
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3182-st-kilda-at-st-kilda-
+ pier-rr/
+URL:https://www.beachpatrol.com.au/event/3182-st-kilda-at-st-kilda-pier-rr/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3205-south-melbourne-at-kerferd-road-pier-2-2027-01-16@auspol-cal
+ endar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Beach clean-up: South Melbourne (Beach Patrol and Love Our Street)
+LOCATION:South Melbourne
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3205-south-melbourne-at-ke
+ rferd-road-pier-2/
+URL:https://www.beachpatrol.com.au/event/3205-south-melbourne-at-kerferd-ro
+ ad-pier-2/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3207-port-melbourne-at-port-melbourne-town-hall-930-1030-am-2027-
+ 01-16@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270115T223000Z
+SUMMARY:Street clean-up: Port Melbourne (Beach Patrol and Love Our Street)
+LOCATION:Port Melbourne
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3207-port-melbourne-at-por
+ t-melbourne-town-hall-930-1030-am/
+URL:https://www.beachpatrol.com.au/event/3207-port-melbourne-at-port-melbou
+ rne-town-hall-930-1030-am/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3190-highett-at-highett-shops-highett-rd-10am-2027-01-16@auspol-c
+ alendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270115T230000Z
+SUMMARY:Street clean-up: Highett (Beach Patrol and Love Our Street)
+LOCATION:Highett
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3190-highett-at-highett-sh
+ ops-highett-rd-10am/
+URL:https://www.beachpatrol.com.au/event/3190-highett-at-highett-shops-high
+ ett-rd-10am/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3936-dromana-at-safety-beach-2027-01-17@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Beach clean-up: Dromana (Beach Patrol and Love Our Street)
+LOCATION:Dromana
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3936-dromana-at-safety-bea
+ ch/
+URL:https://www.beachpatrol.com.au/event/3936-dromana-at-safety-beach/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3188-hampton-at-woolworths-car-park-hampton-wa-2027-01-31@auspol-
+ calendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Street clean-up: Hampton (Beach Patrol and Love Our Street)
+LOCATION:Hampton
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3188-hampton-at-woolworths
+ -car-park-hampton-wa/
+URL:https://www.beachpatrol.com.au/event/3188-hampton-at-woolworths-car-par
+ k-hampton-wa/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3191-sandringham-at-sandringham-rotunda-0900-2027-01-31@auspol-ca
+ lendar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:Beach clean-up: Sandringham (Beach Patrol and Love Our Street)
+LOCATION:Sandringham
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3191-sandringham-at-sandri
+ ngham-rotunda-0900/
+URL:https://www.beachpatrol.com.au/event/3191-sandringham-at-sandringham-ro
+ tunda-0900/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3150-glen-waverley-at-capital-reserve-gw-mlee-2027-02-06@auspol-c
+ alendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270205T230000Z
+SUMMARY:Street clean-up: Glen Waverley (Beach Patrol and Love Our Street)
+LOCATION:Glen Waverley
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3150-glen-waverley-at-capi
+ tal-reserve-gw-mlee/
+URL:https://www.beachpatrol.com.au/event/3150-glen-waverley-at-capital-rese
+ rve-gw-mlee/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3193-ricketts-point-at-beaumaris-life-saving-club-ricketts-point-
+ 10am-2027-02-06@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270205T230000Z
+SUMMARY:Beach clean-up: Ricketts Point (Beach Patrol and Love Our Street)
+LOCATION:Ricketts Point
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3193-ricketts-point-at-bea
+ umaris-life-saving-club-ricketts-point-10am/
+URL:https://www.beachpatrol.com.au/event/3193-ricketts-point-at-beaumaris-l
+ ife-saving-club-ricketts-point-10am/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3147-ashburton-at-solway-bridge-ashburton-2027-02-07@auspol-calen
+ dar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Street clean-up: Ashburton (Beach Patrol and Love Our Street)
+LOCATION:Ashburton
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3147-ashburton-at-solway-b
+ ridge-ashburton/
+URL:https://www.beachpatrol.com.au/event/3147-ashburton-at-solway-bridge-as
+ hburton/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3195-aspendale-at-gnotuk-ave-at-9am-2027-02-07@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270206T220000Z
+SUMMARY:Beach clean-up: Aspendale (Beach Patrol and Love Our Street)
+LOCATION:Aspendale
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3195-aspendale-at-gnotuk-a
+ ve-at-9am/
+URL:https://www.beachpatrol.com.au/event/3195-aspendale-at-gnotuk-ave-at-9a
+ m/
+END:VEVENT
+BEGIN:VEVENT
+UID:beach-3939-rosebud-mccrae-at-roawbud-pier-gtks-2027-02-14@auspol-calend
+ ar
+DTSTAMP:20261228T041344Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Beach clean-up: Rosebud-McCrae (Beach Patrol and Love Our Street)
+LOCATION:Rosebud
+CATEGORIES:volunteer,community
+DESCRIPTION:https://www.beachpatrol.com.au/event/3939-rosebud-mccrae-at-roa
+ wbud-pier-gtks/
+URL:https://www.beachpatrol.com.au/event/3939-rosebud-mccrae-at-roawbud-pie
+ r-gtks/
+END:VEVENT
+END:VCALENDAR

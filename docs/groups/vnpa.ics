@@ -1,0 +1,85 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Victorian National Parks Associat
+ ion)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:vnpa-the-great-seagrass-seed-hunt-2027-01-18@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270118T010000Z
+SUMMARY:The Great Seagrass Seed Hunt (Victorian National Parks Association)
+CATEGORIES:climate
+DESCRIPTION:https://vnpaevents.powerappsportals.com/Events?readableEventId=
+ The_Great_Seagrass_Seed_Hunt_-_18_Jan_12-1pm2319420923
+URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Grea
+ t_Seagrass_Seed_Hunt_-_18_Jan_12-1pm2319420923
+END:VEVENT
+BEGIN:VEVENT
+UID:vnpa-the-great-seagrass-seed-hunt-2027-01-19@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270119T020000Z
+SUMMARY:The Great Seagrass Seed Hunt (Victorian National Parks Association)
+CATEGORIES:climate
+DESCRIPTION:https://vnpaevents.powerappsportals.com/Events?readableEventId=
+ The_Great_Seagrass_Seed_Hunt_-_19_Jan_1-2pm2237877956
+URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Grea
+ t_Seagrass_Seed_Hunt_-_19_Jan_1-2pm2237877956
+END:VEVENT
+BEGIN:VEVENT
+UID:vnpa-san-remo-summer-sea-slug-census-2027-01-22@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270122T060000Z
+SUMMARY:San Remo Summer Sea Slug Census (Victorian National Parks Associati
+ on)
+LOCATION:San Remo
+CATEGORIES:climate
+DESCRIPTION:https://vnpaevents.powerappsportals.com/Events?readableEventId=
+ San_Remo_Summer_Sea_Slug_Census_5pm_Fri_22_Jan2015353194
+URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=San_Remo
+ _Summer_Sea_Slug_Census_5pm_Fri_22_Jan2015353194
+END:VEVENT
+BEGIN:VEVENT
+UID:vnpa-san-remo-summer-sea-slug-census-2027-01-23@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270123T070000Z
+SUMMARY:San Remo Summer Sea Slug Census (Victorian National Parks Associati
+ on)
+LOCATION:San Remo
+CATEGORIES:climate
+DESCRIPTION:https://vnpaevents.powerappsportals.com/Events?readableEventId=
+ San_Remo_Summer_Sea_Slug_Census_6pm_Sat_23_Jan2498202038
+URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=San_Remo
+ _Summer_Sea_Slug_Census_6pm_Sat_23_Jan2498202038
+END:VEVENT
+BEGIN:VEVENT
+UID:vnpa-great-victorian-fish-count-at-kitty-miller-2027-01-30@auspol-calen
+ dar
+DTSTAMP:20261228T041344Z
+DTSTART:20270129T230000Z
+SUMMARY:Great Victorian Fish Count at Kitty Miller (Victorian National Park
+ s Association)
+LOCATION:Kitty Miller Bay
+CATEGORIES:climate
+DESCRIPTION:https://vnpaevents.powerappsportals.com/Events?readableEventId=
+ Kitty_Miller_GVFC_Sat_30_Jan_10am1076803808
+URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=Kitty_Mi
+ ller_GVFC_Sat_30_Jan_10am1076803808
+END:VEVENT
+BEGIN:VEVENT
+UID:vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from
+ -tasmania-s-grasslands-2027-02-02@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270202T073000Z
+SUMMARY:Grassy Talk 44 - Where the wild grazers and diggers are: lessons fr
+ om Tasmania’s grasslands (Victorian National Parks Association)
+LOCATION:Online
+CATEGORIES:talk,climate
+DESCRIPTION:https://vnpaevents.powerappsportals.com/Events?readableEventId=
+ Grassy_Talk_-_Bunurong_Balit_Biik_Strong_Country_Teams_Grassland_Managemen
+ t_Journey2890116771
+URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=Grassy_T
+ alk_-_Bunurong_Balit_Biik_Strong_Country_Teams_Grassland_Management_Journe
+ y2890116771
+END:VEVENT
+END:VCALENDAR

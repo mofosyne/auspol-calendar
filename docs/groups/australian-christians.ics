@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Australian Christians)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:manual-2027-01-26-6@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270126T003000Z
+DTEND:20270126T033000Z
+SUMMARY:★ Australia Day family celebration and 2027 launch (Australian Ch
+ ristians)
+PRIORITY:1
+LOCATION:Hamilton Hill
+CATEGORIES:key,social,campaign
+DESCRIPTION:https://www.australianchristians.org.au/events/\nFound at https
+ ://www.australianchristians.org.au/events/
+URL:https://www.australianchristians.org.au/events/
+END:VEVENT
+END:VCALENDAR

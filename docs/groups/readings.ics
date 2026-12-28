@@ -1,0 +1,75 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Readings)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:manual-2027-01-29-7@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270129T070000Z
+SUMMARY:★ Book launch: Decolonizing Solidarity\, with Clare Land\, Gary F
+ oley and Robbie Thorpe (Readings)
+PRIORITY:1
+LOCATION:Carlton
+CATEGORIES:key,campaign,community
+DESCRIPTION:https://www.readings.com.au/events/clare-land-decolonizing-soli
+ darity\nFound at https://www.readings.com.au/events/clare-land-decolonizin
+ g-solidarity
+URL:https://www.readings.com.au/events/clare-land-decolonizing-solidarity
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-02-02-8@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270202T070000Z
+SUMMARY:★ Book launch: Confronting Australia's Childcare Crisis\, by Andr
+ ew Scott (Readings)
+PRIORITY:1
+LOCATION:Carlton
+CATEGORIES:key,campaign,community
+DESCRIPTION:https://www.readings.com.au/events/book-launch-professor-andrew
+ -scott\nFound at https://www.readings.com.au/events/book-launch-professor-
+ andrew-scott
+URL:https://www.readings.com.au/events/book-launch-professor-andrew-scott
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-02-03-9@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270203T070000Z
+SUMMARY:★ Book launch: Migrants Ate My Real Estate and Other Myths\, by A
+ dam Khaze with Ben Law (Readings)
+PRIORITY:1
+LOCATION:Carlton
+CATEGORIES:key,campaign,community
+DESCRIPTION:https://www.readings.com.au/events/adam-khaze-with-ben-law\nFou
+ nd at https://www.readings.com.au/events/adam-khaze-with-ben-law
+URL:https://www.readings.com.au/events/adam-khaze-with-ben-law
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-02-24-10@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270224T071500Z
+SUMMARY:Author talk: Jennifer Robinson on Australia and West Papua (Reading
+ s)
+LOCATION:Carlton
+CATEGORIES:talk,community
+DESCRIPTION:https://www.readings.com.au/events/jennifer-robinson-in-convers
+ ation---1\nFound at https://www.readings.com.au/events/jennifer-robinson-i
+ n-conversation---1
+URL:https://www.readings.com.au/events/jennifer-robinson-in-conversation---
+ 1
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-03-15-11@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270315T070000Z
+SUMMARY:Author talk: Christos Tsiolkas on multicultural Australia (Readings
+ )
+LOCATION:Carlton
+CATEGORIES:talk,community
+DESCRIPTION:https://www.readings.com.au/events/christos-tsiolkas-on-multicu
+ ltural-australia\nFound at https://www.readings.com.au/events/christos-tsi
+ olkas-on-multicultural-australia
+URL:https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-a
+ ustralia
+END:VEVENT
+END:VCALENDAR

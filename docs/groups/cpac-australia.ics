@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (CPAC Australia)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:manual-2027-02-20-1@auspol-calendar
+DTSTAMP:20261228T041344Z
+DTSTART:20270220T004500Z
+DTEND:20270220T150000Z
+SUMMARY:★ CPAC WA 2027 conference and gala dinner (CPAC Australia)
+PRIORITY:1
+LOCATION:Perth
+CATEGORIES:key,social,conference,campaigning
+DESCRIPTION:https://www.cpac.network/event/cpac-wa-2027-6\nFound at https:/
+ /www.cpac.network/event/cpac-wa-2027-6
+URL:https://www.cpac.network/event/cpac-wa-2027-6
+END:VEVENT
+END:VCALENDAR
