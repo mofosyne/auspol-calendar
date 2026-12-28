@@ -99,6 +99,10 @@ place: carlton, vic
 lat: -37.8004
 lon: 144.9684
 
+place: carseldine, qld
+lat: -27.3481
+lon: 153.0226
+
 place: chatswood, nsw
 lat: -33.7967
 lon: 151.1814
@@ -239,6 +243,10 @@ place: manly, nsw
 lat: -33.7972
 lon: 151.288
 
+place: manning, wa
+lat: -32.0134
+lon: 115.8699
+
 place: marrickville, nsw
 lat: -33.9104
 lon: 151.1561
@@ -282,6 +290,10 @@ lon: 148.4179
 place: naarm / melbourne, vic
 lat: -37.8142
 lon: 144.9632
+
+place: nambour, qld
+lat: -26.6257
+lon: 152.96
 
 place: newcastle, nsw
 lat: -32.9193
@@ -434,6 +446,10 @@ lon: 150.9189
 place: thornbury, vic
 lat: -37.755
 lon: 144.9986
+
+place: toowoomba, qld
+lat: -27.561
+lon: 151.9534
 
 place: torquay, vic
 lat: -38.3267
