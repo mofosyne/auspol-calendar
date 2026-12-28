@@ -727,3 +727,25 @@ checked: 2026-12-28
 about: A Melbourne group campaigning for refugee rights, with open weekly organising meetings.
 topic: campaigning
 bucket: push
+
+id: readings
+name: Readings
+lean: unplaced
+lean_basis: A bookshop, not a political group
+website: https://www.readings.com.au
+events_url: https://www.readings.com.au/events
+checked: 2026-12-28
+about: An independent Melbourne bookshop with free author talks and book launches. Only the talks about public questions are listed here, chosen by hand.
+topic: community
+bucket: learn
+
+id: mscp
+name: Melbourne School of Continental Philosophy
+lean: unplaced
+lean_basis: A philosophy school, not a political group
+website: https://mscp.org.au
+events_url: https://mscp.org.au/events
+checked: 2026-12-28
+about: Evening philosophy courses in Brunswick and online, open to anyone for a fee. Only courses about public life are listed here, chosen by hand.
+topic: community
+bucket: learn

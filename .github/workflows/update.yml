@@ -48,7 +48,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
+      # The branch as it is now, not as it was when the run was queued: a run that waited for another
+      # one would otherwise start from before that one's commit, and its own push would be refused.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
@@ -77,6 +81,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add events.rec status.rec watched.rec localities.rec suburb_states.rec browser.rec docs
           git diff --cached --quiet || git commit -m "Update events"
+          git pull --rebase  # in case something was pushed while events were being collected
           git push
 
       - uses: actions/configure-pages@v5

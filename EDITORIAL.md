@@ -28,6 +28,6 @@ Favour the thinnest bucket, and the next month or two over the far future.
 
 - **Tend** has Merri Creek Management Committee, Beach Patrol and Love Our Street, and the Victorian National Parks Association. Landcare Victoria's page loads its events separately, so it needs more work. Port Phillip EcoCentre's robots.txt asks automated visitors to stay out, so it isn't read.
 - **Decide** has the councils of Boroondara and Whitehorse. City of Melbourne, Yarra, Port Phillip, Maribyrnong and Geelong answered with a bot check or a block, so they aren't read. Brisbane publishes its dates in a PDF. Moonee Valley and Darebin list dates as plain text and could be next.
-- **Learn** is thin in January. Bookshop talks (Readings) are mostly book launches, so only some would belong here.
+- **Learn** is thin in January. Talks at Readings and courses at the Melbourne School of Continental Philosophy are added by hand (`manual.rec`), and only when the subject is a public question: a listing title such as "Professor Andrew Scott" doesn't say enough for a reader to choose. State Library Victoria, Monash, La Trobe, Deakin, the Royal Historical Society of Victoria, the Koorie Heritage Trust and the Australia Institute refuse automated visitors, so they aren't read.
 
 When two groups list the same event (same title, day and state), it is shown once.

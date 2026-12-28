@@ -7,7 +7,7 @@ bucket: decide
 pattern: \bcouncil meeting|delegated committee|(?:public|committee) hearing|\bconsultation|have your say|(?:citizens?|community)['’]?s?['’]? (?:assembl|jur)|festival of \w+ democracy
 
 bucket: learn
-pattern: \bforum\b|\btraining\b
+pattern: \bforum\b|\btraining\b|\bbook launch|\bcourse begins
 
 bucket: push
 pattern: \brally\b|protest|(?<!\d )\bmarch\b|picket|contingent|speak.?out|blockade|\bstrike|\bvigil\b|campaign|\blaunch|by-election|pre-?selection|re-elect|door.?knock|\bflyer|\bleaflet|phone.?bank|letterbox|canvass|\bstall\b|poster.run|\bbanner|sign.(?:with|making)|(?:invasion|may) day
