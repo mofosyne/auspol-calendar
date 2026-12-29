@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T06:23+11:00",
+ "generated": "2026-12-30T06:23+11:00",
  "events": [
   {
    "source": "xr",
@@ -495,7 +495,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-02-14",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "beach",
@@ -602,7 +602,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-05-15",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -758,7 +758,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-08-12",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "beach",
@@ -1141,7 +1141,7 @@
    "lean": "left",
    "uid": "manual-2027-01-14-13",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -1280,7 +1280,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-16-16",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -1539,7 +1539,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-17-17",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -2033,7 +2033,7 @@
    "lean": "right",
    "uid": "manual-2027-01-26-22",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "party": "australian-christians",
@@ -2050,7 +2050,7 @@
    "lean": "right",
    "uid": "manual-2027-01-26-6",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "vicsoc",
@@ -2112,7 +2112,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-26-18",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "antar",
@@ -2204,7 +2204,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-29-7",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -2326,7 +2326,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-31-2",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "state": "NSW",
@@ -2375,7 +2375,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-31-19",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -2561,7 +2561,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-02-8",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "vnpa",
@@ -2608,7 +2608,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-03-9",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -2655,7 +2655,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-04-20",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "party": "vthc",
@@ -2672,7 +2672,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-04-3",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -2778,6 +2778,21 @@
    "url": "https://www.victoriangreens.org/local-meetings",
    "first_seen": "2026-12-29",
    "last_seen": "2026-12-29"
+  },
+  {
+   "source": "greens",
+   "party": "greens",
+   "lean": "left",
+   "uid": "greens-local-meetings-2027-02-06-northern-vic",
+   "title": "Local meetings: Northern Vic",
+   "start": "2027-02-06T12:00",
+   "end": "",
+   "place": "Bendigo",
+   "venue": "",
+   "state": "VIC",
+   "url": "https://www.victoriangreens.org/local-meetings",
+   "first_seen": "2026-12-30",
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -3019,7 +3034,7 @@
    "lean": "right",
    "uid": "manual-2027-02-20-1",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "party": "cpac-australia",
@@ -3036,7 +3051,7 @@
    "lean": "right",
    "uid": "manual-2027-02-20-23",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greens",
@@ -3076,9 +3091,9 @@
    "title": "Queer Greens General Meeting",
    "start": "2027-02-21T15:00",
    "end": "",
-   "place": "Online",
+   "place": "",
    "venue": "",
-   "state": "online",
+   "state": "VIC",
    "url": "https://www.victoriangreens.org/queer-greens-general-meeting",
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-24"
@@ -3173,7 +3188,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-24-10",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "greenleft",
@@ -3205,7 +3220,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-25-21",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "party": "vthc",
@@ -3222,7 +3237,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-25-4",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "merri",
@@ -3288,7 +3303,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-03-05-5",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "capad",
@@ -3397,7 +3412,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-03-15-11",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-29"
+   "last_seen": "2026-12-30"
   },
   {
    "source": "pfirst",

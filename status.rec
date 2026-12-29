@@ -4,76 +4,76 @@
 %allowed: source last_ok error
 
 source: greens
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: vicsoc
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: fusion
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: greenleft
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: drw
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: cip
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: dod
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: rahu
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: democrats
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: tai
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: pwda
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: xr
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: foe
 last_ok: 2026-12-28
 
 source: folio
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: crossroads
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: capad
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: merri
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: boroondara
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: beach
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: vnpa
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: antar
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: whitehorse
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: rac
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: pfirst
-last_ok: 2026-12-29
+last_ok: 2026-12-30
 
 source: ajp-vic
 last_ok: 2026-12-28
@@ -91,4 +91,4 @@ source: pocock
 last_ok: 2026-12-28
 
 source: rahu-ical
-last_ok: 2026-12-29
+last_ok: 2026-12-30
