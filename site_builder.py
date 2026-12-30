@@ -256,8 +256,13 @@ def page(rows, status, watched, now):
     first = now.date().replace(day=1)
     months = [add_months(first, i) for i in range(12)]
     shown = [r for r in rows if months[0].isoformat() <= r["start"][:10] < add_months(first, 12).isoformat()]
+    # Up to three earlier months stay on the page, greyed out, back to the first one with an event.
+    earlier = [add_months(first, -i) for i in (3, 2, 1)]
+    old = [r for r in rows if earlier[0].isoformat() <= r["start"][:10] < first.isoformat()]
+    while earlier and not any(r["start"].startswith(f"{earlier[0]:%Y-%m}") for r in old):
+        earlier.pop(0)
     by_day = {}
-    for r in shown:
+    for r in old + shown:
         by_day.setdefault(r["start"][:10], []).append(r)
 
     status = {s["source"]: s for s in status}
@@ -285,9 +290,9 @@ def page(rows, status, watched, now):
         ),
         "{{DEFAULT_STATE}}": DEFAULT_STATE,
         "{{YEAR}}": "\n".join(month_grid(m, by_day) for m in months),
-        "{{MONTHS}}": "\n".join(big_month(m, by_day) for m in months),
-        "{{LIST}}": "\n".join(month_list(m, by_day) for m in months),
-        "{{PINS}}": json.dumps({k: v for k, v in localities().items() if any(place_key(r["place"], r["state"]) == k for r in shown)}).replace("</", "<\\/"),
+        "{{MONTHS}}": earlier_months(earlier, by_day) + "\n".join(big_month(m, by_day) for m in months),
+        "{{LIST}}": "\n".join(month_list(m, by_day) for m in earlier + months),
+        "{{PINS}}": json.dumps({k: v for k, v in localities().items() if any(place_key(r["place"], r["state"]) == k for r in old + shown)}).replace("</", "<\\/"),
         "{{PARTIES}}": "\n".join(party_group(lean, status, watched, "party") for lean in LEANS),
         "{{ORGS}}": "\n".join(party_group(lean, status, watched, "org") for lean in LEANS),
         "{{UPDATED}}": long_date(collected) if collected else "never",
@@ -434,6 +439,13 @@ def month_grid(month, by_day):
     weeks = "".join(f"<tr>{''.join(cells[i:i + 7])}</tr>" for i in range(0, len(cells), 7))
     heads = "".join(f'<th scope="col">{d}</th>' for d in "MTWTFSS")
     return f"<table><caption>{month:%B %Y}</caption><thead><tr>{heads}</tr></thead><tbody>{weeks}</tbody></table>"
+
+
+def earlier_months(months, by_day):
+    if not months:
+        return ""
+    return ('<details class="earlier"><summary>Earlier months</summary><div class="months">'
+            f'{"".join(big_month(m, by_day) for m in months)}</div></details>')
 
 
 def big_month(month, by_day):

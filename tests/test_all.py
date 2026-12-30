@@ -889,6 +889,19 @@ class Site(unittest.TestCase):
         for need in ('id="custom"', '"tagGroups"', '"groups"', '"kd"', '"ln"', "saveUrl", "filterNote", "seriesOf"):
             self.assertIn(need, page)
 
+    def test_earlier_months_stay_on_the_page_folded_away(self):
+        def row(uid, start):
+            return {**self.rows[0], "uid": uid, "start": start, "end": ""}
+        rows = [row("long-ago", "2026-08-03"), row("last-month", "2026-12-20T10:00"), row("coming", "2027-01-20")]
+        html = site_builder.page(rows, [], {}, datetime(2027, 1, 5, 9, 0))
+        self.assertNotIn('data-uid="long-ago"', html)
+        self.assertEqual(html.count('data-uid="last-month"'), 2)  # Month and List
+        fold = html.split('<details class="earlier">')[1].split("</details>")[0]
+        self.assertIn("December 2026", fold)
+        self.assertNotIn("November 2026", fold)  # nothing on file before December
+        self.assertNotIn('data-uid="coming"', fold)
+        self.assertNotIn('class="earlier"', site_builder.page(rows[2:], [], {}, datetime(2027, 1, 5, 9, 0)))
+
     def test_coverage_note_counts_groups_with_upcoming_events(self):
         from parties import PARTIES
         rows = [{"party": "greens", "start": "2027-01-10T18:00", "end": ""}, {"party": "greens", "start": "2027-01-11", "end": ""},
