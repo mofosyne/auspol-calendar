@@ -109,6 +109,7 @@ form#custom .groups label.out { text-decoration: line-through; color: var(--mute
 form#custom .groups label { display: block; white-space: normal; break-inside: avoid; }
 form#custom button.mini { padding: .05rem .5rem; margin-left: .3rem; font-size: .85rem; font-weight: 400; }
 form#custom button { font: inherit; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; justify-self: start; }
+#previewnote { margin: 0 0 .5rem; font-size: .9rem; color: var(--muted); }
 details.note { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; color: var(--muted); }
 details.note summary { cursor: pointer; font-weight: 600; padding: .2rem 0; color: CanvasText; }
 .sheet { width: 210mm; height: 297mm; margin: 0 auto 1rem; padding: 10mm; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 2px 10px #0003;
@@ -142,20 +143,17 @@ ol.list .n.x { background: #777; font-size: 9pt; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
 @media print {
-  nav.site, header, .controls, details.note { display: none; }
+  nav.site, header, .controls, #pdfnote, #previewnote, details.note { display: none; }
   body { max-width: none; padding: 0; }
-  .sheet { margin: 0; box-shadow: none; height: 296mm; break-after: avoid; }
+  .sheet { margin: 0; box-shadow: none; height: 296mm; break-after: avoid; zoom: 1 !important; }
 }
-@media screen and (max-width: 800px) { .sheet { width: auto; height: auto; } .mapbox { width: 100%; height: 45vw; min-height: 180px; } ol.list { columns: 1; }
-  /* the number of events is always worked out for a full A4 sheet, even on a narrow screen */
-  .sheet.measuring { width: 210mm; height: 297mm; } .measuring .mapbox { width: 190mm; height: 85mm; min-height: 0; } .measuring ol.list { columns: 2; } }
 </style>
 </head>
 <body>
 {{NAV}}
 <header>
 <h1><img src="logo.svg" alt="" class="logo">Local poster</h1>
-<p>A one-page A4 poster of the politics, community and advocacy events near you, with a map and a QR code for each event. Print it or save it as a PDF.</p>
+<p>A one-page A4 poster of the politics, community and advocacy events near you, with a map and a QR code for each event. Download it as a PDF to print or a PNG picture to share, or print it from here.</p>
 </header>
 <div class="controls">
   <label>Centre <select id="centre"></select></label>
@@ -163,13 +161,17 @@ ol.list .n.x { background: #777; font-size: 9pt; }
     <option value="5">5 km (walk or ride)</option><option value="10">10 km</option>
     <option value="25" selected>25 km (a trip across town)</option><option value="50">50 km (a longer trip)</option></select></label>
   <label>Period <select id="weeks"><optgroup label="From today"><option value="2">Next 2 weeks</option><option value="4" selected>Next 4 weeks</option><option value="8">Next 8 weeks</option></optgroup><optgroup label="A calendar month" id="months"></optgroup></select></label>
-  <button id="print" type="button">Print or save as PDF</button>
+  <button id="pdf" type="button">Download PDF</button>
+  <button id="png" type="button">Download PNG</button>
+  <button id="print" type="button">Print</button>
 </div>
+<p id="pdfnote" role="status" hidden></p>
 <details class="note" id="customiseBox"><summary>Customise the poster</summary>
 <form id="custom"></form>
 </details>
 <details class="note"><summary>How this poster works</summary>
 <p>The ready-made areas are a capital city (within 25 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
+<p id="previewnote" hidden>This is the whole A4 page, shrunk to fit your screen. Pinch to zoom in.</p>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -442,6 +444,13 @@ function outlineMap(c, shown, radius, states, ref) {
   return `<div class="stage" id="stage" style="background:#dfe7ec">${svg}</div>
     <div class="credit">Suburb boundaries and rail lines © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</div>`;
 }
+// On a screen narrower than the page, show the whole A4 page smaller, so the preview is what prints.
+function fitPreview() {
+  const room = document.documentElement.clientWidth - 32, scale = Math.min(1, room / 794);
+  $("sheet").style.zoom = scale;
+  $("previewnote").hidden = scale === 1;
+}
+
 function fitMap() {  // scale the 720 px stage to the box (1:1 on paper)
   const box = document.querySelector(".mapbox"), stage = $("stage");
   if (box && stage) stage.style.transform = `scale(${box.clientWidth / MW})`;
@@ -541,10 +550,10 @@ async function draw() {
   const fmt = d => d.toLocaleDateString("en-AU", {month: "long", year: "numeric"});
   const last = new Date(until); last.setDate(last.getDate() - 1);
   const meta = e => `<li class="meta"><span class="id"><span class="n x">+</span></span><span class="what"><span class="when">${esc(whenSeries(e.series.slice(1)))}</span> <b>More dates: ${esc(e.w)}</b>
-      <small><span>The full list is on their events page (${esc(hostOf(e.ev || e.u))}). Scan the code.</span></small></span><span class="qr">${qrSvg(e.ev || e.u)}</span></li>`;
+      <small><span>The full list is on their events page (${esc(hostOf(e.ev || e.u))}). Scan the code.</span></small></span><span class="qr" data-u="${esc(e.ev || e.u)}">${qrSvg(e.ev || e.u)}</span></li>`;
   const hostOf = u => { try { const x = new URL(u); return (x.host + x.pathname).replace(/^www\./, "").replace(/\/$/, ""); } catch { return u; } };
   const li = (e, trip) => `<li${e.series ? ' class="first"' : ''}><span class="id"><span class="n${trip ? " x" : ""}">${trip ? "↗" : e.n}</span>${e.lg ? `<img src="${esc(e.lg)}" alt="">` : ""}</span><span class="what"><span class="when">${esc(when(e))}</span> <b>${esc(e.i === "key" ? "★ " + e.t : e.t)}</b>
-      <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr">${qrSvg(e.u)}</span></li>`;
+      <small><span>${esc(e.v ? e.v + ", " : "")}${esc(e.p || "")}${e.p ? " · " : ""}${esc(e.w)}</span></small>${e.tg.length ? `<span class="tags">${e.tg.slice(0, 3).map(t => "#" + esc(t)).join(" ")}</span>` : ""}</span><span class="qr" data-u="${esc(e.u)}">${qrSvg(e.u)}</span></li>`;
   const note = filterNote(filt);
   const span = fmt(from) === fmt(last) ? fmt(from) : `${fmt(from)} to ${fmt(last)}`;
   const covers = monthly ? (offset ? "" : "the rest of ") + span : `${weeks} weeks: ${span}`;
@@ -559,6 +568,7 @@ async function draw() {
   // Take as many events as fit on the sheet: this area's first, then the other half's if there is room.
   // (The map has a fixed size, so the lists can be tried without it.)
   const sheet = $("sheet");
+  sheet.style.zoom = 1;  // measured at full size, so every screen picks the same events
   const fitSheet = (mainList, otherList) => {
     let shown = [], extras = [];
     for (let k = Math.min(mainList.length + otherList.length, MAXFIT); k >= 1; k--) {
@@ -588,7 +598,7 @@ async function draw() {
   const haveOutlines = !wide && states.every(st => outlines[st]);
   sheet.classList.remove("measuring");
   sheet.innerHTML = sheetHtml(shown, extras, haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)], area && area.ref) : mapHtml(c, shown, radius));
-  fitMap();
+  fitPreview(); fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);
 $("custom").addEventListener("change", e => {
@@ -596,7 +606,96 @@ $("custom").addEventListener("change", e => {
   syncGroups(); draw();
 });
 $("print").addEventListener("click", () => window.print());
-window.addEventListener("resize", fitMap);
+// The PDF and PNG are made here in the browser: the sheet is laid out at A4 in a hidden frame (so a phone gets the same page as a
+// desktop), drawn as a 300 dpi picture, and saved as it is (PNG) or wrapped in a one-page PDF with a link over each event.
+const dataUrl = async src => {
+  const res = await fetch(src);
+  if (!res.ok) throw new Error(src);
+  const blob = await res.blob();
+  return new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(blob); });
+};
+async function sheetPicture() {
+  const W = 794, H = 1123, SCALE = 2480 / W;  // A4 in CSS pixels
+  const css = [...document.styleSheets].flatMap(x => [...x.cssRules]).filter(x => !(x instanceof CSSMediaRule) && !(x instanceof CSSPageRule)).map(x => x.cssText).join("\n")
+    + "\n:root { color-scheme: light; } .sheet { margin: 0; box-shadow: none; }";
+  const copy = $("sheet").cloneNode(true);
+  copy.removeAttribute("id"); copy.style.zoom = "";
+  const stage = copy.querySelector(".stage");
+  if (stage) stage.style.transform = "scale(calc(716 / 720))";
+  await Promise.all([...copy.querySelectorAll("img")].map(async i => {
+    try { i.src = await dataUrl(i.src); }
+    catch (err) { if (i.classList.contains("tile")) throw err; i.remove(); }  // a missing logo is fine, a missing map isn't
+  }));
+  const frame = document.createElement("iframe");
+  frame.style.cssText = `position:fixed;left:-9999px;top:0;width:${W + 40}px;height:${H}px;border:0`;
+  document.body.append(frame);
+  try {
+    const doc = frame.contentDocument;
+    const style = doc.createElement("style"); style.textContent = css; doc.head.append(style);
+    doc.body.style.cssText = "margin:0;padding:0;max-width:none";
+    const page = doc.importNode(copy, true); doc.body.append(page);
+    const links = [...page.querySelectorAll("[data-u]")].map(q => { const b = q.closest("li").getBoundingClientRect(); return {u: q.dataset.u, x: b.left / W, y: b.top / H, w: b.width / W, h: b.height / H}; });
+    const box = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
+    box.style.cssText = "font: 16px/1.45 system-ui, sans-serif";
+    const inner = document.createElementNS("http://www.w3.org/1999/xhtml", "style"); inner.textContent = css;
+    box.append(inner, copy);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W * SCALE}" height="${H * SCALE}" viewBox="0 0 ${W} ${H}"><foreignObject width="${W}" height="${H}">${new XMLSerializer().serializeToString(box)}</foreignObject></svg>`;
+    const img = new Image();
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await img.decode();
+    await new Promise(ok => setTimeout(ok, 300));  // some browsers finish the pictures inside a moment later
+    const canvas = document.createElement("canvas"); canvas.width = 2480; canvas.height = 3508;
+    const g = canvas.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height);
+    g.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return {canvas, links};
+  } finally { frame.remove(); }
+}
+const encode = (canvas, type) => new Promise((ok, no) => canvas.toBlob(b => b ? ok(b) : no(new Error("no picture")), type, 0.92));
+function onePagePdf({jpeg, w, h, links}, title) {
+  const PW = 595.28, PH = 841.89, enc = new TextEncoder(), parts = [], at = [];
+  let size = 0;
+  const put = x => { const b = typeof x === "string" ? enc.encode(x) : x; parts.push(b); size += b.length; };
+  const obj = (n, ...body) => { at[n] = size; put(`${n} 0 obj\n`); body.forEach(put); put("\nendobj\n"); };
+  const str = t => "(" + t.replace(/[^ -~]/g, "-").replace(/[\\()]/g, "\\$&") + ")";
+  const safe = links.flatMap(l => { try { const u = new URL(l.u); return /^https?:$/.test(u.protocol) ? [{...l, u: u.href}] : []; } catch { return []; } });
+  const rect = l => [l.x * PW, PH - (l.y + l.h) * PH, (l.x + l.w) * PW, PH - l.y * PH].map(v => v.toFixed(2)).join(" ");
+  const draw = `q ${PW} 0 0 ${PH} 0 0 cm /P Do Q`;
+  put("%PDF-1.4\n");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+  obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${PW} ${PH}] /Resources << /XObject << /P 5 0 R >> >> /Contents 4 0 R /Annots [${safe.map(l =>
+    `<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [${rect(l)}] /A << /S /URI /URI ${str(l.u)} >> >>`).join(" ")}] >>`);
+  obj(4, `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
+  obj(5, `<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`, jpeg, "\nendstream");
+  obj(6, `<< /Title ${str(title)} >>`);
+  const start = size;
+  put(`xref\n0 7\n0000000000 65535 f \n${at.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("")}trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${start}\n%%EOF\n`);
+  return new Blob(parts, {type: "application/pdf"});
+}
+async function download(button, kind) {
+  const note = $("pdfnote"), label = button.textContent;
+  $("pdf").disabled = $("png").disabled = true; button.textContent = `Making the ${kind}…`; note.hidden = true;
+  try {
+    const period = $("weeks").value.startsWith("m") ? $("weeks").selectedOptions[0].text.replace(/^.*\((.*)\)$/, "$1") : $("weeks").value + " weeks";
+    const title = `Civic events, ${$("sheet").querySelector("h1").textContent}, ${period}`;
+    const {canvas, links} = await sheetPicture();
+    const file = kind === "PNG" ? await encode(canvas, "image/png")
+      : onePagePdf({jpeg: new Uint8Array(await (await encode(canvas, "image/jpeg")).arrayBuffer()), w: canvas.width, h: canvas.height, links}, title);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = title.toLowerCase().replace(/'/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "." + kind.toLowerCase();
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  } catch (err) {
+    console.warn(err);
+    note.textContent = `The ${kind} couldn't be made in this browser. Use Print and choose \u201cSave as PDF\u201d instead.`;
+    note.hidden = false;
+  }
+  $("pdf").disabled = $("png").disabled = false; button.textContent = label;
+}
+$("pdf").addEventListener("click", () => download($("pdf"), "PDF"));
+$("png").addEventListener("click", () => download($("png"), "PNG"));
+window.addEventListener("resize", () => { fitPreview(); fitMap(); });
 window.addEventListener("beforeprint", fitMap);
 { const t = new Date(), name = k => new Date(t.getFullYear(), t.getMonth() + k, 1).toLocaleDateString("en-AU", {month: "long", year: "numeric"});
   $("months").innerHTML = [`<option value="m0">Rest of this month (${name(0)})</option>`, `<option value="m1">${name(1)}</option>`, `<option value="m2">${name(2)}</option>`].join(""); }

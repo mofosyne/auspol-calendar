@@ -1023,6 +1023,12 @@ class Recfiles(unittest.TestCase):
             self.assertIn("check the original link", page)
 
 
+    def test_poster_offers_pdf_png_and_print(self):
+        import poster
+        page = poster.poster_page([], datetime(2026, 12, 26))
+        for need in ('id="pdf"', 'id="png"', 'id="print"', "fitPreview", 'id="pdfnote"', "onePagePdf", "data-u="):
+            self.assertIn(need, page)
+
     def test_poster_offers_a_metro_and_a_regional_area_for_each_big_state(self):
         import poster
         kinds = {(a["state"], a["kind"]) for a in poster.AREAS}
