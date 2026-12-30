@@ -12,6 +12,9 @@ on:
     paths:
       - template.html
       - site_builder.py
+      - poster.py
+      - groups.py
+      - vendor/**
       - sources.py
       - update.py
       - parties.py

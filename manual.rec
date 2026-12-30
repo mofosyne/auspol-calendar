@@ -16,7 +16,7 @@ found_at: https://www.cpac.network/event/cpac-wa-2027-6
 
 party: vthc
 title: Midsumma Pride March 2027: union contingent
-start: 2027-01-31
+start: 2027-01-31T09:30
 place: St Kilda
 url: https://events.weareunion.org.au/
 state: VIC
@@ -151,43 +151,3 @@ place: Melbourne
 url: https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027
 state: VIC
 found_at: https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027
-
-party: vthc
-title: Midsumma Pride March 2027: Union Contingent
-start: 2027-01-31T09:30
-place: Melbourne
-url: https://events.weareunion.org.au/
-state: VIC
-found_at: https://events.weareunion.org.au/
-
-party: vthc
-title: Extreme Heat @ Work: Melbourne Emergency Town Hall
-start: 2027-02-04T18:00
-place: Melbourne
-url: https://events.weareunion.org.au/
-state: VIC
-found_at: https://events.weareunion.org.au/
-
-party: vthc
-title: Extreme Heat @ Work: Greater Geelong Emergency Town Hall
-start: 2027-02-25T18:00
-place: Geelong
-url: https://events.weareunion.org.au/
-state: VIC
-found_at: https://events.weareunion.org.au/
-
-party: australian-christians
-title: AC South Metro Branches: Australia Day Family Celebration
-start: 2027-01-26T08:30
-place: Manning
-url: https://www.australianchristians.org.au/events/
-state: WA
-found_at: https://www.australianchristians.org.au/events/
-
-party: cpac-australia
-title: CPAC WA 2027
-start: 2027-02-20T08:45
-place: Perth
-url: https://www.cpac.network/event
-state: WA
-found_at: https://www.cpac.network/event
