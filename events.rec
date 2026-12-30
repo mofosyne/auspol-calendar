@@ -316,7 +316,7 @@ place: Brunswick
 state: VIC
 url: https://www.fusionparty.org.au/events/melbourne-nye-lunch/
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: beach-3198-seaford-at-long-island-new-years-clean-2027-01-02
 source: beach
@@ -365,7 +365,7 @@ state: QLD
 url: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wall_of_tears_artwork_exhibition
 found_at: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/toowoomba_wall_of_tears_artwork_exhibition
 first_seen: 2026-12-29
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: beach-3198-seaford-at-long-island-11am-2027-01-02
 source: beach
@@ -378,6 +378,18 @@ state: VIC
 url: https://www.beachpatrol.com.au/event/3198-seaford-at-long-island-11am/
 first_seen: 2026-12-28
 last_seen: 2026-12-28
+
+uid: beach-3199-frankston-at-long-island-beach-11-am-2027-01-02
+source: beach
+party: beach-patrol
+lean: unplaced
+title: Beach clean-up: Frankston
+start: 2027-01-02T11:00
+place: Frankston
+state: VIC
+url: https://www.beachpatrol.com.au/event/3199-frankston-at-long-island-beach-11-am/
+first_seen: 2026-12-31
+last_seen: 2026-12-31
 
 uid: beach-3185-balaclava-ripponlea-at-balaclava-meet-in-carlisle-st-near-the-station-9-15-2027-01-03
 source: beach
@@ -438,7 +450,7 @@ place: Werribee
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4043
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-01-05-15
 source: manual
@@ -451,7 +463,7 @@ state: QLD
 url: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details
 found_at: https://activism.amnesty.org.au/amnesty-international-cairns-gimuy-group/sunshine_coast_-wall_of_tears_artwork_exhibition-_see_poster_for_details
 first_seen: 2026-12-29
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-05-greens-phonebank-pub-trivia
 source: greens
@@ -463,7 +475,7 @@ place: Camperdown
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26535&reset=1
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: foe-act_on_climate_collective_meeting_20270105
 source: foe
@@ -486,7 +498,7 @@ start: 2027-01-06T16:45
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26484&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: foe-sustainable_cities_collective_oct423_20270106
 source: foe
@@ -510,7 +522,7 @@ place: Perth
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26450&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-evening
 source: greens
@@ -522,7 +534,7 @@ place: Aitkenvale
 state: QLD
 url: https://contact-qld.greens.org.au/civicrm/event/register?id=26515&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-07-sturt-election-campaign-committee-meeting-stecc
 source: greens
@@ -534,7 +546,7 @@ place: Payneham
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26528&reset=1
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greenleft-2027-01-weekly-friday-picket-against-israels-genocide-against-palestinian-people
 source: greenleft
@@ -546,7 +558,7 @@ place: Newcastle
 state: NSW
 url: https://www.greenleft.org.au/2027-01/event/weekly-friday-picket-against-israels-genocide-against-palestinian-people
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greenleft-2027-01-21st-socialist-alliance-national-conference
 source: greenleft
@@ -559,7 +571,7 @@ place: Djilang / Geelong
 state: VIC
 url: https://www.greenleft.org.au/2027-01/event/21st-socialist-alliance-national-conference
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-01-08-12
 source: manual
@@ -572,7 +584,7 @@ state: VIC
 url: https://mscp.org.au/courses/summer-school-2027
 found_at: https://mscp.org.au/courses/summer-school-2027
 first_seen: 2026-12-28
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: beach-3182-st-kilda-at-st-kilda-pier-rr-2027-01-09
 source: beach
@@ -596,7 +608,7 @@ place: Stanwell Park
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26415&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-you-yangs-campaign-hike-at-the-you-yangs-2027-01-09-you-yangs-campaign-hike-at-the-you-yangs
 source: greens
@@ -608,7 +620,7 @@ place: Little River
 state: VIC
 url: https://www.victoriangreens.org/you-yangs-campaign-hike-at-the-you-yangs
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-09-greens-flyering-stall-for-auburn-campaign-auburn-shopping-village
 source: greens
@@ -620,7 +632,7 @@ place: Auburn
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26356&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-09-local-government-elections-doorknock-aldgate-bridgewater
 source: greens
@@ -632,7 +644,7 @@ place: Bridgewater
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26516&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vicsoc-4148
 source: vicsoc
@@ -644,7 +656,7 @@ place: Brunswick
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4148
 first_seen: 2026-12-20
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-thank-you-supporters-party-ballaarat-and-district-greens-2027-01-09-thank-you-supporters-party-ballaarat-and-district-greens
 source: greens
@@ -656,7 +668,7 @@ place: Ballarat East
 state: VIC
 url: https://www.victoriangreens.org/thank-you-supporters-party-ballaarat-and-district-greens
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-10-local-government-election-doorknock-glenunga
 source: greens
@@ -668,7 +680,7 @@ place: Glenunga
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26527&reset=1
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-10-local-government-elections-doorknock-mount-barker
 source: greens
@@ -680,7 +692,7 @@ place: Mount Barker
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26517&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-10-coffee-connect-greens-bull-creek
 source: greens
@@ -692,7 +704,7 @@ place: Bull Creek
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26488&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: nb-nsw.animaljusticeparty.org-campaign_launch_dianne_becker-2027-01-10
 source: ajp-nsw
@@ -717,7 +729,7 @@ place: Parramatta
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26499&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vicsoc-4105
 source: vicsoc
@@ -729,7 +741,7 @@ place: Brunswick
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4105
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-12-greens-flyering-at-warriewood-b-line
 source: greens
@@ -741,7 +753,7 @@ place: Warriewood
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26487&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-12-intro-to-the-greens
 source: greens
@@ -753,7 +765,7 @@ place: Perth
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26448&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-12-campaign-working-bee
 source: greens
@@ -765,7 +777,7 @@ place: Adelaide
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26478&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vicsoc-4029
 source: vicsoc
@@ -777,7 +789,7 @@ place: Werribee
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4029
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vicsoc-4153
 source: vicsoc
@@ -789,7 +801,7 @@ place: Brunswick
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4153
 first_seen: 2026-12-20
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-13-greens-flyering-at-canterbury-train-station
 source: greens
@@ -801,7 +813,7 @@ place: Canterbury
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26498&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: foe-forest_collective_meeting_january_2027
 source: foe
@@ -837,7 +849,7 @@ place: Glebe
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26480&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-14-greens-flyering-at-crows-nest-metro
 source: greens
@@ -849,7 +861,7 @@ place: Crows Nest
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26500&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-14-waterloo-metro-greens-flyering-for-newtown-and-heffron
 source: greens
@@ -861,7 +873,7 @@ place: Waterloo
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-01-14-13
 source: manual
@@ -873,7 +885,7 @@ state: VIC
 url: https://www.melbournefoe.org.au/next_4_years
 found_at: https://www.melbournefoe.org.au/next_4_years
 first_seen: 2026-12-29
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-01-15-western-metro
 source: greens
@@ -885,7 +897,7 @@ place: Footscray
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: beach-3205-south-melbourne-at-kerferd-road-pier-2-2027-01-16
 source: beach
@@ -909,7 +921,7 @@ place: Adelaide
 state: SA
 url: https://www.greenleft.org.au/2027-01/event/dump-santos-rally-january-2027
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: nb-nsw.animaljusticeparty.org-parkrun_with_francesco_corda-2027-01-16
 source: ajp-nsw
@@ -934,7 +946,7 @@ place: Thirroul
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26505&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: beach-3207-port-melbourne-at-port-melbourne-town-hall-930-1030-am-2027-01-16
 source: beach
@@ -983,7 +995,7 @@ state: QLD
 url: https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_international_carseldine_markets_stall
 found_at: https://activism.amnesty.org.au/magandjin-brisbane-climate-action-group/amnesty_international_carseldine_markets_stall
 first_seen: 2026-12-29
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-region-greens-summer-catch-up
 source: greens
@@ -995,7 +1007,7 @@ place: Torquay
 state: VIC
 url: https://www.victoriangreens.org/south-west-region-greens-summer-catch-up
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-01-16-northern-metro-darebin-whittlesea
 source: greens
@@ -1007,7 +1019,7 @@ place: Thornbury
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-01-16-northern-metro-inner-city-yarra-melbourne
 source: greens
@@ -1019,7 +1031,7 @@ place: Fitzroy
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-01-16-northern-metro-merri-bek-hume
 source: greens
@@ -1031,7 +1043,7 @@ place: Brunswick
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-01-16-northern-metro-outer
 source: greens
@@ -1043,7 +1055,7 @@ place: Doncaster
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-01-16-south-eastern-metro
 source: greens
@@ -1055,7 +1067,7 @@ place: Frankston
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-16-disability-mag-new-year-catch-up
 source: greens
@@ -1078,7 +1090,7 @@ start: 2027-01-16T14:00
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vicsoc-4115
 source: vicsoc
@@ -1090,7 +1102,7 @@ place: Carlton
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4115
 first_seen: 2026-12-20
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: nb-www.legalisecannabis.org.au-chill_chat_bondi-2027-01-16
 source: lcp
@@ -1114,7 +1126,7 @@ place: Ellenbrook
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26502&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: beach-3936-dromana-at-safety-beach-2027-01-17
 source: beach
@@ -1138,7 +1150,7 @@ place: Newcastle
 state: NSW
 url: https://www.greenleft.org.au/2027-01/event/rising-tide-non-violent-direct-action-training-muloobinba
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-midsumma-carnival-2027-01-17
 source: greens
@@ -1149,7 +1161,7 @@ start: 2027-01-17
 state: VIC
 url: https://www.victoriangreens.org/midsumma-carnival
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-cities
 source: greens
@@ -1161,7 +1173,7 @@ place: Gungahlin
 state: ACT
 url: https://contact-act.greens.org.au/civicrm/event/register?id=26192&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-and-barbecue
 source: greens
@@ -1185,7 +1197,7 @@ state: VIC
 url: https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_international_midsumma_festival_stall
 found_at: https://activism.amnesty.org.au/activism-leadership-committee-vic-8683/amnesty_international_midsumma_festival_stall
 first_seen: 2026-12-29
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-in-the-park
 source: greens
@@ -1197,7 +1209,7 @@ place: Alderley
 state: QLD
 url: https://contact-qld.greens.org.au/civicrm/event/register?id=26508&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vnpa-the-great-seagrass-seed-hunt-2027-01-18
 source: vnpa
@@ -1234,7 +1246,7 @@ place: Western Sydney
 state: NSW
 url: https://www.greenleft.org.au/2027-01/event/protecting-protest-all-community-forum
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-19-greens-flyering-at-wolli-creek-train-station
 source: greens
@@ -1246,7 +1258,7 @@ place: Wolli Creek
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26501&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vnpa-the-great-seagrass-seed-hunt-2027-01-19
 source: vnpa
@@ -1269,7 +1281,7 @@ place: Brunswick
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4087
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-20-greens-flyering-at-chatswood-train-station
 source: greens
@@ -1281,7 +1293,7 @@ place: Chatswood
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26504&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: foe-sustainable_cities_collective_oct423_20270120
 source: foe
@@ -1305,7 +1317,7 @@ place: Online
 state: online
 url: https://www.victoriangreens.org/blak-greens-january-meeting
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-state-election-2027
 source: greens
@@ -1316,7 +1328,7 @@ start: 2027-01-20T19:30
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26357&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-21-greens-flyering-at-manly-wharf
 source: greens
@@ -1328,7 +1340,7 @@ place: Manly
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26509&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-21-sturt-election-campaign-committee-meeting-stecc
 source: greens
@@ -1340,7 +1352,7 @@ place: Payneham
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26529&reset=1
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2027-01-22
 source: xr
@@ -1411,7 +1423,7 @@ place: Zetland
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26512&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-invasion-day-banner-painting-workshop-2027-01-23-invasion-day-banner-painting-workshop
 source: greens
@@ -1423,7 +1435,7 @@ place: Albion
 state: VIC
 url: https://www.victoriangreens.org/invasion-day-banner-painting-workshop
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vicsoc-4158
 source: vicsoc
@@ -1435,7 +1447,7 @@ place: Dandenong
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4158
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greenleft-2027-01-lanterns-pride-midsumma-festival-2027
 source: greenleft
@@ -1448,7 +1460,7 @@ place: Fitzroy North
 state: VIC
 url: https://www.greenleft.org.au/2027-01/event/lanterns-pride-midsumma-festival-2027
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-23-summer-hill-greens-campaign-launch
 source: greens
@@ -1460,7 +1472,7 @@ place: Marrickville
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26454&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vnpa-san-remo-summer-sea-slug-census-2027-01-23
 source: vnpa
@@ -1534,7 +1546,7 @@ place: Sydney
 state: NSW
 url: https://www.greenleft.org.au/2027-01/event/invasion-day-2027-gadigal-country-sydney-rally
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: antar-benarrawa-survival-day-2027-01-26
 source: antar
@@ -1572,7 +1584,7 @@ state: WA
 url: https://www.australianchristians.org.au/events/
 found_at: https://www.australianchristians.org.au/events/
 first_seen: 2026-12-24
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: vicsoc-4157
 source: vicsoc
@@ -1584,7 +1596,7 @@ place: Dandenong
 state: VIC
 url: https://www.victoriansocialists.org.au/events/4157
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: antar-day-of-mourning-ceremony-2027-01-26
 source: antar
@@ -1624,7 +1636,7 @@ state: VIC
 url: https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027
 found_at: https://activism.amnesty.org.au/amnesty-movement/amnesty_contingent_to_naarm_melbourne_invasion_survival_day_2027
 first_seen: 2026-12-29
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: antar-survival-day-sa-2027-2027-01-26
 source: antar
@@ -1685,7 +1697,7 @@ place: Alexandria
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26511&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-01-29-7
 source: manual
@@ -1698,7 +1710,7 @@ state: VIC
 url: https://www.readings.com.au/events/clare-land-decolonizing-solidarity
 found_at: https://www.readings.com.au/events/clare-land-decolonizing-solidarity
 first_seen: 2026-12-28
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-the-south-coast
 source: greens
@@ -1710,7 +1722,7 @@ place: Nowra
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26453&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: vnpa-great-victorian-fish-count-at-kitty-miller-2027-01-30
 source: vnpa
@@ -1734,7 +1746,7 @@ place: Adelaide
 state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26355&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-catch-up
 source: greens
@@ -1746,7 +1758,7 @@ place: Chittering
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26507&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-30-film-screening-the-plastic-country
 source: greens
@@ -1807,7 +1819,7 @@ place: St Kilda
 state: VIC
 url: https://www.victoriangreens.org/midsumma-march
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-01-31-2
 source: manual
@@ -1820,7 +1832,7 @@ state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford
 source: greens
@@ -1832,7 +1844,7 @@ place: Bayswater
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26506&reset=1
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-01-31-queer-greens-pride-march
 source: greens
@@ -1844,7 +1856,7 @@ place: St Kilda
 state: VIC
 url: https://contact-vic.greens.org.au/civicrm/event/register?id=26184&reset=1
 first_seen: 2026-12-20
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: pwda-event-2026-melbourne-midsumma-pride-march-2027-01-31
 source: pwda
@@ -1869,7 +1881,7 @@ place: Norlane
 state: VIC
 url: https://www.victoriangreens.org/you-yangs-campaign-launch
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: whitehorse-2027-02-01
 source: whitehorse
@@ -1926,7 +1938,7 @@ title: South Brisbane People First Policy Discussion #3
 start: 2027-02-01T18:00
 url: https://peoplesparty.org.au/events/south-brisbane-people-first-policy-discussion-3
 first_seen: 2026-12-22
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: boroondara-urban-planning-delegated-committee-meeting-1-february-2027
 source: boroondara
@@ -1965,7 +1977,7 @@ state: VIC
 url: https://www.readings.com.au/events/book-launch-professor-andrew-scott
 found_at: https://www.readings.com.au/events/book-launch-professor-andrew-scott
 first_seen: 2026-12-28
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from-tasmania-s-grasslands-2027-02-02
 source: vnpa
@@ -1989,7 +2001,7 @@ place: Perth
 state: WA
 url: https://contact-wa.greens.org.au/civicrm/event/register?id=26449&reset=1
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-02-03-9
 source: manual
@@ -2002,7 +2014,7 @@ state: VIC
 url: https://www.readings.com.au/events/adam-khaze-with-ben-law
 found_at: https://www.readings.com.au/events/adam-khaze-with-ben-law
 first_seen: 2026-12-28
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-02-04-fancy-fundraiser
 source: greens
@@ -2040,7 +2052,7 @@ url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-gets-a-say-in-canberra
 source: greens
@@ -2064,7 +2076,7 @@ place: Sydney
 state: NSW
 url: https://www.greenleft.org.au/2027-02/event/people-planet-profit-socialist-alliance-nsw-election-launch
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: beach-3150-glen-waverley-at-capital-reserve-gw-mlee-2027-02-06
 source: beach
@@ -2111,7 +2123,7 @@ start: 2027-02-06T12:00
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-02-06-north-eastern-metro
 source: greens
@@ -2146,7 +2158,7 @@ place: Prahran
 state: VIC
 url: https://www.victoriangreens.org/local-meetings
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-local-meetings-2027-02-06-western-vic
 source: greens
@@ -2170,7 +2182,7 @@ place: Spotswood
 state: VIC
 url: https://www.victoriangreens.org/branch-social-event-grazeland-spotswood
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-civicrm/event/register-2027-02-06-mandy4ballina-campaign-launch
 source: greens
@@ -2206,7 +2218,7 @@ place: Newcastle
 state: NSW
 url: https://www.greenleft.org.au/2027-02/event/rising-tide-non-violent-direct-action-training-muloobinba
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: greens-pride-street-party-2027-02-07
 source: greens
@@ -2218,7 +2230,7 @@ place: Fitzroy
 state: VIC
 url: https://www.victoriangreens.org/pride-street-party
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: beach-3195-aspendale-at-gnotuk-ave-at-9am-2027-02-07
 source: beach
@@ -2330,7 +2342,7 @@ url: https://www.cpac.network/event/cpac-wa-2027-6
 importance: key
 found_at: https://www.cpac.network/event/cpac-wa-2027-6
 first_seen: 2026-12-24
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival
 source: greens
@@ -2342,7 +2354,7 @@ place: Geelong
 state: VIC
 url: https://www.victoriangreens.org/geelong-rainbow-festival
 first_seen: 2026-12-20
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: antar-belgrave-survival-day-2027-2027-02-20
 source: antar
@@ -2366,7 +2378,7 @@ start: 2027-02-21T15:00
 state: VIC
 url: https://www.victoriangreens.org/queer-greens-general-meeting
 first_seen: 2026-12-20
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: boroondara-council-meeting-22-february-2027
 source: boroondara
@@ -2390,7 +2402,7 @@ place: Sydney
 state: NSW
 url: https://www.greenleft.org.au/2027-02/event/student-strike-climate-gadigal-country-sydney
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: pwda-event-pwda-building-access-workshop-wollongong-2027-02-23
 source: pwda
@@ -2442,7 +2454,7 @@ state: VIC
 url: https://www.readings.com.au/events/jennifer-robinson-in-conversation---1
 found_at: https://www.readings.com.au/events/jennifer-robinson-in-conversation---1
 first_seen: 2026-12-28
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027
 source: greenleft
@@ -2454,7 +2466,7 @@ place: Newcastle
 state: NSW
 url: https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-largest-coal-port-2027
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: manual-2027-02-25-4
 source: manual
@@ -2468,7 +2480,7 @@ url: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 importance: key
 found_at: https://www.australianunions.org.au/campaigns/extreme-heat-at-work/
 first_seen: 2026-12-24
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: merri-hillcroft-park-sketching-and-weeding-raiselysite-com-2027-02-28
 source: merri
@@ -2516,7 +2528,7 @@ state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
 first_seen: 2026-12-24
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-community-assembly-2027-03-06T14:00
 source: capad
@@ -2540,7 +2552,7 @@ place: Newcastle
 state: NSW
 url: https://www.greenleft.org.au/2027-03/event/march-march-forests
 first_seen: 2026-12-21
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: merri-north-coburg-merri-creek-litter-crew-2-2027-03-07
 source: merri
@@ -2601,7 +2613,7 @@ state: VIC
 url: https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-australia
 found_at: https://www.readings.com.au/events/christos-tsiolkas-on-multicultural-australia
 first_seen: 2026-12-28
-last_seen: 2026-12-30
+last_seen: 2026-12-31
 
 uid: pf-people-first-event-chris-reynolds-and-deb-yule-as-speakers-2027-03-20
 source: pfirst
@@ -2613,7 +2625,7 @@ place: East Brisbane
 state: QLD
 url: https://peoplesparty.org.au/events/people-first-event-chris-reynolds-and-deb-yule-as-speakers
 first_seen: 2026-12-22
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: whitehorse-2027-03-22
 source: whitehorse
@@ -2684,7 +2696,7 @@ end: 2027-05-02
 state: VIC
 url: https://www.rahu.org.au/events
 first_seen: 2026-12-23
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: whitehorse-2027-05-10
 source: whitehorse
@@ -2707,7 +2719,7 @@ place: Ridgelands
 state: QLD
 url: https://peoplesparty.org.au/events/ridgelands-show-2027
 first_seen: 2026-12-22
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: whitehorse-2027-06-07
 source: whitehorse
@@ -2730,7 +2742,7 @@ place: Mount Larcom
 state: QLD
 url: https://peoplesparty.org.au/events/mt-larcom-show-2027
 first_seen: 2026-12-22
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: ical-festival-of-act-democracy-2027-2027-06-19T13:30
 source: capad
@@ -2763,7 +2775,7 @@ title: Christmas in July 2027
 start: 2027-07-17T11:30
 url: https://peoplesparty.org.au/events/christmas-in-july
 first_seen: 2026-12-22
-last_seen: 2026-12-24
+last_seen: 2026-12-31
 
 uid: whitehorse-2027-07-19
 source: whitehorse
