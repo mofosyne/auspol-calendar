@@ -1560,19 +1560,6 @@ url: https://www.australiaday.com.au/whats-on/wugulora-morning-ceremony/
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
-uid: manual-2027-01-26-22
-source: manual
-party: australian-christians
-lean: right
-title: AC South Metro Branches: Australia Day Family Celebration
-start: 2027-01-26T08:30
-place: Manning
-state: WA
-url: https://www.australianchristians.org.au/events/
-found_at: https://www.australianchristians.org.au/events/
-first_seen: 2026-12-29
-last_seen: 2026-12-30
-
 uid: manual-2027-01-26-6
 source: manual
 party: australian-christians
@@ -1797,19 +1784,6 @@ url: https://www.beachpatrol.com.au/event/3191-sandringham-at-sandringham-rotund
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
-uid: manual-2027-01-31-2
-source: manual
-party: vthc
-lean: unplaced
-title: Midsumma Pride March 2027: union contingent
-start: 2027-01-31
-place: St Kilda
-state: VIC
-url: https://events.weareunion.org.au/
-found_at: https://events.weareunion.org.au/
-first_seen: 2026-12-24
-last_seen: 2026-12-30
-
 uid: nb-nsw.animaljusticeparty.org-ajp_stall_wickham_park_markets-2027-01-31
 source: ajp-nsw
 party: animal-justice-nsw
@@ -1835,17 +1809,17 @@ url: https://www.victoriangreens.org/midsumma-march
 first_seen: 2026-12-21
 last_seen: 2026-12-24
 
-uid: manual-2027-01-31-19
+uid: manual-2027-01-31-2
 source: manual
 party: vthc
 lean: unplaced
-title: Midsumma Pride March 2027: Union Contingent
+title: Midsumma Pride March 2027: union contingent
 start: 2027-01-31T09:30
-place: Melbourne
+place: St Kilda
 state: VIC
 url: https://events.weareunion.org.au/
 found_at: https://events.weareunion.org.au/
-first_seen: 2026-12-29
+first_seen: 2026-12-24
 last_seen: 2026-12-30
 
 uid: greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford
@@ -2053,19 +2027,6 @@ state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26530&reset=1
 first_seen: 2026-12-26
 last_seen: 2026-12-26
-
-uid: manual-2027-02-04-20
-source: manual
-party: vthc
-lean: unplaced
-title: Extreme Heat @ Work: Melbourne Emergency Town Hall
-start: 2027-02-04T18:00
-place: Melbourne
-state: VIC
-url: https://events.weareunion.org.au/
-found_at: https://events.weareunion.org.au/
-first_seen: 2026-12-29
-last_seen: 2026-12-30
 
 uid: manual-2027-02-04-3
 source: manual
@@ -2371,19 +2332,6 @@ found_at: https://www.cpac.network/event/cpac-wa-2027-6
 first_seen: 2026-12-24
 last_seen: 2026-12-30
 
-uid: manual-2027-02-20-23
-source: manual
-party: cpac-australia
-lean: right
-title: CPAC WA 2027
-start: 2027-02-20T08:45
-place: Perth
-state: WA
-url: https://www.cpac.network/event
-found_at: https://www.cpac.network/event
-first_seen: 2026-12-29
-last_seen: 2026-12-30
-
 uid: greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbow-festival
 source: greens
 party: greens
@@ -2507,19 +2455,6 @@ state: NSW
 url: https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-largest-coal-port-2027
 first_seen: 2026-12-21
 last_seen: 2026-12-24
-
-uid: manual-2027-02-25-21
-source: manual
-party: vthc
-lean: unplaced
-title: Extreme Heat @ Work: Greater Geelong Emergency Town Hall
-start: 2027-02-25T18:00
-place: Geelong
-state: VIC
-url: https://events.weareunion.org.au/
-found_at: https://events.weareunion.org.au/
-first_seen: 2026-12-29
-last_seen: 2026-12-30
 
 uid: manual-2027-02-25-4
 source: manual
