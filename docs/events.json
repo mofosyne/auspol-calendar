@@ -1,56 +1,50 @@
 {
- "generated": "2026-12-31T06:23+11:00",
+ "generated": "2027-01-01T06:23+11:00",
  "events": [
   {
-   "state": "VIC",
-   "uid": "xr-friday-vigil-for-climate-parliament-house-melbourne-2026-01-08",
    "source": "xr",
    "party": "xr-victoria",
    "lean": "unplaced",
+   "uid": "xr-friday-vigil-for-climate-parliament-house-melbourne-2026-01-08",
    "title": "Friday Vigil for Climate, Parliament House, Melbourne",
    "start": "2026-01-08",
    "end": "",
    "place": "",
    "venue": "",
+   "state": "VIC",
    "url": "https://www.facebook.com/events/1126217883754974",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-24"
+   "last_seen": "2027-01-01"
   },
   {
-   "state": "VIC",
-   "uid": "xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2026-12-18",
    "source": "xr",
    "party": "xr-victoria",
    "lean": "unplaced",
+   "uid": "xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2026-12-18",
    "title": "FITZROY FRIDAYS: CLIMATE VIGIL AT SARAH WITTY'S OFFICE",
    "start": "2026-12-18",
    "end": "",
    "place": "",
    "venue": "",
+   "state": "VIC",
    "url": "https://www.facebook.com/events/1441929717180438/1601272091246199/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-24"
+   "last_seen": "2027-01-01"
   },
   {
-   "state": "VIC",
-   "uid": "xr-friday-vigil-for-climate-parliament-house-melbourne-2026-12-18",
    "source": "xr",
    "party": "xr-victoria",
    "lean": "unplaced",
+   "uid": "xr-friday-vigil-for-climate-parliament-house-melbourne-2026-12-18",
    "title": "Friday Vigil for Climate, Parliament House, Melbourne",
    "start": "2026-12-18",
    "end": "",
    "place": "",
    "venue": "",
+   "state": "VIC",
    "url": "https://www.facebook.com/events/2225446564848847",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-24"
+   "last_seen": "2027-01-01"
   },
   {
    "state": "VIC",
@@ -427,17 +421,19 @@
    "last_seen": "2026-12-24"
   },
   {
+   "state": "VIC",
+   "uid": "fusion-melbourne-nye-lunch",
    "source": "fusion",
    "party": "fusion",
    "lean": "left",
-   "uid": "fusion-melbourne-nye-lunch",
    "title": "Melbourne NYE Lunch",
    "start": "2026-12-31T12:00",
    "end": "2026-12-31T15:00",
    "place": "Brunswick",
    "venue": "",
-   "state": "VIC",
    "url": "https://www.fusionparty.org.au/events/melbourne-nye-lunch/",
+   "importance": "",
+   "found_at": "",
    "first_seen": "2026-12-21",
    "last_seen": "2026-12-31"
   },
@@ -501,7 +497,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-02-14",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "beach",
@@ -564,6 +560,66 @@
    "last_seen": "2026-12-28"
   },
   {
+   "source": "greenleft",
+   "party": "socialist-alliance",
+   "lean": "left",
+   "uid": "greenleft-2027-01-no-war-cuba",
+   "title": "No war on Cuba",
+   "start": "2027-01-03",
+   "end": "",
+   "place": "Brisbane",
+   "venue": "",
+   "state": "QLD",
+   "url": "https://www.greenleft.org.au/2027-01/event/no-war-cuba",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "source": "greenleft",
+   "party": "socialist-alliance",
+   "lean": "left",
+   "uid": "greenleft-2027-01-no-war-cuba-rally",
+   "title": "No War on Cuba rally",
+   "start": "2027-01-03",
+   "end": "",
+   "place": "Regional QLD",
+   "venue": "",
+   "state": "QLD",
+   "url": "https://www.greenleft.org.au/2027-01/event/no-war-cuba-rally",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "source": "greenleft",
+   "party": "socialist-alliance",
+   "lean": "left",
+   "uid": "greenleft-2027-01-rally-no-war-cuba",
+   "title": "Rally: No war on Cuba!",
+   "start": "2027-01-03",
+   "end": "",
+   "place": "Newcastle",
+   "venue": "",
+   "state": "NSW",
+   "url": "https://www.greenleft.org.au/2027-01/event/rally-no-war-cuba",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
+   "source": "greenleft",
+   "party": "socialist-alliance",
+   "lean": "left",
+   "uid": "greenleft-2027-01-rally-no-war-cuba-0",
+   "title": "Rally: No war on Cuba!",
+   "start": "2027-01-03",
+   "end": "",
+   "place": "Sydney",
+   "venue": "",
+   "state": "NSW",
+   "url": "https://www.greenleft.org.au/2027-01/event/rally-no-war-cuba-0",
+   "first_seen": "2027-01-01",
+   "last_seen": "2027-01-01"
+  },
+  {
    "source": "beach",
    "party": "beach-patrol",
    "lean": "unplaced",
@@ -623,7 +679,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-05-15",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -779,7 +835,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-08-12",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "beach",
@@ -1162,7 +1218,7 @@
    "lean": "left",
    "uid": "manual-2027-01-14-13",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -1301,7 +1357,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-16-16",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -1560,7 +1616,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-17-17",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -1593,19 +1649,17 @@
    "last_seen": "2026-12-28"
   },
   {
-   "state": "VIC",
-   "uid": "rac-weekly-organising-meeting-2027-01-18",
    "source": "rac",
    "party": "rac-vic",
    "lean": "unplaced",
+   "uid": "rac-weekly-organising-meeting-2027-01-18",
    "title": "Weekly organising meeting",
    "start": "2027-01-18T18:30",
    "end": "2027-01-18T20:00",
    "place": "Carlton",
    "venue": "Kathleen Syme Library",
+   "state": "VIC",
    "url": "https://rac-vic.org/events/weekly-organising-meeting/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },
@@ -1762,21 +1816,19 @@
    "last_seen": "2026-12-31"
   },
   {
-   "state": "VIC",
-   "uid": "xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2027-01-22",
    "source": "xr",
    "party": "xr-victoria",
    "lean": "unplaced",
+   "uid": "xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2027-01-22",
    "title": "FITZROY FRIDAYS: CLIMATE VIGIL AT SARAH WITTY'S OFFICE",
    "start": "2027-01-22",
    "end": "",
    "place": "",
    "venue": "",
+   "state": "VIC",
    "url": "https://www.facebook.com/events/1441929717180438/1601272101246198",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-21",
-   "last_seen": "2026-12-24"
+   "last_seen": "2027-01-01"
   },
   {
    "state": "NSW",
@@ -1984,19 +2036,17 @@
    "last_seen": "2026-12-28"
   },
   {
-   "state": "VIC",
-   "uid": "rac-weekly-organising-meeting-2027-01-25",
    "source": "rac",
    "party": "rac-vic",
    "lean": "unplaced",
+   "uid": "rac-weekly-organising-meeting-2027-01-25",
    "title": "Weekly organising meeting",
    "start": "2027-01-25T18:30",
    "end": "2027-01-25T20:00",
    "place": "Carlton",
    "venue": "Kathleen Syme Library",
+   "state": "VIC",
    "url": "https://rac-vic.org/events/weekly-organising-meeting/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },
@@ -2060,7 +2110,7 @@
    "lean": "right",
    "uid": "manual-2027-01-26-6",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "vicsoc",
@@ -2122,7 +2172,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-26-18",
    "first_seen": "2026-12-29",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "antar",
@@ -2214,7 +2264,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-29-7",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -2368,7 +2418,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-01-31-2",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -2446,19 +2496,17 @@
    "last_seen": "2026-12-28"
   },
   {
-   "state": "ACT",
-   "uid": "ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-1-a-poll-2027-02-01T08:00",
    "source": "capad",
    "party": "capad",
    "lean": "unplaced",
+   "uid": "ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-1-a-poll-2027-02-01T08:00",
    "title": "2027 - What are we asking our federal MPs to achieve this year? 1. A poll.",
    "start": "2027-02-01T08:00",
    "end": "2027-02-28T17:00",
    "place": "",
    "venue": "",
+   "state": "ACT",
    "url": "https://canberra-alliance.org.au/event/2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-1-a-poll/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },
@@ -2527,19 +2575,17 @@
    "last_seen": "2026-12-28"
   },
   {
-   "state": "VIC",
-   "uid": "rac-weekly-organising-meeting-2027-02-01",
    "source": "rac",
    "party": "rac-vic",
    "lean": "unplaced",
+   "uid": "rac-weekly-organising-meeting-2027-02-01",
    "title": "Weekly organising meeting",
    "start": "2027-02-01T18:30",
    "end": "2027-02-01T20:00",
    "place": "Carlton",
    "venue": "Kathleen Syme Library",
+   "state": "VIC",
    "url": "https://rac-vic.org/events/weekly-organising-meeting/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },
@@ -2558,7 +2604,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-02-8",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "vnpa",
@@ -2605,7 +2651,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-03-9",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -2652,7 +2698,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-04-3",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -2925,19 +2971,17 @@
    "last_seen": "2026-12-28"
   },
   {
-   "state": "VIC",
-   "uid": "rac-weekly-organising-meeting-2027-02-08",
    "source": "rac",
    "party": "rac-vic",
    "lean": "unplaced",
+   "uid": "rac-weekly-organising-meeting-2027-02-08",
    "title": "Weekly organising meeting",
    "start": "2027-02-08T18:30",
    "end": "2027-02-08T20:00",
    "place": "Carlton",
    "venue": "Kathleen Syme Library",
+   "state": "VIC",
    "url": "https://rac-vic.org/events/weekly-organising-meeting/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },
@@ -3016,7 +3060,7 @@
    "lean": "right",
    "uid": "manual-2027-02-20-1",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greens",
@@ -3056,9 +3100,9 @@
    "title": "Queer Greens General Meeting",
    "start": "2027-02-21T15:00",
    "end": "",
-   "place": "",
+   "place": "Online",
    "venue": "",
-   "state": "VIC",
+   "state": "online",
    "url": "https://www.victoriangreens.org/queer-greens-general-meeting",
    "first_seen": "2026-12-20",
    "last_seen": "2026-12-31"
@@ -3153,7 +3197,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-24-10",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "greenleft",
@@ -3185,7 +3229,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-02-25-4",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "merri",
@@ -3251,22 +3295,20 @@
    "lean": "unplaced",
    "uid": "manual-2027-03-05-5",
    "first_seen": "2026-12-24",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
-   "state": "ACT",
-   "uid": "ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-community-assembly-2027-03-06T14:00",
    "source": "capad",
    "party": "capad",
    "lean": "unplaced",
+   "uid": "ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-community-assembly-2027-03-06T14:00",
    "title": "2027 - What are we asking our federal MPs to achieve this year? - Community Assembly",
    "start": "2027-03-06T14:00",
    "end": "2027-03-06T15:30",
    "place": "",
    "venue": "",
+   "state": "ACT",
    "url": "https://canberra-alliance.org.au/event/2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-community-assembly/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },
@@ -3362,7 +3404,7 @@
    "lean": "unplaced",
    "uid": "manual-2027-03-15-11",
    "first_seen": "2026-12-28",
-   "last_seen": "2026-12-31"
+   "last_seen": "2027-01-01"
   },
   {
    "source": "pfirst",
@@ -3530,19 +3572,17 @@
    "last_seen": "2026-12-31"
   },
   {
-   "state": "ACT",
-   "uid": "ical-festival-of-act-democracy-2027-2027-06-19T13:30",
    "source": "capad",
    "party": "capad",
    "lean": "unplaced",
+   "uid": "ical-festival-of-act-democracy-2027-2027-06-19T13:30",
    "title": "Festival of ACT Democracy 2027",
    "start": "2027-06-19T13:30",
    "end": "2027-06-21T19:30",
    "place": "",
    "venue": "",
+   "state": "ACT",
    "url": "https://canberra-alliance.org.au/event/festival-of-act-democracy-2027/",
-   "importance": "",
-   "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
   },

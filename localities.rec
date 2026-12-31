@@ -71,6 +71,10 @@ place: bridgewater, sa
 lat: -35.0094
 lon: 138.7624
 
+place: brisbane, qld
+lat: -27.469
+lon: 153.0235
+
 place: brunswick, vic
 lat: -37.7665
 lon: 144.9613
@@ -358,6 +362,10 @@ lon: 144.9898
 place: preston, vic
 lat: -37.7419
 lon: 145.0078
+
+place: regional qld, qld
+lat: -26.7079
+lon: 152.8508
 
 place: reservoir, vic
 lat: -37.7168

@@ -4,79 +4,77 @@
 %allowed: source last_ok error
 
 source: greens
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: vicsoc
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: fusion
 last_ok: 2026-12-31
+error: no events found: page empty, or its layout changed
 
 source: greenleft
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: drw
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: cip
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: dod
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: rahu
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: democrats
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: tai
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: pwda
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: xr
-last_ok: 2026-12-30
-error: no events found: page empty, or its layout changed
+last_ok: 2027-01-01
 
 source: foe
 last_ok: 2026-12-28
 
 source: folio
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: crossroads
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: capad
-last_ok: 2026-12-30
-error: HTTPSConnectionPool(host='canberra-alliance.org.au', port=443): Max retries exceeded with url: /events/?ical=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='canberra-alliance.org.au', port=443) at 0x7f1a2092a0d0>, 'Connection to canberra-alliance.org.au timed out. (connect timeout=30)'))
+last_ok: 2027-01-01
 
 source: merri
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: boroondara
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: beach
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: vnpa
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: antar
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: whitehorse
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: rac
-last_ok: 2026-12-30
-error: HTTPSConnectionPool(host='rac-vic.org', port=443): Max retries exceeded with url: /events/ (Caused by NewConnectionError("HTTPSConnection(host='rac-vic.org', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable"))
+last_ok: 2027-01-01
 
 source: pfirst
-last_ok: 2026-12-31
+last_ok: 2027-01-01
 
 source: ajp-vic
 last_ok: 2026-12-28
@@ -94,4 +92,4 @@ source: pocock
 last_ok: 2026-12-28
 
 source: rahu-ical
-last_ok: 2026-12-31
+last_ok: 2027-01-01
