@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T16:33+11:00",
+  "generated": "2027-01-01T16:34+11:00",
   "sources": [
     {
       "id": "greens",
@@ -832,6 +832,26 @@
       "real_browser": "not tried"
     },
     {
+      "id": "accountability-round-table",
+      "name": "Accountability Round Table",
+      "party": "accountability-round-table",
+      "party_name": "Accountability Round Table",
+      "lean": "unplaced",
+      "human_url": "https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481",
+      "our_url": "https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481",
+      "our_access": "watched",
+      "needs_browser": false,
+      "local_only": false,
+      "method": "Page text 'Nothing planned right now' means no events.",
+      "last_ok": "",
+      "error": "",
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
+      "real_browser": "not tried"
+    },
+    {
       "id": "council-watch",
       "name": "Council Watch",
       "party": "council-watch",
@@ -1477,18 +1497,18 @@
       "party": "centre-for-public-integrity",
       "party_name": "Centre for Public Integrity",
       "lean": "unplaced",
-      "human_url": "https://publicintegrity.org.au/events",
-      "our_url": "https://publicintegrity.org.au/events",
-      "our_access": "link only",
+      "human_url": "https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481",
+      "our_url": "https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481",
+      "our_access": "watched",
       "needs_browser": false,
       "local_only": false,
-      "method": "",
+      "method": "Page text 'Nothing planned right now' means no events.",
       "last_ok": "",
       "error": "",
-      "status": "check by hand",
-      "accessibility": "Couldn't read it",
-      "score": "red",
-      "score_why": "Blocks bots, or draws the list with JavaScript.",
+      "status": "no events listed",
+      "accessibility": "Open: page loads",
+      "score": "yellow",
+      "score_why": "We can fetch it, but it has no readable list of events (or none right now).",
       "real_browser": "not tried"
     },
     {

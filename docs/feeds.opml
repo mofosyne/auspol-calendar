@@ -2,7 +2,7 @@
 <opml version="2.0">
 <head>
 <title>Political events, Australia</title>
-<dateModified>Fri, 01 Jan 2027 16:33:18 +1100</dateModified>
+<dateModified>Fri, 01 Jan 2027 16:34:03 +1100</dateModified>
 </head>
 <body>
 <outline text="Our feeds">
@@ -62,6 +62,7 @@
 <outline type="link" text="Australian Labor Party - NSW Branch" url="https://www.nswlabor.org.au/events"/>
 <outline type="link" text="Australian Labor Party - WA Branch" url="https://www.walabor.org.au/events"/>
 <outline type="link" text="National Party of Australia - NSW" url="https://www.nswnationals.org.au/events/"/>
+<outline type="link" text="Centre for Public Integrity" url="https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481"/>
 <outline type="link" text="Council Watch" url="https://www.trybooking.com/eventlist/communitymeetings"/>
 <outline type="link" text="Democracy in Colour" url="https://www.eventbrite.com.au/o/democracy-in-colour-4525432825"/>
 <outline type="link" text="Institute of Public Affairs" url="https://ipa.org.au/events"/>
@@ -94,7 +95,6 @@
 <outline type="link" text="Women&#x27;s Electoral Lobby" url="https://www.wel.org.au/events"/>
 <outline type="link" text="Australian Council of Social Service" url="https://www.acoss.org.au/calendar/"/>
 <outline type="link" text="Transparency International Australia" url="https://transparency.org.au/events"/>
-<outline type="link" text="Centre for Public Integrity" url="https://publicintegrity.org.au/events"/>
 <outline type="link" text="OpenAustralia Foundation" url="https://www.openaustralia.org.au/events"/>
 <outline type="link" text="Media, Entertainment and Arts Alliance" url="https://www.meaa.org/Public/NEWS_EVENTS/Events_and_Training/Public/Contents/NEWS_EVENT/events_and_training.aspx"/>
 <outline type="link" text="Australians for War Powers Reform" url="https://www.warpowersreform.org.au/events"/>

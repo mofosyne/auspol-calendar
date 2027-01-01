@@ -139,7 +139,7 @@ party: transparency-international-australia
 status: no events listed
 
 party: centre-for-public-integrity
-status: check by hand
+status: no events listed
 
 party: openaustralia
 status: blocked by a bot check
@@ -179,3 +179,6 @@ status: check by hand
 
 party: mscp
 status: check by hand
+
+party: accountability-round-table
+status: no events listed

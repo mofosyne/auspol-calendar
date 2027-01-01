@@ -84,6 +84,8 @@ name: Accountability Round Table
 lean: unplaced
 lean_basis: A non-partisan citizens' group
 website: http://accountabilityrt.org
+events_url: https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481
+empty_text: Nothing planned right now
 checked: 2027-01-01
 about: Citizens, academics, lawyers, former politicians and journalists working to improve accountability, transparency and integrity in Australian government.
 topic: democracy
@@ -538,8 +540,9 @@ name: Centre for Public Integrity
 lean: unplaced
 lean_basis: A non-partisan integrity think tank
 website: https://publicintegrity.org.au
-events_url: https://publicintegrity.org.au/events
-checked: 2026-12-25
+events_url: https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481
+empty_text: Nothing planned right now
+checked: 2027-01-01
 about: An independent think tank working to prevent corruption and abuse of public power.
 topic: democracy
 

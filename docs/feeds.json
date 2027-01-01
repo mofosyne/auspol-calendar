@@ -1,7 +1,7 @@
 {
   "name": "Political events, Australia",
   "url": "https://mofosyne.github.io/auspol-calendar/",
-  "generated": "2027-01-01T16:33+11:00",
+  "generated": "2027-01-01T16:34+11:00",
   "feeds": [
     {
       "title": "Political events, Australia: all of Australia",
@@ -236,6 +236,10 @@
       "url": "https://www.nswnationals.org.au/events/"
     },
     {
+      "name": "Centre for Public Integrity",
+      "url": "https://www.eventbrite.com/o/accountability-round-table-centre-for-public-integrity-and-deakin-university-111231994481"
+    },
+    {
       "name": "Council Watch",
       "url": "https://www.trybooking.com/eventlist/communitymeetings"
     },
@@ -362,10 +366,6 @@
     {
       "name": "Transparency International Australia",
       "url": "https://transparency.org.au/events"
-    },
-    {
-      "name": "Centre for Public Integrity",
-      "url": "https://publicintegrity.org.au/events"
     },
     {
       "name": "OpenAustralia Foundation",
