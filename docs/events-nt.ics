@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (Northern Territory)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:manual-2027-01-20-19@auspol-calendar
-DTSTAMP:20270101T054352Z
+DTSTAMP:20270101T054410Z
 DTSTART:20270120T040000Z
 DTEND:20270120T050000Z
 SUMMARY:How to read and get the most out of the RoGS (Report on Government 
@@ -19,7 +19,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20270101T054352Z
+DTSTAMP:20270101T054410Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -30,7 +30,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-stat
  e-election-2027@auspol-calendar
-DTSTAMP:20270101T054352Z
+DTSTAMP:20270101T054410Z
 DTSTART:20270120T083000Z
 SUMMARY:New Volunteer Welcome: NSW State Election 2027 (Australian Greens)
 LOCATION:Online
@@ -42,7 +42,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from
  -tasmania-s-grasslands-2027-02-02@auspol-calendar
-DTSTAMP:20270101T054352Z
+DTSTAMP:20270101T054410Z
 DTSTART:20270202T073000Z
 SUMMARY:Grassy Talk 44 - Where the wild grazers and diggers are: lessons fr
  om Tasmania’s grasslands (Victorian National Parks Association)
@@ -58,7 +58,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-3-2027-02-17@auspol-calendar
-DTSTAMP:20270101T054352Z
+DTSTAMP:20270101T054410Z
 DTSTART:20270217T020000Z
 DTEND:20270217T030000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -73,7 +73,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-feb-evening-2027-02-18@auspol-calendar
-DTSTAMP:20270101T054352Z
+DTSTAMP:20270101T054410Z
 DTSTART:20270218T070000Z
 DTEND:20270218T080000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
