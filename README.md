@@ -35,7 +35,7 @@ A window opens and the script drives it, one page at a time, with a saved profil
 
 The sites that need this are listed in `BROWSER_HOSTS` in `sources.py`. The weekly GitHub run has no screen and no one to click, so it skips them: a reader's old events stay and a watched page keeps the status it had from your last `--browser` run, without turning the run red. Run `python update.py --browser` now and then and push the result.
 
-Some checks don't clear in that window even when you click. For those, visit the pages yourself:
+Some checks don't clear in that window even when you click. The run waits once for each such site, then skips it and names it at the end. For those, visit the pages yourself:
 
 ```
 python handover.py open    # an ordinary window listing the blocked pages: open each, answer its check

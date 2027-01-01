@@ -16,6 +16,7 @@ import re
 import shutil
 import time
 from pathlib import Path
+from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 
@@ -54,6 +55,7 @@ class Browser:
         self._launch = launch  # tests replace this; it returns a Playwright-like page
         self._playwright = self._context = self.page = None
         self._last = 0.0
+        self.refused = {}  # {site: page} whose check did not clear: not asked again this run
 
     def __enter__(self):
         if self._launch:
@@ -78,6 +80,9 @@ class Browser:
             self._playwright.stop()
 
     def get(self, url):
+        site = (urlparse(url).hostname or "").lower()
+        if site in self.refused:
+            raise RuntimeError(f"{url}: still blocked (its check did not clear earlier in this run)")
         wait = self.delay - (time.monotonic() - self._last)
         if wait > 0:
             time.sleep(wait)  # be polite
@@ -98,6 +103,7 @@ class Browser:
             deadline = time.monotonic() + self.patience
             while self._blocked(status):
                 if time.monotonic() > deadline:
+                    self.refused[site] = url
                     raise RuntimeError(f"{url}: still blocked after {self.patience}s")
                 time.sleep(2)
             self._settle()

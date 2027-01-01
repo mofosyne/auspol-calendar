@@ -329,6 +329,8 @@ def main():
     finally:
         if browser:
             browser.__exit__(None, None, None)
+            if browser.refused:
+                print(f"Checks that did not clear: {', '.join(browser.refused)}. To visit them yourself: python handover.py open")
     tables.write(ROOT / "watched.rec", [{"party": k, "status": v} for k, v in watched.items()])
     fill_states(kept, ROOT / "suburb_states.rec", nominatim_state)
     manual = manual_rows(ROOT / "manual.rec", read_events(ROOT / "events.rec"), now.date().isoformat())

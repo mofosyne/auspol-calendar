@@ -457,6 +457,16 @@ class Cobrowse(unittest.TestCase):
         with browser.Browser(delay=0, launch=lambda: FakePage((200, "Events", self.REAL))) as b:
             self.assertIn("Events", b.get("https://x.org").get_text())
 
+    def test_waits_only_once_a_run_for_a_site_that_stays_blocked(self):
+        page = FakePage((403, "Just a moment...", "Checking"))
+        with browser.Browser(delay=0, patience=0, launch=lambda: page) as b, unittest.mock.patch("time.sleep"):
+            with self.assertRaises(RuntimeError):
+                b.get("https://x.org/events")
+            looked = page.polls
+            self.assertEqual(update.browser_check(b, "https://x.org/events"), "blocked")
+            self.assertEqual(page.polls, looked)  # not opened again
+            self.assertEqual(list(b.refused), ["x.org"])
+
     def test_waits_for_the_visitor_to_pass_a_check(self):
         page = FakePage((403, "Just a moment...", "Checking"), (403, "Just a moment...", "Checking"), (200, "Events", self.REAL))
         with browser.Browser(delay=0, patience=30, launch=lambda: page) as b, \
