@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T16:29+11:00",
+ "generated": "2027-01-01T16:30+11:00",
  "events": [
   {
    "state": "VIC",
@@ -1887,6 +1887,23 @@
    "found_at": "",
    "first_seen": "2026-12-21",
    "last_seen": "2026-12-31"
+  },
+  {
+   "party": "acoss",
+   "title": "How to read and get the most out of the RoGS (Report on Government Services)",
+   "start": "2027-01-20T15:00",
+   "end": "2027-01-20T16:00",
+   "place": "",
+   "venue": "",
+   "url": "https://www.acoss.org.au/event/how-to-read-and-get-the-most-out-of-the-rogs/",
+   "state": "online",
+   "importance": "",
+   "found_at": "https://www.acoss.org.au/calendar/",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-01-20-19",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "VIC",
@@ -3793,6 +3810,23 @@
    "last_seen": "2026-12-28"
   },
   {
+   "party": "acoss",
+   "title": "National Migration Summit: Making migration work for everyone",
+   "start": "2027-03-24T07:30",
+   "end": "2027-03-24T17:00",
+   "place": "Canberra",
+   "venue": "Parliament House",
+   "url": "https://www.acoss.org.au/event/national-migration-summit-making-migration-work-for-everyone/",
+   "state": "ACT",
+   "importance": "",
+   "found_at": "https://www.acoss.org.au/calendar/",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-03-24-20",
+   "first_seen": "",
+   "last_seen": ""
+  },
+  {
    "state": "VIC",
    "uid": "merri-fomc-wednesday-volunteers-2027-03-24",
    "source": "merri",
@@ -4029,6 +4063,23 @@
    "found_at": "",
    "first_seen": "2026-12-28",
    "last_seen": "2026-12-28"
+  },
+  {
+   "party": "acoss",
+   "title": "ACOSS National Conference 2027",
+   "start": "2027-08-19T08:30",
+   "end": "2027-08-20T14:00",
+   "place": "Brighton-Le-Sands",
+   "venue": "",
+   "url": "https://www.acoss.org.au/event/acoss-national-conference-2027/",
+   "state": "NSW",
+   "importance": "",
+   "found_at": "https://www.acoss.org.au/calendar/",
+   "source": "manual",
+   "lean": "unplaced",
+   "uid": "manual-2027-08-19-21",
+   "first_seen": "",
+   "last_seen": ""
   },
   {
    "state": "VIC",

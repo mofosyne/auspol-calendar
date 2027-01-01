@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//auspol-calendar//EN
+X-WR-CALNAME:Australian political events (Australian Council of Social Serv
+ ice)
+X-WR-TIMEZONE:Australia/Melbourne
+BEGIN:VEVENT
+UID:manual-2027-01-20-19@auspol-calendar
+DTSTAMP:20270101T053005Z
+DTSTART:20270120T040000Z
+DTEND:20270120T050000Z
+SUMMARY:How to read and get the most out of the RoGS (Report on Government 
+ Services) (Australian Council of Social Service)
+CATEGORIES:campaigning
+DESCRIPTION:https://www.acoss.org.au/event/how-to-read-and-get-the-most-out
+ -of-the-rogs/\nFound at https://www.acoss.org.au/calendar/
+URL:https://www.acoss.org.au/event/how-to-read-and-get-the-most-out-of-the-
+ rogs/
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-03-24-20@auspol-calendar
+DTSTAMP:20270101T053005Z
+DTSTART:20270323T203000Z
+DTEND:20270324T060000Z
+SUMMARY:★ National Migration Summit: Making migration work for everyone (
+ Australian Council of Social Service)
+PRIORITY:1
+LOCATION:Parliament House\, Canberra
+CATEGORIES:key,campaigning
+DESCRIPTION:https://www.acoss.org.au/event/national-migration-summit-making
+ -migration-work-for-everyone/\nFound at https://www.acoss.org.au/calendar/
+URL:https://www.acoss.org.au/event/national-migration-summit-making-migrati
+ on-work-for-everyone/
+END:VEVENT
+BEGIN:VEVENT
+UID:manual-2027-08-19-21@auspol-calendar
+DTSTAMP:20270101T053005Z
+DTSTART:20270818T223000Z
+DTEND:20270820T040000Z
+SUMMARY:★ ACOSS National Conference 2027 (Australian Council of Social Se
+ rvice)
+PRIORITY:1
+LOCATION:Brighton-Le-Sands
+CATEGORIES:key,conference,campaigning
+DESCRIPTION:https://www.acoss.org.au/event/acoss-national-conference-2027/\
+ nFound at https://www.acoss.org.au/calendar/
+URL:https://www.acoss.org.au/event/acoss-national-conference-2027/
+END:VEVENT
+END:VCALENDAR

@@ -1343,6 +1343,17 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26504&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-31
 
+uid: manual-2027-01-20-19
+source: manual
+party: acoss
+lean: unplaced
+title: How to read and get the most out of the RoGS (Report on Government Services)
+start: 2027-01-20T15:00
+end: 2027-01-20T16:00
+state: online
+url: https://www.acoss.org.au/event/how-to-read-and-get-the-most-out-of-the-rogs/
+found_at: https://www.acoss.org.au/calendar/
+
 uid: foe-sustainable_cities_collective_oct423_20270120
 source: foe
 party: foe-melbourne
@@ -2710,6 +2721,19 @@ url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council
 first_seen: 2026-12-28
 last_seen: 2026-12-28
 
+uid: manual-2027-03-24-20
+source: manual
+party: acoss
+lean: unplaced
+title: National Migration Summit: Making migration work for everyone
+start: 2027-03-24T07:30
+end: 2027-03-24T17:00
+place: Canberra
+venue: Parliament House
+state: ACT
+url: https://www.acoss.org.au/event/national-migration-summit-making-migration-work-for-everyone/
+found_at: https://www.acoss.org.au/calendar/
+
 uid: merri-fomc-wednesday-volunteers-2027-03-24
 source: merri
 party: merri-creek
@@ -2870,6 +2894,18 @@ state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
 last_seen: 2026-12-28
+
+uid: manual-2027-08-19-21
+source: manual
+party: acoss
+lean: unplaced
+title: ACOSS National Conference 2027
+start: 2027-08-19T08:30
+end: 2027-08-20T14:00
+place: Brighton-Le-Sands
+state: NSW
+url: https://www.acoss.org.au/event/acoss-national-conference-2027/
+found_at: https://www.acoss.org.au/calendar/
 
 uid: whitehorse-2027-09-13
 source: whitehorse
