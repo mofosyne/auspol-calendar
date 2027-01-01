@@ -54,7 +54,7 @@ def poster_events(rows):
         out.append({"t": r["title"], "s": r["start"], "e": r["end"], "p": r["place"], "v": r.get("venue", ""), "k": place_key(r["place"], r["state"]),
                     "w": who(r), "u": r["url"], "st": r["state"], "i": site_builder.importance(r),
                     "lg": logo(r["party"]) or "", "lat": spot[0], "lon": spot[1],
-                    "g": r["party"], "ev": site_builder.PARTIES[r["party"]].get("events_url") or site_builder.PARTIES[r["party"]].get("website") or "", "kd": site_builder.PARTIES[r["party"]]["kind"], "ln": r["lean"],
+                    "g": r["party"], "lo": r["source"] in site_builder.COUNCIL_MEETINGS, "ev": site_builder.PARTIES[r["party"]].get("events_url") or site_builder.PARTIES[r["party"]].get("website") or "", "kd": site_builder.PARTIES[r["party"]]["kind"], "ln": r["lean"],
                     "tg": [t for t in site_builder.tags_for(r) if t not in ("key", "groundwork")]})
     return out
 
@@ -530,7 +530,9 @@ async function draw() {
   const until = monthly ? new Date(today.getFullYear(), today.getMonth() + offset + 1, 1) : new Date(today.getTime() + (+weeks) * 7 * 864e5);
   const inWindow = e => dayOf((e.e || e.s)) >= from && dayOf(e.s) < until;
   const filt = filters();
-  const all = data.events.filter(inWindow).filter(e => passes(filt, e)).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
+  // A council's meetings are for its own residents: only on a poster centred within 5 km, or one of that council alone.
+  const alone = data.groups.length - filt.off.size === 1, local = e => !e.lo || alone || (place && km(place, e) <= 5);
+  const all = data.events.filter(inWindow).filter(local).filter(e => passes(filt, e)).sort((a, b) => a.s.localeCompare(b.s) || a.t.localeCompare(b.t));
   // What the poster is about, and what can fill spare room: the other half of the state, under its own heading.
   let main, other = [], otherTitle = "", title, what;
   if (area) {

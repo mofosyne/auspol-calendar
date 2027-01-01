@@ -47,6 +47,10 @@ place: ballarat, vic
 lat: -37.5623
 lon: 143.8606
 
+place: barangaroo, nsw
+lat: -33.8614
+lon: 151.2017
+
 place: bayswater, wa
 lat: -31.909
 lon: 115.9039
@@ -70,6 +74,10 @@ lon: 145.1261
 place: bridgewater, sa
 lat: -35.0094
 lon: 138.7624
+
+place: brighton-le-sands, nsw
+lat: -33.9581
+lon: 151.1526
 
 place: brisbane, qld
 lat: -27.469
@@ -127,6 +135,10 @@ place: collingwood, vic
 lat: -37.8021
 lon: 144.9881
 
+place: crib point, vic
+lat: -38.366
+lon: 145.2041
+
 place: crows nest, nsw
 lat: -33.8256
 lon: 151.2015
@@ -158,6 +170,10 @@ lon: 153.0464
 place: ellenbrook, wa
 lat: -31.7827
 lon: 115.9666
+
+place: erskineville, nsw
+lat: -33.9022
+lon: 151.186
 
 place: fitzroy north, vic
 lat: -37.7833
@@ -311,6 +327,10 @@ place: newport, vic
 lat: -37.8423
 lon: 144.8836
 
+place: newtown, nsw
+lat: -33.8961
+lon: 151.1802
+
 place: nicholls, act
 lat: -35.1872
 lon: 149.0965
@@ -330,6 +350,10 @@ lon: 150.8914
 place: nowra, nsw
 lat: -34.8741
 lon: 150.6005
+
+place: nunawading, vic
+lat: -37.8205
+lon: 145.1751
 
 place: pakenham, vic
 lat: -38.0806
@@ -414,6 +438,10 @@ lon: 145.1282
 place: south melbourne, vic
 lat: -37.8334
 lon: 144.9571
+
+place: south morang, vic
+lat: -37.6492
+lon: 145.0672
 
 place: spotswood, vic
 lat: -37.8307

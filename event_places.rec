@@ -1,0 +1,59 @@
+%rec: EventPlace
+%key: uid
+%mandatory: uid state found_at
+%allowed: uid place state found_at
+%type: state enum ACT NSW NT QLD SA TAS VIC WA online
+
+uid: greens-civicrm/event/register-2027-01-06-newtown-station-flyering-greens-for-newtown-campaign
+place: Newtown
+state: NSW
+found_at: https://contact-nsw.greens.org.au/civicrm/event/register?id=26484&reset=1
+
+uid: greens-civicrm/event/register-2027-01-16-erskineville-doorknock-re-elect-jenny-leong-for-newtown
+place: Erskineville
+state: NSW
+found_at: https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset=1
+
+uid: greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-state-election-2027
+place: Online
+state: online
+found_at: https://contact-nsw.greens.org.au/civicrm/event/register?id=26357&reset=1
+
+uid: greens-midsumma-carnival-2027-01-17
+place: Melbourne
+state: VIC
+found_at: https://www.victoriangreens.org/midsumma-carnival
+
+uid: vnpa-the-great-seagrass-seed-hunt-2027-01-18
+place: Crib Point
+state: VIC
+found_at: https://vnpaevents.powerappsportals.com/Events
+
+uid: vnpa-the-great-seagrass-seed-hunt-2027-01-19
+place: Crib Point
+state: VIC
+found_at: https://vnpaevents.powerappsportals.com/Events
+
+uid: xr-fitzroy-fridays-climate-vigil-at-sarah-witty-s-office-2027-01-22
+place: Fitzroy
+state: VIC
+found_at: https://www.facebook.com/events/1441929717180438/1601272101246198
+
+uid: antar-wulgulora-morning-ceremony-2027-01-26
+place: Barangaroo
+state: NSW
+found_at: https://www.australiaday.com.au/whats-on/wugulora-morning-ceremony/
+
+uid: pf-south-brisbane-people-first-policy-discussion-3-2027-02-01
+state: QLD
+found_at: https://peoplesparty.org.au/events/south-brisbane-people-first-policy-discussion-3
+
+uid: merri-hillcroft-park-sketching-and-weeding-raiselysite-com-2027-02-28
+place: South Morang
+state: VIC
+found_at: https://hillcroft-park-sketching-and-weeding.raiselysite.com/
+
+uid: merri-ngarri-djarrang-reservoir-community-litter-clean-up-raiselysite-com-2027-03-14
+place: Reservoir
+state: VIC
+found_at: https://ngarri-djarrang-reservoir-community-litter-clean-up.raiselysite.com/

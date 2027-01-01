@@ -543,6 +543,7 @@ party: greens
 lean: left
 title: Newtown Station Flyering: Greens for Newtown Campaign
 start: 2027-01-06T16:45
+place: Newtown
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26484&reset=1
 first_seen: 2026-12-21
@@ -1135,6 +1136,7 @@ party: greens
 lean: left
 title: ERSKINEVILLE DOORKNOCK: RE-ELECT JENNY LEONG FOR NEWTOWN
 start: 2027-01-16T14:00
+place: Erskineville
 state: NSW
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26485&reset=1
 first_seen: 2026-12-21
@@ -1206,6 +1208,7 @@ party: greens
 lean: left
 title: Midsumma carnival
 start: 2027-01-17
+place: Melbourne
 state: VIC
 url: https://www.victoriangreens.org/midsumma-carnival
 first_seen: 2026-12-21
@@ -1265,6 +1268,7 @@ party: vnpa
 lean: unplaced
 title: The Great Seagrass Seed Hunt
 start: 2027-01-18T12:00
+place: Crib Point
 state: VIC
 url: https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Great_Seagrass_Seed_Hunt_-_18_Jan_12-1pm2319420923
 first_seen: 2026-12-28
@@ -1314,6 +1318,7 @@ party: vnpa
 lean: unplaced
 title: The Great Seagrass Seed Hunt
 start: 2027-01-19T13:00
+place: Crib Point
 state: VIC
 url: https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Great_Seagrass_Seed_Hunt_-_19_Jan_1-2pm2237877956
 first_seen: 2026-12-28
@@ -1384,7 +1389,8 @@ party: greens
 lean: left
 title: New Volunteer Welcome: NSW State Election 2027
 start: 2027-01-20T19:30
-state: NSW
+place: Online
+state: online
 url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26357&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-31
@@ -1419,6 +1425,7 @@ party: xr-victoria
 lean: unplaced
 title: FITZROY FRIDAYS: CLIMATE VIGIL AT SARAH WITTY'S OFFICE
 start: 2027-01-22
+place: Fitzroy
 state: VIC
 url: https://www.facebook.com/events/1441929717180438/1601272101246198
 first_seen: 2026-12-21
@@ -1626,6 +1633,7 @@ lean: unplaced
 title: WulgulOra Morning Ceremony
 start: 2027-01-26T07:30
 end: 2027-01-26T08:30
+place: Barangaroo
 state: NSW
 url: https://www.australiaday.com.au/whats-on/wugulora-morning-ceremony/
 first_seen: 2026-12-28
@@ -1972,6 +1980,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-02-01
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2019,6 +2028,7 @@ party: gerard-rennick-people-first
 lean: right
 title: South Brisbane People First Policy Discussion #3
 start: 2027-02-01T18:00
+state: QLD
 url: https://peoplesparty.org.au/events/south-brisbane-people-first-policy-discussion-3
 first_seen: 2026-12-22
 last_seen: 2026-12-31
@@ -2397,6 +2407,8 @@ lean: unplaced
 title: Webinar: Supporting people with disability in their digital healthcare Feb Daytime
 start: 2027-02-17T13:00
 end: 2027-02-17T14:00
+place: Online
+state: online
 url: https://pwd.org.au/event/webinar-supporting-people-with-disability-in-their-digital-healthcare-3/
 first_seen: 2026-12-26
 last_seen: 2026-12-26
@@ -2408,6 +2420,8 @@ lean: unplaced
 title: Webinar: Supporting people with disability in their digital healthcare Feb Evening
 start: 2027-02-18T18:00
 end: 2027-02-18T19:00
+place: Online
+state: online
 url: https://pwd.org.au/event/webinar-supporting-people-with-disability-in-their-digital-healthcare-feb-evening/
 first_seen: 2026-12-26
 last_seen: 2026-12-26
@@ -2462,6 +2476,18 @@ state: VIC
 url: https://www.victoriangreens.org/queer-greens-general-meeting
 first_seen: 2026-12-20
 last_seen: 2026-12-31
+
+uid: whitehorse-2027-02-22
+source: whitehorse
+party: whitehorse-council
+lean: unplaced
+title: Council meeting
+start: 2027-02-22
+place: Nunawading
+state: VIC
+url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
+first_seen: 2027-01-01
+last_seen: 2027-01-01
 
 uid: boroondara-council-meeting-22-february-2027
 source: boroondara
@@ -2571,6 +2597,7 @@ party: merri-creek
 lean: unplaced
 title: Kick Off 2027 at Hillcroft Park: Sketching, Weeding & Morning Tea
 start: 2027-02-28
+place: South Morang
 state: VIC
 url: https://hillcroft-park-sketching-and-weeding.raiselysite.com/
 first_seen: 2026-12-28
@@ -2668,6 +2695,7 @@ party: merri-creek
 lean: unplaced
 title: ngarri-djarrang (Central Creek Reservoir) Community Litter Clean-up
 start: 2027-03-14
+place: Reservoir
 state: VIC
 url: https://ngarri-djarrang-reservoir-community-litter-clean-up.raiselysite.com/
 first_seen: 2026-12-28
@@ -2716,6 +2744,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-03-22
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2765,6 +2794,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-04-19
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2800,6 +2830,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-05-10
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2823,6 +2854,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-06-07
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2858,6 +2890,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-06-21
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2879,6 +2912,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-07-19
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2890,6 +2924,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-08-09
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2913,6 +2948,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-09-13
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2924,6 +2960,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-10-04
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2935,6 +2972,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-10-25
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2946,6 +2984,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting (mayoral election)
 start: 2027-11-10
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2957,6 +2996,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-11-22
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28
@@ -2968,6 +3008,7 @@ party: whitehorse-council
 lean: unplaced
 title: Council meeting
 start: 2027-12-13
+place: Nunawading
 state: VIC
 url: https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates
 first_seen: 2026-12-28

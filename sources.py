@@ -135,6 +135,8 @@ def suburb(value):
 
 def event(uid, title, start, url, end="", place="", state="", venue=""):
     """`venue` is only ever a well-known public venue or a name from a group's own public feed: see venues.py."""
+    if not place and not state and re.match(r"webinar\b", title, re.I):
+        place, state = "Online", "online"
     return dict(uid=uid, title=title, start=start, end=end, place=place, venue=venue, state=state, url=url)
 
 
@@ -937,6 +939,11 @@ antar.may_be_empty = True  # nothing new is listed after January
 WHITEHORSE = "https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/council-meeting-dates"
 
 
+# Meetings that matter mostly to people who live in that council. Two councils often meet on the same day
+# under the same title, so these are never merged as repeats; and the poster shows them only close by.
+COUNCIL_MEETINGS = {"whitehorse", "boroondara"}
+
+
 def whitehorse(get, today):
     events = []
     for cell in get(WHITEHORSE).select("td"):
@@ -946,7 +953,7 @@ def whitehorse(get, today):
             continue
         day = parse_date(found[1])
         events.append(event(f"whitehorse-{day}", "Council meeting" + (" (mayoral election)" if "Mayoral" in words else ""),
-                            stamp(day), WHITEHORSE, place="Box Hill" if "Box Hill" in words else "", state="VIC"))
+                            stamp(day), WHITEHORSE, place="Box Hill" if "Box Hill" in words else "Nunawading", state="VIC"))  # the Civic Centre, unless it says
     return events
 
 

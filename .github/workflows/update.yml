@@ -29,6 +29,7 @@ on:
       - importance.rec
       - dates.rec
       - suburb_states.rec
+      - event_places.rec
       - localities.rec
       - docs/logos/**
       - .github/workflows/update.yml

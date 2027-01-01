@@ -74,7 +74,7 @@ pattern: \brent|renter|tenant|public.housing|housing
 
 tag: unions
 group: topic
-pattern: \bunion|workers|wage|delegate
+pattern: \bunion|workers|wage|\bdelegates?\b
 
 tag: business
 group: topic

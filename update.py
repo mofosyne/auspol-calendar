@@ -17,7 +17,7 @@ import poster
 import site_builder
 import tables
 from parties import DEFAULT_LEANS, LEANS, PARTIES
-from sources import SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser, needs_local, on_github
+from sources import COUNCIL_MEETINGS, SOURCES, STATES, NeedsBrowser, behind_wall, needs_browser, needs_local, on_github
 
 ROOT = Path(__file__).parent
 MELBOURNE = ZoneInfo("Australia/Melbourne")
@@ -76,6 +76,15 @@ def nominatim_state(place):
     response.raise_for_status()
     codes = {code for hit in response.json() for code, name in STATES.items() if hit.get("address", {}).get("state") == name}
     return codes.pop() if len(codes) == 1 else None
+
+
+def fill_places(rows, path):
+    """Places typed into event_places.rec, for events whose listing gives no suburb but whose own page does.
+    A place the listing gives always wins, so an entry is harmless once the source catches up."""
+    known = {r["uid"]: r for r in read_table(path)}
+    for r in rows:
+        if not r["place"] and r["uid"] in known:
+            r["place"], r["state"] = known[r["uid"]]["place"], known[r["uid"]]["state"]
 
 
 def fill_states(rows, path, lookup):
@@ -215,7 +224,8 @@ def drop_repeats(rows):
     sources become one: the one with a start time, else the first."""
     kept = {}
     for r in rows:
-        key = (" ".join(re.findall(r"\w+", r["title"].lower())), r["start"][:10], r["state"])
+        key = (" ".join(re.findall(r"\w+", r["title"].lower())), r["start"][:10], r["state"],
+               r["source"] if r["source"] in COUNCIL_MEETINGS else "")
         same = kept.setdefault(key, [r])
         if same[0] is r:
             continue
@@ -299,6 +309,7 @@ def main():
                 for r in read_events(ROOT / "events.rec") if r["source"] != "manual"]
         watched = {r["party"]: r["status"] for r in read_table(ROOT / "watched.rec")}
         previous = read_events(ROOT / "events.rec")
+        fill_places(rows, ROOT / "event_places.rec")
         publish(rows + manual_rows(ROOT / "manual.rec", previous), read_table(ROOT / "status.rec"), watched, now)
         return
     # --browser: read the sites that refuse plain requests through a real Chromium window.
@@ -332,6 +343,7 @@ def main():
             if browser.refused:
                 print(f"Checks that did not clear: {', '.join(browser.refused)}. To visit them yourself: python handover.py open")
     tables.write(ROOT / "watched.rec", [{"party": k, "status": v} for k, v in watched.items()])
+    fill_places(kept, ROOT / "event_places.rec")
     fill_states(kept, ROOT / "suburb_states.rec", nominatim_state)
     manual = manual_rows(ROOT / "manual.rec", read_events(ROOT / "events.rec"), now.date().isoformat())
     locate(kept + manual, ROOT / "localities.rec", nominatim)

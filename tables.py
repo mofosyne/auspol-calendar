@@ -32,6 +32,8 @@ TABLES = {
                     {"result": ["works", "blocked", "error"]}),
     "venues.rec": ("Venue", ["name", "pattern"], "", ["pattern"], {}),  # a name (or blank: use the text matched) and a regex
     "localities.rec": ("Locality", ["place", "lat", "lon"], "place", ["place"], {}),
+    "event_places.rec": ("EventPlace", ["uid", "place", "state", "found_at"], "uid", ["uid", "state", "found_at"],
+                         {"state": [*STATES, "online"]}),  # no place: only the state is known
     "suburb_states.rec": ("SuburbState", ["place", "state"], "place", ["place"], {"state": STATES}),  # no state: not sure
 }
 

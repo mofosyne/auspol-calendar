@@ -321,6 +321,26 @@ class Sources(unittest.TestCase):
                                     Tab("https://mail.example/", "Mail", None)], pages)
         self.assertEqual([(f[0], f[2]) for f in found], [("aa", "Forum, 3 Feb"), ("bb", None), ("bb", None)])
 
+    def test_hand_kept_places_fill_only_what_the_listing_left_out(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "event_places.rec"
+            tables.write(path, [{"uid": "a", "place": "Newtown", "state": "NSW", "found_at": "https://x.org"},
+                                {"uid": "b", "place": "Newtown", "state": "NSW", "found_at": "https://x.org"}])
+            rows = [{"uid": "a", "place": "", "state": ""}, {"uid": "b", "place": "Glebe", "state": "NSW"},
+                    {"uid": "c", "place": "", "state": "VIC"}]
+            update.fill_places(rows, path)
+        self.assertEqual([(r["place"], r["state"]) for r in rows], [("Newtown", "NSW"), ("Glebe", "NSW"), ("", "VIC")])
+
+    def test_two_councils_meeting_on_one_day_stay_apart(self):
+        row = {"title": "Council meeting", "start": "2027-02-22", "state": "VIC", "place": ""}
+        rows = [{**row, "source": "whitehorse"}, {**row, "source": "boroondara", "title": "Council Meeting"}]
+        self.assertEqual(len(update.drop_repeats(rows)), 2)
+        self.assertEqual(len(update.drop_repeats([{**r, "source": s} for r, s in zip(rows, ("greens", "xr"))])), 1)
+
+    def test_a_webinar_with_no_place_is_online(self):
+        self.assertEqual(sources.event("x", "Webinar: Digital health", "2027-02-17", "https://x.org")["state"], "online")
+        self.assertEqual(sources.event("x", "Webinar night", "2027-02-17", "https://x.org", place="Carlton", state="VIC")["place"], "Carlton")
+
     def test_fusion_may_be_empty_only_when_its_page_says_so(self):
         from bs4 import BeautifulSoup
         quiet = BeautifulSoup("<main><p>There is nothing to show here yet.</p></main>", "html.parser")
