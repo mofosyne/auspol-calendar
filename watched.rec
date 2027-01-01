@@ -42,9 +42,6 @@ status: check by hand
 party: nationals-nsw
 status: no events listed
 
-party: electronic-frontiers-australia
-status: blocked by a bot check
-
 party: accountability-round-table
 status: blocked by a bot check
 
@@ -100,7 +97,7 @@ party: vff
 status: check by hand
 
 party: nsw-farmers
-status: check by hand
+status: no events listed
 
 party: lions-australia
 status: check by hand
@@ -124,7 +121,7 @@ party: liberty-victoria
 status: check by hand
 
 party: nswccl
-status: check by hand
+status: no events listed
 
 party: amnesty-australia
 status: check by hand
@@ -136,13 +133,13 @@ party: equality-australia
 status: check by hand
 
 party: wel-australia
-status: check by hand
+status: no events listed
 
 party: acoss
 status: blocked by a bot check
 
 party: transparency-international-australia
-status: check by hand
+status: no events listed
 
 party: centre-for-public-integrity
 status: check by hand

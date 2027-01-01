@@ -21,8 +21,7 @@ name: Electronic Frontiers Australia
 lean: unplaced
 lean_basis: A single-issue digital-rights non-profit, not placed on left or right
 website: https://efa.org.au
-events_url: https://efa.org.au/
-checked: 2026-12-21
+checked: 2027-01-01
 about: Australia's longest-running digital rights group (since 1994), advocating for privacy, free expression and civil liberties online.
 topic: digital-rights
 wikipedia: https://en.wikipedia.org/wiki/Electronic_Frontiers_Australia
@@ -519,8 +518,8 @@ name: Australian Council of Social Service
 lean: unplaced
 lean_basis: A peak body for community services, not placed on left or right
 website: https://www.acoss.org.au
-events_url: https://www.acoss.org.au/events
-checked: 2026-12-25
+events_url: https://www.acoss.org.au/calendar/
+checked: 2027-01-01
 about: The national peak body for the community services sector, campaigning on poverty and inequality.
 topic: campaigning
 

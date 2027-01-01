@@ -281,7 +281,8 @@ ADDRESS = re.compile(r"([^,]+), (VIC|NSW|QLD|SA|WA|TAS|ACT|NT),? \d{4}$")
 
 def fusion(get, today):
     events = []
-    for article in get(f"{FUSION}/events/").find_all("article"):
+    page = get(f"{FUSION}/events/")
+    for article in page.find_all("article"):
         link = article.select_one("h2 a[href]")
         listed = re.search(r"\d{1,2} [A-Z][a-z]+ \d{4}", text(article))
         if not link or not listed:
@@ -301,7 +302,12 @@ def fusion(get, today):
             place=address[1].strip() if address else "",
             state=address[2] if address else state_of(*lines),
         ))
+    if not events and "There is nothing to show here yet" not in text(page):
+        raise ValueError("no events found, and the page doesn't say there are none: its layout may have changed")
     return events
+
+
+fusion.may_be_empty = True  # only when the page itself says so, checked above
 
 
 # ---------- Green Left (also covers Socialist Alliance) ----------

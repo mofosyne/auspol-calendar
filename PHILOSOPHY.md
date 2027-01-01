@@ -106,7 +106,7 @@ Each source's human page, our page, how we read it and whether that needs a brow
 - Once a day for the sources we read, once a week for the pages we only watch, one request a second, with a user agent that names this repo.
 - Never contact a site to rebuild the page (`--build-only`).
 - Open a detail page only if the listing lacks something we need.
-- **Never defeat a check.** If a site wants proof of a human, a human does it in the browser window (`--browser`), or we don't read that site. We don't solve CAPTCHAs, rotate identities or hide what we are.
+- **Never defeat a check.** If a site wants proof of a human, a human does it in the browser window (`--browser`), or we don't read that site. Where a site refuses that window too, the maintainer may visit the page themselves in an ordinary browser window and the script reads only the tab they left open (`handover.py`); it opens and clicks nothing. We don't solve CAPTCHAs, rotate identities or hide what we are.
 - If a site doesn't want to be read, the answer is to link to it and check by hand.
 - **Social networks (Facebook and the like) are linked, never requested.** Their events sit behind a login, so the card says "behind a login", not "no events", and a group that only posts there doesn't look quiet.
 

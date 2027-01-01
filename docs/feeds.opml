@@ -2,7 +2,7 @@
 <opml version="2.0">
 <head>
 <title>Political events, Australia</title>
-<dateModified>Fri, 01 Jan 2027 06:23:14 +1100</dateModified>
+<dateModified>Fri, 01 Jan 2027 16:28:48 +1100</dateModified>
 </head>
 <body>
 <outline text="Our feeds">
@@ -62,7 +62,6 @@
 <outline type="link" text="Australian Labor Party - NSW Branch" url="https://www.nswlabor.org.au/events"/>
 <outline type="link" text="Australian Labor Party - WA Branch" url="https://www.walabor.org.au/events"/>
 <outline type="link" text="National Party of Australia - NSW" url="https://www.nswnationals.org.au/events/"/>
-<outline type="link" text="Electronic Frontiers Australia" url="https://efa.org.au/"/>
 <outline type="link" text="Accountability Round Table" url="https://accountabilityrt.org/events/"/>
 <outline type="link" text="Council Watch" url="https://www.trybooking.com/eventlist/communitymeetings"/>
 <outline type="link" text="Democracy in Colour" url="https://www.eventbrite.com.au/o/democracy-in-colour-4525432825"/>
@@ -94,7 +93,7 @@
 <outline type="link" text="Sporting Shooters&#x27; Association of Australia" url="https://www.ssaa.org.au/disciplines/events/"/>
 <outline type="link" text="Equality Australia" url="https://www.equalityaustralia.org.au/events"/>
 <outline type="link" text="Women&#x27;s Electoral Lobby" url="https://www.wel.org.au/events"/>
-<outline type="link" text="Australian Council of Social Service" url="https://www.acoss.org.au/events"/>
+<outline type="link" text="Australian Council of Social Service" url="https://www.acoss.org.au/calendar/"/>
 <outline type="link" text="Transparency International Australia" url="https://transparency.org.au/events"/>
 <outline type="link" text="Centre for Public Integrity" url="https://publicintegrity.org.au/events"/>
 <outline type="link" text="OpenAustralia Foundation" url="https://www.openaustralia.org.au/events"/>

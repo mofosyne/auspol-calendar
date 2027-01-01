@@ -10,8 +10,7 @@ source: vicsoc
 last_ok: 2027-01-01
 
 source: fusion
-last_ok: 2026-12-31
-error: no events found: page empty, or its layout changed
+last_ok: 2027-01-01
 
 source: greenleft
 last_ok: 2027-01-01
@@ -41,7 +40,7 @@ source: xr
 last_ok: 2027-01-01
 
 source: foe
-last_ok: 2026-12-28
+last_ok: 2027-01-01
 
 source: folio
 last_ok: 2027-01-01
@@ -77,19 +76,19 @@ source: pfirst
 last_ok: 2027-01-01
 
 source: ajp-vic
-last_ok: 2026-12-28
+last_ok: 2027-01-01
 
 source: ajp-nsw
-last_ok: 2026-12-28
+last_ok: 2027-01-01
 
 source: lcp
-last_ok: 2026-12-28
+last_ok: 2027-01-01
 
 source: family-first
-last_ok: 2026-12-28
+last_ok: 2027-01-01
 
 source: pocock
-last_ok: 2026-12-28
+last_ok: 2027-01-01
 
 source: rahu-ical
 last_ok: 2027-01-01

@@ -35,6 +35,15 @@ A window opens and the script drives it, one page at a time, with a saved profil
 
 The sites that need this are listed in `BROWSER_HOSTS` in `sources.py`. The weekly GitHub run has no screen and no one to click, so it skips them: a reader's old events stay and a watched page keeps the status it had from your last `--browser` run, without turning the run red. Run `python update.py --browser` now and then and push the result.
 
+Some checks don't clear in that window even when you click. For those, visit the pages yourself:
+
+```
+python handover.py open    # an ordinary window listing the blocked pages: open each, answer its check
+python handover.py read    # prints the text of the tabs you left open
+```
+
+`read` opens, clicks and closes nothing. It prints the pages so you can add public events to `manual.rec`. The window has its own profile outside this folder: don't log in to anything in it, and close it afterwards, since other programs on your computer can control it while it's open.
+
 ## Publish it (once)
 
 In Settings > Pages, set the source to **GitHub Actions**. `.github/workflows/pages.yml` then publishes `docs/` each time a push changes it. To publish without a change, run **Publish site** by hand from the Actions tab.

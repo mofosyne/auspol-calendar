@@ -295,6 +295,40 @@ class Sources(unittest.TestCase):
         with self.assertRaises(ValueError):
             sources.find_year("Tue", "4 Jan", "2027", TODAY)
 
+    def test_handover_reads_only_open_tabs_of_blocked_groups(self):
+        import handover
+
+        class Tab:  # has no goto, click or close: the reader must not need them
+            def __init__(self, url, title, body):
+                self.url, self._title, self._body = url, title, body
+
+            def title(self):
+                return self._title
+
+            def inner_text(self, _):
+                if self._body is None:
+                    raise AssertionError("read a tab that isn't ours")
+                return self._body
+
+        parties = {i: {"events_url": f"https://www.{i}.org/events", "name": i} for i in ("aa", "bb", "cc")}
+        pages = handover.blocked_pages([{"party": "aa", "result": "blocked"}, {"party": "cc", "result": "works"}],
+                                       [{"party": "bb", "status": "blocked by a bot check"},
+                                        {"party": "cc", "status": "blocked by a bot check"}], parties)
+        self.assertEqual(set(pages), {"aa", "bb"})  # cc loads in the --browser window
+        found = handover.read_tabs([Tab("https://aa.org/events", "Events", "Forum, 3 Feb"),
+                                    Tab("https://www.bb.org/events", "Just a moment...", "Performing security verification"),
+                                    Tab("https://bb.org/events", "403 Forbidden", "403 Forbidden. Access denied!"),
+                                    Tab("https://mail.example/", "Mail", None)], pages)
+        self.assertEqual([(f[0], f[2]) for f in found], [("aa", "Forum, 3 Feb"), ("bb", None), ("bb", None)])
+
+    def test_fusion_may_be_empty_only_when_its_page_says_so(self):
+        from bs4 import BeautifulSoup
+        quiet = BeautifulSoup("<main><p>There is nothing to show here yet.</p></main>", "html.parser")
+        self.assertEqual(sources.fusion(lambda url: quiet, TODAY), [])
+        changed = BeautifulSoup("<main><p>Our new events page</p></main>", "html.parser")
+        with self.assertRaises(ValueError):
+            sources.fusion(lambda url: changed, TODAY)
+
     def test_fusion_keeps_suburb_only(self):
         (row,) = sources.fusion(fixtures.get, TODAY)
         self.assertEqual((row["start"], row["end"]), ("2026-12-31T12:00", "2026-12-31T15:00"))

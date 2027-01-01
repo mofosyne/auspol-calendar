@@ -535,7 +535,7 @@ place: Collingwood
 state: VIC
 url: https://www.melbournefoe.org.au/act_on_climate_collective_meeting_20270105
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-06-newtown-station-flyering-greens-for-newtown-campaign
 source: greens
@@ -558,7 +558,7 @@ place: Collingwood
 state: VIC
 url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20270106
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-06-intro-to-the-greens
 source: greens
@@ -765,7 +765,7 @@ place: Sutherland
 state: NSW
 url: https://nsw.animaljusticeparty.org/campaign_launch_dianne_becker
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-11-greens-flyering-at-parramatta-train-station
 source: greens
@@ -873,7 +873,7 @@ place: Collingwood
 state: VIC
 url: https://www.melbournefoe.org.au/forest_collective_meeting_january_2027
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: foe-sustainable_cities_collective_oct423_20270113
 source: foe
@@ -885,7 +885,7 @@ place: Collingwood
 state: VIC
 url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20270113
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-13-how-to-build-a-movement-lessons-from-the-uk-greens-wave
 source: greens
@@ -982,7 +982,7 @@ place: Canterbury
 state: NSW
 url: https://nsw.animaljusticeparty.org/parkrun_with_francesco_corda
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-16-greens-doorknocking-for-heathcote-campaign-thirroul
 source: greens
@@ -1162,7 +1162,7 @@ place: Bondi
 state: NSW
 url: https://www.legalisecannabis.org.au/chill_chat_bondi
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-16-transgender-insurgency-campaign-catch-up
 source: greens
@@ -1447,7 +1447,7 @@ place: Tawonga
 state: VIC
 url: https://www.melbournefoe.org.au/snow_gum_surveys_january_2027
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: foe-mt_buller_survey
 source: foe
@@ -1459,7 +1459,7 @@ place: Mt Buller
 state: VIC
 url: https://www.melbournefoe.org.au/mt_buller_survey
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-23-zetland-greens-flyering-for-heffron-campaign
 source: greens
@@ -1556,7 +1556,7 @@ place: Hotham Heights
 state: VIC
 url: https://www.melbournefoe.org.au/snow_gum_survey_derricks_hut
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: whitehorse-2027-01-25
 source: whitehorse
@@ -1747,6 +1747,18 @@ url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26511&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-31
 
+uid: foe-sustainable_cities_collective_oct423_20270127
+source: foe
+party: foe-melbourne
+lean: left
+title: Join us for a Sustainable Cities collective meeting!
+start: 2027-01-27T18:00
+place: Collingwood
+state: VIC
+url: https://www.melbournefoe.org.au/sustainable_cities_collective_oct423_20270127
+first_seen: 2027-01-01
+last_seen: 2027-01-01
+
 uid: manual-2027-01-29-7
 source: manual
 party: readings
@@ -1795,6 +1807,18 @@ state: SA
 url: https://contact-sa.greens.org.au/civicrm/event/register?id=26355&reset=1
 first_seen: 2026-12-21
 last_seen: 2026-12-31
+
+uid: greens-civicrm/event/register-2027-01-30-central-coast-new-member-forum
+source: greens
+party: greens
+lean: left
+title: Central Coast New Member Forum
+start: 2027-01-30T14:00
+place: Narara
+state: NSW
+url: https://contact-nsw.greens.org.au/civicrm/event/register?id=26542&reset=1
+first_seen: 2027-01-01
+last_seen: 2027-01-01
 
 uid: greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-catch-up
 source: greens
@@ -1855,7 +1879,7 @@ place: Wickham
 state: NSW
 url: https://nsw.animaljusticeparty.org/ajp_stall_wickham_park_markets
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: greens-midsumma-march-2027-01-31-midsumma-pride-march
 source: greens
@@ -1964,7 +1988,7 @@ place: Nicholls
 state: ACT
 url: https://www.davidpocock.com.au/mobile_office_1_february
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: foe-west_community_heat_dinner_2027feb
 source: foe
@@ -1976,7 +2000,7 @@ place: Footscray
 state: VIC
 url: https://www.melbournefoe.org.au/west_community_heat_dinner_2027feb
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: pf-south-brisbane-people-first-policy-discussion-3-2027-02-01
 source: pfirst
@@ -2423,8 +2447,7 @@ party: greens
 lean: left
 title: Queer Greens General Meeting
 start: 2027-02-21T15:00
-place: Online
-state: online
+state: VIC
 url: https://www.victoriangreens.org/queer-greens-general-meeting
 first_seen: 2026-12-20
 last_seen: 2026-12-31
@@ -2552,7 +2575,7 @@ place: Watson
 state: ACT
 url: https://www.davidpocock.com.au/mobile_office_2_mar_2027_20270201
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: nb-www.davidpocock.com.au-town_hall_2_march_2027-2027-03-02
 source: pocock
@@ -2564,7 +2587,7 @@ place: Canberra
 state: ACT
 url: https://www.davidpocock.com.au/town_hall_2_march_2027
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: manual-2027-03-05-5
 source: manual
@@ -2649,7 +2672,7 @@ place: North Melbourne
 state: VIC
 url: https://www.melbournefoe.org.au/climate_adaptation_fair_2027
 first_seen: 2026-12-24
-last_seen: 2026-12-24
+last_seen: 2027-01-01
 
 uid: manual-2027-03-15-11
 source: manual
