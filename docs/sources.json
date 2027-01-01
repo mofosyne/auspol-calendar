@@ -832,26 +832,6 @@
       "real_browser": "not tried"
     },
     {
-      "id": "accountability-round-table",
-      "name": "Accountability Round Table",
-      "party": "accountability-round-table",
-      "party_name": "Accountability Round Table",
-      "lean": "unplaced",
-      "human_url": "https://accountabilityrt.org/events/",
-      "our_url": "https://accountabilityrt.org/events/",
-      "our_access": "link only",
-      "needs_browser": false,
-      "local_only": false,
-      "method": "",
-      "last_ok": "",
-      "error": "",
-      "status": "blocked by a bot check",
-      "accessibility": "Blocks bots",
-      "score": "red",
-      "score_why": "A bot check or block that we never try to get around. Check it by hand. Still blocked in a real browser window.",
-      "real_browser": "blocked"
-    },
-    {
       "id": "council-watch",
       "name": "Council Watch",
       "party": "council-watch",

@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (Socialist Alliance)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greenleft-2027-01-no-war-cuba@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:No war on Cuba (Green Left / Socialist Alliance)
@@ -15,7 +15,7 @@ URL:https://www.greenleft.org.au/2027-01/event/no-war-cuba
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-no-war-cuba-rally@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:★ No War on Cuba rally (Green Left / Socialist Alliance)
@@ -27,7 +27,7 @@ URL:https://www.greenleft.org.au/2027-01/event/no-war-cuba-rally
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-rally-no-war-cuba@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:★ Rally: No war on Cuba! (Green Left / Socialist Alliance)
@@ -39,7 +39,7 @@ URL:https://www.greenleft.org.au/2027-01/event/rally-no-war-cuba
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-rally-no-war-cuba-0@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:★ Rally: No war on Cuba! (Green Left / Socialist Alliance)
@@ -51,7 +51,7 @@ URL:https://www.greenleft.org.au/2027-01/event/rally-no-war-cuba-0
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-protest-hands-cuba-venezuela@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270103T020000Z
 DTEND:20270103T040000Z
 SUMMARY:Protest: Hands off Cuba & Venezuela (Green Left / Socialist Allianc
@@ -65,7 +65,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-weekly-friday-picket-against-israels-genocide-against
  -palestinian-people@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Weekly Friday picket against Israel's genocide against the Palestin
@@ -80,7 +80,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-21st-socialist-alliance-national-conference@auspol-ca
  lendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270108T073000Z
 DTEND:20270110T070000Z
 SUMMARY:★ 21st Socialist Alliance National Conference (Green Left / Socia
@@ -95,7 +95,7 @@ URL:https://www.greenleft.org.au/2027-01/event/21st-socialist-alliance-nati
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-dump-santos-rally-january-2027@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:★ Dump Santos Rally January 2027 (Green Left / Socialist Alliance
@@ -111,7 +111,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-rising-tide-non-violent-direct-action-training-muloob
  inba@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
@@ -126,7 +126,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-protecting-protest-all-community-forum@auspol-calenda
  r
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:★ Protecting Protest for All Community Forum (Green Left / Social
@@ -141,7 +141,7 @@ URL:https://www.greenleft.org.au/2027-01/event/protecting-protest-all-commu
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-lanterns-pride-midsumma-festival-2027@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270123T000000Z
 DTEND:20270123T020000Z
 SUMMARY:Lanterns of Pride - Midsumma Festival 2027 (Green Left / Socialist 
@@ -156,7 +156,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-01-invasion-day-2027-gadigal-country-sydney-rally@auspol
  -calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:★ Invasion Day 2027 — Gadigal Country/Sydney rally (Green Left 
@@ -172,7 +172,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-02-people-planet-profit-socialist-alliance-nsw-election-
  launch@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:★ People & Planet Before Profit: Socialist Alliance NSW election 
@@ -188,7 +188,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-02-rising-tide-non-violent-direct-action-training-muloob
  inba@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Rising Tide Non Violent Direct Action Training – Muloobinba (Gree
@@ -203,7 +203,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-02-student-strike-climate-gadigal-country-sydney@auspol-
  calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270223
 DTEND;VALUE=DATE:20270224
 SUMMARY:Student strike for climate — Gadigal Country (Sydney) (Green Left
@@ -218,7 +218,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-02-peoples-blockade-worlds-largest-coal-port-2027@auspol
  -calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270225
 DTEND;VALUE=DATE:20270226
 SUMMARY:The People's Blockade of the World's Largest Coal Port 2027 (Green 
@@ -232,7 +232,7 @@ URL:https://www.greenleft.org.au/2027-02/event/peoples-blockade-worlds-larg
 END:VEVENT
 BEGIN:VEVENT
 UID:greenleft-2027-03-march-march-forests@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:★ March in March for the Forests (Green Left / Socialist Alliance

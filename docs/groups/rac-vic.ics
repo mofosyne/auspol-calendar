@@ -6,7 +6,7 @@ X-WR-CALNAME:Australian political events (Refugee Action Collective Victori
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:rac-weekly-organising-meeting-2027-01-18@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270118T073000Z
 DTEND:20270118T090000Z
 SUMMARY:Weekly organising meeting (Refugee Action Collective Victoria)
@@ -17,7 +17,7 @@ URL:https://rac-vic.org/events/weekly-organising-meeting/
 END:VEVENT
 BEGIN:VEVENT
 UID:rac-weekly-organising-meeting-2027-01-25@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270125T073000Z
 DTEND:20270125T090000Z
 SUMMARY:Weekly organising meeting (Refugee Action Collective Victoria)
@@ -28,7 +28,7 @@ URL:https://rac-vic.org/events/weekly-organising-meeting/
 END:VEVENT
 BEGIN:VEVENT
 UID:rac-weekly-organising-meeting-2027-02-01@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270201T073000Z
 DTEND:20270201T090000Z
 SUMMARY:Weekly organising meeting (Refugee Action Collective Victoria)
@@ -39,7 +39,7 @@ URL:https://rac-vic.org/events/weekly-organising-meeting/
 END:VEVENT
 BEGIN:VEVENT
 UID:rac-weekly-organising-meeting-2027-02-08@auspol-calendar
-DTSTAMP:20270101T053230Z
+DTSTAMP:20270101T053228Z
 DTSTART:20270208T073000Z
 DTEND:20270208T090000Z
 SUMMARY:Weekly organising meeting (Refugee Action Collective Victoria)
