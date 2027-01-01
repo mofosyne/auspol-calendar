@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-citie
  s@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270116T230000Z
 SUMMARY:Sunday Brunch: Sweltering Cities (Australian Greens)
 LOCATION:Gungahlin
@@ -17,7 +17,7 @@ URL:https://contact-act.greens.org.au/civicrm/event/register?id=26192&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-01-20-19@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270120T040000Z
 DTEND:20270120T050000Z
 SUMMARY:How to read and get the most out of the RoGS (Report on Government 
@@ -31,7 +31,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -42,7 +42,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-1-a-p
  oll-2027-02-01T08:00@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270131T210000Z
 DTEND:20270228T060000Z
 SUMMARY:2027 - What are we asking our federal MPs to achieve this year? 1. 
@@ -56,7 +56,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-www.davidpocock.com.au-mobile_office_1_february-2027-02-01@auspol-ca
  lendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270131T220000Z
 SUMMARY:Mobile Office 1 February 2027 (David Pocock)
 LOCATION:Nicholls
@@ -66,7 +66,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from
  -tasmania-s-grasslands-2027-02-02@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270202T073000Z
 SUMMARY:Grassy Talk 44 - Where the wild grazers and diggers are: lessons fr
  om Tasmania’s grasslands (Victorian National Parks Association)
@@ -82,7 +82,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-ge
  ts-a-say-in-canberra@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270205T070000Z
 SUMMARY:Voting Rights Town Hall – Who Gets a Say in Canberra? (Australian
   Greens)
@@ -95,7 +95,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-3-2027-02-17@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270217T020000Z
 DTEND:20270217T030000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -109,7 +109,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:pwda-event-webinar-supporting-people-with-disability-in-their-digital-h
  ealthcare-feb-evening-2027-02-18@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270218T070000Z
 DTEND:20270218T080000Z
 SUMMARY:Webinar: Supporting people with disability in their digital healthc
@@ -123,7 +123,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-www.davidpocock.com.au-mobile_office_2_mar_2027_20270201-2027-03-02@
  auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270301T220000Z
 SUMMARY:★ Mobile Office 2 March 2027 (David Pocock)
 PRIORITY:1
@@ -136,7 +136,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:nb-www.davidpocock.com.au-town_hall_2_march_2027-2027-03-02@auspol-cale
  ndar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270302T070000Z
 SUMMARY:★ Town Hall 2 March (David Pocock)
 PRIORITY:1
@@ -148,7 +148,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:ical-2027-what-are-we-asking-our-federal-mps-to-achieve-this-year-commu
  nity-assembly-2027-03-06T14:00@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270306T030000Z
 DTEND:20270306T043000Z
 SUMMARY:2027 - What are we asking our federal MPs to achieve this year? - C
@@ -162,7 +162,7 @@ URL:https://canberra-alliance.org.au/event/2027-what-are-we-asking-our-fede
 END:VEVENT
 BEGIN:VEVENT
 UID:manual-2027-03-24-20@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270323T203000Z
 DTEND:20270324T060000Z
 SUMMARY:★ National Migration Summit: Making migration work for everyone (
@@ -177,7 +177,7 @@ URL:https://www.acoss.org.au/event/national-migration-summit-making-migrati
 END:VEVENT
 BEGIN:VEVENT
 UID:ical-festival-of-act-democracy-2027-2027-06-19T13:30@auspol-calendar
-DTSTAMP:20270101T053005Z
+DTSTAMP:20270101T053009Z
 DTSTART:20270619T033000Z
 DTEND:20270621T093000Z
 SUMMARY:Festival of ACT Democracy 2027 (Canberra Alliance for Participatory
