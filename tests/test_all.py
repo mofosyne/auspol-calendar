@@ -337,6 +337,13 @@ class Sources(unittest.TestCase):
         self.assertEqual(len(update.drop_repeats(rows)), 2)
         self.assertEqual(len(update.drop_repeats([{**r, "source": s} for r, s in zip(rows, ("greens", "xr"))])), 1)
 
+    def test_postcode_centres(self):
+        codes = json.loads((Path(update.ROOT) / "docs" / "postcodes.json").read_text())
+        self.assertGreater(len(codes), 2500)
+        self.assertTrue(all(len(c) == 4 and -44 < lat < -9 and 112 < lon < 154 and size > 0 for c, (lat, lon, size) in codes.items()))
+        lat, lon, _ = codes["3056"]  # Brunswick
+        self.assertTrue(abs(lat + 37.767) < .05 and abs(lon - 144.96) < .05)
+
     def test_a_webinar_with_no_place_is_online(self):
         self.assertEqual(sources.event("x", "Webinar: Digital health", "2027-02-17", "https://x.org")["state"], "online")
         self.assertEqual(sources.event("x", "Webinar night", "2027-02-17", "https://x.org", place="Carlton", state="VIC")["place"], "Carlton")

@@ -96,7 +96,7 @@ header h1 .logo { width: 2.2rem; height: 2.2rem; flex: none; }
 header p { margin: .25rem 0 1rem; color: var(--muted); }
 .controls { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; margin: 0 0 1rem; }
 .controls label { display: flex; flex-direction: column; font-size: .85rem; gap: .2rem; color: var(--muted); }
-.controls select { font: inherit; color: CanvasText; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .4rem; background: Canvas; }
+.controls select, .controls input { font: inherit; color: CanvasText; padding: .4rem .5rem; border: 1px solid var(--line); border-radius: .4rem; background: Canvas; }
 .controls button { font: inherit; padding: .5rem .9rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; font-weight: 600; }
 .controls button:hover { background: light-dark(#f0f0f0, #2a2a2a); }
 form#custom { display: grid; gap: .6rem; padding: .3rem 0 .5rem; }
@@ -157,6 +157,7 @@ ol.list .n.x { background: #777; font-size: 9pt; }
 </header>
 <div class="controls">
   <label>Centre <select id="centre"></select></label>
+  <label>or postcode <input id="postcode" inputmode="numeric" maxlength="4" size="5" autocomplete="off" placeholder="3056" aria-describedby="postnote"></label>
   <label>Distance <select id="radius">
     <option value="5">5 km (walk or ride)</option><option value="10">10 km</option>
     <option value="25" selected>25 km (a trip across town)</option><option value="50">50 km (a longer trip)</option></select></label>
@@ -165,12 +166,13 @@ ol.list .n.x { background: #777; font-size: 9pt; }
   <button id="png" type="button">Download PNG</button>
   <button id="print" type="button">Print</button>
 </div>
+<p id="postnote" role="status" hidden></p>
 <p id="pdfnote" role="status" hidden></p>
 <details class="note" id="customiseBox"><summary>Customise the poster</summary>
 <form id="custom"></form>
 </details>
 <details class="note"><summary>How this poster works</summary>
-<p>The ready-made areas are a capital city (within 25 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
+<p>The ready-made areas are a capital city (within 25 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. A postcode is placed roughly, from OpenStreetMap, and a large country postcode widens the distance to cover it. Council meetings show only near the council. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
 <p id="previewnote" hidden>This is the whole A4 page, shrunk to fit your screen. Pinch to zoom in.</p>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
@@ -350,6 +352,27 @@ async function loadOutlines(states) {
 }
 // Passenger rail lines (docs/rail.json, from OpenStreetMap): drawn on the suburb maps when the file loads.
 let rail = null;
+// Postcodes: a rough centre and size for each ("z3056" in the Centre menu and the page address).
+let postcodes = null, postcode = null;
+const stateOfPostcode = c => { const n = +c;
+  if ((n >= 200 && n < 300) || (n >= 2600 && n <= 2618) || (n >= 2900 && n <= 2920)) return "ACT";
+  return {0: "NT", 1: "NSW", 2: "NSW", 3: "VIC", 4: "QLD", 5: "SA", 6: "WA", 7: "TAS", 8: "VIC", 9: "QLD"}[c[0]]; };
+async function usePostcode(code) {
+  const say = words => { $("postnote").textContent = words; $("postnote").hidden = !words; };
+  if (!/^\d{4}$/.test(code)) { say(code ? "Type a four-digit postcode." : ""); return false; }
+  if (!postcodes) try { const r = await fetch("postcodes.json"); if (r.ok) postcodes = await r.json(); } catch { /* said below */ }
+  if (!postcodes) { say("The postcode list couldn't load. Choose a place from the Centre menu instead."); return false; }
+  const at = postcodes[code];
+  if (!at) { say(`We don't have a location for ${code}. Try a neighbouring postcode, or choose a place from the Centre menu.`); return false; }
+  say("");
+  postcode = {label: code, name: code, state: stateOfPostcode(code), lat: at[0], lon: at[1], size: at[2]};
+  $("mine")?.remove();
+  $("centre").insertAdjacentHTML("afterbegin", `<optgroup label="Your postcode" id="mine"><option value="z${code}">${code}</option></optgroup>`);
+  $("centre").value = "z" + code; $("postcode").value = code;
+  return true;
+}
+$("postcode").addEventListener("change", async () => { if (await usePostcode($("postcode").value.trim())) draw(); });
+$("centre").addEventListener("change", () => { $("postcode").value = $("centre").value[0] === "z" ? $("centre").value.slice(1) : ""; $("postnote").hidden = true; });
 async function loadRail() {
   if (rail !== null) return;
   try { const r = await fetch("rail.json"); rail = r.ok ? (await r.json()).lines : []; } catch { rail = []; }
@@ -519,8 +542,8 @@ async function draw() {
   const pick = $("centre").value, weeks = $("weeks").value;
   const area = pick[0] === "a" ? data.areas[+pick.slice(1)] : null;
   $("radius").disabled = !!area;
-  const radius = area ? area.radius : +$("radius").value;
-  const place = area ? null : unique[+pick.slice(1)];
+  const place = area ? null : pick[0] === "z" ? postcode : unique[+pick.slice(1)];
+  const radius = area ? area.radius : Math.max(+$("radius").value, place.size || 0);
   // The map's centre: the place, or the city for "Metro X"; none for the rest of a state.
   const c = area ? (area.kind === "regional" ? null : {label: area.city, name: area.city, state: area.state, lat: area.lat, lon: area.lon}) : place;
   const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -712,7 +735,8 @@ buildCustom();
   if ([...$("weeks").options].some(o => o.value === q.get("weeks"))) $("weeks").value = q.get("weeks");
   if (["5", "10", "25", "50"].includes(q.get("radius"))) $("radius").value = q.get("radius");
   if (q.has("tag") || q.has("off") || q.has("kind") || q.has("lean")) $("customiseBox").open = true; }
-draw();
+{ const asked = new URLSearchParams(location.search).get("area") || "";
+  (asked[0] === "z" ? usePostcode(asked.slice(1)) : Promise.resolve()).then(draw); }
 </script>
 </body>
 </html>

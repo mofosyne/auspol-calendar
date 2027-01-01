@@ -6,7 +6,7 @@ X-WR-CALNAME:Australian political events (City of Whitehorse council meetin
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:whitehorse-2027-01-25@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -19,7 +19,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-02-01@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -32,7 +32,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-02-22@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -45,7 +45,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-03-22@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -58,7 +58,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-04-19@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -71,7 +71,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-05-10@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270511
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -84,7 +84,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-06-07@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -97,7 +97,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-06-21@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -110,7 +110,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-07-19@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270720
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -123,7 +123,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-08-09@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270809
 DTEND;VALUE=DATE:20270810
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -136,7 +136,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-09-13@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -149,7 +149,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-10-04@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -162,7 +162,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-10-25@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20271025
 DTEND;VALUE=DATE:20271026
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -175,7 +175,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-11-10@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20271110
 DTEND;VALUE=DATE:20271111
 SUMMARY:Council meeting (mayoral election) (City of Whitehorse council meet
@@ -189,7 +189,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-11-22@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20271122
 DTEND;VALUE=DATE:20271123
 SUMMARY:Council meeting (City of Whitehorse council meetings)
@@ -202,7 +202,7 @@ URL:https://www.whitehorse.vic.gov.au/about-council/what-we-do/meetings/cou
 END:VEVENT
 BEGIN:VEVENT
 UID:whitehorse-2027-12-13@auspol-calendar
-DTSTAMP:20270101T053908Z
+DTSTAMP:20270101T054101Z
 DTSTART;VALUE=DATE:20271213
 DTEND;VALUE=DATE:20271214
 SUMMARY:Council meeting (City of Whitehorse council meetings)
