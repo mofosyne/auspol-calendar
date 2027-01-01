@@ -5,7 +5,7 @@ X-WR-CALNAME:Australian political events (ANTAR)
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:antar-benarrawa-survival-day-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270125T211500Z
 SUMMARY:Benarrawa Survival Day (ANTAR (26 January events))
 LOCATION:Graceville
@@ -15,7 +15,7 @@ URL:https://www.benarrawa.org.au/annual-events
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-wulgulora-morning-ceremony-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270125T203000Z
 DTEND:20270125T213000Z
 SUMMARY:WulgulOra Morning Ceremony (ANTAR (26 January events))
@@ -27,7 +27,7 @@ URL:https://www.australiaday.com.au/whats-on/wugulora-morning-ceremony/
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-day-of-mourning-ceremony-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270125T220000Z
 DTEND:20270126T000000Z
 SUMMARY:Day of Mourning Ceremony (ANTAR (26 January events))
@@ -39,7 +39,7 @@ URL:https://events.humanitix.com/26-january-2027-day-of-mourning-ceremony
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-naarm-invasion-day-protest-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270125T230000Z
 DTEND:20270126T030000Z
 SUMMARY:Naarm Invasion Day Protest (ANTAR (26 January events))
@@ -50,7 +50,7 @@ URL:https://www.onlymelbourne.com.au/invasion-day-rally
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-survival-day-sa-2027-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270126T000000Z
 DTEND:20270126T060000Z
 SUMMARY:Survival Day SA 2027 (ANTAR (26 January events))
@@ -61,7 +61,7 @@ URL:https://www.facebook.com/events/1200631325573734/
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-invasion-day-2027-nipaluna-hobart-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270126T000000Z
 SUMMARY:Invasion Day 2027 – Nipaluna/Hobart (ANTAR (26 January events))
 LOCATION:Hobart
@@ -71,7 +71,7 @@ URL:https://www.facebook.com/events/1584743813339665
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-invastion-day-march-at-limililnaturi-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270126T003000Z
 SUMMARY:★ Invastion Day March at Limililnaturi (ANTAR (26 January events)
  )
@@ -82,7 +82,7 @@ URL:https://www.facebook.com/events/1677106477404105
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-our-survival-day-2027-2027-01-26@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270126T010000Z
 DTEND:20270126T060000Z
 SUMMARY:Our Survival Day 2027 (ANTAR (26 January events))
@@ -95,7 +95,7 @@ URL:https://www.eventbrite.com.au/e/our-survival-day-2027-tickets-200344292
 END:VEVENT
 BEGIN:VEVENT
 UID:antar-belgrave-survival-day-2027-2027-02-20@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270220T030000Z
 DTEND:20270220T080000Z
 SUMMARY:Belgrave Survival Day 2027 (ANTAR (26 January events))

@@ -6,7 +6,7 @@ X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-05-greens-phonebank-pub-trivia@au
  spol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270105T060000Z
 SUMMARY:Greens Phonebank & Pub Trivia (Australian Greens)
 LOCATION:Camperdown
@@ -19,7 +19,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-06-newtown-station-flyering-green
  s-for-newtown-campaign@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270106T054500Z
 SUMMARY:Newtown Station Flyering: Greens for Newtown Campaign (Australian G
  reens)
@@ -33,7 +33,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-06-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270106T100000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -45,7 +45,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-07-2027-activism-goal-setting-eve
  ning@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270107T080000Z
 SUMMARY:2027 Activism Goal Setting Evening (Australian Greens)
 LOCATION:Aitkenvale
@@ -57,7 +57,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-07-sturt-election-campaign-commit
  tee-meeting-stecc@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270107T073000Z
 SUMMARY:Sturt Election Campaign Committee Meeting (StECC) (Australian Green
  s)
@@ -71,7 +71,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-greens-doorknocking-for-heathc
  ote-campaign-stanwell-park@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270108T220000Z
 SUMMARY:Greens Doorknocking for Heathcote Campaign - Stanwell Park (Austral
  ian Greens)
@@ -85,7 +85,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-you-yangs-campaign-hike-at-the-you-yangs-2027-01-09-you-yangs-ca
  mpaign-hike-at-the-you-yangs@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270108T220000Z
 SUMMARY:You Yangs Campaign Hike at the You Yangs (Australian Greens)
 LOCATION:Little River
@@ -98,7 +98,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-greens-flyering-stall-for-aubu
  rn-campaign-auburn-shopping-village@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270108T230000Z
 SUMMARY:Greens Flyering Stall for Auburn Campaign - Auburn Shopping Village
   (Australian Greens)
@@ -112,7 +112,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-09-local-government-elections-doo
  rknock-aldgate-bridgewater@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270108T233000Z
 SUMMARY:Local Government Elections Doorknock - Aldgate & Bridgewater (Austr
  alian Greens)
@@ -127,7 +127,7 @@ BEGIN:VEVENT
 UID:greens-thank-you-supporters-party-ballaarat-and-district-greens-2027-01
  -09-thank-you-supporters-party-ballaarat-and-district-greens@auspol-calend
  ar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270109T073000Z
 SUMMARY:Thank You Supporters Party\, Ballaarat and District Greens (Austral
  ian Greens)
@@ -141,7 +141,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-local-government-election-door
  knock-glenunga@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270109T233000Z
 SUMMARY:Local Government Election Doorknock - Glenunga (Australian Greens)
 LOCATION:Glenunga
@@ -154,7 +154,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-local-government-elections-doo
  rknock-mount-barker@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270109T233000Z
 SUMMARY:Local Government Elections Doorknock - Mount Barker (Australian Gre
  ens)
@@ -168,7 +168,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-10-coffee-connect-greens-bull-cre
  ek@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270110T023000Z
 SUMMARY:Coffee Connect Greens Bull Creek (Australian Greens)
 LOCATION:Bull Creek
@@ -180,7 +180,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-11-greens-flyering-at-parramatta-
  train-station@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270110T203000Z
 SUMMARY:Greens Flyering at Parramatta Train Station (Australian Greens)
 LOCATION:Parramatta
@@ -193,7 +193,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-greens-flyering-at-warriewood-
  b-line@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270111T203000Z
 SUMMARY:Greens Flyering at Warriewood B-Line (Australian Greens)
 LOCATION:Warriewood
@@ -206,7 +206,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270112T090000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -218,7 +218,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-12-campaign-working-bee@auspol-ca
  lendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270112T070000Z
 SUMMARY:Campaign Working Bee (Australian Greens)
 LOCATION:Adelaide
@@ -231,7 +231,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-13-greens-flyering-at-canterbury-
  train-station@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270112T203000Z
 SUMMARY:Greens Flyering at Canterbury Train Station (Australian Greens)
 LOCATION:Canterbury
@@ -244,7 +244,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-13-how-to-build-a-movement-lesson
  s-from-the-uk-greens-wave@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270113T070000Z
 SUMMARY:How to build a movement. Lessons from the UK Greens Wave (Australia
  n Greens)
@@ -257,7 +257,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-14-greens-flyering-at-crows-nest-
  metro@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270113T203000Z
 SUMMARY:Greens Flyering at Crows Nest Metro (Australian Greens)
 LOCATION:Crows Nest
@@ -270,7 +270,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-14-waterloo-metro-greens-flyering
  -for-newtown-and-heffron@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270114T054500Z
 SUMMARY:Waterloo Metro: Greens Flyering for Newtown and Heffron (Australian
   Greens)
@@ -283,7 +283,7 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26513&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-15-western-metro@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270115T063000Z
 SUMMARY:Local meetings: Western Metro (Australian Greens)
 LOCATION:Footscray
@@ -294,7 +294,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-greens-doorknocking-for-heathc
  ote-campaign-thirroul@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270115T220000Z
 SUMMARY:Greens Doorknocking for Heathcote Campaign - Thirroul (Australian G
  reens)
@@ -308,7 +308,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-boothby-coffee-catch-up-pasade
  na@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270115T231500Z
 SUMMARY:Boothby Coffee Catch Up Pasadena (Australian Greens)
 LOCATION:Pasadena
@@ -321,7 +321,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-south-west-region-greens-summer-catch-up-2027-01-16-south-west-r
  egion-greens-summer-catch-up@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T000000Z
 SUMMARY:South West Region Greens Summer Catch Up (Australian Greens)
 LOCATION:Torquay
@@ -334,7 +334,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-darebin-whittlesea@ausp
  ol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Darebin & Whittlesea) (Australian G
  reens)
@@ -346,7 +346,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-inner-city-yarra-melbou
  rne@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Inner City - Yarra & Melbourne) (Au
  stralian Greens)
@@ -358,7 +358,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-merri-bek-hume@auspol-c
  alendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Merri Bek & Hume) (Australian Green
  s)
@@ -369,7 +369,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-northern-metro-outer@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: Northern Metro (Outer) (Australian Greens)
 LOCATION:Doncaster
@@ -379,7 +379,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-01-16-south-eastern-metro@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T010000Z
 SUMMARY:Local meetings: South-Eastern Metro (Australian Greens)
 LOCATION:Frankston
@@ -390,7 +390,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-disability-mag-new-year-catch-
  up@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T033000Z
 SUMMARY:Disability MAG New Year Catch Up (Australian Greens)
 LOCATION:Adelaide
@@ -403,7 +403,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-erskineville-doorknock-re-elec
  t-jenny-leong-for-newtown@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T030000Z
 SUMMARY:ERSKINEVILLE DOORKNOCK: RE-ELECT JENNY LEONG FOR NEWTOWN (Australia
  n Greens)
@@ -417,7 +417,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-16-transgender-insurgency-campaig
  n-catch-up@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T093000Z
 SUMMARY:Transgender Insurgency Campaign Catch-Up (Australian Greens)
 LOCATION:Ellenbrook
@@ -429,7 +429,7 @@ URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26502&reset=
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-midsumma-carnival-2027-01-17@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Midsumma carnival (Australian Greens)
@@ -441,7 +441,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-sunday-brunch-sweltering-citie
  s@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270116T230000Z
 SUMMARY:Sunday Brunch: Sweltering Cities (Australian Greens)
 LOCATION:Gungahlin
@@ -453,7 +453,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-yarra-river-cleanup-and-barbecue-2027-01-17-yarra-river-cleanup-
  and-barbecue@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270117T000000Z
 SUMMARY:Yarra River Cleanup and Barbecue (Australian Greens)
 CATEGORIES:social,volunteer
@@ -464,7 +464,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-17-brisbane-federal-campaign-bbq-
  in-the-park@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270117T050000Z
 SUMMARY:Brisbane Federal Campaign: BBQ in the park! (Australian Greens)
 LOCATION:Alderley
@@ -477,7 +477,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-19-greens-flyering-at-wolli-creek
  -train-station@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270118T203000Z
 SUMMARY:Greens Flyering at Wolli Creek Train Station (Australian Greens)
 LOCATION:Wolli Creek
@@ -490,7 +490,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-20-greens-flyering-at-chatswood-t
  rain-station@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270119T203000Z
 SUMMARY:Greens Flyering at Chatswood Train Station (Australian Greens)
 LOCATION:Chatswood
@@ -503,7 +503,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-blak-greens-january-meeting-2027-01-20-blak-greens-january-meeti
  ng@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270120T080000Z
 SUMMARY:Blak Greens January Meeting (Australian Greens)
 LOCATION:Online
@@ -514,7 +514,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-20-new-volunteer-welcome-nsw-stat
  e-election-2027@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270120T083000Z
 SUMMARY:New Volunteer Welcome: NSW State Election 2027 (Australian Greens)
 LOCATION:Online
@@ -526,7 +526,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-21-greens-flyering-at-manly-wharf
  @auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270120T203000Z
 SUMMARY:Greens Flyering at Manly Wharf (Australian Greens)
 LOCATION:Manly
@@ -539,7 +539,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-21-sturt-election-campaign-commit
  tee-meeting-stecc@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270121T073000Z
 SUMMARY:Sturt Election Campaign Committee Meeting (StECC) (Australian Green
  s)
@@ -553,7 +553,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-23-zetland-greens-flyering-for-he
  ffron-campaign@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270122T230000Z
 SUMMARY:Zetland: Greens Flyering for Heffron Campaign (Australian Greens)
 LOCATION:Zetland
@@ -566,7 +566,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-invasion-day-banner-painting-workshop-2027-01-23-invasion-day-ba
  nner-painting-workshop@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270122T230000Z
 SUMMARY:Invasion Day Banner Painting Workshop (Australian Greens)
 LOCATION:Albion
@@ -578,7 +578,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-23-summer-hill-greens-campaign-la
  unch@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270123T040000Z
 SUMMARY:★ Summer Hill Greens Campaign Launch (Australian Greens)
 PRIORITY:1
@@ -592,7 +592,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-27-green-square-station-flyering-
  for-heffron-campaign@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270127T060000Z
 SUMMARY:Green Square Station: Flyering for Heffron Campaign (Australian Gre
  ens)
@@ -606,7 +606,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-29-let-s-bring-the-green-wave-to-
  the-south-coast@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270129T073000Z
 SUMMARY:Let's bring the Green Wave to the South Coast! (Australian Greens)
 LOCATION:Nowra
@@ -618,7 +618,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-turning-priorities-into-power-
  workshop@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270130T003000Z
 SUMMARY:Turning Priorities into Power Workshop (Australian Greens)
 LOCATION:Adelaide
@@ -631,7 +631,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-central-coast-new-member-forum
  @auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270130T030000Z
 SUMMARY:★ Central Coast New Member Forum (Australian Greens)
 PRIORITY:1
@@ -645,7 +645,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-wa-greens-drinks-in-the-pub-ca
  tch-up@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270130T070000Z
 SUMMARY:WA Greens Drinks in the pub catch-up (Australian Greens)
 LOCATION:Chittering
@@ -658,7 +658,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-30-film-screening-the-plastic-cou
  ntry@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270130T111000Z
 SUMMARY:Film Screening: The Plastic Country (Australian Greens)
 LOCATION:Peron
@@ -669,7 +669,7 @@ URL:https://contact-wa.greens.org.au/civicrm/event/register?id=26539&reset=
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-midsumma-march-2027-01-31-midsumma-pride-march@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270130T223000Z
 SUMMARY:★ Midsumma Pride March (Australian Greens)
 PRIORITY:1
@@ -681,7 +681,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-31-coffee-with-tim-clifford@auspo
  l-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270131T020000Z
 SUMMARY:Coffee with Tim Clifford (Australian Greens)
 LOCATION:Bayswater
@@ -693,7 +693,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-01-31-queer-greens-pride-march@auspo
  l-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270130T230000Z
 SUMMARY:★ Queer Greens Pride march (Australian Greens)
 PRIORITY:1
@@ -707,7 +707,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-you-yangs-campaign-launch-2027-01-31-you-yangs-campaign-launch@a
  uspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270131T010000Z
 SUMMARY:★ You Yangs Campaign Launch (Australian Greens)
 PRIORITY:1
@@ -719,7 +719,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-03-intro-to-the-greens@auspol-cal
  endar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270203T100000Z
 SUMMARY:Intro To The Greens (Australian Greens)
 LOCATION:Perth
@@ -731,7 +731,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-04-fancy-fundraiser@auspol-calend
  ar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270204T063000Z
 SUMMARY:Fancy Fundraiser (Australian Greens)
 LOCATION:Newcastle
@@ -744,7 +744,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-04-sturt-election-campaign-commit
  tee-meeting-stecc@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270204T073000Z
 SUMMARY:Sturt Election Campaign Committee Meeting (StECC) (Australian Green
  s)
@@ -758,7 +758,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-05-voting-rights-town-hall-who-ge
  ts-a-say-in-canberra@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270205T070000Z
 SUMMARY:Voting Rights Town Hall – Who Gets a Say in Canberra? (Australian
   Greens)
@@ -771,7 +771,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-06-rosebery-greens-flyering-for-h
  effron-campaign@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270205T230000Z
 SUMMARY:Rosebery: Greens Flyering for Heffron Campaign (Australian Greens)
 LOCATION:Roseberry
@@ -783,7 +783,7 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26510&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-eastern-vic@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Eastern Vic (Australian Greens)
 CATEGORIES:meeting
@@ -792,7 +792,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-north-eastern-metro@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: North-Eastern Metro (Australian Greens)
 CATEGORIES:meeting
@@ -801,7 +801,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-northern-vic@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Northern Vic (Australian Greens)
 LOCATION:Bendigo
@@ -811,7 +811,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-southern-metro@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Southern Metro (Australian Greens)
 LOCATION:Prahran
@@ -821,7 +821,7 @@ URL:https://www.victoriangreens.org/local-meetings
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-local-meetings-2027-02-06-western-vic@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T010000Z
 SUMMARY:Local meetings: Western Vic (Australian Greens)
 LOCATION:Ballarat
@@ -832,7 +832,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-branch-social-event-grazeland-spotswood-2027-02-06-branch-social
  -event-grazeland-spotswood@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T040000Z
 SUMMARY:Branch Social Event: Grazeland Spotswood (Australian Greens)
 LOCATION:Spotswood
@@ -844,7 +844,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-civicrm/event/register-2027-02-06-mandy4ballina-campaign-launch@
  auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270206T060000Z
 SUMMARY:★ Mandy4Ballina Campaign Launch (Australian Greens)
 PRIORITY:1
@@ -857,7 +857,7 @@ URL:https://contact-nsw.greens.org.au/civicrm/event/register?id=26446&reset
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-pride-street-party-2027-02-07@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Pride street party (Australian Greens)
@@ -869,7 +869,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-geelong-rainbow-festival-2027-02-20-greens-at-the-geelong-rainbo
  w-festival@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270219T230000Z
 SUMMARY:Greens at the Geelong Rainbow Festival (Australian Greens)
 LOCATION:Geelong
@@ -879,17 +879,18 @@ END:VEVENT
 BEGIN:VEVENT
 UID:greens-queer-greens-general-meeting-2027-02-21-queer-greens-general-mee
  ting@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270221T040000Z
 SUMMARY:★ Queer Greens General Meeting (Australian Greens)
 PRIORITY:1
+LOCATION:Online
 CATEGORIES:key,meeting,pride
 DESCRIPTION:https://www.victoriangreens.org/queer-greens-general-meeting
 URL:https://www.victoriangreens.org/queer-greens-general-meeting
 END:VEVENT
 BEGIN:VEVENT
 UID:greens-chillout-2027-03-07-greens-at-chillout-carnival@auspol-calendar
-DTSTAMP:20270101T071958Z
+DTSTAMP:20270101T192302Z
 DTSTART:20270307T010000Z
 SUMMARY:Greens at ChillOut Carnival (Australian Greens)
 LOCATION:Daylesford
