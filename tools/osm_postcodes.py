@@ -54,23 +54,46 @@ def state_of(code):
     return {"0": "NT", "1": "NSW", "2": "NSW", "3": "VIC", "4": "QLD", "5": "SA", "6": "WA", "7": "TAS", "8": "VIC", "9": "QLD"}[code[0]]
 
 
-def places(elements):
-    """Suburbs, towns and villages by state. The state comes from the smallest postcode area round each one."""
+def outlined():
+    """(state, name, lat, lon) for the middle of every suburb on the poster's map, so that each can be clicked."""
+    for path in sorted(OUT.parent.joinpath("suburbs").glob("*.json")):
+        for s in json.loads(path.read_text(encoding="utf-8"))["suburbs"]:
+            points = [p for poly in s["p"] for ring in poly for p in ring]
+            lons, lats = [p[0] for p in points], [p[1] for p in points]
+            yield path.stem.upper(), s["n"], (min(lats) + max(lats)) / 2, (min(lons) + max(lons)) / 2
+
+
+def places(elements, outlines=()):
+    """Suburbs, towns and villages by state, then any outlined suburb not among them. The state comes from the
+    smallest postcode area round each one, or from the outline's own file."""
     boxes = []
     for e in elements:
         b, code = e.get("bounds"), e.get("tags", {}).get("postal_code", "")
         if b and re.fullmatch(r"\d{4}", code):
             boxes.append(((b["maxlat"] - b["minlat"]) * (b["maxlon"] - b["minlon"]), b, code))
     boxes.sort(key=lambda x: x[0])
-    found = {}
+
+    def code_at(lat, lon):
+        return next((c for _, b, c in boxes if b["minlat"] <= lat <= b["maxlat"] and b["minlon"] <= lon <= b["maxlon"]), None)
+
+    found, spelling = {}, {}
+
+    def named(state, name):  # "MacGregor" and "Macgregor" are one name, spelt as it was first seen
+        key = state, " ".join(re.findall("[a-z0-9]+", name.lower()))
+        return found.setdefault((state, spelling.setdefault(key, name)), {})
+
     for e in sorted((e for e in elements if e["type"] == "node"), key=lambda e: RANK[e["tags"]["place"]]):
         if RANK[e["tags"]["place"]] > 2:
             continue
         lat, lon, name = e["lat"], e["lon"], e["tags"]["name"]
-        code = next((c for _, b, c in boxes if b["minlat"] <= lat <= b["maxlat"] and b["minlon"] <= lon <= b["maxlon"]), None)
-        same = found.setdefault((state_of(code), name), {}) if code else {}
+        code = code_at(lat, lon)
+        same = named(state_of(code), name) if code else {}
         if code and not any(abs(lat - a) < .05 and abs(lon - o) < .05 for a, o in same.values()):  # a town mapped as a suburb too
             same.setdefault(code, (lat, lon))
+    for state, name, lat, lon in outlines:
+        same = named(state, name)
+        if not any(abs(lat - a) < .1 and abs(lon - o) < .1 for a, o in same.values()):
+            same.setdefault(code_at(lat, lon) or "", (lat, lon))
     out = {}
     for (state, name), same in sorted(found.items()):
         for code, (lat, lon) in same.items():
@@ -89,7 +112,7 @@ if __name__ == "__main__":
     if len(codes) < 2000:
         raise SystemExit(f"only {len(codes)} postcodes came back: not writing")
     OUT.write_text(json.dumps(codes, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
-    spots = places(elements)
+    spots = places(elements, outlined())
     PLACES = OUT.with_name("places.json")
     PLACES.write_text(json.dumps(spots, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{len(codes)} postcodes, {OUT.stat().st_size // 1024} KB; {sum(map(len, spots.values()))} places, {PLACES.stat().st_size // 1024} KB")

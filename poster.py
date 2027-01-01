@@ -109,7 +109,7 @@ form#custom .groups label.out { text-decoration: line-through; color: var(--mute
 form#custom .groups label { display: block; white-space: normal; break-inside: avoid; }
 form#custom button.mini { padding: .05rem .5rem; margin-left: .3rem; font-size: .85rem; font-weight: 400; }
 form#custom button { font: inherit; padding: .3rem .7rem; border: 1px solid currentColor; border-radius: .4rem; background: none; color: inherit; cursor: pointer; justify-self: start; }
-#previewnote { margin: 0 0 .5rem; font-size: .9rem; color: var(--muted); }
+#previewnote, #maphint { margin: 0 0 .5rem; font-size: .9rem; color: var(--muted); }
 details.note { margin: 0 0 1rem; border: 1px solid var(--line); border-radius: 6px; padding: .3rem .8rem; font-size: .9rem; color: var(--muted); }
 details.note summary { cursor: pointer; font-weight: 600; padding: .2rem 0; color: CanvasText; }
 .sheet { width: 210mm; height: 297mm; margin: 0 auto 1rem; padding: 10mm; background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 2px 10px #0003;
@@ -142,8 +142,11 @@ h2.extras { margin: 1mm 0 0; font-size: 10pt; border-top: 1px solid #ccc; paddin
 ol.list .n.x { background: #777; font-size: 9pt; }
 .empty { padding: 1rem; border: 1px dashed #aaa; color: #444; }
 @page { size: A4; margin: 0; }
+.mapbox svg text, .mapbox svg polyline, .mapbox svg rect { pointer-events: none; }
+.mapbox [data-n] { cursor: pointer; }
+@media (hover: hover) { .mapbox path[data-n]:hover { fill: #dbe7f5; } }
 @media print {
-  nav.site, header, .controls, #pdfnote, #previewnote, details.note { display: none; }
+  nav.site, header, .controls, #pdfnote, #postnote, #previewnote, #maphint, details.note { display: none; }
   body { max-width: none; padding: 0; }
   .sheet { margin: 0; box-shadow: none; height: 296mm; break-after: avoid; zoom: 1 !important; }
 }
@@ -174,6 +177,7 @@ ol.list .n.x { background: #777; font-size: 9pt; }
 <details class="note"><summary>How this poster works</summary>
 <p>The ready-made areas are a capital city (within 25 km of its CBD) and the rest of that state; if one has spare room, the other's events fill it under &ldquo;A trip to the city&rdquo; or &ldquo;Regional activity&rdquo;. Distances are in a straight line, not travel time. Suburbs and postcodes are placed roughly, from OpenStreetMap, and a large country postcode widens the distance to cover it. Council meetings show only near the council. Dots sit at the centre of each suburb, not at the venue. Online-only events are left out. Each event has a QR code for its own page. The map draws suburb outlines and the main passenger rail lines (dashed) from files on this site (OpenStreetMap data); if they can't load, it uses a few OpenStreetMap map tiles. In the print dialog, turn on "background graphics" if the dots look pale.</p></details>
 <p id="previewnote" hidden>This is the whole A4 page, shrunk to fit your screen. Pinch to zoom in.</p>
+<p id="maphint" hidden>Click or tap a suburb on the map to centre the poster there.</p>
 <main class="sheet" id="sheet" aria-live="polite"></main>
 <script>{{QR}}</script>
 <script type="application/json" id="data">{{DATA}}</script>
@@ -406,6 +410,14 @@ async function useSearch(typed) {
   $("centre").value = value; $("search").value = value.slice(1);
   return true;
 }
+// A click on a suburb (or an event's dot) on the map centres the poster there, as if it had been searched for.
+$("sheet").addEventListener("click", async ev => {
+  const hit = ev.target.closest(".mapbox [data-n]");
+  if (!hit || !await loadSuburbs()) return;
+  const [lat, lon] = hit.dataset.at.split(",").map(Number), key = plain(hit.dataset.n);
+  const same = suburbs.filter(s => s.short === key && s.state === hit.dataset.s).sort((a, b) => km({lat, lon}, a) - km({lat, lon}, b));
+  if (same.length && await useSearch(same[0].label)) draw();
+});
 function suggest(typed) {
   const key = plain(typed);
   const hits = key.length < 2 || /^\d/.test(key) || !suburbs ? [] : suburbs.filter(s => s.key.startsWith(key));
@@ -452,7 +464,7 @@ function outlineMap(c, shown, radius, states, ref) {
     const hot = wanted.has(s.k);
     let d = "";
     for (const poly of s.p) for (const ring of poly) d += "M" + ring.map(([lon, lat]) => P(lon, lat).map(v => v.toFixed(1)).join(",")).join("L") + "Z";
-    areas += `<path d="${d}" fill-rule="evenodd" fill="${hot ? "#f1d3cf" : "#f4f1ea"}" stroke="${hot ? "#b3261e" : "#b9b3a5"}" stroke-width="${hot ? 1.2 : 0.7}"/>`;
+    areas += `<path data-n="${esc(s.n)}" data-s="${st}" data-at="${(s.b[1] + s.b[3]) / 2},${(s.b[0] + s.b[2]) / 2}" d="${d}" fill-rule="evenodd" fill="${hot ? "#f1d3cf" : "#f4f1ea"}" stroke="${hot ? "#b3261e" : "#b9b3a5"}" stroke-width="${hot ? 1.2 : 0.7}"/>`;
     if (c && s.n === c.name) continue;  // the centre has its own label
     names.push({name: s.n, x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0, hot});
   }
@@ -502,7 +514,7 @@ function outlineMap(c, shown, radius, states, ref) {
   }
   let svg = `<svg width="${MW}" height="${MH}" viewBox="0 0 ${MW} ${MH}" role="img" aria-label="Map of events${c ? " near " + esc(c.label) : ""}">${areas}${tracks}${labels}`;
   for (const {list, pos: [x, y], r, out} of dots) {
-    svg += `<circle cx="${x}" cy="${y}" r="${r}" fill="${out ? "#fff" : "#b3261e"}" stroke="${out ? "#b3261e" : "#fff"}" stroke-width="2"/>`;
+    svg += `<circle data-n="${esc(list[0].p.split(" / ")[0])}" data-s="${list[0].st}" data-at="${list[0].lat},${list[0].lon}" cx="${x}" cy="${y}" r="${r}" fill="${out ? "#fff" : "#b3261e"}" stroke="${out ? "#b3261e" : "#fff"}" stroke-width="2"/>`;
     svg += `<text x="${x}" y="${y + 3.8}" font-size="${list.length > 1 ? 9 : 11}" fill="${out ? "#b3261e" : "#fff"}" font-weight="700" text-anchor="middle">${list.length > 1 ? list[0].n + "+" : list[0].n}</text>`;
   }
   if (c) svg += centreMark;
@@ -666,6 +678,7 @@ async function draw() {
   const haveOutlines = !wide && states.every(st => outlines[st]);
   sheet.classList.remove("measuring");
   sheet.innerHTML = sheetHtml(shown, extras, haveOutlines ? outlineMap(c, shown, radius, [...new Set(states)], area && area.ref) : mapHtml(c, shown, radius));
+  $("maphint").hidden = !haveOutlines;
   fitPreview(); fitMap();
 }
 for (const id of ["centre", "radius", "weeks"]) $(id).addEventListener("change", draw);

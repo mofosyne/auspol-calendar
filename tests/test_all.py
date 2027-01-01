@@ -346,8 +346,11 @@ class Sources(unittest.TestCase):
         spots = json.loads((Path(update.ROOT) / "docs" / "places.json").read_text())
         self.assertEqual(set(spots), set(sources.STATES))
         for state, rows in spots.items():  # each can be told apart by its name, state and (when repeated) postcode
-            labels = [(r[0], *r[3:]) for r in rows]
+            labels = [(r[0].lower(), *r[3:]) for r in rows]
             self.assertEqual(len(labels), len(set(labels)), state)
+            outlines = Path(update.ROOT) / "docs" / "suburbs" / f"{state.lower()}.json"
+            if outlines.exists():  # every suburb on the map can be clicked
+                self.assertEqual({s["n"].lower() for s in json.loads(outlines.read_text())["suburbs"]} - {r[0].lower() for r in rows}, set(), state)
         self.assertTrue(abs(lat + 37.767) < .05 and abs(lon - 144.96) < .05)
 
     def test_a_webinar_with_no_place_is_online(self):
