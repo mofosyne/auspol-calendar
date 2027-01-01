@@ -340,8 +340,14 @@ class Sources(unittest.TestCase):
     def test_postcode_centres(self):
         codes = json.loads((Path(update.ROOT) / "docs" / "postcodes.json").read_text())
         self.assertGreater(len(codes), 2500)
-        self.assertTrue(all(len(c) == 4 and -44 < lat < -9 and 112 < lon < 154 and size > 0 for c, (lat, lon, size) in codes.items()))
-        lat, lon, _ = codes["3056"]  # Brunswick
+        self.assertTrue(all(len(c) == 4 and -44 < lat < -9 and 112 < lon < 154 and size > 0 for c, (lat, lon, size, _) in codes.items()))
+        lat, lon, _, name = codes["3056"]
+        self.assertEqual(name, "Brunswick")
+        spots = json.loads((Path(update.ROOT) / "docs" / "places.json").read_text())
+        self.assertEqual(set(spots), set(sources.STATES))
+        for state, rows in spots.items():  # each can be told apart by its name, state and (when repeated) postcode
+            labels = [(r[0], *r[3:]) for r in rows]
+            self.assertEqual(len(labels), len(set(labels)), state)
         self.assertTrue(abs(lat + 37.767) < .05 and abs(lon - 144.96) < .05)
 
     def test_a_webinar_with_no_place_is_online(self):
