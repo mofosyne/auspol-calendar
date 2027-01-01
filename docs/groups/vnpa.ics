@@ -6,7 +6,7 @@ X-WR-CALNAME:Australian political events (Victorian National Parks Associat
 X-WR-TIMEZONE:Australia/Melbourne
 BEGIN:VEVENT
 UID:vnpa-the-great-seagrass-seed-hunt-2027-01-18@auspol-calendar
-DTSTAMP:20270101T054101Z
+DTSTAMP:20270101T054120Z
 DTSTART:20270118T010000Z
 SUMMARY:The Great Seagrass Seed Hunt (Victorian National Parks Association)
 LOCATION:Crib Point
@@ -18,7 +18,7 @@ URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Grea
 END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-the-great-seagrass-seed-hunt-2027-01-19@auspol-calendar
-DTSTAMP:20270101T054101Z
+DTSTAMP:20270101T054120Z
 DTSTART:20270119T020000Z
 SUMMARY:The Great Seagrass Seed Hunt (Victorian National Parks Association)
 LOCATION:Crib Point
@@ -30,7 +30,7 @@ URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=The_Grea
 END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-san-remo-summer-sea-slug-census-2027-01-22@auspol-calendar
-DTSTAMP:20270101T054101Z
+DTSTAMP:20270101T054120Z
 DTSTART:20270122T060000Z
 SUMMARY:San Remo Summer Sea Slug Census (Victorian National Parks Associati
  on)
@@ -43,7 +43,7 @@ URL:https://vnpaevents.powerappsportals.com/Events?readableEventId=San_Remo
 END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-san-remo-summer-sea-slug-census-2027-01-23@auspol-calendar
-DTSTAMP:20270101T054101Z
+DTSTAMP:20270101T054120Z
 DTSTART:20270123T070000Z
 SUMMARY:San Remo Summer Sea Slug Census (Victorian National Parks Associati
  on)
@@ -57,7 +57,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-great-victorian-fish-count-at-kitty-miller-2027-01-30@auspol-calen
  dar
-DTSTAMP:20270101T054101Z
+DTSTAMP:20270101T054120Z
 DTSTART:20270129T230000Z
 SUMMARY:Great Victorian Fish Count at Kitty Miller (Victorian National Park
  s Association)
@@ -71,7 +71,7 @@ END:VEVENT
 BEGIN:VEVENT
 UID:vnpa-grassy-talk-44-where-the-wild-grazers-and-diggers-are-lessons-from
  -tasmania-s-grasslands-2027-02-02@auspol-calendar
-DTSTAMP:20270101T054101Z
+DTSTAMP:20270101T054120Z
 DTSTART:20270202T073000Z
 SUMMARY:Grassy Talk 44 - Where the wild grazers and diggers are: lessons fr
  om Tasmania’s grasslands (Victorian National Parks Association)
